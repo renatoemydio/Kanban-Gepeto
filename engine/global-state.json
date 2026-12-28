@@ -1,37 +1,43 @@
 {
   "schemaVersion": 1,
-  "revision": 1,
+  "revision": 4,
   "maxParallel": 2,
-  "leases": {
-    "SYN-CAS-RUN-A": {
-      "boardId": "SYN-CAS-A",
-      "taskId": "T",
-      "runId": "SYN-CAS-RUN-A",
-      "lockKeys": [
-        "synthetic:resource:one"
-      ],
-      "mode": "INSTANT",
-      "version": "1",
-      "acquiredAt": "2026-12-28T14:41:00Z",
-      "expiresAt": "2026-12-28T15:41:00Z"
-    }
-  },
+  "leases": {},
   "runs": {
     "SYN-CAS-RUN-A": {
       "boardId": "SYN-CAS-A",
       "taskId": "T",
-      "acquiredAt": "2026-12-28T14:41:00Z"
+      "acquiredAt": "2026-12-28T14:41:00Z",
+      "releasedAt": "2026-12-28T14:44:00Z"
     }
   },
   "appliedEvents": [
-    "SYN-CAS-A-RESERVE"
+    "SYN-CAS-A-RESERVE",
+    "SYN-CAS-RECONCILE_ABORT",
+    "SYN-CAS-RELEASE",
+    "SYN-CAS-PAUSE"
   ],
   "eventReceipts": {
     "SYN-CAS-A-RESERVE": {
       "fingerprint": "425c2d8adb7daf761e37e7427110680ba4b5fc935a5615f5044b7cc039b1229d",
       "revision": 1,
       "boardId": "SYN-CAS-A"
+    },
+    "SYN-CAS-RECONCILE_ABORT": {
+      "fingerprint": "7c06cb4a74bef30351ced6be9198385278d4fb4961a9a09e5e80b1305dce278d",
+      "revision": 2,
+      "boardId": "SYN-CAS-A"
+    },
+    "SYN-CAS-RELEASE": {
+      "fingerprint": "720d77c99de035653bc9591f43f4e0a742575e48d0dc79c9642e24422351c133",
+      "revision": 3,
+      "boardId": "SYN-CAS-A"
+    },
+    "SYN-CAS-PAUSE": {
+      "fingerprint": "16ea7df596c0cb1d9745d05e900845f75053d3e3ef05e380cc4035c4d7267281",
+      "revision": 4,
+      "boardId": "SYN-CAS-A"
     }
   },
-  "updatedAt": "2026-12-28T14:41:00Z"
+  "updatedAt": "2026-12-28T14:44:00Z"
 }

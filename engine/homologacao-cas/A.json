@@ -1,20 +1,23 @@
 {
   "schemaVersion": 1,
   "boardId": "SYN-CAS-A",
-  "revision": 1,
-  "status": "ATIVO",
+  "revision": 4,
+  "status": "PAUSADO",
   "globalLockRequired": true,
   "maxParallel": 2,
   "activationBlocked": false,
   "appliedEvents": [
-    "SYN-CAS-A-RESERVE"
+    "SYN-CAS-A-RESERVE",
+    "SYN-CAS-RECONCILE_ABORT",
+    "SYN-CAS-RELEASE",
+    "SYN-CAS-PAUSE"
   ],
   "tasks": {
     "T": {
       "id": "T",
       "title": "Teste sintético de lock",
       "version": "1",
-      "status": "RESERVADA",
+      "status": "BLOQUEADA",
       "authorized": true,
       "authorization": {
         "receiptId": "SYN-TEST-ONLY",
@@ -30,14 +33,43 @@
       "requiresAcceptance": false,
       "priority": 1,
       "runId": "SYN-CAS-RUN-A",
-      "reservedAt": "2026-12-28T14:41:00Z"
+      "reservedAt": "2026-12-28T14:41:00Z",
+      "blockedFrom": "ABORTADA",
+      "blockReason": "EXECUCAO_RECONCILIADA_SEM_EFEITO",
+      "reconciliation": {
+        "runId": "SYN-CAS-RUN-A",
+        "commit": "e1de6960c93a2e7c8423abbd798b8444073acb18",
+        "path": "engine/homologacao-cas/A.json",
+        "blob": "3cbb2714b44d2f669cc17b40c6786f99c6d29e2f",
+        "outcome": "STOPPED_NO_EFFECT"
+      },
+      "releasedRunId": "SYN-CAS-RUN-A",
+      "releaseProof": {
+        "runId": "SYN-CAS-RUN-A",
+        "commit": "e1de6960c93a2e7c8423abbd798b8444073acb18",
+        "path": "engine/homologacao-cas/A.json",
+        "blob": "3cbb2714b44d2f669cc17b40c6786f99c6d29e2f",
+        "outcome": "STOPPED_NO_EFFECT"
+      }
     }
   },
-  "updatedAt": "2026-12-28T14:41:00Z",
+  "updatedAt": "2026-12-28T14:44:00Z",
   "eventReceipts": {
     "SYN-CAS-A-RESERVE": {
       "fingerprint": "425c2d8adb7daf761e37e7427110680ba4b5fc935a5615f5044b7cc039b1229d",
       "revision": 1
+    },
+    "SYN-CAS-RECONCILE_ABORT": {
+      "fingerprint": "7c06cb4a74bef30351ced6be9198385278d4fb4961a9a09e5e80b1305dce278d",
+      "revision": 2
+    },
+    "SYN-CAS-RELEASE": {
+      "fingerprint": "720d77c99de035653bc9591f43f4e0a742575e48d0dc79c9642e24422351c133",
+      "revision": 3
+    },
+    "SYN-CAS-PAUSE": {
+      "fingerprint": "16ea7df596c0cb1d9745d05e900845f75053d3e3ef05e380cc4035c4d7267281",
+      "revision": 4
     }
   }
 }
