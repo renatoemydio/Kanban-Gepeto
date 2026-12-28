@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 151,
+  "revision": 155,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -159,7 +159,11 @@
     "FICHA25-B00-M01-RELEASE-01",
     "FICHA25-B00-M02-RESULT-01",
     "FICHA25-B00-M02-VERIFY-01",
-    "FICHA25-B00-M02-RELEASE-01"
+    "FICHA25-B00-M02-RELEASE-01",
+    "FICHA25-B00-M03-AUTHORIZE-01",
+    "FICHA25-B00-M03-RESERVE-01",
+    "FICHA25-B00-M04-AUTHORIZE-01",
+    "FICHA25-B00-M04-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -4662,10 +4666,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 97,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B00-M03.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -4687,7 +4691,13 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B00-M03-01",
+      "reservedAt": "2026-12-28T22:19:47.517Z"
     },
     "B00-M04": {
       "id": "B00-M04",
@@ -4711,10 +4721,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 97,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B00-M04.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -4736,7 +4746,13 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B00-M04-01",
+      "reservedAt": "2026-12-28T22:19:47.517Z"
     },
     "B00-M05": {
       "id": "B00-M05",
@@ -4984,7 +5000,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T22:18:38.585Z",
+  "updatedAt": "2026-12-28T22:19:47.517Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -5589,6 +5605,22 @@
     "FICHA25-B00-M02-RELEASE-01": {
       "fingerprint": "b33e970a8e77b2a049681ef80e9f8fa7878db826e750967aa53935d19055a903",
       "revision": 151
+    },
+    "FICHA25-B00-M03-AUTHORIZE-01": {
+      "fingerprint": "488dd93f5107d84407061555250eafcda07d6f485969de3bbe5e0adeb06eafa4",
+      "revision": 152
+    },
+    "FICHA25-B00-M03-RESERVE-01": {
+      "fingerprint": "a6d4cee1a95fa38af717e2613542c483b87792cff19d7f4b5969daa55bf9ec1c",
+      "revision": 153
+    },
+    "FICHA25-B00-M04-AUTHORIZE-01": {
+      "fingerprint": "2da2860480f05b665edeb8d58e2627ffd372e4961a31d41b2c119a4c88fe22b5",
+      "revision": 154
+    },
+    "FICHA25-B00-M04-RESERVE-01": {
+      "fingerprint": "c4ff401e56260c9925f867740b70338e2b6e0ee68c9ff47788c9336dae770094",
+      "revision": 155
     }
   },
   "planExpansions": [
