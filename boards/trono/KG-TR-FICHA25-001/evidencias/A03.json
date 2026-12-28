@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "A03",
+  "runId": "KG-TR-FICHA25-001-A03-02",
+  "contractVersion": "1.1",
+  "result": "PREFLIGHT_PARTIAL_CONFIRMED_LIMITS",
+  "operationalCheck": {
+    "branch": "main",
+    "observedStateRevision": 27,
+    "observedGlobalRevision": 52,
+    "taskStatusAtCheck": "EM_EXECUCAO",
+    "chatAttached": true,
+    "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+    "leaseValidAtCheck": true,
+    "contractPreserved": true
+  },
+  "accessInventory": {
+    "publicCampaignSources": {
+      "status": "READ_CONFIRMED",
+      "sources": [
+        "configuracao/operacional/VINCULACAO-E-FONTES.md",
+        "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+        "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+      ],
+      "scope": "Documentos de vinculação, diagnóstico central e recorte CLASSES efetivamente lidos em main."
+    },
+    "rulesPdfs": {
+      "status": "READ_ACCESS_CONFIRMED_PARTIAL_LOCATORS",
+      "accessiblePdfAttachments": 16,
+      "privateLocatorReference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:FONTES",
+      "sampledLocator": {
+        "work": "Livro do Jogador D&D 3.5",
+        "printedPages": [
+          47,
+          50
+        ],
+        "pdfPages": [
+          47,
+          50
+        ],
+        "observedSections": [
+          "Paladino",
+          "Ranger"
+        ]
+      },
+      "d1": {
+        "reference": "Complete Mage, p. 47",
+        "status": "NOT_ACCESSIBLE_IN_PROJECT_ATTACHMENTS",
+        "reason": "O título/arquivo não consta entre os 16 PDFs montados nesta sessão; nenhum download ou busca em fonte externa foi realizado."
+      }
+    },
+    "privateCodeAndInstallation": {
+      "codeReference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:CODIGO",
+      "installationReference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:INSTALACAO",
+      "status": "READ_CONFIRMED_PARTIAL",
+      "nominativeApplicationRevision": 101,
+      "mechanicalBaseline": "r100",
+      "collectionManifestRead": true,
+      "artifactsRead": 2,
+      "artifactKinds": [
+        "progression-engine",
+        "basic-class-engine"
+      ],
+      "sourceReadScope": "Source snapshot associated with the r101 nominative publication; read-only.",
+      "characterDataRead": false
+    },
+    "isolatedExecutor": {
+      "reference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:ENSAIO",
+      "status": "NOT_PROVISIONED",
+      "deterministicTestsExecuted": false,
+      "productionOrLiveSheetTouched": false
+    }
+  },
+  "capabilityAssessment": {
+    "reading": "CONFIRMED",
+    "sourceAnalysis": "CONFIRMED_WITHIN_READ_SCOPE",
+    "deterministicTestExecution": "NOT_DEMONSTRATED_IN_THIS_RUN",
+    "independentReview": "NOT_PERFORMED",
+    "isolatedExecutionEnvironment": "NOT_AVAILABLE_OR_PROVISIONED"
+  },
+  "limits": [
+    "D1 Complete Mage p.47 remains unverified because the source PDF is not present in the project attachments.",
+    "T1 historical-integral and T2 local-browser limits remain inconclusive; prior CI/browser evidence is not a current isolated execution in this attempt.",
+    "Reading and analyzing source code does not prove deterministic test execution or independent review.",
+    "No test, build, motor, site, character sheet, source, or application operation was executed."
+  ],
+  "proposedIsolatedPath": {
+    "status": "PROPOSED_NOT_EXECUTED",
+    "reference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:ENSAIO",
+    "plan": [
+      "Provision a disposable checkout of the pinned source snapshot, without production credentials or live-service configuration.",
+      "Use only synthetic fixtures and temporary directories isolated from live character data.",
+      "Run only the documented deterministic build and test commands in that disposable workspace.",
+      "Capture outputs and review them independently; destroy only disposable test artifacts afterward."
+    ]
+  },
+  "privacy": {
+    "privateReferencesOpaque": true,
+    "privateRepositoryNamesOrLinksPublished": false,
+    "privateHashesOrIdentifiersPublished": false,
+    "characterDataIncluded": false,
+    "protectedPdfContentCopied": false,
+    "credentialsIncluded": false
+  },
+  "conclusion": "Partial preflight only. It establishes limited read and analysis access, records the unavailable D1 source, and does not establish test execution, independent review, executor readiness, or homologation."
+}
