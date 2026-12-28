@@ -2,11 +2,11 @@
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
   "taskId": "B00-CV",
-  "runId": "KG-TR-FICHA25-001-B00-CV-01",
-  "contractVersion": "1",
+  "runId": "KG-TR-FICHA25-001-B00-CV-02",
+  "contractVersion": "1.1",
   "executionMode": "INSTANT",
-  "reviewType": "INDEPENDENT_ADVERSARIAL_CENSUS_REVIEW",
-  "status": "NOT_CERTIFIED_RETURN_REQUIRED",
+  "reviewType": "INDEPENDENT_PUNCTUAL_MATERIAL_RETURN_REVIEW",
+  "status": "CERTIFIED_LIMITED_DOCUMENTARY_CENSUS",
   "authorization": {
     "scope": "AUDIT_2_5_DIAGNOSTIC",
     "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
@@ -15,242 +15,266 @@
     "authenticatedIdentityMatchesOwner": true,
     "repositoryPermission": "admin",
     "taskAuthorized": true,
-    "taskStatusAtReview": "EM_EXECUCAO",
+    "taskStatusAtDispatch": "EM_EXECUCAO",
     "chatAttachedByCoordinator": true,
-    "leasePresent": true,
-    "mode": "INSTANT"
+    "leasePresentAtDispatch": true,
+    "mode": "INSTANT",
+    "stateAtReservation": {
+      "commit": "c1418b8b4011419c7427813478574bc794581064",
+      "boardRevision": 231,
+      "globalRevision": 299,
+      "stateBlob": "11f054e89cbb5831d85dd4f2d35c3b0cac4bd039"
+    },
+    "postAttachReadback": {
+      "branch": "main",
+      "boardRevision": 232,
+      "taskStatus": "EM_EXECUCAO",
+      "attachEventPresent": true,
+      "stateChangedOnlyByCoordinatorAttach": true
+    }
   },
   "source": {
+    "taskContract": {
+      "repository": "renatoemydio/Kanban-Gepeto",
+      "path": "boards/trono/KG-TR-FICHA25-001/tarefas/B00-CV.json",
+      "version": "1",
+      "blob": "bff3d758a67744138423221bc81f15db5c170aa6"
+    },
+    "predecessorCV01": {
+      "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+      "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+      "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5",
+      "disposition": "NOT_CERTIFIED_RETURN_REQUIRED"
+    },
     "publicCampaignAudit": {
       "repository": "renatoemydio/O-Trono-das-Cinco-Chamas",
       "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
       "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md",
       "blob": "f92d9cf80af5da2e532fc200d6d467f01c7e962a"
     },
-    "publicCensusJoin": {
+    "publicM01": {
       "repository": "renatoemydio/Kanban-Gepeto",
-      "commit": "be7004b2db4217c7eb291c61ab307e4977d05ba1",
-      "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
-      "blob": "452fe514d15436621e32700924dc2fb976750603"
+      "commit": "d764ae71c0d030b3ce197cb61d61e6fc4e3fd0f2",
+      "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M01.json",
+      "blob": "677df08da90317fa9eb85a850ad360ad58ffff98",
+      "predecessorCommit": "7fd8466844d0a81063fad516456939a609a1b9e8",
+      "predecessorBlob": "5cd8c927745c916d900d76f740068a59fca93828"
     },
-    "publicPositionReview": {
+    "publicN16": {
       "repository": "renatoemydio/Kanban-Gepeto",
-      "commit": "e4a3dba339be2e34fb66ff9778c975d3b586986c",
+      "commit": "dae53f2a561862275ef842bcc40dc6b18532e46a",
       "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
-      "blob": "107ead392b815f5780e40d4f73a6c3ef27f0deb2"
+      "blob": "966099b568b5949df845e2f80c6a887fca905414",
+      "predecessorCommit": "e4a3dba339be2e34fb66ff9778c975d3b586986c",
+      "predecessorBlob": "107ead392b815f5780e40d4f73a6c3ef27f0deb2"
     },
-    "publicPredecessorEvidence": [
-      {
-        "taskId": "B00-C0",
-        "blob": "42df33db66c31031ecb07cc35b5ddc70df9fa362"
-      },
-      {
-        "taskId": "B00-CM",
-        "blob": "d3129fad301348330341110a49128eb0960341ef"
-      },
-      {
-        "taskId": "B00-N02",
-        "blob": "5ab92fd3fc09a10874a3642b8fc72efc2d4fe6d6"
-      },
-      {
-        "taskId": "B00-M01",
-        "blob": "5cd8c927745c916d900d76f740068a59fca93828"
-      },
-      {
-        "taskId": "B00-M06",
-        "blob": "d4e3261f0e882a01fafc7cf1ca9c5ce2d4ec1ceb"
-      }
-    ],
-    "batchReceipts": {
-      "count": 24,
-      "taskIds": [
-        "B00-N01",
-        "B00-N02",
-        "B00-N03",
-        "B00-N04",
-        "B00-N05",
-        "B00-N06",
-        "B00-N07",
-        "B00-N08",
-        "B00-N09",
-        "B00-N10",
-        "B00-N11",
-        "B00-N12",
-        "B00-N13",
-        "B00-N14",
-        "B00-N15",
-        "B00-M01",
-        "B00-M02",
-        "B00-M03",
-        "B00-M04",
-        "B00-M05",
-        "B00-M06",
-        "B00-M07",
-        "B00-M08",
-        "B00-M09"
-      ],
-      "independentlyFetchedAndParsed": 24,
-      "boardIdentityMatches": 24
-    },
-    "privateReadOnlyCatalogs": {
-      "count": 3,
-      "accessMode": "READ_ONLY",
-      "identitiesAndContentsOmittedFromPublicEvidence": true
+    "publicCJ": {
+      "repository": "renatoemydio/Kanban-Gepeto",
+      "commit": "5b7b0983ac3502e0739ca5af535486dbe6d9de93",
+      "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
+      "blob": "b12620426d2e5f431d5a795949e39af69c75d43a",
+      "predecessorCommit": "be7004b2db4217c7eb291c61ab307e4977d05ba1",
+      "predecessorBlob": "452fe514d15436621e32700924dc2fb976750603"
     }
   },
-  "validation": {
-    "independentlyRecomputedFromThreeAuthorizedCatalogs": {
-      "profiles": 177,
-      "ordinaryLevels": 1884,
-      "levelsWithGrant": 1251,
-      "levelsWithoutGrant": 633,
-      "classesWithGrant": 171,
-      "classesWithoutGrant": 6,
-      "grantKeys": 1340,
-      "uniqueGrantKeys": 1340,
-      "duplicateGrantKeys": 0
+  "reusedPriorProofs": {
+    "predecessor": "CV-01",
+    "predecessorCommit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+    "threeAuthorizedCatalogs": {
+      "count": 3,
+      "priorIndependentRecomputation": "REUSED_VALID",
+      "repeatedInThisRun": false
     },
-    "independentlyReconciledWithPublicXVMatrix": {
-      "F": 21,
-      "P": 160,
-      "D": 221,
-      "M": 11,
-      "XVTotal": 413,
-      "genericComplementG": 927,
-      "derivedOutsideDenominator": 73
+    "batchReceipts": {
+      "count": 24,
+      "priorIndependentFetchAndParse": "REUSED_VALID",
+      "boardIdentityMatches": 24,
+      "repeatedInThisRun": false
     },
-    "coordinatorAggregatesNotIndependentlyRebuiltFromPrivateMapping": {
-      "headings": 360,
-      "detailedHeadings": 241,
-      "candidateHeadings": 119,
-      "records": 1005,
-      "positionedRecords": 861,
-      "unpositionedRecords": 144,
-      "privateMappingReadback": {
-        "reference": "PRIVATE_MAPPING",
-        "expectedBlocks": 45,
-        "reportedReadbackBlocks": 45,
-        "reportedExact": true,
-        "independentlyAccessible": false
-      },
-      "documentaryPartition": {
-        "indexedRecortesWithoutPositionFlag": 684,
-        "XVWithoutAdditionalRecorte": 10,
-        "positionUncertain": 5,
-        "candidateOnly": 236,
-        "noIndividualIndex": 405,
-        "total": 1340
-      },
-      "keysWithRecorteIncludingUncertain": 689,
-      "candidateKeys": 275,
-      "candidateKeysOverlappingIndexed": 39,
-      "candidateKeysUnique": 236,
-      "priorLimitations": 142
+    "priorXVReconciliation": "REUSED_VALID",
+    "priorBaseUniquenessAndDenominatorProof": "REUSED_VALID",
+    "noPriorProofInvalidated": true
+  },
+  "deltaVerification": {
+    "M01": {
+      "previousRecords": 50,
+      "currentRecords": 51,
+      "previousUnits": 10,
+      "currentUnits": 10,
+      "changedUnitIds": [
+        "XIX-C"
+      ],
+      "otherNineUnitsIdentical": true,
+      "result": "REPAIR_CONFIRMED",
+      "detail": "A antiga entrada conjunta de Infiltração, Fuga e Rastro Invisível foi cindida: Infiltração em 2.1; Fuga e Rastro Invisível pessoal em 3.1. Postura Firme permanece em 2.1 e sua limitação explicita que eventual menção em 3.1 é continuidade desde o segundo nível, não nova concessão. Os demais registros e nove unidades permanecem idênticos."
     },
     "N16": {
-      "candidateConflicts": 5,
-      "candidateConflictKeys": [
-        "ref-253|4.1",
-        "ref-253|6.1",
-        "ref-253|8.1",
-        "ref-253|10.1",
-        "ref-246|1.1"
+      "previousGroups": 41,
+      "currentGroups": 41,
+      "changedGroups": 3,
+      "preservedGroups": 38,
+      "changedKeys": [
+        "ref-281|2.1",
+        "ref-5596|2.1",
+        "ref-5596|3.1"
       ],
-      "cmScopes": 6,
-      "multiUnitGroups": 41,
-      "multiUnitDispositionCounts": {
-        "DISTINCT": 26,
-        "COHERENT": 7,
-        "CROSS_REFERENCE": 3,
-        "POSITION_UNCERTAIN": 5
+      "changedDispositions": {
+        "ref-281|2.1": "COERENTES",
+        "ref-5596|2.1": "COERENTES",
+        "ref-5596|3.1": "DISTINTOS"
       },
-      "multiUnitCompositeKeysUnique": 41,
-      "duplicateMultiUnitCompositeKeys": 0
+      "dispositionCounts": {
+        "DISTINTOS": 27,
+        "COERENTES": 9,
+        "REFERÊNCIA": 3,
+        "POSIÇÃO_INCERTA": 2
+      },
+      "candidateConflicts": {
+        "count": 5,
+        "keys": [
+          "ref-253|4.1",
+          "ref-253|6.1",
+          "ref-253|8.1",
+          "ref-253|10.1",
+          "ref-246|1.1"
+        ],
+        "dispositions": {
+          "ref-253|4.1": "COERENTES",
+          "ref-253|6.1": "COERENTES",
+          "ref-253|8.1": "COERENTES",
+          "ref-253|10.1": "DISTINTOS",
+          "ref-246|1.1": "DISTINTOS"
+        }
+      },
+      "cmScopes": 6,
+      "result": "BOTH_MATERIAL_REPAIRS_CONFIRMED",
+      "preservedUncertainties": [
+        "ref-76|5.1",
+        "ref-100|4.1"
+      ],
+      "preservedGap": "XX-C",
+      "detail": "ref-281|2.1 passou a COERENTES com identificação explícita de Evasão nos dois recortes e preservação da NC apenas para a condição omitida. ref-5596|2.1 separa os nomes Infiltração e Postura Firme da NC do detalhamento em equipe. ref-5596|3.1 distingue Fuga/Rastro Invisível pessoais do detalhamento em equipe e trata Postura Firme como continuidade desde o segundo nível."
+    },
+    "CJ": {
+      "previousRecords": 1005,
+      "currentRecords": 1006,
+      "previousPositionedRecords": 861,
+      "currentPositionedRecords": 862,
+      "unpositionedRecords": 144,
+      "currentCounts": {
+        "classes": 177,
+        "ordinaryLevels": 1884,
+        "ordinaryGrantKeys": 1340,
+        "uniqueGrantKeys": 1340,
+        "invalidKeys": 0,
+        "duplicateBaseKeys": 0,
+        "XV": {
+          "F": 21,
+          "P": 160,
+          "D": 221,
+          "M": 11,
+          "total": 413
+        },
+        "G": 927,
+        "sourceHeadings": 360,
+        "indexedHeadings": 241,
+        "candidateHeadings": 119,
+        "records": 1006,
+        "positionedRecords": 862,
+        "unpositionedRecords": 144,
+        "keysWithRecorte": 689,
+        "keysWithRecorteWithoutN16PositionUncertainty": 687,
+        "keysWithN16PositionUncertainty": 2,
+        "onlyPriorXVNoAdditionalRecorte": 10,
+        "onlyCandidate": 236,
+        "noIndividualRecorteOrCandidate": 405,
+        "candidateKeys": 275,
+        "candidateKeysAlsoIndexed": 39,
+        "priorLimitations": 142
+      },
+      "preservedUniverse": {
+        "classes": 177,
+        "ordinaryLevels": 1884,
+        "XV": 413,
+        "G": 927,
+        "headings": 360,
+        "headingPartition": "241+119",
+        "partitionOf1340": "689+10+236+405"
+      },
+      "result": "RECALCULATION_CONFIRMED"
     }
+  },
+  "privateMapping": {
+    "expectedBlocks": 45,
+    "coordinatorReportedExactReadbackBlocks": 45,
+    "independentlyAccessibleInThisRun": false,
+    "limitation": "A página privada de mapeamento não ficou acessível para leitura independente nesta execução. O 45/45 é registrado exclusivamente como retorno do coordenador, não como verificação própria."
   },
   "findings": [
     {
-      "id": "ref-253",
-      "scope": [
-        "4.1",
-        "6.1",
-        "8.1",
-        "10.1"
-      ],
-      "result": "CONSISTENT_WITH_SCOPED_DISTINCTIONS",
-      "detail": "The four candidate keys are correctly separate. The three quota positions remain distinct from joint-control/return IA. The 10.1 orientation NC remains scoped to XIX-B; XXXIII-FI NC is only 2.1.",
-      "requiredPreservation": "U remains in cmScopes XIX-B and is not a fifth candidateConflict key."
+      "id": "material-return-ref-281",
+      "result": "SATISFIED",
+      "detail": "O grupo ref-281|2.1 está COERENTES; a evidência não estende a NC para efeitos ou condições não abrangidos."
     },
     {
-      "id": "ref-246|1.1",
-      "result": "CONSISTENT_WITH_SCOPED_DISTINCTIONS",
-      "detail": "XXXIII-FA, XXXIII-FB and XXXIII-FC all explicitly locate records at 1.1 but cover separate scopes: requirements/ritual, costs, and loss/restoration.",
-      "requiredPreservation": "Keep the printed cost 40000. The 4000 value is an extrapolation and must not replace it. Do not merge the three effects or statuses."
+      "id": "material-return-ref-5596",
+      "result": "SATISFIED",
+      "detail": "A cisão documental de XIX-C e as classificações N16 de 2.1 e 3.1 resolvem o retorno sem criar concessão adicional de Postura Firme."
     },
     {
-      "id": "ref-281|2.1",
-      "severity": "MATERIAL",
-      "currentDisposition": "POSITION_UNCERTAIN",
-      "recommendedDisposition": "COHERENT",
-      "result": "RETURN_TO_N16_RECUT",
-      "detail": "N02/XXII-A and M01/XXXII-I both explicitly identify ref-281 at 2.1. Their scopes concern the same Evasion feature: N02 records the omitted armor/prerequisite conditions; M01 separates the basic Reflexes effect, armor/helplessness conditions, and the other-origin Improved Evasion consequence. The stated reason that N02 does not establish the individual attribution is contradicted by its explicit classId, position and source locator.",
-      "requiredAction": "Correct only this N16 disposition/rationale in its owning recut. Do not alter N02 or M01."
+      "id": "remaining-uncertainties",
+      "result": "PRESERVED_NOT_RESOLVED",
+      "detail": "ref-76|5.1 e ref-100|4.1 permanecem incertas; não há base para atribuir posições ou transferir classificações."
     },
     {
-      "id": "ref-5596|2.1/3.1",
-      "severity": "MATERIAL",
-      "currentDisposition": "POSITION_UNCERTAIN",
-      "result": "RETURN_TO_M01_XIX-C_RECUT_BEFORE_RESOLUTION",
-      "detail": "The source table places Postura Firme and Infiltração at level 2, and Fuga and personal Rastro Invisível at level 3. The description says Postura Firme applies from level 2 onward, so its presence at 3.1 is a continuing effect, not a new grant. M01/XIX-C currently places Infiltração among the 3.1 records; that positional attribution conflicts with the source table. N02/XIX-E separately records Infiltração at 2.1 and Postura Firme at 3.1.",
-      "requiredAction": "Return the positional attribution of Infiltração to M01/XIX-C. Keep the N16 uncertainty until the owning recut is corrected; do not merge the effects or invent a new grant."
-    },
-    {
-      "id": "ref-76|5.1",
-      "result": "PRESERVE_POSITION_UNCERTAINTY",
-      "detail": "M01/XXXII-F explicitly records Attack Mortal qualification at 5.1. CM/XXXII-A records NC at 5.1 without identifying the subeffect sufficiently to prove identity. Do not inherit CM's NC into the Attack Mortal record or use it as corroboration."
-    },
-    {
-      "id": "ref-100|4.1",
-      "result": "PRESERVE_POSITION_UNCERTAINTY",
-      "detail": "M06/XXXIII-DD explicitly records the +9 m darkvision progression as NC at 4.1. CM/XXXIII-DE gives a broader NC span at 4.1–5.1 without subeffect identity. Do not transfer or merge that broader classification with the darkvision record."
-    },
-    {
-      "id": "XX-C|M01",
-      "result": "OPEN_GAP_FORWARDED_NOT_RECONCILED",
-      "detail": "M01 records Vínculo, Visão da Aura and Limpar Pensamentos as contextual effects without individual positions; Golpe Incisivo is also left without a position. The predecessor explicitly forwards this gap to N16/CJ. Preserve null positions and do not invent a level, XV status or mechanical conclusion."
+      "id": "XX-C",
+      "result": "OPEN_GAP_FORWARDED",
+      "detail": "A lacuna de M01/XX-C permanece preservada, com posições nulas onde não demonstradas. Nenhum nível, status XV ou efeito mecânico foi inferido."
     }
   ],
   "limits": [
-    "The private Pages/mapping could not be independently accessed in this execution. The 45/45 exact readback is a coordinator-reported fact, not an independent readback.",
-    "The 360-heading/1005-record aggregates and the 142 prior limitations are accepted from public CJ evidence but were not independently reconstructed from the private mapping.",
-    "689 keys with positional recortes are not mechanical coverage. The 684 keys without an N16 uncertainty flag are not automatically certified.",
-    "G is the generic complement of XV, not evidence that an effect is absent or unaudited.",
-    "IX registration, XV functional-route classification, and XVI lists/exceptions are separate dimensions and must not be summed.",
-    "The 236 candidate-only and 405 no-individual-index keys do not prove mechanical absence or lack of prior review.",
-    "No exact residual number of unresolved mechanical rules can be certified from the indexes.",
-    "This was not a mechanical audit, code audit, site test, or homologation of runtime behavior."
+    "Certificação restrita ao censo documental e à consistência dos deltas públicos examinados.",
+    "O resultado 45/45 do mapeamento privado é relato do coordenador; a leitura independente não foi possível.",
+    "Os três catálogos autorizados e os 24 recibos foram reutilizados como provas independentes válidas de CV-01; não foram reexecutados.",
+    "Os 687 registros sem flag de incerteza N16 não são, por isso, certificados mecanicamente.",
+    "Os 236 candidatos e os 405 sem índice individual não provam ausência, conformidade ou inexistência de revisão.",
+    "As duas posições incertas e a lacuna XX-C permanecem abertas.",
+    "Não se certifica saldo exato de regras mecânicas pendentes.",
+    "Não houve auditoria mecânica, auditoria de código, teste do site, homologação funcional ou validação da ficha."
   ],
   "conclusion": {
-    "certified": false,
-    "disposition": "RETURN_REQUIRED",
-    "returnTargets": [
-      "N16: ref-281|2.1 disposition and rationale",
-      "M01: XIX-C positional attribution of Infiltração for ref-5596",
-      "N16: retain ref-5596|2.1/3.1 uncertainty until M01 recut is corrected"
+    "certified": true,
+    "scope": "LIMITED_DOCUMENTARY_CENSUS_AND_MATERIAL_RETURN_DELTAS_ONLY",
+    "disposition": "LIMITED_CENSUS_CERTIFIED",
+    "materialReturnsSatisfied": true,
+    "mechanicalHomologation": false,
+    "mechanicalCoverageCertified": false,
+    "exactResidualMechanicalBalanceKnown": false,
+    "candidateRulesCertified": false,
+    "remainingUncertainties": [
+      "ref-76|5.1",
+      "ref-100|4.1"
     ],
-    "noExactMechanicalBalanceDeclared": true,
-    "noMechanicalCoverageCertification": true
+    "openGap": "XX-C",
+    "privateMappingIndependentReadback": false
   },
   "mutations": {
     "onlyOwnEvidenceFileAuthorized": true,
+    "onlyOwnEvidenceFileChanged": true,
     "predecessorReceiptsChanged": false,
     "sourceAuditChanged": false,
     "characterSheetChanged": false,
     "codeChanged": false,
     "siteChanged": false,
+    "taskContractChanged": false,
     "boardStateChangedByThisRun": false,
     "globalStateChangedByThisRun": false,
-    "privateMappingWritten": false
+    "privateMappingWritten": false,
+    "otherEvidenceChanged": false
+  },
+  "correctionOf": {
+    "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+    "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
   },
   "publicSafe": true
 }
