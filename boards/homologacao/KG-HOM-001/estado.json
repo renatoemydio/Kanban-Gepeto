@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-HOM-001",
-  "revision": 7,
+  "revision": 9,
   "status": "ATIVO",
   "maxParallel": 2,
-  "updatedAt": "2026-12-28T13:41:28.323Z",
+  "updatedAt": "2026-12-28T13:43:06.131Z",
   "appliedEvents": [
     "HOM-001-activate",
     "HOM-A-01-reserve",
@@ -12,7 +12,9 @@
     "HOM-A-01-result",
     "HOM-A-01-verified",
     "HOM-B-01-reserve",
-    "HOM-C-01-reserve"
+    "HOM-C-01-reserve",
+    "HOM-B-01-chat",
+    "HOM-C-01-chat"
   ],
   "tasks": {
     "KG-A": {
@@ -48,7 +50,7 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/B.txt"
@@ -56,7 +58,8 @@
       "requiresAcceptance": false,
       "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-B.json",
       "runId": "HOM-B-01",
-      "reservedAt": "2026-12-28T13:41:28.323Z"
+      "reservedAt": "2026-12-28T13:41:28.323Z",
+      "chatRef": "CHAT-HOM-B-01"
     },
     "KG-C": {
       "id": "KG-C",
@@ -67,7 +70,7 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/C.txt"
@@ -75,7 +78,8 @@
       "requiresAcceptance": false,
       "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-C.json",
       "runId": "HOM-C-01",
-      "reservedAt": "2026-12-28T13:41:28.323Z"
+      "reservedAt": "2026-12-28T13:41:28.323Z",
+      "chatRef": "CHAT-HOM-C-01"
     },
     "KG-D": {
       "id": "KG-D",
