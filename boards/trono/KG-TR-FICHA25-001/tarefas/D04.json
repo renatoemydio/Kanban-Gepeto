@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "D04",
+  "title": "E1-04: carga, equipamento e órbita",
+  "description": "Auditar peso e valor positivos, carga, capacidade/volume, recipientes, ocupação/empunhadura, deslocamento e pedras iônicas/RC-001. Reconciliar pesos de ensaios históricos só quando divergentes.",
+  "criteria": "Prova de cálculo e vigência por item/família, ocupação e ativação; nenhuma alteração do inventário real.",
+  "dependsOn": [
+    "D00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "FONTES"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/D04.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "EQUIPMENT_CHILDREN_MATERIALIZED",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D04:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/D04.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "C04",
+  "title": "E1-03: magias, catálogos e listas",
+  "description": "Concluir saldo de escolas, subescolas, descritores, listas, domínio, círculo, componentes, tempo, alcance, duração, alvo, área e efeito; 666 funcionais e 470 consultivas distintos.",
+  "criteria": "IDs e localizadores, fonte/esperado/observado; famílias comuns demonstradas; vedado inferir efeito de teste de integridade.",
+  "dependsOn": [
+    "C00"
+  ],
+  "references": [
+    "KG",
+    "MAGIAS",
+    "FONTES",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/C04.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "SPELL_CATALOG_CHILDREN_MATERIALIZED",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "MAGIAS",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C04:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/C04.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

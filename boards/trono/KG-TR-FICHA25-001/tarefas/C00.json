@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "C00",
+  "title": "E1-03: inventário das lacunas de talentos e magias",
+  "description": "Reconciliar 579 entradas incluindo molde, 666 magias funcionais, 470 consultivas e provas anteriores. Fixar famílias independentes, IDs, recortes e dependências com B06; planejar filhos por regra ou <=5 posições afins.",
+  "criteria": "Manifesto residual sem repetição de 939 condições/87 permissões já válidas; expansão e arestas propostas, não autorizar filhos.",
+  "dependsOn": [
+    "B06"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES",
+    "TALENTOS",
+    "MAGIAS",
+    "FONTES",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/C00.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "TALENTOS",
+      "MAGIAS",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C00:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/C00.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "B01",
+  "title": "E1-02: primeiro microlote pendente",
+  "description": "Retomar a posição real após XXXIII-IL (observada como XXXIII-IM, ref-5043, Sentidos, maestria e qualidades), mas reler o corte antes. Confrontar norma/registro/efeito; preservar evidência anterior.",
+  "criteria": "Uma regra ou <=5 posições afins; fonte e expectativa/observação/classificação; checkpoint canônico com bloco de retomada atualizado e apêndice no mesmo commit; releitura por commit e main.",
+  "dependsOn": [
+    "B00"
+  ],
+  "references": [
+    "KG",
+    "CLASSES",
+    "FONTES",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "contractPath": "tarefas/B01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B01.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "E00",
+  "title": "E1-05: reexecuções indispensáveis",
+  "description": "Selecionar e executar regressões finais estritamente necessárias dos caminhos alterados e lacunas B–D; preservar testes válidos e artefatos compactos.",
+  "criteria": "Logs reais e comparação com versão fixada; resultado, casos não executados, motivo e consequência. Nenhuma publicação.",
+  "dependsOn": [
+    "D07"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / executor técnico",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_TESTS_ISOLATED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/E00.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:E00:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/E00.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+      "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+    ]
+  }
+}

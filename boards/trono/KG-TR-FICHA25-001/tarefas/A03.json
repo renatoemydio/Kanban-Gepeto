@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "A03",
+  "title": "Preflight de fontes e capacidade Instant",
+  "description": "Verificar acesso real a fontes oficiais, PDFs, código e artefatos pelo procedimento autorizado. Separar leitura, análise, execução determinística e revisão; identificar limites D1/T1/T2 sem inventar fonte.",
+  "criteria": "Provas de acesso por tipo e caminho de ensaio isolado; lacuna atribuída somente à indisponibilidade real; nenhuma concessão de acesso ou gasto.",
+  "dependsOn": [
+    "A01"
+  ],
+  "references": [
+    "KG",
+    "FONTES",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "contractPath": "tarefas/A03.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "FONTES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:A03:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/A03.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

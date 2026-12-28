@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "G01",
+  "title": "Etapa 4: classes, ingresso e perícias",
+  "description": "Implementar correções aprovadas de cadastro, pré-requisitos, progressão, pontos/custos/limites, proficiência e exceções; manter atos narrativos externos e sem retificar fichas automaticamente.",
+  "criteria": "Patches mínimos em branch privada, testes negativos/positivos de cada ID, cobertura e diff relidos; sem efeitos colaterais.",
+  "dependsOn": [
+    "G00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/G01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "PATCH_G01_CHILDREN_MATERIALIZED",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G01.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

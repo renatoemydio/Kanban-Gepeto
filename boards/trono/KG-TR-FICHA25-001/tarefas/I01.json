@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "I01",
+  "title": "Etapa 6: integração adversarial",
+  "description": "Reconciliar interações entre módulos, segurança dos dados e efeitos transversais. Tentar Instant independente com contexto coeso; só pedir esforço alto para divergência estrutural comprovada e autorização específica. Se encontrar novos defeitos, produzir manifesto residual de correções para expansão I02; se não houver achados, produzir prova explícita de saldo zero.",
+  "criteria": "Parecer independente dos implementadores, evidências reais e cobertura; inconsistências bloqueiam, não certificar por contagem de testes.",
+  "dependsOn": [
+    "I00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA25_ADVERSARIAL",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/I01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "ADVERSARIAL_MODULE_CHILDREN_VERIFIED",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:I01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/I01.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

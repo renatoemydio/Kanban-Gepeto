@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "C06",
+  "title": "E1-03: itens mágicos, interações e fontes ausentes",
+  "description": "Conferir pergaminho, varinha, cajado, armazenamento, ativação/descarga, usos e as 87 permissões no recorte pendente. Localizar fonte primária D1 Complete Mage p.47 legalmente acessível; se faltar, limitar só o ponto.",
+  "criteria": "Evidências de gasto/recarga/capacidade; fonte e impacto exato; reaproveitar permissões provadas; sem reprodução integral protegida.",
+  "dependsOn": [
+    "C02",
+    "C05"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "MAGIAS",
+    "TALENTOS",
+    "FONTES",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/C06.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "MAGIC_ITEM_CHILDREN_MATERIALIZED",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "MAGIAS",
+      "TALENTOS",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C06:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/C06.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

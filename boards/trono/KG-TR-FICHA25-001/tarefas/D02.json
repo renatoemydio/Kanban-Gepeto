@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "D02",
+  "title": "E1-04: atributos, CA, PV e resistências",
+  "description": "Auditar atributos Mod./Teste, CA toque/surpresa, PV/temp/não letal, reflexos/fort/vontade, iniciativa, RD/RM/mitigações e bônus tipados.",
+  "criteria": "Prova de tipos e composição, rolagem separada e condições; diferenças matemáticas e visuais distintas.",
+  "dependsOn": [
+    "D00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "FONTES"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/D02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "DEFENSE_CHILDREN_MATERIALIZED",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/D02.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

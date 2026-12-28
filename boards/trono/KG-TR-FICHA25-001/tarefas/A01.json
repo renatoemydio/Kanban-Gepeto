@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "A01",
+  "title": "Identidade e revisão de referência",
+  "description": "Conferir governança, main real e revisão da instalação; comparar manifesto, árvore e fonte; se houver mudança, não rebaixar. Confirmar identidade do projeto e vínculo privado do código.",
+  "criteria": "Recibo de identidade, versão e hashes conferidos; nova base conciliada ou bloqueio explícito; nenhuma edição.",
+  "dependsOn": [
+    "A00"
+  ],
+  "references": [
+    "KG",
+    "GOVERNANCA",
+    "DOC",
+    "CODIGO",
+    "INSTALACAO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 99,
+  "attempts": 0,
+  "contractPath": "tarefas/A01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "GOVERNANCA",
+      "DOC",
+      "CODIGO",
+      "INSTALACAO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:A01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/A01.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "D01",
+  "title": "E1-04: ataques, dano, crítico e munição",
+  "description": "Auditar BBA, iterativos, mãos e empunhaduras, duas armas M-010/N2, dano/força, crítico, munição e interações de equipamento. Usar contrafactuais preservados.",
+  "criteria": "Matriz de casos positivos/negativos/fronteiras, regra e cálculo esperado/observado; causa e extensão.",
+  "dependsOn": [
+    "D00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "FONTES"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/D01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "ATTACK_CHILDREN_MATERIALIZED",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/D01.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

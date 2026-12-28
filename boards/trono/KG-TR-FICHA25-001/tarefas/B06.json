@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "B06",
+  "title": "E1-02: fechamento do diagnóstico de classes",
+  "description": "Conciliar todos os filhos/testes com §§51–52 e atualizar apenas central/anexo existentes e o bloco de retomada. Não somar universos diferentes.",
+  "criteria": "Parecer com cobertura exata, causa/gravidade/exceção/impacto e sete classificações; 177 classes/1.884 posições estruturais preservadas; saldo residual fechado ou bloqueio nominal; releitura canônica.",
+  "dependsOn": [
+    "B05"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/B06.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B06:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B06.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

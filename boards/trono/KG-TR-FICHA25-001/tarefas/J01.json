@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "J01",
+  "title": "Etapa 7: implantar na instalação existente",
+  "description": "Executar procedimento oficial de publicação/atualização após backup e prova de restauração; proteger banco, coleções, fichas, identidade e permissões; não criar outra instalação.",
+  "criteria": "Recibo real de implantação concluída e identificadores, preservação e rollback; sem teste experimental de escrita em produção.",
+  "dependsOn": [
+    "J00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "INSTALACAO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / publicador",
+  "mode": "write",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_PUBLISH_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/J01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-CODE:write",
+    "resource:private:FICHA25-SITE:publish"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "INSTALACAO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:J01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/J01.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+      "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+    ]
+  }
+}

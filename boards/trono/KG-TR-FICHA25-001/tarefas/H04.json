@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "H04",
+  "title": "Etapa 5: prova compilada e independente",
+  "description": "Executor técnico valida a candidata real, executa os testes pendentes e relê resultados, diferenciando especificação escrita e execução efetiva.",
+  "criteria": "Execução real com hash da árvore, comandos/resultado/ambiente, regressões e cobertura; aprovação apenas de provas completas.",
+  "dependsOn": [
+    "H01",
+    "H02",
+    "H03"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / executor técnico",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_TESTS",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/H04.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:H04:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/H04.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+      "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+    ]
+  }
+}

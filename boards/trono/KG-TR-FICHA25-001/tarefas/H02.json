@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "H02",
+  "title": "Etapa 5: regressão de dados e isolamento",
+  "description": "Especificar ensaios por objeto para exportar/importar, concorrência, histórico, migração/backup/restore e isolamento da candidata. Interpretar logs existentes e enviar saldo a H04.",
+  "criteria": "Fixtures sintéticas, invariantes, hashes e critérios sem perda, duplicação ou vazamento; logs reais quando disponíveis, saldo nomeado para H04.",
+  "dependsOn": [
+    "H00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA25_TESTS",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/H02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:H02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/H02.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

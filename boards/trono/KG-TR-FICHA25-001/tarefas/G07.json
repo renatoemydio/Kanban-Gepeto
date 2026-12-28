@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "G07",
+  "title": "Etapa 4: integração da candidata",
+  "description": "Integrar patches já verificados sequencialmente em branch privada, CAS na base esperada, sem force, com teste de compatibilidade e manifesto da candidata.",
+  "criteria": "Árvore, SHA, revisão candidata, testes e critérios rastreados; nenhum conflito perdido, app produtivo intacto.",
+  "dependsOn": [
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / integrador",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/G07.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-CODE:write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G07:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G07.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+      "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+    ]
+  }
+}

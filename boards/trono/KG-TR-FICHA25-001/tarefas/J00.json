@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "J00",
+  "title": "Etapa 7: autorizar publicação 2.5",
+  "description": "Apresentar candidata homologada, versão, riscos e rollback; pedir autorização expressa para publicação apenas na instalação existente.",
+  "criteria": "Aceite humano vinculado à candidata exata; aprovação técnica não substitui autorização de publicar.",
+  "dependsOn": [
+    "I02"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "INSTALACAO"
+  ],
+  "owner": "Renato / Gepeto",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_PUBLISH_APPROVED",
+  "requiresAcceptance": true,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/J00.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "EXPLICIT_RELEASE_ACCEPTANCE",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "INSTALACAO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:J00:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/J00.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+      "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+    ]
+  }
+}

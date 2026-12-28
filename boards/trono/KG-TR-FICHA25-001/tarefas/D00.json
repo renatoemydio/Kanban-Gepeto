@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "D00",
+  "title": "E1-04: inventário mecânico e probatório",
+  "description": "Recuperar §44, §§27–28, §46, §50 e conclusões B/C; mapear lacunas e testes históricos afetados, sem repetir prova válida ou contar duas vezes.",
+  "criteria": "Plano residual por mecanismo, IDs e fixtures, filhos desdobráveis com dependências; regressão anterior classificada.",
+  "dependsOn": [
+    "C08"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES",
+    "TALENTOS",
+    "MAGIAS",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/D00.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "TALENTOS",
+      "MAGIAS",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D00:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/D00.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

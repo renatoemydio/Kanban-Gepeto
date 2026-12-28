@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "G04",
+  "title": "Etapa 4: talentos, magia e advertências",
+  "description": "Implementar famílias aprovadas de talentos, aquisição extraordinária/advertência verdadeira, magia/metamágica e controles de recursos; manter distinções de narrativa.",
+  "criteria": "Diff, teste individual/família e contraprova de concessão sem escolha ordinária; preservação de integridade.",
+  "dependsOn": [
+    "G02",
+    "G03"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "TALENTOS",
+    "MAGIAS",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/G04.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "PATCH_G04_CHILDREN_MATERIALIZED",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "TALENTOS",
+      "MAGIAS",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G04:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G04.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+    ]
+  }
+}

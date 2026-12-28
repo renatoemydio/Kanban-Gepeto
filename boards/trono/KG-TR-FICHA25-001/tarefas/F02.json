@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "F02",
+  "title": "Gate: autorizar a implementação 2.5",
+  "description": "Conferir o escopo candidato, riscos, base e decisões; solicitar autorização expressa para implementar em branch privada, sem autorizar publicação ou edição de personagens.",
+  "criteria": "Aceite humano exato do plano/versão e escopo de escrita; somente após ele liberar G00.",
+  "dependsOn": [
+    "F01"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "GOVERNANCA"
+  ],
+  "owner": "Renato / Gepeto",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": true,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/F02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "EXPLICIT_IMPLEMENTATION_ACCEPTANCE",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "GOVERNANCA"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:F02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/F02.json"
+    ],
+    "restrictions": [
+      "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+      "Sem trabalho fora do recorte ou publicação por relato.",
+      "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+      "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+    ]
+  }
+}

@@ -1,0 +1,2771 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "revision": 0,
+  "status": "PAUSADO",
+  "activationBlocked": false,
+  "globalLockRequired": true,
+  "maxParallel": 2,
+  "coordinatorLease": null,
+  "scheduleRef": null,
+  "appliedEvents": [],
+  "tasks": {
+    "A00": {
+      "id": "A00",
+      "title": "Transferência autorizada da auditoria",
+      "description": "Confirmar com Renato a transferência desta auditoria ao quadro; reconciliar chats anteriores e qualquer resultado concorrente no GitHub; não cancelar chat nem reabrir tarefas sem mandato. Identificar escritor único e recibo do corte.",
+      "criteria": "Aceite humano expresso prévio do gatilho, situação de cada chat, recibo de transferência e prova de inexistência de escrita concorrente ou reconciliação efetiva; último checkpoint relido.",
+      "dependsOn": [],
+      "references": [
+        "KG",
+        "CHAT",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / Renato",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "AUDIT_HANDOFF_AUTHORIZED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 100,
+      "attempts": 0,
+      "contractPath": "tarefas/A00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "HANDOFF_APPROVED_AND_WRITERS_RECONCILED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "CHAT",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:A00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/A00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "A01": {
+      "id": "A01",
+      "title": "Identidade e revisão de referência",
+      "description": "Conferir governança, main real e revisão da instalação; comparar manifesto, árvore e fonte; se houver mudança, não rebaixar. Confirmar identidade do projeto e vínculo privado do código.",
+      "criteria": "Recibo de identidade, versão e hashes conferidos; nova base conciliada ou bloqueio explícito; nenhuma edição.",
+      "dependsOn": [
+        "A00"
+      ],
+      "references": [
+        "KG",
+        "GOVERNANCA",
+        "DOC",
+        "CODIGO",
+        "INSTALACAO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 99,
+      "attempts": 0,
+      "contractPath": "tarefas/A01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "GOVERNANCA",
+          "DOC",
+          "CODIGO",
+          "INSTALACAO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:A01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/A01.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "A02": {
+      "id": "A02",
+      "title": "Cadastrar provas reutilizáveis",
+      "description": "Construir ledger de evidências com validade e motivo de reuso: E1-01 e r100/XP, §§49–52, lotes I–XVI e verificações residuais. Não converter número de testes em cobertura global.",
+      "criteria": "Inventário com referência fixada, objeto, resultado e classificação de reuso/invalidade/limite; lista inicial de saldos, não duplicação.",
+      "dependsOn": [
+        "A01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "TALENTOS",
+        "MAGIAS"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 0,
+      "contractPath": "tarefas/A02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "TALENTOS",
+          "MAGIAS"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:A02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/A02.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "A03": {
+      "id": "A03",
+      "title": "Preflight de fontes e capacidade Instant",
+      "description": "Verificar acesso real a fontes oficiais, PDFs, código e artefatos pelo procedimento autorizado. Separar leitura, análise, execução determinística e revisão; identificar limites D1/T1/T2 sem inventar fonte.",
+      "criteria": "Provas de acesso por tipo e caminho de ensaio isolado; lacuna atribuída somente à indisponibilidade real; nenhuma concessão de acesso ou gasto.",
+      "dependsOn": [
+        "A01"
+      ],
+      "references": [
+        "KG",
+        "FONTES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 0,
+      "contractPath": "tarefas/A03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "FONTES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:A03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/A03.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "B00": {
+      "id": "B00",
+      "title": "E1-02: inventário nominal residual",
+      "description": "Confrontar o checkpoint e as matrizes IX, XV, XVI e complementos XVII–XXXIII. Materializar mapa exato das regras ainda pendentes; manter posição e fronteira. Preparar expansão por regra ou até cinco posições afins.",
+      "criteria": "Cobertura sem sobreposição e sem reabrir prova válida; primeira posição e sequência verificadas; contratos filhos e alterações de dependências propostos para EXTEND_PLAN, ainda sem autorização.",
+      "dependsOn": [
+        "A02",
+        "A03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "B01": {
+      "id": "B01",
+      "title": "E1-02: primeiro microlote pendente",
+      "description": "Retomar a posição real após XXXIII-IL (observada como XXXIII-IM, ref-5043, Sentidos, maestria e qualidades), mas reler o corte antes. Confrontar norma/registro/efeito; preservar evidência anterior.",
+      "criteria": "Uma regra ou <=5 posições afins; fonte e expectativa/observação/classificação; checkpoint canônico com bloco de retomada atualizado e apêndice no mesmo commit; releitura por commit e main.",
+      "dependsOn": [
+        "B00"
+      ],
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "contractPath": "tarefas/B01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B01.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "B02": {
+      "id": "B02",
+      "title": "E1-02: saldo das descrições específicas/comuns",
+      "description": "Após expansão B00, concluir filhos que cubram somente saldo das 413 ocorrências de XV. Não confundir descrição, rota automática, parcial ou manual. A posição do primeiro microlote não deve ser redundante.",
+      "criteria": "Todos os IDs residuais com 7 classificações; provas por cláusula e efeito independente, exceções e impacto; filhos aceitos e publicação serializada do checkpoint.",
+      "dependsOn": [
+        "B01"
+      ],
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/B02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "RESIDUAL_B02_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B02.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "B03": {
+      "id": "B03",
+      "title": "E1-02: saldo das descrições genéricas",
+      "description": "Após expansão B00, identificar saldo das 927 ocorrências genéricas de IX e efeitos omitidos. Agrupar somente mecanismos iguais e provar exceções. Não repetir os 360 microlotes já registrados no corte.",
+      "criteria": "Cobertura por ID/posição/efeito, documento, função ou ausência e classificação; filhos e checkpoints relidos.",
+      "dependsOn": [
+        "B01"
+      ],
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/B03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "RESIDUAL_B03_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "B04": {
+      "id": "B04",
+      "title": "E1-02: especializações, armas e combinações",
+      "description": "Fechar especializações, equivalências de armas e proficiências e exceções de ingresso/retorno, aquisição/recuperação e multiclasses que restaram em XVI e §52; manter contexto inteiro nas cadeias dependentes.",
+      "criteria": "Casos positivo/negativo/fronteira/contraprova com cada ID; distinção decisão do Mestre e validação mecânica; lacunas nominadas.",
+      "dependsOn": [
+        "B01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/B04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "RESIDUAL_B04_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B04.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "B05": {
+      "id": "B05",
+      "title": "E1-02: executar os testes integrados necessários",
+      "description": "Executar somente trajetos alterados r99→r100 e casos de classe que os textos não provam, usando motor correspondente em ambiente isolado; sem dados reais ou alteração de produção. Reusar testes válidos.",
+      "criteria": "Comando, código/revisão, fixture, esperado, observado e saída relida; falha de ambiente separada de defeito. Nenhum teste contra ficha viva.",
+      "dependsOn": [
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "references": [
+        "KG",
+        "CODIGO",
+        "CLASSES",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / executor técnico",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "AUDIT_TESTS_ISOLATED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/B05.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "CODIGO",
+          "CLASSES",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B05:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B05.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "B06": {
+      "id": "B06",
+      "title": "E1-02: fechamento do diagnóstico de classes",
+      "description": "Conciliar todos os filhos/testes com §§51–52 e atualizar apenas central/anexo existentes e o bloco de retomada. Não somar universos diferentes.",
+      "criteria": "Parecer com cobertura exata, causa/gravidade/exceção/impacto e sete classificações; 177 classes/1.884 posições estruturais preservadas; saldo residual fechado ou bloqueio nominal; releitura canônica.",
+      "dependsOn": [
+        "B05"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/B06.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B06:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B06.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "C00": {
+      "id": "C00",
+      "title": "E1-03: inventário das lacunas de talentos e magias",
+      "description": "Reconciliar 579 entradas incluindo molde, 666 magias funcionais, 470 consultivas e provas anteriores. Fixar famílias independentes, IDs, recortes e dependências com B06; planejar filhos por regra ou <=5 posições afins.",
+      "criteria": "Manifesto residual sem repetição de 939 condições/87 permissões já válidas; expansão e arestas propostas, não autorizar filhos.",
+      "dependsOn": [
+        "B06"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "TALENTOS",
+        "MAGIAS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/C00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "TALENTOS",
+          "MAGIAS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "C01": {
+      "id": "C01",
+      "title": "E1-03: requisitos e aquisição de talentos",
+      "description": "Conferir aquisição normal, adicional, extraordinária e nove predicados manuais; proteger alternativa A e RC-003 no escopo adotado, sem modificar regra ou ficha.",
+      "criteria": "IDs, condições positivas/negativas, fronteiras, manual versus automático; prova dos caminhos atuais e lacunas; checkpoints.",
+      "dependsOn": [
+        "C00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "TALENTOS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/C01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "TALENT_ACQUISITION_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C01.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "C02": {
+      "id": "C02",
+      "title": "E1-03: efeitos, acumulação e parâmetros de talentos",
+      "description": "Separar efeitos permanentes, condicionais, ativos, opções, repetição e perda/recuperação de requisitos; comprovar o efeito em vez de mera elegibilidade.",
+      "criteria": "Matriz por ID, ação, função, resultado, regra e exceções; filhos verificados.",
+      "dependsOn": [
+        "C00"
+      ],
+      "references": [
+        "KG",
+        "TALENTOS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/C02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "TALENT_EFFECT_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "TALENTOS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C02.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "C03": {
+      "id": "C03",
+      "title": "E1-03: famílias especializadas de talentos",
+      "description": "Auditar talentos raciais/regionais, épicos, iniciados, divinos, metamágicos e criação de itens, com dependências de classes previamente fechadas. Preservar partes indivisíveis.",
+      "criteria": "Prova normativa e funcional por família/ID; distinção de regra narrativa e mecanismo formalizável; sem licença ou regra inventada.",
+      "dependsOn": [
+        "C00"
+      ],
+      "references": [
+        "KG",
+        "TALENTOS",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/C03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "TALENT_SPECIAL_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "TALENTOS",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C03.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "C04": {
+      "id": "C04",
+      "title": "E1-03: magias, catálogos e listas",
+      "description": "Concluir saldo de escolas, subescolas, descritores, listas, domínio, círculo, componentes, tempo, alcance, duração, alvo, área e efeito; 666 funcionais e 470 consultivas distintos.",
+      "criteria": "IDs e localizadores, fonte/esperado/observado; famílias comuns demonstradas; vedado inferir efeito de teste de integridade.",
+      "dependsOn": [
+        "C00"
+      ],
+      "references": [
+        "KG",
+        "MAGIAS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/C04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "SPELL_CATALOG_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "MAGIAS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C04.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "C05": {
+      "id": "C05",
+      "title": "E1-03: preparo, NC, espaços e metamágica",
+      "description": "Concluir acesso, preparação, consumo, recuperação, espaços, nível efetivo e NC, especialização, CD, RM, concentração, falha arcana, metamágica, domínios e canais, inclusive M-012/024/025.",
+      "criteria": "Testes e referências por trajetória com casos de fronteira e exceções. Distinguir nível, espaço e acesso; não inventar magia preparada.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "MAGIAS",
+        "TALENTOS",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/C05.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "SPELL_INTERACTION_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "MAGIAS",
+          "TALENTOS",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "C06": {
+      "id": "C06",
+      "title": "E1-03: itens mágicos, interações e fontes ausentes",
+      "description": "Conferir pergaminho, varinha, cajado, armazenamento, ativação/descarga, usos e as 87 permissões no recorte pendente. Localizar fonte primária D1 Complete Mage p.47 legalmente acessível; se faltar, limitar só o ponto.",
+      "criteria": "Evidências de gasto/recarga/capacidade; fonte e impacto exato; reaproveitar permissões provadas; sem reprodução integral protegida.",
+      "dependsOn": [
+        "C02",
+        "C05"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/C06.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "MAGIC_ITEM_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C06:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C06.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "C07": {
+      "id": "C07",
+      "title": "E1-03: testes integrados isolados",
+      "description": "Rodar trajetos de aquisição e conjuração/itens ainda sem prova; validar casos negativos e políticas §30; incluir defeitos deliberados representativos em fixture descartável.",
+      "criteria": "Logs, revisão da fonte, inputs/esperados/observados, falhas e impacto; não usar ficha produtiva.",
+      "dependsOn": [
+        "C03",
+        "C05",
+        "C06"
+      ],
+      "references": [
+        "KG",
+        "CODIGO",
+        "ENSAIO",
+        "DOC"
+      ],
+      "owner": "Gepeto / executor técnico",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "AUDIT_TESTS_ISOLATED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/C07.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "CODIGO",
+          "ENSAIO",
+          "DOC"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C07:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C07.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "C08": {
+      "id": "C08",
+      "title": "E1-03: parecer e fechamento",
+      "description": "Reconciliar filhos, matrizes e testes; atualizar anexos TALENTOS/MAGIAS e documento central apenas pelo publicador único.",
+      "criteria": "Cobertura e limites nominais; causas, gravidade, exceções, sete classificações e releitura dos commits; não iniciar E1-04 por relato textual.",
+      "dependsOn": [
+        "C07"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "TALENTOS",
+        "MAGIAS"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/C08.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C08:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C08.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md;ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-TALENTOS.md;ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-MAGIAS.md"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "D00": {
+      "id": "D00",
+      "title": "E1-04: inventário mecânico e probatório",
+      "description": "Recuperar §44, §§27–28, §46, §50 e conclusões B/C; mapear lacunas e testes históricos afetados, sem repetir prova válida ou contar duas vezes.",
+      "criteria": "Plano residual por mecanismo, IDs e fixtures, filhos desdobráveis com dependências; regressão anterior classificada.",
+      "dependsOn": [
+        "C08"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "TALENTOS",
+        "MAGIAS",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/D00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "D01": {
+      "id": "D01",
+      "title": "E1-04: ataques, dano, crítico e munição",
+      "description": "Auditar BBA, iterativos, mãos e empunhaduras, duas armas M-010/N2, dano/força, crítico, munição e interações de equipamento. Usar contrafactuais preservados.",
+      "criteria": "Matriz de casos positivos/negativos/fronteiras, regra e cálculo esperado/observado; causa e extensão.",
+      "dependsOn": [
+        "D00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "FONTES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/D01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "ATTACK_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D01.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "D02": {
+      "id": "D02",
+      "title": "E1-04: atributos, CA, PV e resistências",
+      "description": "Auditar atributos Mod./Teste, CA toque/surpresa, PV/temp/não letal, reflexos/fort/vontade, iniciativa, RD/RM/mitigações e bônus tipados.",
+      "criteria": "Prova de tipos e composição, rolagem separada e condições; diferenças matemáticas e visuais distintas.",
+      "dependsOn": [
+        "D00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "FONTES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/D02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "DEFENSE_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D02.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "D03": {
+      "id": "D03",
+      "title": "E1-04: condições, duração e expiração",
+      "description": "Investigar M-018/N5 e outras condições: requisitos, bloqueios, medo, deslocamento sob carga, ações, imunidades, efeitos e expiração.",
+      "criteria": "Caso, fonte, comando, estado antes/depois, exceção e resultado; sem narrar/ativar efeitos na ficha viva.",
+      "dependsOn": [
+        "D00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "FONTES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/D03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "CONDITION_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D03.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "D04": {
+      "id": "D04",
+      "title": "E1-04: carga, equipamento e órbita",
+      "description": "Auditar peso e valor positivos, carga, capacidade/volume, recipientes, ocupação/empunhadura, deslocamento e pedras iônicas/RC-001. Reconciliar pesos de ensaios históricos só quando divergentes.",
+      "criteria": "Prova de cálculo e vigência por item/família, ocupação e ativação; nenhuma alteração do inventário real.",
+      "dependsOn": [
+        "D00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "FONTES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/D04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "EQUIPMENT_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D04.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "D05": {
+      "id": "D05",
+      "title": "E1-04: tesouro, consumo, persistência e isolamento",
+      "description": "Auditar transferência, consumíveis, recursos e saldos, exportação/reimportação, reabertura, concorrência e isolamento de coleção/conta; distinguir XP r100 já provado.",
+      "criteria": "Fixtures com comparação de estados e comandos; zero perda, duplicação ou vazamento; limites técnicos reais separados.",
+      "dependsOn": [
+        "D03",
+        "D04"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/D05.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "PERSISTENCE_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D05:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D05.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "D06": {
+      "id": "D06",
+      "title": "E1-04: ensaios técnicos e interface",
+      "description": "Executar regressões imprescindíveis do motor, testes visuais e navegador nos controles do Bloco 1, tipografia e limites T2. Medir contêiner e simetria sem implantar nem confundir mockup com valor real.",
+      "criteria": "Provas executadas em ambiente isolado: logs, versões, screenshots e medidas; registrar cobertura e falhas do ambiente; não publicar site.",
+      "dependsOn": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO",
+        "FONTES"
+      ],
+      "owner": "Gepeto / executor técnico",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "AUDIT_TESTS_ISOLATED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/D06.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D06:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D06.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "D07": {
+      "id": "D07",
+      "title": "E1-04: parecer de motor e integridade",
+      "description": "Conciliar provas novas e válidas no documento central existente, como etapa diagnóstica, com rastreabilidade.",
+      "criteria": "Recibo de cada ID/cobertura/causa/impacto/limite e prova relida; impedir declaração de homologação por simples parecer.",
+      "dependsOn": [
+        "D06"
+      ],
+      "references": [
+        "KG",
+        "DOC"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/D07.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D07:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D07.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "E00": {
+      "id": "E00",
+      "title": "E1-05: reexecuções indispensáveis",
+      "description": "Selecionar e executar regressões finais estritamente necessárias dos caminhos alterados e lacunas B–D; preservar testes válidos e artefatos compactos.",
+      "criteria": "Logs reais e comparação com versão fixada; resultado, casos não executados, motivo e consequência. Nenhuma publicação.",
+      "dependsOn": [
+        "D07"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / executor técnico",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "AUDIT_TESTS_ISOLATED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/E00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:E00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/E00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "E01": {
+      "id": "E01",
+      "title": "E1-05: matriz de cobertura e causas",
+      "description": "Reunir todos os pareceres e resultados por identidade/posição/controle, causas comuns comprovadas, gravidade, prioridade, correção recomendada e critérios de aceite.",
+      "criteria": "Matriz sem contagem inflada, sem perda histórica e com D1/T1/T2/decisões explicitados; cada ponto contém referência resolvida.",
+      "dependsOn": [
+        "E00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "TALENTOS",
+        "MAGIAS"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/E01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "TALENTOS",
+          "MAGIAS"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:E01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/E01.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "E02": {
+      "id": "E02",
+      "title": "E1-05: revisão adversarial transversal",
+      "description": "Revisor diferente examina a matriz, contraprovas, dependências e restrições. Começar em Instant com pacotes coesos; se não houver fechamento seguro, somente mediante autorização específica usar raciocínio maior para o recorte intrínseco. Não abrir Work/Codex automaticamente.",
+      "criteria": "Revisor independente, defeitos/contradições testados, ressalvas concretas. Impedimento real gera bloqueio ou proposta estreita de esforço maior.",
+      "dependsOn": [
+        "E01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "TALENTOS",
+        "MAGIAS",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/E02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:E02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/E02.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "E03": {
+      "id": "E03",
+      "title": "E1-05: encerrar diagnóstico e validar prontidão",
+      "description": "Publicar o parecer final da etapa 1, com deficiências comprovadas que podem permanecer sem correção, limites reais e plano inicial. Pedir aceite vinculado à versão/recebido.",
+      "criteria": "Parecer e matriz relidos no documento central; aceite humano da cobertura diagnóstica, não da implantação; E2 só após aceite.",
+      "dependsOn": [
+        "E02"
+      ],
+      "references": [
+        "KG",
+        "DOC"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": true,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/E03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:E03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/E03.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "F00": {
+      "id": "F00",
+      "title": "Etapa 2: parecer executivo de correções",
+      "description": "Atualizar proposta §29 com todas as causas E1-05; agrupar correções por componente e dependência; priorizar segurança/dados e critérios verificáveis.",
+      "criteria": "Plano por ID, prioridade, módulo, risco, esperado, teste e critério de aceite; não criar regra nova; referência a alternativa A §30.",
+      "dependsOn": [
+        "E03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "GOVERNANCA"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_PLAN",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/F00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "GOVERNANCA"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:F00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/F00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "F01": {
+      "id": "F01",
+      "title": "Etapa 3: deliberações realmente novas",
+      "description": "Apresentar a Renato somente conflitos e escolhas indispensáveis, com ressalvas, alternativas e recomendação concisas. Preservar a alternativa A §30 e as decisões e r100 já aprovadas.",
+      "criteria": "Aceite ou dispensa explícita de cada nova decisão, versão e escopo; não inferir alteração de ficha/código.",
+      "dependsOn": [
+        "F00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "GOVERNANCA"
+      ],
+      "owner": "Renato / Gepeto",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "AUDIT_NEW_DECISIONS",
+      "requiresAcceptance": true,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/F01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "GOVERNANCA"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:F01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/F01.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "F02": {
+      "id": "F02",
+      "title": "Gate: autorizar a implementação 2.5",
+      "description": "Conferir o escopo candidato, riscos, base e decisões; solicitar autorização expressa para implementar em branch privada, sem autorizar publicação ou edição de personagens.",
+      "criteria": "Aceite humano exato do plano/versão e escopo de escrita; somente após ele liberar G00.",
+      "dependsOn": [
+        "F01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "GOVERNANCA"
+      ],
+      "owner": "Renato / Gepeto",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": true,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/F02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "EXPLICIT_IMPLEMENTATION_ACCEPTANCE",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "GOVERNANCA"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:F02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/F02.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "G00": {
+      "id": "G00",
+      "title": "Etapa 4: arquitetura, branch e expansão",
+      "description": "Após autorização, fixar revisão e preparar desenho de integração, compatibilidade e ordem dos módulos, mantendo tarefas independentes por arquivo. Primeiro Instant e prova; escalar raciocínio somente se conflito estrutural demonstrado e autorizado.",
+      "criteria": "Mapa de arquivos e locks, branch privada, contratos por patch e teste, critérios de migração/rollback; expansão autorizada sem tocar produção.",
+      "dependsOn": [
+        "F02"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/G00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "IMPLEMENTATION_SCOPE_VERIFIED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "G01": {
+      "id": "G01",
+      "title": "Etapa 4: classes, ingresso e perícias",
+      "description": "Implementar correções aprovadas de cadastro, pré-requisitos, progressão, pontos/custos/limites, proficiência e exceções; manter atos narrativos externos e sem retificar fichas automaticamente.",
+      "criteria": "Patches mínimos em branch privada, testes negativos/positivos de cada ID, cobertura e diff relidos; sem efeitos colaterais.",
+      "dependsOn": [
+        "G00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/G01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "PATCH_G01_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "G02": {
+      "id": "G02",
+      "title": "Etapa 4: conjuração e classes",
+      "description": "Implementar canais/avanço de conjuração própria ou anterior, NC, espaços e efeitos/classes pertinentes no escopo aprovado; preservar recursos e escolher vínculos humanos quando exigido.",
+      "criteria": "Patches e testes de fronteiras, estados e slots sem perda/dobro, casos positivos/negativos e regressão.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "MAGIAS",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/G02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "PATCH_G02_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "G03": {
+      "id": "G03",
+      "title": "Etapa 4: evolução épica e XP",
+      "description": "Implementar suporte épico aprovado sem estender classes curtas automaticamente; preservar XP integral r100, evolução por escolha humana e histórico.",
+      "criteria": "Correção do caminho 20→21 e demais critérios aprovados, provas com multiclasse/limites e não regressão XP.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/G03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "PATCH_G03_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G03.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "G04": {
+      "id": "G04",
+      "title": "Etapa 4: talentos, magia e advertências",
+      "description": "Implementar famílias aprovadas de talentos, aquisição extraordinária/advertência verdadeira, magia/metamágica e controles de recursos; manter distinções de narrativa.",
+      "criteria": "Diff, teste individual/família e contraprova de concessão sem escolha ordinária; preservação de integridade.",
+      "dependsOn": [
+        "G02",
+        "G03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "TALENTOS",
+        "MAGIAS",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/G04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "PATCH_G04_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "G05": {
+      "id": "G05",
+      "title": "Etapa 4: combate, defesa e condições",
+      "description": "Implementar somente falhas aprovadas de combate, mãos, dano/crítico, defesa e resistência, condições e atributos, sem misturar cálculo com interface.",
+      "criteria": "Patches isolados, teste determinístico e adversarial de regras/composições; preservar demais cálculos.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/G05.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "PATCH_G05_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G05:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "G06": {
+      "id": "G06",
+      "title": "Etapa 4: itens, persistência e interface",
+      "description": "Desdobrar recursos/itens/carga/migração e UI Bloco 1 em filhos separados com locks por arquivo; respeitar dimensões aprovadas, visual simétrico, controles existentes e pesos positivos.",
+      "criteria": "Patches por filho, testes de inventário/estado e teste visual; identidade e recursos preservados, nenhuma edição de produção.",
+      "dependsOn": [
+        "G04",
+        "G05"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/G06.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "PATCH_G06_CHILDREN_MATERIALIZED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G06:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G06.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "G07": {
+      "id": "G07",
+      "title": "Etapa 4: integração da candidata",
+      "description": "Integrar patches já verificados sequencialmente em branch privada, CAS na base esperada, sem force, com teste de compatibilidade e manifesto da candidata.",
+      "criteria": "Árvore, SHA, revisão candidata, testes e critérios rastreados; nenhum conflito perdido, app produtivo intacto.",
+      "dependsOn": [
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / integrador",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/G07.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-CODE:write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:G07:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G07.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "H00": {
+      "id": "H00",
+      "title": "Etapa 5: matriz sintética e alvo testável",
+      "description": "Confrontar plano aprovado com candidata, gerar fixtures e casos dos achados, fronteiras, combinações e defeitos deliberados; baseline r100 preservada.",
+      "criteria": "Cobertura completa por requisito; fixture sintética sem dados reais, revisão fixada, comparabilidade garantida.",
+      "dependsOn": [
+        "G07"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_TESTS",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/H00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:H00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/H00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "H01": {
+      "id": "H01",
+      "title": "Etapa 5: regressão matemática e mecânica",
+      "description": "Especificar microlotes e interpretar provas existentes/testes realmente executáveis de classes, XP, níveis, talentos, magia, combate e condições, comparando resultados anteriores e novos. Entregar comandos/fixtures para H04 quando Instant não dispuser do executor.",
+      "criteria": "Casos, expectativas, resultados efetivamente já executados e lista de execução restante; nenhuma prova sem log, H04 executará o saldo.",
+      "dependsOn": [
+        "H00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_TESTS",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/H01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:H01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/H01.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "H02": {
+      "id": "H02",
+      "title": "Etapa 5: regressão de dados e isolamento",
+      "description": "Especificar ensaios por objeto para exportar/importar, concorrência, histórico, migração/backup/restore e isolamento da candidata. Interpretar logs existentes e enviar saldo a H04.",
+      "criteria": "Fixtures sintéticas, invariantes, hashes e critérios sem perda, duplicação ou vazamento; logs reais quando disponíveis, saldo nomeado para H04.",
+      "dependsOn": [
+        "H00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_TESTS",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/H02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:H02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/H02.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "H03": {
+      "id": "H03",
+      "title": "Etapa 5: regressão visual e acessibilidade",
+      "description": "Especificar e, se houver prova acessível, conferir as medidas do Bloco 1 antes/depois, largura/altura, margens, escalas e responsividade; verificar funções, cliques, fonte, cabeçalho intacto, carga/tesouro e painéis. H04 fará renderizações que faltarem.",
+      "criteria": "Critérios/fonte, screenshots e medidas realmente disponíveis, saldo de interações para execução; dimensões sem expansão indevida.",
+      "dependsOn": [
+        "H00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_TESTS",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/H03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:H03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/H03.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "H04": {
+      "id": "H04",
+      "title": "Etapa 5: prova compilada e independente",
+      "description": "Executor técnico valida a candidata real, executa os testes pendentes e relê resultados, diferenciando especificação escrita e execução efetiva.",
+      "criteria": "Execução real com hash da árvore, comandos/resultado/ambiente, regressões e cobertura; aprovação apenas de provas completas.",
+      "dependsOn": [
+        "H01",
+        "H02",
+        "H03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / executor técnico",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_TESTS",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/H04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:H04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/H04.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "I00": {
+      "id": "I00",
+      "title": "Etapa 6: revisão adversarial por módulo",
+      "description": "Planejar e, se possível, executar inspeção inicial por módulo após H04; materializar filhos independentes em EXTEND_PLAN e ampliar dependências de I01 antes de sua autorização. Procurar defeitos, omissões e falsas aceitações.",
+      "criteria": "Manifesto dos filhos e resultados independentes; defeitos e contraprovas, nenhum falso fechamento; apoio a correções subsequentes.",
+      "dependsOn": [
+        "H04"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_ADVERSARIAL",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/I00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:I00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/I00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "I01": {
+      "id": "I01",
+      "title": "Etapa 6: integração adversarial",
+      "description": "Reconciliar interações entre módulos, segurança dos dados e efeitos transversais. Tentar Instant independente com contexto coeso; só pedir esforço alto para divergência estrutural comprovada e autorização específica. Se encontrar novos defeitos, produzir manifesto residual de correções para expansão I02; se não houver achados, produzir prova explícita de saldo zero.",
+      "criteria": "Parecer independente dos implementadores, evidências reais e cobertura; inconsistências bloqueiam, não certificar por contagem de testes.",
+      "dependsOn": [
+        "I00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_ADVERSARIAL",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/I01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "ADVERSARIAL_MODULE_CHILDREN_VERIFIED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:I01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/I01.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "I02": {
+      "id": "I02",
+      "title": "Etapa 6: correções e reinspeção",
+      "description": "Abrir subcartões apenas para achados confirmados, preservar base, correção mínima, repetir testes afetados e revisão independente até fechamento.",
+      "criteria": "Zero achado impeditivo aberto, cada defeito fechado com prova/commit e reteste; revisão completa da candidata; aceite do resultado técnico.",
+      "dependsOn": [
+        "I01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_ADVERSARIAL",
+      "requiresAcceptance": true,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/I02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "REPAIR_PLAN_RECONCILED",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:I02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/I02.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    },
+    "J00": {
+      "id": "J00",
+      "title": "Etapa 7: autorizar publicação 2.5",
+      "description": "Apresentar candidata homologada, versão, riscos e rollback; pedir autorização expressa para publicação apenas na instalação existente.",
+      "criteria": "Aceite humano vinculado à candidata exata; aprovação técnica não substitui autorização de publicar.",
+      "dependsOn": [
+        "I02"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "INSTALACAO"
+      ],
+      "owner": "Renato / Gepeto",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_PUBLISH_APPROVED",
+      "requiresAcceptance": true,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/J00.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": "EXPLICIT_RELEASE_ACCEPTANCE",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "INSTALACAO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:J00:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/J00.json"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "J01": {
+      "id": "J01",
+      "title": "Etapa 7: implantar na instalação existente",
+      "description": "Executar procedimento oficial de publicação/atualização após backup e prova de restauração; proteger banco, coleções, fichas, identidade e permissões; não criar outra instalação.",
+      "criteria": "Recibo real de implantação concluída e identificadores, preservação e rollback; sem teste experimental de escrita em produção.",
+      "dependsOn": [
+        "J00"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "INSTALACAO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / publicador",
+      "mode": "write",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_PUBLISH_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/J01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-CODE:write",
+        "resource:private:FICHA25-SITE:publish"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "INSTALACAO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:J01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/J01.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
+          "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
+        ]
+      }
+    },
+    "J02": {
+      "id": "J02",
+      "title": "Etapa 7: verificar e fechar a Ficha 2.5",
+      "description": "Reler revisão publicada, manifesto, assinatura e fontes no GitHub/Site; verificar abertura, integridade e vínculo, sincronizar registros e encerrar o quadro somente após evidência.",
+      "criteria": "Correspondência por revisão/assinatura/recibos; versão 2.5 efetiva e critérios aceitos; nenhum quadro ativo após fechamento; conservar histórico.",
+      "dependsOn": [
+        "J01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "INSTALACAO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_PUBLISH_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/J02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "INSTALACAO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:J02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/J02.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md"
+        ],
+        "restrictions": [
+          "Sem divulgar material privado, fonte protegida integral, links privados, credenciais ou dados brutos de ficha.",
+          "Sem trabalho fora do recorte ou publicação por relato.",
+          "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
+        ]
+      }
+    }
+  }
+}
