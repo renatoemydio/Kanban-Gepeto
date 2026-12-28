@@ -9,6 +9,7 @@ const list=x=>Array.isArray(x);
 const counts=[4,4,4,6,6,6,5,6,3,5,6,7,7,7];
 const prefixes=["CP1","CP2","CP3","CP4","CP5","CP6","CP7","CP8","CP9","CP10","CP11.A","CP11.B","CP11.C","CP11.D"];
 const expected=prefixes.flatMap((p,i)=>Array.from({length:counts[i]},(_,j)=>p+"-"+String(j+1).padStart(2,"0")));
+const resources={canonical:"repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",identities:"campaign:trono-das-cinco-chamas:identities",workflow:"workflow:renatoemydio/o-trono-das-cinco-chamas:cp3",drive:"drive:trono-das-cinco-chamas:official-backup",fichaUI:"ficha:trono-das-cinco-chamas:ui"};
 const gates=["CP1-04","CP2-04","CP3-04","CP4-06","CP5-06","CP6-06","CP7-05","CP8-06","CP9-03","CP10-03"];
 const only=(o,keys)=>check(o&&typeof o==="object"&&!list(o)&&Object.keys(o).every(k=>keys.includes(k)),"Campos não permitidos");
 function graph(tasks){
@@ -18,9 +19,9 @@ function graph(tasks){
 }
 export function validateCatalog(c){
   check(c&&c.templateId==="KG-TR-ENC-E05"&&c.schemaVersion===1,"Catálogo incompatível");
-  check(list(c.ops)&&same(c.ops.map(o=>o.id),expected),"Exigidos exatamente os 76 IDs canônicos");
+  check(list(c.ops)&&same(c.ops.map(o=>o.id),expected),"Exigidos exatamente os 76 IDs canônicos");check(same(c.resourceLocks,resources),"Recursos globais divergentes");
   for(const r of Object.values(c.references)){check(typeof r.path==="string"&&r.path.startsWith("configuracao/")||typeof r.path==="string"&&r.path.startsWith("governanca/"),"Referência normativa inválida");check(sha(r.sha),"SHA normativo inválido")}
-  const tasks={};for(const o of c.ops){check(o.title&&o.description&&o.criteria&&o.owner&&o.executionMode==="INSTANT"&&o.authorized===false&&list(o.references)&&o.references.every(k=>c.references[k]),"Contrato incompleto "+o.id);check(o.requiresAcceptance===gates.includes(o.id),"Gate inválido "+o.id);check(["read","draft","write"].includes(o.mode),"Modo inválido");check(o.mode!=="write"||o.locks.includes("canonical-write"),"Lock de escrita ausente");tasks[o.id]=o}
+  const tasks={};for(const o of c.ops){check(o.title&&o.description&&o.criteria&&o.owner&&o.executionMode==="INSTANT"&&o.authorized===false&&list(o.references)&&o.references.every(k=>c.references[k]),"Contrato incompleto "+o.id);check(o.requiresAcceptance===gates.includes(o.id),"Gate inválido "+o.id);check(["read","draft","write"].includes(o.mode),"Modo inválido");check(o.version==="1"&&Number.isInteger(o.priority)&&o.attempts===0&&list(o.lockKeys)&&uniq(o.lockKeys)&&o.lockKeys.every(k=>Object.values(resources).includes(k)),"Contrato incompatível com motor");check(o.mode!=="write"||o.lockKeys.includes(resources.canonical),"Lock de escrita ausente");check(o.mode==="write"||o.lockKeys.length===0,"Leitura sem lock de escrita");check(!["CP2-03","CP3-03"].includes(o.id)||o.lockKeys.includes(resources.identities),"Lock identidade ausente");check(o.id!=="CP7-04"||o.lockKeys.includes(resources.drive),"Lock Drive ausente");tasks[o.id]=o}
   graph(tasks);return true;
 }
 function checkManifest(m){
@@ -70,7 +71,7 @@ function buildInstance(c,p){
   for(const [id,u] of Object.entries(units)){const op=c.ops.find(o=>o.id===id);check(op&&op.parallelizable&&!id.startsWith("CP3-")&&list(u)&&u.length>0&&u.length<=999&&uniq(u)&&u.every(token),"Unidades explícitas inválidas: "+id)}
   function add(id,op,dependsOn,extra={}){
     check(!contracts[id],"ID duplicado "+id);
-    contracts[id]={id,typeRef:op.id,title:op.title,description:op.description,criteria:op.criteria,owner:op.owner,mode:op.mode,dependsOn:[...dependsOn],requiresAcceptance:op.requiresAcceptance||false,executionMode:"INSTANT",authorized:false,authorizationScope:op.authorizationScope||"EXPLICIT_READ_OR_DRAFT",locks:op.mode==="write"?["canonical-write"]:[],references:op.references||["contract","cp1-10","protocol"],trigger:op.trigger||null,triggerSatisfied:!op.trigger,...extra};
+    contracts[id]={id,typeRef:op.id,title:op.title,description:op.description,criteria:op.criteria,owner:op.owner,mode:op.mode,dependsOn:[...dependsOn],requiresAcceptance:op.requiresAcceptance||false,version:"1",priority:50,attempts:0,contractPath:"tarefas/"+id+".json",executionMode:"INSTANT",authorized:false,authorizationScope:op.authorizationScope||"EXPLICIT_READ_OR_DRAFT",lockKeys:op.lockKeys|| (op.mode==="write"?[resources.canonical]:[]),references:op.references||["contract","cp1-10","protocol"],trigger:op.trigger||null,triggerSatisfied:!op.trigger,...extra};
   }
   const opBy=Object.fromEntries(c.ops.map(o=>[o.id,o]));
   for(const op of c.ops){
@@ -81,9 +82,9 @@ function buildInstance(c,p){
       if(manifest){for(const lot of manifest.lots){
         const base="CP3-B"+String(lot.number).padStart(2,"0")+"-";const shards=lot.shards||Array.from({length:Math.ceil(lot.positions.length/manifest.maxPositionsPerShard)},(_,i)=>({id:"M"+String(i+1).padStart(3,"0"),core:lot.positions.slice(i*manifest.maxPositionsPerShard,(i+1)*manifest.maxPositionsPerShard),context:[]}));
         let prev=["CP3-MANIFEST",...prior];
-        for(const row of pipeline){const [stage,ref,title,mode,criteria]=row;const t={...opBy[ref],title,description:title,mode,criteria,requiresAcceptance:false,authorizationScope:mode==="write"?"EXPLICIT_WRITE":"EXPLICIT_READ_OR_DRAFT",trigger:null};
+        for(const row of pipeline){const [stage,ref,title,mode,criteria]=row;const t={...opBy[ref],title,description:title,mode,criteria,requiresAcceptance:false,lockKeys:mode==="write"?[resources.canonical]:[],authorizationScope:mode==="write"?"EXPLICIT_WRITE":"EXPLICIT_READ_OR_DRAFT",trigger:null};
           if(stage==="L02"||stage==="L03"){const newIds=[];for(const s of shards){const key=base+stage+"-"+s.id;const deps=stage==="L03"?[base+"L02-"+s.id]:prev;add(key,t,deps,{scope:{lot:lot.number,kind:lot.kind,core:s.core,context:s.context},requiresIndependentReviewer:stage==="L03"});newIds.push(key)}prev=newIds;}
-          else{const key=base+stage;const extra={scope:{lot:lot.number,kind:lot.kind,positions:lot.positions}};if(stage==="L09")extra.requiresAcceptance=lot.requiresLotAcceptance;if(stage==="L10")extra.authorizationScope="EXACT_ACCEPTED_PACKAGE";if(stage==="L07")extra.authorizationScope="EXACT_EXECUTOR_REQUEST";add(key,t,prev,extra);prev=[key]}
+          else{const key=base+stage;const extra={scope:{lot:lot.number,kind:lot.kind,positions:lot.positions}};if(stage==="L09")extra.requiresAcceptance=lot.requiresLotAcceptance;if(["L06","L07"].includes(stage))extra.lockKeys=[resources.canonical,resources.workflow];if(["L10","L11"].includes(stage))extra.lockKeys=[resources.canonical,resources.identities];if(stage==="L10")extra.authorizationScope="EXACT_ACCEPTED_PACKAGE";if(stage==="L07")extra.authorizationScope="EXACT_EXECUTOR_REQUEST";add(key,t,prev,extra);prev=[key]}
         }
         prior.push(base+"L12");
       }}
@@ -96,7 +97,7 @@ function buildInstance(c,p){
   if(p.includeManualFicha){
     let prev=["CP10-05"];
     const steps=[["FICHA-01","Confirmar exportações inicial e final","HUMAN","read",false],["FICHA-02","Comparar snapshots e Markdown aceito CP4/5","INSTANT","read",false],["FICHA-03","Apresentar proposta exata para aceite distinto","INSTANT","draft",true],["FICHA-04","Editar via interface apenas sob autorização separada","HUMAN","write",false],["FICHA-05","Reexportar e verificar resultado na interface","HUMAN","read",false]];
-    for(const [id,title,executionMode,mode,requiresAcceptance] of steps){add(id,{id,title,description:title,criteria:"Referências opacas e recibos; sem JSON privado em GitHub público; divergências bloqueiam",owner:"Controle",mode,requiresAcceptance},prev,{executionMode,authorizationScope:"FICHA_MANUAL_SEPARATE",trigger:id==="FICHA-04"?"FICHA_MANUAL_AUTHORIZATION_AFTER_ACCEPT":id==="FICHA-01"?"FICHA_COMPLEMENT_AUTHORIZATION":null,triggerSatisfied:!(id==="FICHA-04"||id==="FICHA-01"),complementary:true});prev=[id]}
+    for(const [id,title,executionMode,mode,requiresAcceptance] of steps){add(id,{id,title,description:title,criteria:"Referências opacas e recibos; sem JSON privado em GitHub público; divergências bloqueiam",owner:"Controle",mode,requiresAcceptance},prev,{executionMode,lockKeys:executionMode==="HUMAN"?[resources.fichaUI]:[],authorizationScope:"FICHA_MANUAL_SEPARATE",trigger:id==="FICHA-04"?"FICHA_MANUAL_AUTHORIZATION_AFTER_ACCEPT":id==="FICHA-01"?"FICHA_COMPLEMENT_AUTHORIZATION":null,triggerSatisfied:!(id==="FICHA-04"||id==="FICHA-01"),complementary:true});prev=[id]}
   }
   graph(contracts);
   const state={schemaVersion:1,boardId:p.instanceId,revision:0,status:"PAUSADO",globalLockRequired:true,maxParallel:2,coordinatorLease:null,scheduleRef:null,appliedEvents:[],tasks:Object.fromEntries(Object.entries(contracts).map(([id,v])=>[id,{...v,status:"PLANEJADA",authorized:false,acceptance:null,evidence:null}]))};
@@ -108,7 +109,7 @@ export function validateInstance(c,x){
   validateCatalog(c);check(x&&x.manifest&&x.state&&x.contracts,"Instância inválida");const {manifest:m,state:s,contracts:t}=x;
   check(m.status==="PAUSADO"&&m.authorized===false&&s.status==="PAUSADO"&&s.revision===0&&s.globalLockRequired===true&&s.coordinatorLease===null&&s.scheduleRef===null&&s.appliedEvents.length===0,"Exigida instância inicial pausada");
   check(m.boardId===s.boardId&&token(m.boardId)&&sha(m.sourceRevision),"Identidade inválida");check(same(Object.keys(t),Object.keys(s.tasks)),"Contratos/estado divergentes");
-  graph(t);for(const [id,o] of Object.entries(t)){check(o.id===id&&o.authorized===false&&s.tasks[id].authorized===false&&s.tasks[id].status==="PLANEJADA"&&s.tasks[id].acceptance===null&&s.tasks[id].evidence===null,"Estado não inicial "+id);check(o.trigger===null||o.triggerSatisfied===false,"Gatilho prematuro "+id);check(o.mode!=="write"||o.locks.includes("canonical-write"),"Lock ausente "+id);}
+  graph(t);for(const [id,o] of Object.entries(t)){check(o.id===id&&o.authorized===false&&s.tasks[id].authorized===false&&s.tasks[id].status==="PLANEJADA"&&s.tasks[id].acceptance===null&&s.tasks[id].evidence===null,"Estado não inicial "+id);check(o.trigger===null||o.triggerSatisfied===false,"Gatilho prematuro "+id);check(o.version==="1"&&o.attempts===0&&Number.isInteger(o.priority)&&o.contractPath==="tarefas/"+id+".json"&&list(o.lockKeys)&&uniq(o.lockKeys)&&o.lockKeys.every(k=>Object.values(resources).includes(k)),"Metadados incompatíveis "+id);check(o.mode!=="write"||o.lockKeys.includes(o.complementary?resources.fichaUI:resources.canonical),"Lock ausente "+id);check(o.mode==="write"||o.executionMode==="HUMAN"||o.lockKeys.length===0,"Lock de escrita indevido em leitura "+id);}
   for(const id of gates)check(t[id]?.requiresAcceptance===true,"Gate ausente "+id);
   check(t["CP10-04"].dependsOn.includes("CP10-03")&&t["CP11.A-01"].dependsOn.includes("CP10-05")&&t["CP11.A-01"].trigger==="CP11_AUTHORIZATION_AFTER_CP10","Barreira CP10/11 ausente");
   check(t["CP4-01"].trigger==="FICHA_SNAPSHOTS_VERIFIED"&&t["CP3-04"].trigger==="CP3_PLAN_MATERIALIZED","Barreiras ausentes");
