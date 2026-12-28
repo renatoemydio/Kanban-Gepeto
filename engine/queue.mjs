@@ -52,8 +52,8 @@ export function ready(s,now,globalFilter=()=>true,allEligible=false){
   return Object.values(s.tasks).filter(t=>waiting.has(t.status)&&t.authorized===true&&(!t.notBefore||Date.parse(t.notBefore)<=Date.parse(now))&&(!t.trigger||t.triggerSatisfied===true)&&t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.globalLockRequired||!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))&&!localCollision(s,t)&&globalFilter(t)&&!human(t)).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id)).slice(0,allEligible?Infinity:slots).map(t=>t.id);
 }
 function proofFor(t,p){return p&&p.runId===t.runId&&evidence(p)}
-function archive(t){t.history=[...(t.history||[]),{version:t.version,runId:t.runId||null,status:t.status,evidence:t.evidence||null,verification:t.verification||null,approval:t.approval||null,reconciliation:t.reconciliation||null}];}
-function clearAttempt(t){for(const k of ['runId','chatRef','reservedAt','evidence','verification','approval','reconciliation','blockedFrom','blockReason','rejection','releasedRunId','releaseProof','humanReceipt'])delete t[k]}
+function archive(t){t.history=[...(t.history||[]),{version:t.version,runId:t.runId||null,status:t.status,evidence:t.evidence||null,verification:t.verification||null,approval:t.approval||null,reconciliation:t.reconciliation||null,releaseProof:t.releaseProof||null,humanReceipt:t.humanReceipt||null,checkpoints:t.checkpoints||[],rejection:t.rejection||null}];}
+function clearAttempt(t){for(const k of ['runId','chatRef','reservedAt','evidence','verification','approval','reconciliation','blockedFrom','blockReason','rejection','releasedRunId','releaseProof','humanReceipt','checkpoints'])delete t[k]}
 function affected(s,id){
   const found=new Set([id]);let changed=true;while(changed){changed=false;for(const t of Object.values(s.tasks))if(!found.has(t.id)&&t.dependsOn.some(d=>found.has(d))){found.add(t.id);changed=true}}
   return [...found];
@@ -64,15 +64,19 @@ function reduceBoard(state,e,managed=false){
   const s=clone(state),t=e.taskId&&own(s.tasks,e.taskId)?s.tasks[e.taskId]:null;
   if(e.taskId&&!t)fail('unknown task');
   switch(e.type){
-    case 'ACTIVATE':if(s.status==='CONCLUIDO')fail('closed board');s.status='ATIVO';break;
-    case 'PAUSE':if(s.status==='CONCLUIDO')fail('closed board');s.status='PAUSADO';break;
+    case 'ACTIVATE':if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='ATIVO';break;
+    case 'PAUSE':if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='PAUSADO';break;
+    case 'PRIORITIZE':
+      if(!t||!waiting.has(t.status)||!Number.isSafeInteger(e.priority))fail('invalid priority');t.priority=e.priority;break;
+    case 'ARCHIVE':
+      if(s.status!=='CONCLUIDO'||Object.values(s.tasks).some(a=>!terminal.has(a.status)||(managed&&a.runId&&a.releasedRunId!==a.runId)))fail('archive requires closed and released');s.status='ARQUIVADO';break;
     case 'AUTHORIZE':
       if(!t||!waiting.has(t.status)||!nonempty(e.authorization?.receiptId)||!nonempty(e.authorization?.scope)||(t.authorizationScope&&e.authorization.scope!==t.authorizationScope))fail('authorization required');
       t.authorized=true;t.authorization=e.authorization;break;
     case 'SATISFY_TRIGGER':
       if(!t||!waiting.has(t.status)||!t.trigger||e.trigger!==t.trigger||!evidence(e.proof))fail('trigger proof required');t.triggerSatisfied=true;t.triggerProof=e.proof;break;
     case 'HUMAN_RESULT':
-      if(!managed||!t||!human(t)||s.status!=='ATIVO'||!waiting.has(t.status)||t.authorized!==true||(t.notBefore&&Date.parse(t.notBefore)>Date.parse(e.now))||(t.trigger&&t.triggerSatisfied!==true)||!t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))||!evidence(e.evidence)||!sameEvidence(e.evidence,e.verification)||e.verified!==true||!nonempty(e.humanReceipt?.receiptId)||e.humanReceipt.version!==t.version||e.humanReceipt.blob!==e.evidence.blob)fail('human proof or gate required');
+      if(!managed||!t||!human(t)||s.status!=='ATIVO'||!waiting.has(t.status)||t.authorized!==true||!nonempty(t.authorization?.receiptId)||(t.notBefore&&Date.parse(t.notBefore)>Date.parse(e.now))||(t.trigger&&t.triggerSatisfied!==true)||!t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))||!evidence(e.evidence)||!sameEvidence(e.evidence,e.verification)||e.verified!==true||!nonempty(e.humanReceipt?.receiptId)||e.humanReceipt.version!==t.version||e.humanReceipt.blob!==e.evidence.blob)fail('human proof or gate required');
       t.evidence=e.evidence;t.verification=e.verification;t.humanReceipt=e.humanReceipt;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
     case 'RESERVE':
       if(!t||!ready(s,e.now,()=>true,managed).includes(t.id)||!nonempty(e.runId))fail('not eligible');
@@ -80,6 +84,9 @@ function reduceBoard(state,e,managed=false){
       t.status='RESERVADA';t.runId=e.runId;t.reservedAt=e.now;t.attempts=(t.attempts||0)+1;break;
     case 'ATTACH_CHAT':
       if(!t||t.status!=='RESERVADA'||t.runId!==e.runId||!/^CHAT-[A-Za-z0-9-]+$/.test(e.chatRef||''))fail('bad dispatch');t.chatRef=e.chatRef;t.status='EM_EXECUCAO';break;
+    case 'CHECKPOINT':
+      if(!t||t.status!=='EM_EXECUCAO'||t.runId!==e.runId||!evidence(e.evidence))fail('checkpoint evidence required');
+      t.checkpoints=[...(t.checkpoints||[]),e.evidence];break;
     case 'RESULT':
       if(!t||t.status!=='EM_EXECUCAO'||t.runId!==e.runId||!evidence(e.evidence))fail('missing remote evidence');
       t.evidence=e.evidence;t.status='VERIFICACAO';break;
@@ -103,12 +110,12 @@ function reduceBoard(state,e,managed=false){
       if(!t||!occupied(t)||!proofFor(t,e.proof)||e.proof.outcome!=='STOPPED_NO_EFFECT')fail('safe abort proof required');
       t.status='BLOQUEADA';t.blockedFrom='ABORTADA';t.blockReason='EXECUCAO_RECONCILIADA_SEM_EFEITO';t.reconciliation=e.proof;break;
     case 'REOPEN':
-      if(!t||t.status!=='BLOQUEADA'||occupied(t)||!nonempty(e.authorization?.receiptId)||!nonempty(e.version)||e.version===t.version)fail('reopen requires new version and authorization');
+      if(!t||t.status!=='BLOQUEADA'||occupied(t)||!nonempty(e.authorization?.receiptId)||(t.authorizationScope&&e.authorization.scope!==t.authorizationScope)||!nonempty(e.version)||e.version===t.version)fail('reopen requires new version and authorization');
       if(managed&&t.runId&&t.releasedRunId!==t.runId)fail('release required');
       archive(t);clearAttempt(t);t.status='PLANEJADA';t.version=e.version;t.authorized=true;t.authorization=e.authorization;
       if(t.trigger){t.triggerSatisfied=false;delete t.triggerProof}break;
     case 'INVALIDATE': {
-      if(!t||!nonempty(e.version)||e.version!==t.version||!nonempty(e.newVersion)||e.newVersion===t.version||!evidence(e.proof)||!nonempty(e.authorization?.receiptId)||(t.evidence&&e.blob!==t.evidence.blob))fail('material invalidation proof required');
+      if(s.status==='ARQUIVADO'||!t||!nonempty(e.version)||e.version!==t.version||!nonempty(e.newVersion)||e.newVersion===t.version||!evidence(e.proof)||!nonempty(e.authorization?.receiptId)||(t.evidence&&e.blob!==t.evidence.blob))fail('material invalidation proof required');
       const ids=affected(s,t.id);if(ids.some(id=>occupied(s.tasks[id])||(managed&&s.tasks[id].runId&&s.tasks[id].releasedRunId!==s.tasks[id].runId)))fail('active attempts must reconcile and release');
       for(const id of ids){const a=s.tasks[id];archive(a);clearAttempt(a);a.status=id===t.id?'PLANEJADA':'BLOQUEADA';a.authorized=false;a.invalidation={source:t.id,proof:e.proof,authorization:e.authorization};delete a.authorization;
         if(a.trigger){a.triggerSatisfied=false;delete a.triggerProof}if(id===t.id)a.version=e.newVersion;else{a.blockedFrom='INVALIDADA';a.blockReason='DEPENDENCIA_INVALIDADA';}}
@@ -116,7 +123,7 @@ function reduceBoard(state,e,managed=false){
     }
     default:fail('unknown event');
   }
-  remember(s,e);if(Object.values(s.tasks).every(a=>terminal.has(a.status)))s.status='CONCLUIDO';
+  remember(s,e);if(s.status!=='ARQUIVADO'&&Object.values(s.tasks).every(a=>terminal.has(a.status)))s.status='CONCLUIDO';
   validate(s);return s;
 }
 export function transition(state,event){return reduceBoard(state,event)}
@@ -127,7 +134,7 @@ export function createGlobalState(maxParallel=2){
 export function validateGlobal(g){
   if(g.schemaVersion!==1||!Number.isSafeInteger(g.revision)||g.revision<0||!Number.isSafeInteger(g.maxParallel)||g.maxParallel<1||!g.leases||!g.runs)fail('invalid registry');
   const leases=Object.values(g.leases);if(leases.length>g.maxParallel)fail('global cap exceeded');
-  for(let i=0;i<leases.length;i++){const l=leases[i];if(!own(g.leases,l.runId)||g.leases[l.runId]!==l||!nonempty(l.boardId)||!nonempty(l.taskId)||!eventTime(l.expiresAt)||!Array.isArray(l.lockKeys)||!own(g.runs,l.runId))fail('invalid lease');
+  for(let i=0;i<leases.length;i++){const l=leases[i];if(!own(g.leases,l.runId)||g.leases[l.runId]!==l||!nonempty(l.boardId)||!nonempty(l.taskId)||!eventTime(l.expiresAt)||!Array.isArray(l.lockKeys)||!l.lockKeys.every(nonempty)||!own(g.runs,l.runId))fail('invalid lease');
     for(let j=0;j<i;j++)if(collision(l.lockKeys,leases[j].lockKeys)||(l.boardId===leases[j].boardId&&l.taskId===leases[j].taskId))fail('global lease collision');}
   return true;
 }
@@ -161,7 +168,7 @@ export function globalTransition(registry,board,event){
     if(!l||event.runId!==l.runId||!occupied(t)||!proofFor(t,event.proof)||event.proof.outcome!=='SAME_RUN_CONFIRMED'||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=Math.max(when,Date.parse(l.expiresAt)))fail('renewal reconciliation required');
     l.expiresAt=event.expiresAt;l.renewalProof=event.proof;remember(b,event);next=b;
   }else{
-    if(['ATTACH_CHAT','RESULT','VERIFY','RECONCILE','RECONCILE_ABORT'].includes(event.type)){
+    if(['ATTACH_CHAT','CHECKPOINT','RESULT','VERIFY','RECONCILE','RECONCILE_ABORT'].includes(event.type)){
       if(!l||event.runId!==l.runId)fail('lease required');
       if(event.type==='ATTACH_CHAT'&&(b.status!=='ATIVO'||when>=Date.parse(l.expiresAt)))fail('paused or expired dispatch');
     }
