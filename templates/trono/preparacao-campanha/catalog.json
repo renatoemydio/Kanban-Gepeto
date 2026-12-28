@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "templateId": "KG-TR-PREP-CAMPANHA",
+  "version": "1",
+  "kind": "REUSABLE_TEMPLATE",
+  "executable": false,
+  "baseTemplateId": "KG-TR-PREP-V72",
+  "baseCatalogVersion": 1,
+  "defaultMode": "AUDITORIA",
+  "modes": [
+    "AUDITORIA",
+    "REVISAO",
+    "AMPLIACAO"
+  ],
+  "cadence": {
+    "soft": 3,
+    "hard": 5,
+    "count": "CP10_EFETIVO_DISTINTO_DESDE_ULTIMA_REVISAO",
+    "evaluateAfter": "CP11_CONCLUIDO_OU_DIFERIMENTO_EXPRESSO",
+    "automaticExecution": false,
+    "triggerKinds": [
+      "TRANSFORMACAO",
+      "TERRITORIO",
+      "RETENCAO_RECORRENTE",
+      "REGRA_MOTOR",
+      "ESTOQUE_ALCANCE",
+      "MANDATO"
+    ]
+  },
+  "resourceLocks": {
+    "canonical": "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+    "identities": "campaign:trono-das-cinco-chamas:identities",
+    "workflow": "workflow:renatoemydio/o-trono-das-cinco-chamas:cp3",
+    "drive": "drive:trono-das-cinco-chamas:official-backup",
+    "fichaUI": "ficha:trono-das-cinco-chamas:ui"
+  },
+  "anchors": [
+    {
+      "id": "C00",
+      "title": "Mandato da revisão e autoridade",
+      "owner": "Direção",
+      "typeRefs": [
+        "PR-00",
+        "PR-01",
+        "PR-03"
+      ],
+      "dependsOn": [],
+      "description": "Definir revisão periódica ou gatilho comprovado, modalidade AUDITORIA, REVISAO ou AMPLIACAO e alcance autorizado; reconhecer decisões vigentes.",
+      "criteria": "Identidade, fonte e mandato conferidos; cadência não autoriza automaticamente execução.",
+      "references": [
+        "flow",
+        "adocao",
+        "mandato",
+        "homologacao",
+        "continuada",
+        "producao",
+        "protocolo"
+      ]
+    },
+    {
+      "id": "C01",
+      "title": "Corte e mapa de alterações",
+      "owner": "Histórico/Controle",
+      "typeRefs": [
+        "PR-02",
+        "PR-12",
+        "PR-14"
+      ],
+      "dependsOn": [
+        "C00"
+      ],
+      "description": "Recuperar CP10 efetivo e CP11 concluído ou adiamento/limite expresso, deltas posteriores e revisões por proprietário. Não reproduzir a revisão temporal.",
+      "criteria": "Fotografia de fontes, marcos, fatos/hipóteses/pendências; se CP11 parcial, conter apenas matéria dependente.",
+      "references": [
+        "flow",
+        "ciclo",
+        "continuada"
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "Inventário deduplicado e plano de inspeção",
+      "owner": "Preparação",
+      "typeRefs": [
+        "PR-11",
+        "PR-31",
+        "PR-35"
+      ],
+      "dependsOn": [
+        "C01"
+      ],
+      "description": "Recuperar inventário atual por identidade, prontidão, disponibilidade, participação, condição, fontes e alterações; preservar hashes e provas. Definir grupos de 1–5 referências afins, exclusivas, para expansão de leitura; evidência primeiro.",
+      "criteria": "Inventário principal único, plano comprovado com referências opacas; reuso justificado sem duplicar produtos, nenhuma produção autorizada.",
+      "references": [
+        "flow",
+        "continuada",
+        "producao"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "Aventuras, recortes e estoque",
+      "owner": "Aventuras",
+      "typeRefs": [
+        "PR-21",
+        "PR-31",
+        "PR-32",
+        "PR-33"
+      ],
+      "dependsOn": [
+        "C02"
+      ],
+      "description": "Revisar unidades e pressupostos realmente afetados; verificações em lotes por material afim. Manter papéis, sinais, meios, riscos, alternativas e oportunidades sem impor sequência.",
+      "criteria": "Matriz por identidade e revisão; distinguir preparado, disponível, oferecido e participado, sem contar unidades consumidas como novas.",
+      "references": [
+        "flow",
+        "profunda",
+        "continuada",
+        "adaptativa"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "Geografia, sociedade e economia",
+      "owner": "Atlas",
+      "typeRefs": [
+        "PR-12",
+        "PR-15",
+        "U02",
+        "U06",
+        "U08"
+      ],
+      "dependsOn": [
+        "C02"
+      ],
+      "description": "Confrontar regiões, deslocamento, ambiente, clima, povoamento, serviços, mercados, escala e fontes. Não fixar itinerário, preço realizado ou compra futura.",
+      "criteria": "Cobertura e dependências locais com medidas e procedência pertinente; registrar somente a insuficiência determinante.",
+      "references": [
+        "flow",
+        "continuada",
+        "procedimentos",
+        "aventura"
+      ]
+    },
+    {
+      "id": "C05",
+      "title": "Agentes, facções e autonomia causal",
+      "owner": "Núcleos/Atlas",
+      "typeRefs": [
+        "PR-14",
+        "U03",
+        "U05",
+        "U07"
+      ],
+      "dependsOn": [
+        "C02"
+      ],
+      "description": "Rever dossiers, objetivos, meios, informação situada, prazos, vínculos, gatilhos e compromissos conforme o corte real. Planejar condicionais, não processar eventos/tempo.",
+      "criteria": "Processos e tarefas pontuais distinguidos, ligações causais e riscos de comunicação; nenhum acontecimento criado como fato.",
+      "references": [
+        "flow",
+        "continuada",
+        "aventura",
+        "secundarias"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "Interfaces, regras, encontro e acervo",
+      "owner": "Crítica/Preparação",
+      "typeRefs": [
+        "PR-11",
+        "PR-13",
+        "PR-15",
+        "PR-33",
+        "U06",
+        "U08"
+      ],
+      "dependsOn": [
+        "C02"
+      ],
+      "description": "Examinar interfaces de regras/motor, Atlas/acervo, repertório contextual, documentação e homologação. Ficha somente campos indispensáveis em leitura; arte não bloqueia por si.",
+      "criteria": "Mapa de incompatibilidades, fontes, condições mecânicas ou espaciais; versão observada não certifica homologação.",
+      "references": [
+        "flow",
+        "continuada",
+        "procedimentos",
+        "adaptativa",
+        "aventura"
+      ]
+    },
+    {
+      "id": "C07",
+      "title": "Conciliação e prioridade de lacunas",
+      "owner": "Direção/Crítica",
+      "typeRefs": [
+        "PR-32",
+        "PR-33",
+        "PR-34",
+        "PR-52"
+      ],
+      "dependsOn": [
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ],
+      "description": "Conciliar achados por identidade/proprietário/causa, separar lacuna real de condição futura. Priorizar alcance, risco, frequência, dependências e impacto material; revisão histórica não é refazer tudo.",
+      "criteria": "Lista única de lacunas e candidatos, reuso ou retenção justificados; não impor cotas nem bloquear ação independente.",
+      "references": [
+        "flow",
+        "adaptativa",
+        "continuada",
+        "secundarias",
+        "producao"
+      ]
+    },
+    {
+      "id": "C08",
+      "title": "Decisão do escopo a desenvolver",
+      "owner": "Autoridade competente",
+      "typeRefs": [
+        "PR-03",
+        "PR-29",
+        "PR-34"
+      ],
+      "dependsOn": [
+        "C07"
+      ],
+      "description": "AUDITORIA entrega limites sem produção. REVISAO/AMPLIACAO vincula o escopo exato e ato competente; ritmo/centro apenas quando decisão genuinamente reservada. Não inferir aceite.",
+      "criteria": "Parecer de escopo e, na modalidade produtiva, recibo humano ligado ao produto/revisão; preservar núcleo/trama válidos.",
+      "references": [
+        "flow",
+        "producao",
+        "protocolo",
+        "profunda",
+        "continuada",
+        "secundarias"
+      ]
+    },
+    {
+      "id": "C09",
+      "title": "Reservar e planejar expansão produtiva",
+      "owner": "Direção/Controle",
+      "typeRefs": [
+        "PR-34",
+        "PR-35",
+        "PR-51"
+      ],
+      "dependsOn": [
+        "C08"
+      ],
+      "description": "Gerar recortes explícitos por lacuna e proprietário; selecionar tipos U V7.2 somente pertinentes, com prova de poda. Primária nova uma por vez, secundárias lote autorizado. AUDITORIA não gera produção.",
+      "criteria": "Plano de expansão publicado e relido, prefixos exclusivos, critérios, dependências e autorização; sem início automático.",
+      "references": [
+        "flow",
+        "continuada",
+        "secundarias",
+        "producao"
+      ]
+    },
+    {
+      "id": "C10",
+      "title": "Conciliar e publicar deltas autorizados",
+      "owner": "Controle",
+      "typeRefs": [
+        "PR-51",
+        "PR-52",
+        "PR-53",
+        "PR-54"
+      ],
+      "dependsOn": [
+        "C09"
+      ],
+      "description": "Revisar saídas, fontes/HEAD atuais, autorização e proprietários. Só publicar deltas autorizados pelo escritor único protegido/CAS; no-op demonstrado se não houver matéria nova. AUDITORIA não altera canônico.",
+      "criteria": "Cada delta com causa, pré-condição, commit e releitura/recibo; nenhuma ficha, sessão, efeito, fato ou avanço de tempo.",
+      "references": [
+        "flow",
+        "producao"
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "Verificação adversarial P5",
+      "owner": "Crítica",
+      "typeRefs": [
+        "PR-55",
+        "PR-56",
+        "PR-57",
+        "PR-58"
+      ],
+      "dependsOn": [
+        "C10"
+      ],
+      "description": "Revisor independente confronta fontes efetivas, conteúdo, integração, prontidão condicionada e retenções. Não confundir arquivo presente, oferta, homologação ou resultado real.",
+      "criteria": "Parecer P5 com revisão/alcance e provas; corrigir apenas dependências atingidas, sem certificar parte retida.",
+      "references": [
+        "flow",
+        "continuada",
+        "ciclo"
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "Recibo do modelo e próxima cadência",
+      "owner": "Direção",
+      "typeRefs": [
+        "PR-58",
+        "PR-59"
+      ],
+      "dependsOn": [
+        "C11"
+      ],
+      "description": "Persistir e reler manifesto compacto por corte, prova e destino, pendências e condições. Registrar próximo gatilho e política de retenção. Comunicar sem spoilers.",
+      "criteria": "Recibo recuperável; nenhum ato de jogo, mudança de ficha ou execução automática.",
+      "references": [
+        "flow",
+        "ciclo",
+        "protocolo",
+        "homologacao"
+      ]
+    }
+  ]
+}

@@ -22,6 +22,8 @@ O motor global protege reservas entre quadros; `engine/README.md` documenta pers
 
 O modelo de preparação V7.2 fica em `templates/trono/preparacao-v72/`; 45 tipos, modo padrão preparação continuada localizada. Nenhum quadro real é criado por cadastro do modelo.
 
+Dois perfis especializados preservam a base V7.2 v1: `templates/trono/preparacao-campanha/` (13 âncoras; revisão ampla a cada 3–5 sessões ou gatilho comprovado) e `templates/trono/preparacao-pre-sessao/` (13 âncoras; preparação focal e revalidação, com aprendizagem manual da primeira preparação observada). Ambos reutilizam os tipos U e o motor global; expansão por lacunas verificadas, modelos pausados e nenhuma agenda automática.
+
 O modelo de abertura e retomada fica em `templates/trono/abertura-retomada/`: dez tipos, modos NOVA/RETOMADA, nenhuma sessão instanciada. Dossiê lógico recuperável por referências ao GitHub. A política de memória e retenção de todos os modelos fica em `config/retencao.json` e `protocolos/MEMORIA-E-RETENCAO.md`.
 
-Validação integrada: `node --test engine/queue.test.mjs engine/e05-integration.test.mjs templates/trono/e05/generator.test.mjs templates/trono/preparacao-v72/generator.test.mjs templates/trono/abertura-retomada/generator.test.mjs`.
+Validação integrada: `node --test engine/queue.test.mjs engine/e05-integration.test.mjs templates/trono/e05/generator.test.mjs templates/trono/preparacao-v72/generator.test.mjs templates/trono/abertura-retomada/generator.test.mjs templates/trono/preparacao-campanha/generator.test.mjs templates/trono/preparacao-pre-sessao/generator.test.mjs`.
