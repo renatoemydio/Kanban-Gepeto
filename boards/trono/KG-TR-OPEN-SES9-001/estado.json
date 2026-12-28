@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-OPEN-SES9-001",
-  "revision": 22,
-  "status": "ATIVO",
+  "revision": 25,
+  "status": "PAUSADO",
   "activationBlocked": false,
   "globalLockRequired": true,
   "maxParallel": 2,
@@ -30,7 +30,10 @@
     "SES9-ATTACH-A05-01",
     "SES9-RESULT-A05-01",
     "SES9-VERIFY-A05-01",
-    "SES9-RELEASE-A05-01"
+    "SES9-RELEASE-A05-01",
+    "SES9-RECONCILE-ABORT-A03-01",
+    "SES9-RELEASE-ABORT-A03-01",
+    "SES9-PAUSE-WAIT-OWNER-A03-01"
   ],
   "eventReceipts": {
     "SES9-AUTHORIZE-A01-01": {
@@ -120,6 +123,18 @@
     "SES9-RELEASE-A05-01": {
       "fingerprint": "cb818303dd9b1222a859ece6872f379c6ad493261807364685a6e8266743cbfd",
       "revision": 22
+    },
+    "SES9-RECONCILE-ABORT-A03-01": {
+      "fingerprint": "896a1ab278f364445daa12dff1070895bbb0222d708594ee25205949bfe72db4",
+      "revision": 23
+    },
+    "SES9-RELEASE-ABORT-A03-01": {
+      "fingerprint": "47eff3afa8f43ac467995d05f006f837c954131cba67409d80752cce154ff609",
+      "revision": 24
+    },
+    "SES9-PAUSE-WAIT-OWNER-A03-01": {
+      "fingerprint": "5b794d1b1d26169f91263a49970c28266052f3b650ee67acc8378f0794eeccf9",
+      "revision": 25
     }
   },
   "tasks": {
@@ -265,7 +280,7 @@
       "authorizationScope": "SESSION_SNAPSHOT_READ_ONLY",
       "version": "1",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "BLOQUEADA",
       "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
@@ -279,7 +294,24 @@
         "scope": "SESSION_SNAPSHOT_READ_ONLY"
       },
       "runId": "KG-TR-OPEN-SES9-001-A03-01",
-      "reservedAt": "2026-12-28T19:46:15.360Z"
+      "reservedAt": "2026-12-28T19:46:15.360Z",
+      "blockedFrom": "ABORTADA",
+      "blockReason": "EXECUCAO_RECONCILIADA_SEM_EFEITO",
+      "reconciliation": {
+        "commit": "23101217b0fa42a306097c3dae346697d820bbf0",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/provas/A03-01-bloqueio.json",
+        "blob": "795148b8c1ed73f1fd162b1614658fb224bcee25",
+        "runId": "KG-TR-OPEN-SES9-001-A03-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      },
+      "releasedRunId": "KG-TR-OPEN-SES9-001-A03-01",
+      "releaseProof": {
+        "commit": "23101217b0fa42a306097c3dae346697d820bbf0",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/provas/A03-01-bloqueio.json",
+        "blob": "795148b8c1ed73f1fd162b1614658fb224bcee25",
+        "runId": "KG-TR-OPEN-SES9-001-A03-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      }
     },
     "A04": {
       "id": "A04",
@@ -539,5 +571,5 @@
       "evidence": null
     }
   },
-  "updatedAt": "2026-12-28T19:51:46.253Z"
+  "updatedAt": "2026-12-28T19:52:16.365Z"
 }
