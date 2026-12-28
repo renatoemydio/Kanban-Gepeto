@@ -32,5 +32,16 @@ export function runChecks(api,catalog){
  let w=copy(e);w.contracts["CP10-04"].dependsOn=[];rejects(()=>validateInstance(catalog,w),"bypass gate");w=copy(e);w.state.tasks["CP10-03"].acceptance={blob:"fake"};rejects(()=>validateInstance(catalog,w),"aceite falso");
  w=copy(e);w.state.tasks["CP3-B02-L00"].dependsOn=[];rejects(()=>validateInstance(catalog,w),"estado divergente");
  w=copy(e);w.contracts["CP3-B02-L00"].dependsOn=[];w.state.tasks["CP3-B02-L00"].dependsOn=[];rejects(()=>validateInstance(catalog,w),"alteração do grafo sincronizada");
+ ok(Object.values(e.contracts).every(o=>o.version==="1"&&o.attempts===0&&Number.isInteger(o.priority)&&o.contractPath==="tarefas/"+o.id+".json"),"metadados do motor");
+ ok(e.contracts["CP2-03"].lockKeys.includes(catalog.resourceLocks.identities),"identidades T serializadas");
+ ok(e.contracts["CP3-B01-L06"].lockKeys.includes(catalog.resourceLocks.workflow)&&e.contracts["CP3-B01-L07"].lockKeys.includes(catalog.resourceLocks.workflow),"workflow compartilhado");
+ ok(e.contracts["CP3-B01-L10"].lockKeys.includes(catalog.resourceLocks.identities)&&e.contracts["CP3-B01-L11"].lockKeys.includes(catalog.resourceLocks.canonical),"consolidação serial");
+ ok(e.contracts["CP3-B01-L02-M001"].lockKeys.length===0&&e.contracts["CP3-B01-L03-M001"].lockKeys.length===0,"shards leitura sem lock escrita");
+ ok(e.contracts["CP7-04"].lockKeys.includes(catalog.resourceLocks.drive),"Drive oficial serial");
+ ok(z.contracts["FICHA-01"].lockKeys.includes(catalog.resourceLocks.fichaUI)&&z.contracts["FICHA-04"].lockKeys.includes(catalog.resourceLocks.fichaUI)&&z.contracts["FICHA-05"].lockKeys.includes(catalog.resourceLocks.fichaUI),"UI compartilhada");
+ const other=generateInstance(catalog,{...p,instanceId:"SYN-E05-2",cp3Manifest:m});ok(JSON.stringify(e.contracts["CP3-B01-L10"].lockKeys)===JSON.stringify(other.contracts["CP3-B01-L10"].lockKeys),"locks iguais entre quadros");
+ w=copy(e);delete w.contracts["CP3-B01-L10"].lockKeys;rejects(()=>validateInstance(catalog,w),"lock ausente");
+ w=copy(e);w.contracts["CP10-03"].version="0";rejects(()=>validateInstance(catalog,w),"versão inválida");
+ w=copy(e);w.contracts["CP3-B01-L10"].lockKeys=[];w.state.tasks["CP3-B01-L10"].lockKeys=[];rejects(()=>validateInstance(catalog,w),"lock removido em contrato e estado");
  return {passed:passes};
 }
