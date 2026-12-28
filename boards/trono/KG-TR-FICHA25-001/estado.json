@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 206,
+  "revision": 209,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -214,7 +214,10 @@
     "FICHA25-B00-N16-RESULT-01",
     "FICHA25-B00-N16-VERIFY-01",
     "FICHA25-B00-N16-RELEASE-01",
-    "FICHA25-B00-CJ-AUTHORIZE-01"
+    "FICHA25-B00-CJ-AUTHORIZE-01",
+    "FICHA25-B00-CJ-HUMAN_RESULT-01",
+    "FICHA25-B00-CV-AUTHORIZE-01",
+    "FICHA25-B00-CV-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -4501,9 +4504,13 @@
       "attempts": 0,
       "contractPath": "tarefas/B00-CJ.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "be7004b2db4217c7eb291c61ab307e4977d05ba1",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
+        "blob": "452fe514d15436621e32700924dc2fb976750603"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -4527,6 +4534,16 @@
       "authorization": {
         "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "verification": {
+        "commit": "be7004b2db4217c7eb291c61ab307e4977d05ba1",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
+        "blob": "452fe514d15436621e32700924dc2fb976750603"
+      },
+      "humanReceipt": {
+        "receiptId": "CJ-DETERMINISTIC-READBACK-20261228",
+        "version": "1",
+        "blob": "452fe514d15436621e32700924dc2fb976750603"
       }
     },
     "B00-CV": {
@@ -4550,10 +4567,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 94,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B00-CV.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -4575,7 +4592,13 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B00-CV-01",
+      "reservedAt": "2026-12-28T23:19:45.889Z"
     },
     "B00-M01": {
       "id": "B00-M01",
@@ -5272,7 +5295,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T23:15:42.556Z",
+  "updatedAt": "2026-12-28T23:19:45.889Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -6097,6 +6120,18 @@
     "FICHA25-B00-CJ-AUTHORIZE-01": {
       "fingerprint": "812ef1eb25a45033e3660e2fd6ca2e9995c6d65f54ef5cfd7c263609894f5da6",
       "revision": 206
+    },
+    "FICHA25-B00-CJ-HUMAN_RESULT-01": {
+      "fingerprint": "781be6caa58ca74333a5c94e2412da6fe0673c8ecfbe61d2ad82ee98d5a038b5",
+      "revision": 207
+    },
+    "FICHA25-B00-CV-AUTHORIZE-01": {
+      "fingerprint": "47970e00a8ed338411d51ac7a200be17de89603eee56d198b07ad0bba18f165e",
+      "revision": 208
+    },
+    "FICHA25-B00-CV-RESERVE-01": {
+      "fingerprint": "02e4e5a47686c35f39e4e46bb29fbf47a246d9117d6525208aed290f2ad8b194",
+      "revision": 209
     }
   },
   "planExpansions": [
