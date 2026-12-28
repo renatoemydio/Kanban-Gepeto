@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "boardId": "SYN-CAS-B",
+  "revision": 0,
+  "status": "ATIVO",
+  "globalLockRequired": true,
+  "maxParallel": 2,
+  "activationBlocked": false,
+  "appliedEvents": [],
+  "tasks": {
+    "T": {
+      "id": "T",
+      "title": "Teste sintético de lock",
+      "version": "1",
+      "status": "PLANEJADA",
+      "authorized": true,
+      "authorization": {
+        "receiptId": "SYN-TEST-ONLY",
+        "scope": "SYNTHETIC"
+      },
+      "authorizationScope": "SYNTHETIC",
+      "dependsOn": [],
+      "lockKeys": [
+        "synthetic:resource:one"
+      ],
+      "executionMode": "INSTANT",
+      "attempts": 0,
+      "requiresAcceptance": false,
+      "priority": 1
+    }
+  }
+}
