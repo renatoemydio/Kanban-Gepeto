@@ -1,15 +1,37 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-OPEN-SES9-001",
-  "revision": 0,
-  "status": "PAUSADO",
+  "revision": 4,
+  "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
   "maxParallel": 2,
   "coordinatorLease": null,
   "scheduleRef": null,
-  "appliedEvents": [],
-  "eventReceipts": {},
+  "appliedEvents": [
+    "SES9-AUTHORIZE-A01-01",
+    "SES9-SATISFY_TRIGGER-A01-01",
+    "SES9-ACTIVATE-BOARD-01",
+    "SES9-RESERVE-A01-01"
+  ],
+  "eventReceipts": {
+    "SES9-AUTHORIZE-A01-01": {
+      "fingerprint": "57540ae3b2299bdf060755e744abba4549a0b16d9048c6a69f71c905c7713c27",
+      "revision": 1
+    },
+    "SES9-SATISFY_TRIGGER-A01-01": {
+      "fingerprint": "42973517fe666c9397edfa72cd8b18ddb0e4a82100662bd6aefd332456563ca0",
+      "revision": 2
+    },
+    "SES9-ACTIVATE-BOARD-01": {
+      "fingerprint": "0974ac1d28aaf7c220278b0e09b53713cc6262609798a5b15f84971bd26a5a6c",
+      "revision": 3
+    },
+    "SES9-RESERVE-A01-01": {
+      "fingerprint": "143660d24956c22f4d5347cf4f10bf46081c8ab2b73f732f7af200292958baa7",
+      "revision": 4
+    }
+  },
   "tasks": {
     "A01": {
       "id": "A01",
@@ -33,16 +55,27 @@
       "lockKeys": [],
       "authorizationScope": "SESSION_READ_AUTHORIZED",
       "version": "1",
-      "authorized": false,
-      "status": "PLANEJADA",
-      "attempts": 0,
+      "authorized": true,
+      "status": "RESERVADA",
+      "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
       "contractPath": "tarefas/A01.json",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-20261228T1937Z",
+        "scope": "SESSION_READ_AUTHORIZED"
+      },
+      "triggerProof": {
+        "commit": "e75cecc26d0d34cc81bedaba9b046926100aef91",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/provas/gate-A01.json",
+        "blob": "200c536d39db64ed6d3b3bcffc3a4e0b35623696"
+      },
+      "runId": "KG-TR-OPEN-SES9-001-A01-01",
+      "reservedAt": "2026-12-28T19:43:33.926Z"
     },
     "A02": {
       "id": "A02",
@@ -343,5 +376,6 @@
       "acceptance": null,
       "evidence": null
     }
-  }
+  },
+  "updatedAt": "2026-12-28T19:43:33.926Z"
 }
