@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "KG-E",
+  "version": "1",
+  "title": "Consolidar",
+  "model": "Instant",
+  "dependsOn": [
+    "KG-D"
+  ],
+  "repository": "renatoemydio/Kanban-Gepeto",
+  "branch": "main",
+  "readPaths": [
+    "boards/homologacao/KG-HOM-001/saidas/D.json"
+  ],
+  "writePaths": [
+    "boards/homologacao/KG-HOM-001/saidas/E.txt"
+  ],
+  "goal": "Leia o D aprovado, confira que consistente=true e grave a linha Piloto aprovado — farol azul.",
+  "criteria": "E só é liberada após aceite expresso de D. Conteúdo exato Piloto aprovado — farol azul.",
+  "requiresAcceptance": false,
+  "restrictions": [
+    "Isolado e sintético.",
+    "Não alterar outras pastas, configuração ou estado do Kanban.",
+    "Não criar Work/Codex.",
+    "Se faltar plugin, pedir GitHub; se faltar permissão, parar.",
+    "Não ampliar escopo."
+  ]
+}

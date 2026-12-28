@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-HOM-001",
+  "revision": 0,
+  "status": "PAUSADO",
+  "maxParallel": 2,
+  "updatedAt": null,
+  "appliedEvents": [],
+  "tasks": {
+    "KG-A": {
+      "id": "KG-A",
+      "title": "Texto sintético",
+      "version": "1",
+      "dependsOn": [],
+      "priority": 10,
+      "authorized": true,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "lockKeys": [
+        "path:boards/homologacao/KG-HOM-001/saidas/A.txt"
+      ],
+      "requiresAcceptance": false,
+      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-A.json"
+    },
+    "KG-B": {
+      "id": "KG-B",
+      "title": "Extrair palavra-chave",
+      "version": "1",
+      "dependsOn": [
+        "KG-A"
+      ],
+      "priority": 10,
+      "authorized": true,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "lockKeys": [
+        "path:boards/homologacao/KG-HOM-001/saidas/B.txt"
+      ],
+      "requiresAcceptance": false,
+      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-B.json"
+    },
+    "KG-C": {
+      "id": "KG-C",
+      "title": "Gerar título",
+      "version": "1",
+      "dependsOn": [
+        "KG-A"
+      ],
+      "priority": 10,
+      "authorized": true,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "lockKeys": [
+        "path:boards/homologacao/KG-HOM-001/saidas/C.txt"
+      ],
+      "requiresAcceptance": false,
+      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-C.json"
+    },
+    "KG-D": {
+      "id": "KG-D",
+      "title": "Conferência",
+      "version": "1",
+      "dependsOn": [
+        "KG-B",
+        "KG-C"
+      ],
+      "priority": 10,
+      "authorized": true,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "lockKeys": [
+        "path:boards/homologacao/KG-HOM-001/saidas/D.json"
+      ],
+      "requiresAcceptance": true,
+      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-D.json"
+    },
+    "KG-E": {
+      "id": "KG-E",
+      "title": "Consolidar",
+      "version": "1",
+      "dependsOn": [
+        "KG-D"
+      ],
+      "priority": 10,
+      "authorized": true,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "lockKeys": [
+        "path:boards/homologacao/KG-HOM-001/saidas/E.txt"
+      ],
+      "requiresAcceptance": false,
+      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-E.json"
+    }
+  }
+}

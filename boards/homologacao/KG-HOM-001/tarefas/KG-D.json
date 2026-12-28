@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "KG-D",
+  "version": "1",
+  "title": "Conferência",
+  "model": "Instant",
+  "dependsOn": [
+    "KG-B",
+    "KG-C"
+  ],
+  "repository": "renatoemydio/Kanban-Gepeto",
+  "branch": "main",
+  "readPaths": [
+    "boards/homologacao/KG-HOM-001/saidas/A.txt",
+    "boards/homologacao/KG-HOM-001/saidas/B.txt",
+    "boards/homologacao/KG-HOM-001/saidas/C.txt"
+  ],
+  "writePaths": [
+    "boards/homologacao/KG-HOM-001/saidas/D.json"
+  ],
+  "goal": "Leia A, B e C, confira o conteúdo e grave JSON UTF-8 com chaves a_cor, b_palavra, c_titulo, consistente.",
+  "criteria": "JSON a_cor=azul, b_palavra=azul, c_titulo=Farol azul, consistente=true. Exige aceite humano do blob verificado.",
+  "requiresAcceptance": true,
+  "restrictions": [
+    "Isolado e sintético.",
+    "Não alterar outras pastas, configuração ou estado do Kanban.",
+    "Não criar Work/Codex.",
+    "Se faltar plugin, pedir GitHub; se faltar permissão, parar.",
+    "Não ampliar escopo."
+  ]
+}

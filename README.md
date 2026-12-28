@@ -1,6 +1,6 @@
 # Kanban Gepeto
 
-Repositório **privado e centralizado** da fila operacional. Projetos com ou sem repositório têm quadros próprios. O repositório documental e de código de cada projeto permanece canônico para os seus arquivos. Não duplicar dados privados, credenciais ou trechos desnecessários.
+Repositório **público e centralizado** da fila operacional. Projetos com ou sem repositório têm quadros próprios. O repositório documental e de código de cada projeto permanece canônico para os seus arquivos. Não publicar dados privados, credenciais, URLs de conversas/Pages privadas ou referências a repositórios não públicos. A vinculação entre identificadores públicos e links privados fica nas Pages privadas de cada quadro. Caso uma tarefa precise de material sensível, registrar somente estado e referência opaca; manter o material na fonte autorizada.
 
 ## Operação
 

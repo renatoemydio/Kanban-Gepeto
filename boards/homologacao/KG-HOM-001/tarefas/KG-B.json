@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "KG-B",
+  "version": "1",
+  "title": "Extrair palavra-chave",
+  "model": "Instant",
+  "dependsOn": [
+    "KG-A"
+  ],
+  "repository": "renatoemydio/Kanban-Gepeto",
+  "branch": "main",
+  "readPaths": [
+    "boards/homologacao/KG-HOM-001/saidas/A.txt"
+  ],
+  "writePaths": [
+    "boards/homologacao/KG-HOM-001/saidas/B.txt"
+  ],
+  "goal": "Leia a saída A e grave exatamente a palavra da cor do farol, em minúsculas.",
+  "criteria": "Conteúdo azul.",
+  "requiresAcceptance": false,
+  "restrictions": [
+    "Isolado e sintético.",
+    "Não alterar outras pastas, configuração ou estado do Kanban.",
+    "Não criar Work/Codex.",
+    "Se faltar plugin, pedir GitHub; se faltar permissão, parar.",
+    "Não ampliar escopo."
+  ]
+}
