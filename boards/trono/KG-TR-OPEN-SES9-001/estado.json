@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-OPEN-SES9-001",
-  "revision": 52,
+  "revision": 57,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -60,7 +60,12 @@
     "SES9-AUTHORIZE-A08-01",
     "SES9-SATISFY-TRIGGER-A08-01",
     "SES9-RESERVE-A08-01",
-    "SES9-ATTACH-A08-01"
+    "SES9-ATTACH-A08-01",
+    "SES9-RESULT-A08-01",
+    "SES9-VERIFY-A08-01",
+    "SES9-RELEASE-A08-01",
+    "SES9-AUTHORIZE-A09-01",
+    "SES9-RESERVE-A09-01"
   ],
   "eventReceipts": {
     "SES9-AUTHORIZE-A01-01": {
@@ -270,6 +275,26 @@
     "SES9-ATTACH-A08-01": {
       "fingerprint": "2764ccf25029cc087c40855f37147294511046fcd489dafc72cd2890af9f6cff",
       "revision": 52
+    },
+    "SES9-RESULT-A08-01": {
+      "fingerprint": "79b6fca70d133c4015363627ed80aedb1b2034f279c845d5f3611263e7a59b40",
+      "revision": 53
+    },
+    "SES9-VERIFY-A08-01": {
+      "fingerprint": "914f5a1766310ce17106ae879ed6e77ca1ec86bdc54b3ab015bdc22deb191c72",
+      "revision": 54
+    },
+    "SES9-RELEASE-A08-01": {
+      "fingerprint": "15b306911f9fa81e466b9e84300720218b90f421727e8342641e78d7580d0e0d",
+      "revision": 55
+    },
+    "SES9-AUTHORIZE-A09-01": {
+      "fingerprint": "fa17235eda8861f2a1a58402d6ed078b2964321b9d7452ee6bc365b264cc311f",
+      "revision": 56
+    },
+    "SES9-RESERVE-A09-01": {
+      "fingerprint": "63472523019b1eaafcc7b1ca1c19456a79bcb50e38b5e006551c2bb1e645f224",
+      "revision": 57
     }
   },
   "tasks": {
@@ -734,7 +759,7 @@
       "authorizationScope": "SESSION_DOCUMENTARY_OPEN_OR_RESUME",
       "version": "1",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
@@ -742,7 +767,11 @@
       "contractPath": "tarefas/A08.json",
       "triggerSatisfied": true,
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "072cc540397a5823e148cbf79ee11b516077145c",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/saidas/A08.json",
+        "blob": "09ba2e8f7517aa29fed4613d6b2ea8377d3a3630"
+      },
       "authorization": {
         "receiptId": "AUTH-SES9-20261228T1937Z",
         "scope": "SESSION_DOCUMENTARY_OPEN_OR_RESUME"
@@ -754,7 +783,20 @@
       },
       "runId": "KG-TR-OPEN-SES9-001-A08-01",
       "reservedAt": "2026-12-28T20:29:03.128Z",
-      "chatRef": "CHAT-KG-TR-OPEN-SES9-001-A08-01"
+      "chatRef": "CHAT-KG-TR-OPEN-SES9-001-A08-01",
+      "verification": {
+        "commit": "072cc540397a5823e148cbf79ee11b516077145c",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/saidas/A08.json",
+        "blob": "09ba2e8f7517aa29fed4613d6b2ea8377d3a3630"
+      },
+      "releasedRunId": "KG-TR-OPEN-SES9-001-A08-01",
+      "releaseProof": {
+        "commit": "072cc540397a5823e148cbf79ee11b516077145c",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/saidas/A08.json",
+        "blob": "09ba2e8f7517aa29fed4613d6b2ea8377d3a3630",
+        "runId": "KG-TR-OPEN-SES9-001-A08-01",
+        "outcome": "FINISHED"
+      }
     },
     "A09": {
       "id": "A09",
@@ -777,16 +819,22 @@
       "lockKeys": [],
       "authorizationScope": "SESSION_READ_AUTHORIZED",
       "version": "1",
-      "authorized": false,
-      "status": "PLANEJADA",
-      "attempts": 0,
+      "authorized": true,
+      "status": "RESERVADA",
+      "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
       "contractPath": "tarefas/A09.json",
       "triggerSatisfied": true,
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-20261228T1937Z",
+        "scope": "SESSION_READ_AUTHORIZED"
+      },
+      "runId": "KG-TR-OPEN-SES9-001-A09-01",
+      "reservedAt": "2026-12-28T20:38:33.000Z"
     },
     "A10": {
       "id": "A10",
@@ -823,5 +871,5 @@
       "evidence": null
     }
   },
-  "updatedAt": "2026-12-28T20:32:10.037Z"
+  "updatedAt": "2026-12-28T20:38:33.000Z"
 }
