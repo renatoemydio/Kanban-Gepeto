@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 226,
+  "revision": 229,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -234,7 +234,10 @@
     "FICHA25-M01-VERIFY-02",
     "FICHA25-M01-RELEASE-02",
     "FICHA25-N16-RESERVE-02",
-    "FICHA25-N16-ATTACH_CHAT-02"
+    "FICHA25-N16-ATTACH_CHAT-02",
+    "FICHA25-N16-RESULT-02",
+    "FICHA25-N16-VERIFY-02",
+    "FICHA25-N16-RELEASE-02"
   ],
   "tasks": {
     "A00": {
@@ -5821,7 +5824,7 @@
       "attempts": 2,
       "contractPath": "tarefas/B00-N16.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -5903,7 +5906,25 @@
       },
       "runId": "KG-TR-FICHA25-001-B00-N16-02",
       "reservedAt": "2026-12-28T23:34:19.693Z",
-      "chatRef": "CHAT-FICHA25-B00-N16-02"
+      "chatRef": "CHAT-FICHA25-B00-N16-02",
+      "evidence": {
+        "commit": "dae53f2a561862275ef842bcc40dc6b18532e46a",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
+        "blob": "966099b568b5949df845e2f80c6a887fca905414"
+      },
+      "verification": {
+        "commit": "dae53f2a561862275ef842bcc40dc6b18532e46a",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
+        "blob": "966099b568b5949df845e2f80c6a887fca905414"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B00-N16-02",
+      "releaseProof": {
+        "commit": "dae53f2a561862275ef842bcc40dc6b18532e46a",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
+        "blob": "966099b568b5949df845e2f80c6a887fca905414",
+        "runId": "KG-TR-FICHA25-001-B00-N16-02",
+        "outcome": "FINISHED"
+      }
     },
     "B00-CJ": {
       "id": "B00-CJ",
@@ -6857,7 +6878,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T23:38:48.986Z",
+  "updatedAt": "2026-12-28T23:41:16.447Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -7762,6 +7783,18 @@
     "FICHA25-N16-ATTACH_CHAT-02": {
       "fingerprint": "c3c6b850db962ee868963b6a8550ee1d321ced688163593f3dd7ec85ecd5bdb6",
       "revision": 226
+    },
+    "FICHA25-N16-RESULT-02": {
+      "fingerprint": "934b4097280390d06007492159ac31a74648958dd27c09f7159071de4541d57e",
+      "revision": 227
+    },
+    "FICHA25-N16-VERIFY-02": {
+      "fingerprint": "9bf27b8a8fe4dc901f6647ceb3460955d65bb9f856021f96fa3dfb8b1ee50145",
+      "revision": 228
+    },
+    "FICHA25-N16-RELEASE-02": {
+      "fingerprint": "c2e61f4f01cf97dc2de9ff7d6d78903f10190a8b093bcbcdef0ccc65d3db6e0c",
+      "revision": 229
     }
   },
   "planExpansions": [
