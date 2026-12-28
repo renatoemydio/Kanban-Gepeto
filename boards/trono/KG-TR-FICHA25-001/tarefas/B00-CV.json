@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "B00-CV",
+  "title": "Revisão adversarial do censo",
+  "description": "Revisão independente da junção, comparando base, cobertura por headings, conflitos, classificação proposta, chaves duplicadas e casos fora do cadastro. Sem repetir auditoria mecânica.",
+  "criteria": "Reconciliação 177/1.884/1.340/413/927 e 360/360 relatórios, limites, divergências e saldo explicitamente rastreáveis; erro deve retornar ao recorte específico. Só liberar nova integração B00 com material auditável.",
+  "dependsOn": [
+    "B00-CJ"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 94,
+  "attempts": 0,
+  "contractPath": "tarefas/B00-CV.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-CV:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json"
+    ],
+    "restrictions": [
+      "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+      "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+      "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+      "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+    ]
+  }
+}

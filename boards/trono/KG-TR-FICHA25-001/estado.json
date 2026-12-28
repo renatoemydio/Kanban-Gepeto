@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 38,
+  "revision": 40,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -46,7 +46,9 @@
     "FICHA25-B00-RECONCILE_ABORT-PARTIAL-01",
     "FICHA25-B00-RELEASE-PARTIAL-01",
     "FICHA25-B00-REOPEN-PARTIAL-01",
-    "FICHA25-B00-PRIORITIZE-PARTIAL-01"
+    "FICHA25-B00-PRIORITIZE-PARTIAL-01",
+    "FICHA25-B00-CENSO-EXT-01-0",
+    "FICHA25-B00-CENSO-EXT-01-1"
   ],
   "tasks": {
     "A00": {
@@ -424,7 +426,7 @@
       "attempts": 1,
       "contractPath": "tarefas/B00.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -483,7 +485,9 @@
           ],
           "rejection": null
         }
-      ]
+      ],
+      "blockedFrom": "PLANEJADA",
+      "blockReason": "AGUARDA_CENSO_COMPLEMENTAR_CV"
     },
     "B01": {
       "id": "B01",
@@ -491,7 +495,8 @@
       "description": "Retomar a posição real após XXXIII-IL (observada como XXXIII-IM, ref-5043, Sentidos, maestria e qualidades), mas reler o corte antes. Confrontar norma/registro/efeito; preservar evidência anterior.",
       "criteria": "Uma regra ou <=5 posições afins; fonte e expectativa/observação/classificação; checkpoint canônico com bloco de retomada atualizado e apêndice no mesmo commit; releitura por commit e main.",
       "dependsOn": [
-        "B00"
+        "B00",
+        "B00-CV"
       ],
       "references": [
         "KG",
@@ -2990,9 +2995,985 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
       }
+    },
+    "B00-C0": {
+      "id": "B00-C0",
+      "title": "Censo base de concessões registrado",
+      "description": "Materializar base determinística a partir dos três catálogos fonte r101 equivalentes à r100, matriz inicial de classes, XV e complemento. Guardar mapa completo de chaves privadas sem texto de regra.",
+      "criteria": "177 IDs/tetos 177/177; 1.884 níveis; 1.340 chaves únicas; 413 XV F21/P160/D221/M11 e complemento 927; zero chaves fora da base/teto; prova e referência opaca persistidas. Não calcular saldo de auditoria.",
+      "dependsOn": [
+        "A02",
+        "A03"
+      ],
+      "references": [
+        "KG",
+        "CLASSES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / executor determinístico",
+      "mode": "read",
+      "executionMode": "MANUAL",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 99,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-C0.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-C0:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-C0.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-CM": {
+      "id": "B00-CM",
+      "title": "Índice de metadados e amostra",
+      "description": "Validar extração automática de 217 relatórios de marcador singular com ID e posição explícitos. Conservar índices de 605 associações/499 chaves candidatas, conhecidos 92 repetidos e 5 conflitos. Amostra estratificada independente e encaminhar novas ambiguidades.",
+      "criteria": "360 unidades contabilizadas; 217 candidatos simples e 143 casos de leitura dirigida; escopo amostrado; não assumir marcador global por posição e não declarar conformidade mecânica. Associação de cada candidato a unidade/localizador; nova ambiguidade vai para N16.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-CM.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-CM:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CM.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N01": {
+      "id": "B00-N01",
+      "title": "Indexação dirigida 01",
+      "description": "Extrair exclusivamente metadados das 10 unidades XVII-A, XVII-B, XVII-C, XVII-D, XVII-E, XVII-F, XVIII-A, XVIII-B, XVIII-C, XVIII-D no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N01.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N02": {
+      "id": "B00-N02",
+      "title": "Indexação dirigida 02",
+      "description": "Extrair exclusivamente metadados das 10 unidades XVIII-E, XIX-A, XIX-E, XIX-F, XX-A, XXI-A, XXI-B, XXI-C, XXI-D, XXII-A no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N02.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N03": {
+      "id": "B00-N03",
+      "title": "Indexação dirigida 03",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXII-B, XXII-C, XXII-D, XXII-E, XXII-F, XXII-G, XXII-H, XXII-I, XXII-J, XXII-K no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N03.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N04": {
+      "id": "B00-N04",
+      "title": "Indexação dirigida 04",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXIII-A, XXIII-B, XXIII-C, XXIII-D, XXIII-E, XXIII-F, XXIV-A, XXIV-B, XXIV-C, XXIV-D no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N04.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N05": {
+      "id": "B00-N05",
+      "title": "Indexação dirigida 05",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXV-A, XXV-B, XXV-C, XXV-D, XXVI-A, XXVI-B, XXVI-C, XXVI-D, XXVI-E, XXVI-F no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N05.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N05:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N05.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N06": {
+      "id": "B00-N06",
+      "title": "Indexação dirigida 06",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXVII-A, XXVII-B, XXVII-C, XXVII-D, XXVII-E, XXVIII-A, XXVIII-B, XXVIII-C, XXVIII-D, XXVIII-E no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N06.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N06:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N06.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N07": {
+      "id": "B00-N07",
+      "title": "Indexação dirigida 07",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXVIII-F, XXVIII-G, XXVIII-H, XXVIII-I, XXIX-A, XXIX-B, XXIX-C, XXIX-D, XXIX-E, XXIX-F no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N07.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N07:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N07.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N08": {
+      "id": "B00-N08",
+      "title": "Indexação dirigida 08",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXX-A, XXX-B, XXX-C, XXX-D, XXX-E, XXXI-A, XXXI-B, XXXI-C, XXXI-D, XXXI-E no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N08.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N08:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N08.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N09": {
+      "id": "B00-N09",
+      "title": "Indexação dirigida 09",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXXI-F, XXXI-G, XXXI-H, XXXII-B, XXXII-E, XXXII-J, XXXII-L, XXXII-M, XXXII-N, XXXII-P no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N09.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N09:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N09.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N10": {
+      "id": "B00-N10",
+      "title": "Indexação dirigida 10",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXXII-R, XXXII-T, XXXII-U, XXXII-V, XXXII-W, XXXIII-B, XXXIII-J, XXXIII-AD, XXXIII-AE, XXXIII-AI no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N10.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N10:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N10.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N11": {
+      "id": "B00-N11",
+      "title": "Indexação dirigida 11",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXXIII-AJ, XXXIII-AK, XXXIII-AL, XXXIII-AM, XXXIII-AN, XXXIII-AO, XXXIII-AP, XXXIII-AQ, XXXIII-AR, XXXIII-BH no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N11.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N11:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N11.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N12": {
+      "id": "B00-N12",
+      "title": "Indexação dirigida 12",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXXIII-BN, XXXIII-CK, XXXIII-CU, XXXIII-CV, XXXIII-DN, XXXIII-DO, XXXIII-DP, XXXIII-DQ, XXXIII-DU, XXXIII-EC no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N12.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N12:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N12.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N13": {
+      "id": "B00-N13",
+      "title": "Indexação dirigida 13",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXXIII-FD, XXXIII-FE, XXXIII-FH, XXXIII-FN, XXXIII-FS, XXXIII-FT, XXXIII-FU, XXXIII-GA, XXXIII-GI, XXXIII-GJ no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N13.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N13:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N13.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N14": {
+      "id": "B00-N14",
+      "title": "Indexação dirigida 14",
+      "description": "Extrair exclusivamente metadados das 10 unidades XXXIII-GK, XXXIII-GL, XXXIII-GM, XXXIII-GN, XXXIII-GO, XXXIII-GP, XXXIII-GY, XXXIII-HA, XXXIII-HG, XXXIII-HS no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N14.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N14:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N14.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N15": {
+      "id": "B00-N15",
+      "title": "Indexação dirigida 15",
+      "description": "Extrair exclusivamente metadados das 3 unidades XXXIII-IB, XXXIII-IF, XXXIII-IH no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+      "criteria": "3/3 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+      "dependsOn": [
+        "B00-C0"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N15.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N15:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N15.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-N16": {
+      "id": "B00-N16",
+      "title": "Conflitos, exceções e dimensões distintas",
+      "description": "Confrontar 5 conflitos iniciais e outros conflitos detectados no CM e N01-N15; conferir correspondência dos controles IX/XV/XVI como dimensões distintas, sem somar divergências de especializações/armas aos efeitos ordinários.",
+      "criteria": "Todos os conflitos com chave, evidências, decisão ou limitação; classificação de recorte não implica resolução integral. Nenhuma ambiguidade omitida.",
+      "dependsOn": [
+        "B00-CM",
+        "B00-N01",
+        "B00-N02",
+        "B00-N03",
+        "B00-N04",
+        "B00-N05",
+        "B00-N06",
+        "B00-N07",
+        "B00-N08",
+        "B00-N09",
+        "B00-N10",
+        "B00-N11",
+        "B00-N12",
+        "B00-N13",
+        "B00-N14",
+        "B00-N15"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-N16.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N16:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-CJ": {
+      "id": "B00-CJ",
+      "title": "Junção determinística do censo nominal",
+      "description": "Consolidar base C0 e resultados CM/N01–N16 por classe|nível.ordem|regra sem duplicação, separar níveis sem concessão e regras/efeitos fora do registro. Distinguir não examinado, já examinado, parcial, defeito, ausência, manual, limite e decisão.",
+      "criteria": "Todas 1.340 chaves e 1.884 níveis contabilizados na dimensão correta. 360 unidades mapeadas ou lacunas explícitas. Contagem de saldo exato somente se chaves e sobreposições conciliadas; caso contrário, declarar saldo desconhecido por recorte e fornecer set de chaves não certificadas. Nenhuma perda de evidência.",
+      "dependsOn": [
+        "B00-N16"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / executor determinístico",
+      "mode": "read",
+      "executionMode": "MANUAL",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 95,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-CJ.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-CJ:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-CV": {
+      "id": "B00-CV",
+      "title": "Revisão adversarial do censo",
+      "description": "Revisão independente da junção, comparando base, cobertura por headings, conflitos, classificação proposta, chaves duplicadas e casos fora do cadastro. Sem repetir auditoria mecânica.",
+      "criteria": "Reconciliação 177/1.884/1.340/413/927 e 360/360 relatórios, limites, divergências e saldo explicitamente rastreáveis; erro deve retornar ao recorte específico. Só liberar nova integração B00 com material auditável.",
+      "dependsOn": [
+        "B00-CJ"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 94,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-CV.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-CV:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-28T20:11:57.768Z",
+  "updatedAt": "2026-12-28T20:18:12.574Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -3145,6 +4126,56 @@
     "FICHA25-B00-PRIORITIZE-PARTIAL-01": {
       "fingerprint": "60ed5f32b74ab1ca0cbd818cc3a64760e0716b7c6bd2b6787e32b4054a7926e6",
       "revision": 38
+    },
+    "FICHA25-B00-CENSO-EXT-01-0": {
+      "fingerprint": "d77b878765d99adc2cb420bb748da3421481e7ec5c49cfbb5c36eef8e11be342",
+      "revision": 39
+    },
+    "FICHA25-B00-CENSO-EXT-01-1": {
+      "fingerprint": "7a98f225b413025c793e267f438404693fe5008e7ec15b56040c20ee221ddadf",
+      "revision": 40
     }
-  }
+  },
+  "planExpansions": [
+    {
+      "eventKey": "FICHA25-B00-CENSO-EXT-01-1",
+      "proof": {
+        "commit": "d6038be458a38a26e718f1fce995ab5622f12806",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/PLANO-EXTENSAO-B00-CENSO-01.json",
+        "blob": "947ede525a74715b3b2f58c1866147ad4f892118"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B00-C0",
+        "B00-CM",
+        "B00-N01",
+        "B00-N02",
+        "B00-N03",
+        "B00-N04",
+        "B00-N05",
+        "B00-N06",
+        "B00-N07",
+        "B00-N08",
+        "B00-N09",
+        "B00-N10",
+        "B00-N11",
+        "B00-N12",
+        "B00-N13",
+        "B00-N14",
+        "B00-N15",
+        "B00-N16",
+        "B00-CJ",
+        "B00-CV"
+      ],
+      "dependencyUpdates": {
+        "B01": [
+          "B00",
+          "B00-CV"
+        ]
+      }
+    }
+  ]
 }

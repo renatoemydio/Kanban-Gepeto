@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "B00-CM",
+  "title": "Índice de metadados e amostra",
+  "description": "Validar extração automática de 217 relatórios de marcador singular com ID e posição explícitos. Conservar índices de 605 associações/499 chaves candidatas, conhecidos 92 repetidos e 5 conflitos. Amostra estratificada independente e encaminhar novas ambiguidades.",
+  "criteria": "360 unidades contabilizadas; 217 candidatos simples e 143 casos de leitura dirigida; escopo amostrado; não assumir marcador global por posição e não declarar conformidade mecânica. Associação de cada candidato a unidade/localizador; nova ambiguidade vai para N16.",
+  "dependsOn": [
+    "B00-C0"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "contractPath": "tarefas/B00-CM.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-CM:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CM.json"
+    ],
+    "restrictions": [
+      "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+      "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+      "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+      "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+    ]
+  }
+}

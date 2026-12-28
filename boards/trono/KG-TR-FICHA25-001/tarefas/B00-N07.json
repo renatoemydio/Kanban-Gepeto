@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "B00-N07",
+  "title": "Indexação dirigida 07",
+  "description": "Extrair exclusivamente metadados das 10 unidades XXVIII-F, XXVIII-G, XXVIII-H, XXVIII-I, XXIX-A, XXIX-B, XXIX-C, XXIX-D, XXIX-E, XXIX-F no anexo CLASSES fixado. Não reavaliar a norma: identificar classe, nível.ordem quando expresso, regra/efeito, marcador, fonte/unidade e limite; conservar casos sem posição e divergências.",
+  "criteria": "10/10 unidades com escopo e referência, sem repetir ou pular. IDs/chaves validadas contra base C0, lacunas e múltiplos efeitos registrados; nenhum resultado inferido por rótulo; lista de evidências normalizadas e saída relida.",
+  "dependsOn": [
+    "B00-C0"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 97,
+  "attempts": 0,
+  "contractPath": "tarefas/B00-N07.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-N07:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N07.json"
+    ],
+    "restrictions": [
+      "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+      "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+      "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+      "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+    ]
+  }
+}

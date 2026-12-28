@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B00-C0",
+  "title": "Censo base de concessões registrado",
+  "description": "Materializar base determinística a partir dos três catálogos fonte r101 equivalentes à r100, matriz inicial de classes, XV e complemento. Guardar mapa completo de chaves privadas sem texto de regra.",
+  "criteria": "177 IDs/tetos 177/177; 1.884 níveis; 1.340 chaves únicas; 413 XV F21/P160/D221/M11 e complemento 927; zero chaves fora da base/teto; prova e referência opaca persistidas. Não calcular saldo de auditoria.",
+  "dependsOn": [
+    "A02",
+    "A03"
+  ],
+  "references": [
+    "KG",
+    "CLASSES",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / executor determinístico",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 99,
+  "attempts": 0,
+  "contractPath": "tarefas/B00-C0.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-C0:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B00-C0.json"
+    ],
+    "restrictions": [
+      "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+      "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+      "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+      "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+    ]
+  }
+}

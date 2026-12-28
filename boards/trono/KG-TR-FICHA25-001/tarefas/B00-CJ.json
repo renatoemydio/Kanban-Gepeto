@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "B00-CJ",
+  "title": "Junção determinística do censo nominal",
+  "description": "Consolidar base C0 e resultados CM/N01–N16 por classe|nível.ordem|regra sem duplicação, separar níveis sem concessão e regras/efeitos fora do registro. Distinguir não examinado, já examinado, parcial, defeito, ausência, manual, limite e decisão.",
+  "criteria": "Todas 1.340 chaves e 1.884 níveis contabilizados na dimensão correta. 360 unidades mapeadas ou lacunas explícitas. Contagem de saldo exato somente se chaves e sobreposições conciliadas; caso contrário, declarar saldo desconhecido por recorte e fornecer set de chaves não certificadas. Nenhuma perda de evidência.",
+  "dependsOn": [
+    "B00-N16"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES"
+  ],
+  "owner": "Gepeto / executor determinístico",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 95,
+  "attempts": 0,
+  "contractPath": "tarefas/B00-CJ.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-CJ:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json"
+    ],
+    "restrictions": [
+      "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+      "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+      "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
+      "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+    ]
+  }
+}
