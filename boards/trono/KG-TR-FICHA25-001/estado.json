@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 60,
+  "revision": 65,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -68,7 +68,12 @@
     "FICHA25-B00-CM-RELEASE-01",
     "FICHA25-B00-N02-RESULT-01",
     "FICHA25-B00-N02-VERIFY-01",
-    "FICHA25-B00-N02-RELEASE-01"
+    "FICHA25-B00-N02-RELEASE-01",
+    "FICHA25-BOARD-EXTEND_PLAN-CMEXT-02",
+    "FICHA25-B00-N03-AUTHORIZE-CMEXT-02",
+    "FICHA25-B00-N03-RESERVE-CMEXT-02",
+    "FICHA25-B00-N04-AUTHORIZE-CMEXT-02",
+    "FICHA25-B00-N04-RESERVE-CMEXT-02"
   ],
   "tasks": {
     "A00": {
@@ -3320,10 +3325,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 97,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B00-N03.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -3345,7 +3350,13 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B00-N03-01",
+      "reservedAt": "2026-12-28T21:07:45.686Z"
     },
     "B00-N04": {
       "id": "B00-N04",
@@ -3368,10 +3379,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 97,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B00-N04.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -3393,7 +3404,13 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B00-N04-01",
+      "reservedAt": "2026-12-28T21:07:45.686Z"
     },
     "B00-N05": {
       "id": "B00-N05",
@@ -3944,7 +3961,16 @@
         "B00-N12",
         "B00-N13",
         "B00-N14",
-        "B00-N15"
+        "B00-N15",
+        "B00-M01",
+        "B00-M02",
+        "B00-M03",
+        "B00-M04",
+        "B00-M05",
+        "B00-M06",
+        "B00-M07",
+        "B00-M08",
+        "B00-M09"
       ],
       "references": [
         "KG",
@@ -4081,9 +4107,450 @@
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
       }
+    },
+    "B00-M01": {
+      "id": "B00-M01",
+      "title": "Indexação suplementar 01",
+      "description": "Indexar apenas 10 unidades XIX-C, XX-C, XX-D, XX-E, XXXII-C, XXXII-D, XXXII-F, XXXII-G, XXXII-H, XXXII-I do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+      "criteria": "10/10 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+      "dependsOn": [
+        "B00-C0",
+        "B00-CM"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-M01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M01.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-M02": {
+      "id": "B00-M02",
+      "title": "Indexação suplementar 02",
+      "description": "Indexar apenas 10 unidades XXXII-K, XXXII-O, XXXII-Q, XXXIII-E, XXXIII-F, XXXIII-G, XXXIII-H, XXXIII-I, XXXIII-K, XXXIII-L do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+      "criteria": "10/10 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+      "dependsOn": [
+        "B00-C0",
+        "B00-CM"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-M02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M02.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-M03": {
+      "id": "B00-M03",
+      "title": "Indexação suplementar 03",
+      "description": "Indexar apenas 10 unidades XXXIII-M, XXXIII-O, XXXIII-Q, XXXIII-R, XXXIII-T, XXXIII-U, XXXIII-V, XXXIII-W, XXXIII-X, XXXIII-Y do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+      "criteria": "10/10 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+      "dependsOn": [
+        "B00-C0",
+        "B00-CM"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-M03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M03.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-M04": {
+      "id": "B00-M04",
+      "title": "Indexação suplementar 04",
+      "description": "Indexar apenas 10 unidades XXXIII-Z, XXXIII-AA, XXXIII-AB, XXXIII-AC, XXXIII-AG, XXXIII-AH, XXXIII-AS, XXXIII-AT, XXXIII-AU, XXXIII-AV do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+      "criteria": "10/10 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+      "dependsOn": [
+        "B00-C0",
+        "B00-CM"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-M04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M04.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-M05": {
+      "id": "B00-M05",
+      "title": "Indexação suplementar 05",
+      "description": "Indexar apenas 10 unidades XXXIII-AW, XXXIII-AZ, XXXIII-BB, XXXIII-BG, XXXIII-BJ, XXXIII-BL, XXXIII-BQ, XXXIII-BV, XXXIII-BY, XXXIII-CO do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+      "criteria": "10/10 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+      "dependsOn": [
+        "B00-C0",
+        "B00-CM"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-M05.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M05:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M05.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-M06": {
+      "id": "B00-M06",
+      "title": "Indexação suplementar 06",
+      "description": "Indexar apenas 10 unidades XXXIII-CP, XXXIII-CR, XXXIII-CX, XXXIII-CZ, XXXIII-DD, XXXIII-DL, XXXIII-DY, XXXIII-EF, XXXIII-EG, XXXIII-EH do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+      "criteria": "10/10 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+      "dependsOn": [
+        "B00-C0",
+        "B00-CM"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-M06.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M06:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M06.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-M07": {
+      "id": "B00-M07",
+      "title": "Indexação suplementar 07",
+      "description": "Indexar apenas 10 unidades XXXIII-EI, XXXIII-EJ, XXXIII-EO, XXXIII-EX, XXXIII-FI, XXXIII-FJ, XXXIII-FR, XXXIII-FX, XXXIII-FZ, XXXIII-GB do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+      "criteria": "10/10 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+      "dependsOn": [
+        "B00-C0",
+        "B00-CM"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-M07.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M07:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M07.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-M08": {
+      "id": "B00-M08",
+      "title": "Indexação suplementar 08",
+      "description": "Indexar apenas 10 unidades XXXIII-GC, XXXIII-GE, XXXIII-GF, XXXIII-GQ, XXXIII-HB, XXXIII-HC, XXXIII-HH, XXXIII-HN, XXXIII-HP, XXXIII-HQ do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+      "criteria": "10/10 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+      "dependsOn": [
+        "B00-C0",
+        "B00-CM"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-M08.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M08:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M08.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
+    },
+    "B00-M09": {
+      "id": "B00-M09",
+      "title": "Indexação suplementar 09",
+      "description": "Indexar apenas 9 unidades XXXIII-HR, XXXIII-HT, XXXIII-HV, XXXIII-HW, XXXIII-HY, XXXIII-HZ, XXXIII-IA, XXXIII-IC, XXXIII-II do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+      "criteria": "9/9 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+      "dependsOn": [
+        "B00-C0",
+        "B00-CM"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/B00-M09.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M09:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M09.json"
+        ],
+        "restrictions": [
+          "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+          "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+          "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+          "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-28T21:06:46.887Z",
+  "updatedAt": "2026-12-28T21:07:45.686Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -4324,6 +4791,26 @@
     "FICHA25-B00-N02-RELEASE-01": {
       "fingerprint": "efc102f516dbdf273cc2ce1d38ca3a3b4cf2bd617a415c2cfdd6d8a8f359671d",
       "revision": 60
+    },
+    "FICHA25-BOARD-EXTEND_PLAN-CMEXT-02": {
+      "fingerprint": "abe60ea44504100132d5cc537200060be75ee681afe6adf4ca85847f39df2751",
+      "revision": 61
+    },
+    "FICHA25-B00-N03-AUTHORIZE-CMEXT-02": {
+      "fingerprint": "40fa8128c6d66c0c88a0d67146b12277fe4cf8eec0ce8e2a06664445c4774d38",
+      "revision": 62
+    },
+    "FICHA25-B00-N03-RESERVE-CMEXT-02": {
+      "fingerprint": "0612217e269f1a4c02960ae5e685af8fdc81992bf1203a9c05e12e4d3c20b90c",
+      "revision": 63
+    },
+    "FICHA25-B00-N04-AUTHORIZE-CMEXT-02": {
+      "fingerprint": "f75aae14f1754c2d4c05853d2acaf3431b3d3c193b22a5613f3a6e756098073a",
+      "revision": 64
+    },
+    "FICHA25-B00-N04-RESERVE-CMEXT-02": {
+      "fingerprint": "0347b8c1a9984fff4381940e4f69c448f6ef40031522fdae942eaa43818d9631",
+      "revision": 65
     }
   },
   "planExpansions": [
@@ -4364,6 +4851,58 @@
         "B01": [
           "B00",
           "B00-CV"
+        ]
+      }
+    },
+    {
+      "eventKey": "FICHA25-BOARD-EXTEND_PLAN-CMEXT-02",
+      "proof": {
+        "commit": "a8816382100a728267a98574bd6b4d314e266836",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/PLANO-EXTENSAO-B00-CENSO-02.json",
+        "blob": "a81f5da97fe804ef4cd2aed3b14055fdc6588ab8"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-02-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B00-M01",
+        "B00-M02",
+        "B00-M03",
+        "B00-M04",
+        "B00-M05",
+        "B00-M06",
+        "B00-M07",
+        "B00-M08",
+        "B00-M09"
+      ],
+      "dependencyUpdates": {
+        "B00-N16": [
+          "B00-CM",
+          "B00-N01",
+          "B00-N02",
+          "B00-N03",
+          "B00-N04",
+          "B00-N05",
+          "B00-N06",
+          "B00-N07",
+          "B00-N08",
+          "B00-N09",
+          "B00-N10",
+          "B00-N11",
+          "B00-N12",
+          "B00-N13",
+          "B00-N14",
+          "B00-N15",
+          "B00-M01",
+          "B00-M02",
+          "B00-M03",
+          "B00-M04",
+          "B00-M05",
+          "B00-M06",
+          "B00-M07",
+          "B00-M08",
+          "B00-M09"
         ]
       }
     }

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "B00-M06",
+  "title": "Indexação suplementar 06",
+  "description": "Indexar apenas 10 unidades XXXIII-CP, XXXIII-CR, XXXIII-CX, XXXIII-CZ, XXXIII-DD, XXXIII-DL, XXXIII-DY, XXXIII-EF, XXXIII-EG, XXXIII-EH do anexo CLASSES fixado. Triagem lexical sinalizou estado(s) misto(s), subefeitos/limites ou referência cruzada não detectados por marcador singular; separar por posição/efeito, não reavaliar regra.",
+  "criteria": "10/10 unidades identificadas e associadas ao localizador; IDs e posição válidos por C0 ou null/nível se ausente; não atribuir marcador a efeito sem evidência; distinguir referências cruzadas, registrar ambiguidades e não repetir 143 originais nem 8 unidades da amostra CM.",
+  "dependsOn": [
+    "B00-C0",
+    "B00-CM"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 97,
+  "attempts": 0,
+  "contractPath": "tarefas/B00-M06.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B00-M06:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M06.json"
+    ],
+    "restrictions": [
+      "Indexar provas existentes; não reauditar nem corrigir mecânica ou código.",
+      "Não escrever em fonte, ficha, site, estado, manifesto ou global; somente recibo próprio.",
+      "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
+      "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
+    ]
+  }
+}
