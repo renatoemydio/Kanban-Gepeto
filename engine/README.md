@@ -10,6 +10,10 @@ Cada evento possui `type`, `now` (data ISO UTC), `idempotencyKey` globalmente ú
 
 O resultado contém `global`, `board` e `replayed`. `replayed:true` NÃO autoriza novo despacho. `globalReady` calcula elegibilidade provisória; somente CAS de RESERVE persistida prova reserva. O registro retém histórico dos IDs de tentativa para impedir reuso. O máximo inicial é dois, compartilhado entre quadros. Locks são identificadores exatos, globalmente namespaced pelo recurso (não pelo quadro). Todos os locks de uma tentativa são adquiridos juntos, sem espera parcial.
 
+## Expansão de planejamento
+
+EXTEND_PLAN é evento exclusivamente global, sem despacho: `additions:{id: contrato}`, `dependencyUpdates:{idExistente:[dependências completas]}`, `proof:{commit,path,blob}` do plano publicado/relido e `authorization:{receiptId,scope:"PLAN_EXPANSION"}`. As adições precisam usar IDs novos, status PLANEJADA, authorized:false, nenhum attempt, receipt ou evidência de execução; apenas campos declarativos admitidos pelo motor. A ampliação de dependências só alcança cartões não autorizados, nunca iniciados, preserva todas as arestas anteriores e acrescenta referências a novos IDs. O subgrafo inteiro é validado (existência e aciclicidade). Não muda a aprovação histórica nem autoriza novas tarefas. O quadro precisa estar pausado ou ativo e não possuir tentativas ativas/não liberadas nem leases pendentes. A prova e a autorização ficam em `planExpansions`; juntamente ao recibo global permite replay exato sem duplicar cartões. O planejador do protocolo valida o gate específico que habilita a expansão; o coordenador valida a publicação, autorização e revisão de fonte e persiste o par registro/quadro por CAS antes de prosseguir.
+
 ## Ciclo de execução
 
 - ACTIVATE / PAUSE: pausa impede novos despachos; não abandona tentativas. ACTIVATE rejeita activationBlocked:true; este bloqueio só pode ser alterado por materialização verificada da revisão de fonte fora do redutor, sem autorização ou ativação automática. PRIORITIZE: apenas cartão não iniciado.
