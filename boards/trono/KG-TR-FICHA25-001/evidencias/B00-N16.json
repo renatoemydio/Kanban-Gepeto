@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "B00-N16",
+  "runId": "KG-TR-FICHA25-001-B00-N16-01",
+  "contractVersion": "1",
+  "executionMode": "INSTANT",
+  "source": {
+    "repository": "renatoemydio/O-Trono-das-Cinco-Chamas",
+    "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+    "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md",
+    "blob": "f92d9cf80af5da2e532fc200d6d467f01c7e962a"
+  },
+  "candidateConflicts": [
+    {
+      "key": "ref-253|4.1",
+      "references": ["XIX-B", "XXXIII-FI"],
+      "disposition": "COERENTES",
+      "evidence": "XIX-B preserva a cota. XXXIII-FI registra NC exclusivamente em 2.1, não em 4.1.",
+      "limitation": "Não transferir NC de 2.1. A cota é dimensão distinta do controle conjunto e retorno IA."
+    },
+    {
+      "key": "ref-253|6.1",
+      "references": ["XIX-B", "XXXIII-FI"],
+      "disposition": "COERENTES",
+      "evidence": "XIX-B preserva a cota. XXXIII-FI não atribui NC a 6.1.",
+      "limitation": "Manter a cota independente de IA, que pertence ao controle conjunto e retorno."
+    },
+    {
+      "key": "ref-253|8.1",
+      "references": ["XIX-B", "XXXIII-FI"],
+      "disposition": "COERENTES",
+      "evidence": "XIX-B preserva a cota. XXXIII-FI não atribui NC a 8.1.",
+      "limitation": "Não propagar a NC de orientação nem a IA para a cota."
+    },
+    {
+      "key": "ref-253|10.1",
+      "references": ["XIX-B", "XXXIII-FI"],
+      "disposition": "DISTINTOS",
+      "evidence": "XIX-B registra NC na orientação. XXXIII-FI registra NC apenas em 2.1 e preserva a análise anterior de 10.1, sem invalidar as cotas preservadas.",
+      "limitation": "Não confundir orientação NC com cotas ou controle conjunto IA."
+    },
+    {
+      "key": "ref-246|1.1",
+      "references": ["XXXIII-FA", "XXXIII-FB", "XXXIII-FC"],
+      "disposition": "DISTINTOS",
+      "evidence": "As três unidades têm fonte explícita em 1.1, mas registram dimensões distintas: requisitos e ritual NC, custos DN e perda/restauração NC. O custo impresso é 40000; 4000 é extrapolação e não substitui o valor impresso.",
+      "limitation": "Não emendar 40000 para 4000. Não fundir requisitos, ritual, limite, custos e perda/restauração em um único efeito ou status."
+    }
+  ],
+  "cmScopes": [
+    {
+      "unit": "XIX-B",
+      "classId": "ref-253",
+      "positions": ["4.1", "6.1", "8.1", "10.1"],
+      "disposition": "DISTINTOS",
+      "evidence": "Cotas preservadas em 4.1, 6.1 e 8.1; IA corresponde ao controle conjunto/retorno; 10.1 possui NC de orientação.",
+      "limitation": "U permanece como omissão de efeitos operacionais sem decomposição posicional suficiente. Não converter U em quinta chave de conflito nem presumir cobertura."
+    },
+    {
+      "unit": "XX-B",
+      "classId": "ref-4942",
+      "positions": ["2.1", "6.1", "10.1"],
+      "disposition": "DISTINTOS",
+      "evidence": "Cotas conformes; U omite ataque, dano normal e dissipação dirigida maior; NC 10.1 é redução truncada separada.",
+      "limitation": "Não propagar conformidade das cotas aos efeitos omitidos nem ao efeito truncado."
+    },
+    {
+      "unit": "XX-F",
+      "classId": "ref-5",
+      "positions": ["5.1", "10.1", "15.1", "20.1"],
+      "disposition": "REFERÊNCIA",
+      "evidence": "5.1 remete a XX-D. Calendário de talentos e cotas de aura são escopos separados. IA corresponde ao filtro.",
+      "limitation": "Não atribuir 5.1 a XX-F nem confundir filtro com calendário conforme."
+    },
+    {
+      "unit": "XXXII-A",
+      "classId": "ref-76",
+      "positions": ["2.1", "5.1"],
+      "disposition": "POSIÇÃO_INCERTA",
+      "evidence": "XXXII-A trata da versão aprimorada da esquiva contra flanqueamento e conserva NC na qualificação correspondente. XXXII-F separa a condição adicional de Ataque Mortal do dano furtivo e complementa o contexto.",
+      "limitation": "Não atribuir automaticamente Ataque Mortal a 5.1. A atribuição posicional de M01 permanece incerta. Preservar a NC da qualificação de XXXII-A sem transferi-la."
+    },
+    {
+      "unit": "XXXII-S",
+      "classId": "ref-4987",
+      "positions": ["9.1"],
+      "disposition": "DISTINTOS",
+      "evidence": "CM separa preservação de perdas e bonificações por idade da consequência final NC; HV/9.1 é referência cruzada a XV.",
+      "limitation": "Não somar IX/XV nem duplicar XV."
+    },
+    {
+      "unit": "XXXIII-DE",
+      "classId": "ref-100",
+      "positions": ["3.1", "4.1", "5.1"],
+      "disposition": "REFERÊNCIA",
+      "evidence": "3.1 é exclusivamente referência cruzada a XV; 4.1 e 5.1 são NC.",
+      "limitation": "Não criar NC em 3.1 nem transferir a referência XV para as demais posições."
+    }
+  ],
+  "multiUnitGroups": [
+    {
+      "classId": "ref-5596",
+      "position": "1.1",
+      "references": ["N02/XIX-E", "M01/XIX-C"],
+      "disposition": "DISTINTOS",
+      "rationale": "N02 registra Sentir Armadilhas em Equipe, com bônus a Reflexos/CA; M01 registra Encontrar Armadilhas. Efeitos diferentes."
+    },
+    {
+      "classId": "ref-5596",
+      "position": "2.1",
+      "references": ["N02/XIX-E", "M01/XIX-C"],
+      "disposition": "POSIÇÃO_INCERTA",
+      "rationale": "Os recortes registram Postura Firme e Infiltração em Equipe, mas a atribuição individual de cada subefeito à posição não está suficientemente demonstrada. Preservar ambos os registros sem transferir descrições."
+    },
+    {
+      "classId": "ref-5596",
+      "position": "3.1",
+      "references": ["N02/XIX-E", "M01/XIX-C"],
+      "disposition": "POSIÇÃO_INCERTA",
+      "rationale": "Postura Firme, Infiltração e Fuga aparecem em escopos próximos. Não atribuir inequivocamente cada subefeito a 3.1 sem prova posicional."
+    },
+    {
+      "classId": "ref-5596",
+      "position": "4.1",
+      "references": ["N02/XIX-E", "M01/XIX-C"],
+      "disposition": "COERENTES",
+      "rationale": "Ambos preservam Detectar Magia. Alcance em equipe, +1d6 e Sentir Armadilhas em Equipe +2 são subefeitos adicionais, não contradições."
+    },
+    {
+      "classId": "ref-5596",
+      "position": "5.1",
+      "references": ["N02/XIX-F", "M01/XIX-C"],
+      "disposition": "COERENTES",
+      "rationale": "XIX-C omite ação e limite de um uso diário; XIX-F explicita a concessão de movimento imediato aos aliados em 9 m por ação padrão. São descrições complementares da mesma concessão.",
+      "limitation": "Não confundir a ação padrão do infiltrador com a ação de movimento concedida aos aliados."
+    },
+    {
+      "classId": "ref-5596",
+      "position": "6.1",
+      "references": ["N02/XIX-F", "CM/XIX-D"],
+      "disposition": "COERENTES",
+      "rationale": "Ambos localizam Evasão Aprimorada em 6.1 e preservam a ressalva de eficácia a partir do nível 8. Maestria em Perícia e Instrumentos Especializados são subefeitos próprios."
+    },
+    {
+      "classId": "ref-5596",
+      "position": "7.1",
+      "references": ["N02/XIX-F", "CM/XIX-D"],
+      "disposition": "COERENTES",
+      "rationale": "CM/XIX-D preserva o bônus +3 e registra a ausência do rastro invisível dos aliados. XIX-F detalha o alcance do mesmo rastro. São informações complementares.",
+      "limitation": "Não fundir o bônus +3 com o efeito de rastro invisível dos aliados."
+    },
+    {
+      "classId": "ref-5596",
+      "position": "8.1",
+      "references": ["N02/XIX-F", "CM/XIX-D"],
+      "disposition": "DISTINTOS",
+      "rationale": "N02 descreve Evasão Aprimorada; CM registra Infiltração em Equipe +4 preservada e Ataque Furtivo em Equipe +2d6 ausente."
+    },
+    {
+      "classId": "ref-5596",
+      "position": "9.1",
+      "references": ["N02/XIX-F", "CM/XIX-D"],
+      "disposition": "COERENTES",
+      "rationale": "Ambos tratam da concessão de movimento imediato a aliados. CM preserva a ação, mas assinala ausência de dois usos diários."
+    },
+    {
+      "classId": "ref-281",
+      "position": "2.1",
+      "references": ["N02/XXII-A", "M01/XXXII-I"],
+      "disposition": "POSIÇÃO_INCERTA",
+      "rationale": "M01 registra Evasão em 2.1; a atribuição individual do recorte N02 não está suficientemente comprovada para concluir identidade."
+    },
+    {
+      "classId": "ref-264",
+      "position": "1.1",
+      "references": ["N03/XXII-H", "M01/XXXII-H", "M07/XXXIII-FJ"],
+      "disposition": "DISTINTOS",
+      "rationale": "N03 e M01 registram +1d6 de Ataque Furtivo; M07/XXXIII-FJ trata de Defesa sem Armadura."
+    },
+    {
+      "classId": "ref-264",
+      "position": "3.1",
+      "references": ["N03/XXII-H", "M01/XXXII-H"],
+      "disposition": "COERENTES",
+      "rationale": "Ambos registram +2d6 de Ataque Furtivo. A restrição de armas elegíveis é subescopo descritivo."
+    },
+    {
+      "classId": "ref-264",
+      "position": "5.1",
+      "references": ["N03/XXII-H", "M01/XXXII-H"],
+      "disposition": "COERENTES",
+      "rationale": "Ambos registram +3d6 de Ataque Furtivo. Preservar a limitação de armas elegíveis."
+    },
+    {
+      "classId": "ref-5488",
+      "position": "1.1",
+      "references": ["N10/XXXII-V", "M02/XXXIII-G", "CM/XXXIII-A"],
+      "disposition": "DISTINTOS",
+      "rationale": "N10 registra progressão de Ataque Furtivo; M02 registra aquisição e funcionamento de Roubar Magia; CM limita NC à descrição comum."
+    },
+    {
+      "classId": "ref-5488",
+      "position": "5.1",
+      "references": ["N10/XXXII-V", "CM/XXXIII-A"],
+      "disposition": "DISTINTOS",
+      "rationale": "Progressão de Ataque Furtivo em N10 versus NC da descrição comum no CM."
+    },
+    {
+      "classId": "ref-5488",
+      "position": "9.1",
+      "references": ["N10/XXXII-V", "N10/XXXIII-B"],
+      "disposition": "DISTINTOS",
+      "rationale": "Ataque Furtivo de 3d6 versus Visão Arcana."
+    },
+    {
+      "classId": "ref-5488",
+      "position": "13.1",
+      "references": ["N10/XXXII-V", "N10/XXXIII-B"],
+      "disposition": "DISTINTOS",
+      "rationale": "Ataque Furtivo de 4d6 versus Descobrir Magias."
+    },
+    {
+      "classId": "ref-1",
+      "position": "20.1",
+      "references": ["N10/XXXIII-J", "M02/XXXIII-K"],
+      "disposition": "DISTINTOS",
+      "rationale": "N10 registra Graça do Duelista e bônus de competência em Reflexos; M02 registra bônus de esquiva na CA e condições de escolha do oponente."
+    },
+    {
+      "classId": "ref-5476",
+      "position": "3.1",
+      "references": ["N10/XXXIII-AD", "M04/XXXIII-AA"],
+      "disposition": "DISTINTOS",
+      "rationale": "N10 registra Movimento Rápido +3 m e Rastro Invisível; M04 registra Escaramuça, dano adicional e bônus de CA."
+    },
+    {
+      "classId": "ref-5476",
+      "position": "11.1",
+      "references": ["N10/XXXIII-AD", "M04/XXXIII-AB", "M04/XXXIII-AC"],
+      "disposition": "DISTINTOS",
+      "rationale": "AD registra Movimento Rápido +6 m; AB registra Escaramuça com 3d6 e +3 CA; AC registra Fortitude em Combate. São três escopos independentes.",
+      "limitation": "Não fundir progressão de movimento, Escaramuça e talento. Os recortes AB e AD são recuperáveis e fixados."
+    },
+    {
+      "classId": "ref-5476",
+      "position": "8.1",
+      "references": ["N10/XXXIII-AE", "M04/XXXIII-AG"],
+      "disposition": "DISTINTOS",
+      "rationale": "N10 registra oportunidade de talento adicional; M04/XXXIII-AG registra Camuflagem."
+    },
+    {
+      "classId": "ref-5476",
+      "position": "20.1",
+      "references": ["N10/XXXIII-AE", "M04/XXXIII-AC", "M04/XXXIII-AH"],
+      "disposition": "DISTINTOS",
+      "rationale": "Oportunidade de talento adicional, Fortitude em Combate e Percepção às Cegas são escopos funcionais distintos."
+    },
+    {
+      "classId": "ref-9880",
+      "position": "1.1",
+      "references": ["N12/XXXIII-BN", "M05/XXXIII-BL"],
+      "disposition": "DISTINTOS",
+      "rationale": "N12 registra efeitos das auras dracônicas; M05 registra proficiências, escolha do totem, adaptação e sopro."
+    },
+    {
+      "classId": "ref-9880",
+      "position": "10.1",
+      "references": ["N12/XXXIII-BN", "M05/XXXIII-BQ"],
+      "disposition": "DISTINTOS",
+      "rationale": "Patamar das auras versus dano e descrição do Sopro Dracônico no 10º nível."
+    },
+    {
+      "classId": "ref-122",
+      "position": "4.1",
+      "references": ["N12/XXXIII-DO", "N12/XXXIII-DP"],
+      "disposition": "DISTINTOS",
+      "rationale": "Inspirar Coragem e Juramento da Ira são capacidades diferentes. DN permanece restrita à divergência da descrição correspondente."
+    },
+    {
+      "classId": "ref-4977",
+      "position": "4.1",
+      "references": ["N14/XXXIII-HS", "M09/XXXIII-HR"],
+      "disposition": "DISTINTOS",
+      "rationale": "N14 registra estabilização automática ao morrer; M09 registra repetição de teste de outra criatura em 2.1, teste próprio em 3.1 e omissão da repetição própria em 4.1."
+    },
+    {
+      "classId": "ref-5019",
+      "position": "1.1",
+      "references": ["N15/XXXIII-IB", "M09/XXXIII-HZ", "M09/XXXIII-IA"],
+      "disposition": "DISTINTOS",
+      "rationale": "Bloqueio de disparos mundanos, cota diária e Muralha imóvel são subefeitos independentes."
+    },
+    {
+      "classId": "ref-5019",
+      "position": "3.1",
+      "references": ["N15/XXXIII-IB", "M09/XXXIII-HZ"],
+      "disposition": "DISTINTOS",
+      "rationale": "Véu amarelo, proteção contra gases, névoas, petrificação e veneno versus segunda cota diária."
+    },
+    {
+      "classId": "ref-5019",
+      "position": "5.1",
+      "references": ["M09/XXXIII-HZ", "M09/XXXIII-IC"],
+      "disposition": "DISTINTOS",
+      "rationale": "Terceira proteção diária versus funcionamento do Véu Azul."
+    },
+    {
+      "classId": "ref-5019",
+      "position": "4.1",
+      "references": ["M09/XXXIII-IA", "M09/XXXIII-IC"],
+      "disposition": "DISTINTOS",
+      "rationale": "Janela temporal da reação imediata versus propriedades do Véu Verde."
+    },
+    {
+      "classId": "ref-5",
+      "position": "5.1",
+      "references": ["M01/XX-D", "CM/XX-F"],
+      "disposition": "REFERÊNCIA",
+      "rationale": "M01/XX-D registra cota de dois usos diários da Maldição; CM/XX-F declara expressamente 5.1 como referência cruzada a XX-D."
+    },
+    {
+      "classId": "ref-76",
+      "position": "5.1",
+      "references": ["M01/XXXII-F", "CM/XXXII-A"],
+      "disposition": "POSIÇÃO_INCERTA",
+      "rationale": "XXXII-A trata da versão aprimorada da esquiva contra flanqueamento; XXXII-F separa condição adicional de Ataque Mortal do dano furtivo. A atribuição de Ataque Mortal a 5.1 não está demonstrada.",
+      "limitation": "Preservar NC da qualificação de XXXII-A sem transferi-la para Ataque Mortal em 5.1."
+    },
+    {
+      "classId": "ref-100",
+      "position": "3.1",
+      "references": ["M01/XXXII-G", "CM/XXXIII-DE"],
+      "disposition": "REFERÊNCIA",
+      "rationale": "M01 descreve Ataque Furtivo em 3.1; CM/XXXIII-DE marca 3.1 exclusivamente como referência cruzada a XV."
+    },
+    {
+      "classId": "ref-100",
+      "position": "4.1",
+      "references": ["M06/XXXIII-DD", "CM/XXXIII-DE"],
+      "disposition": "POSIÇÃO_INCERTA",
+      "rationale": "M06 registra Visão no Escuro +9 m; CM registra NC em 4.1–5.1, mas não há prova suficiente de identidade do subefeito.",
+      "limitation": "Não concluir conformidade nem transferir a NC sem recorte posicional comprovado."
+    },
+    {
+      "classId": "ref-54",
+      "position": "10.1",
+      "references": ["M05/XXXIII-CO", "M06/XXXIII-CP"],
+      "disposition": "DISTINTOS",
+      "rationale": "CO registra frenesi sem fadiga, mantendo a contusão; CP registra Ataque Poderoso supremo com multiplicador 2. Não fundir os dois efeitos."
+    },
+    {
+      "classId": "ref-288",
+      "position": "9.1",
+      "references": ["M07/XXXIII-FX", "M07/XXXIII-FZ"],
+      "disposition": "DISTINTOS",
+      "rationale": "FX registra bônus fixo de CA +2; FZ descreve Investida Espiralada e Encontrão."
+    },
+    {
+      "classId": "ref-300",
+      "position": "2.1",
+      "references": ["M07/XXXIII-GB", "M08/XXXIII-GC"],
+      "disposition": "DISTINTOS",
+      "rationale": "GB registra manobra sustentada com arma e ataque; GC registra manutenção de força telecinética e concentração para conjurar."
+    },
+    {
+      "classId": "ref-4969",
+      "position": "8.1",
+      "references": ["M08/XXXIII-HN", "M08/XXXIII-HP"],
+      "disposition": "DISTINTOS",
+      "rationale": "HN registra progressão de usos diários de Sugestão; HP registra quantidade de alvos simultâneos. Quantidade de alvos não é nível nem uso diário."
+    },
+    {
+      "classId": "ref-4969",
+      "position": "6.1",
+      "references": ["M08/XXXIII-HP", "M08/XXXIII-HQ"],
+      "disposition": "DISTINTOS",
+      "rationale": "HP registra limite de dois alvos; HQ registra bônus +2 no nível de conjurador restrito a encantamento."
+    },
+    {
+      "classId": "ref-4969",
+      "position": "10.1",
+      "references": ["M08/XXXIII-HP", "M08/XXXIII-HQ"],
+      "disposition": "DISTINTOS",
+      "rationale": "HP registra limite de quatro alvos; HQ registra bônus +4 no nível de conjurador restrito a encantamento."
+    },
+    {
+      "classId": "ref-4987",
+      "position": "9.1",
+      "references": ["M09/XXXIII-HV", "CM/XXXII-S"],
+      "disposition": "REFERÊNCIA",
+      "rationale": "HV preserva 9.1 como referência exclusiva a XV; CM separa preservação de perdas e bonificações por idade da consequência final NC."
+    }
+  ],
+  "limits": [
+    "Escopo restrito às cinco chaves candidatas, seis escopos CM e 41 chaves multiunidade indicadas.",
+    "Não reauditar os 360 recortes.",
+    "Não reindexar unidades nem alterar recibos predecessores.",
+    "Posições repetidas não constituem automaticamente conflito.",
+    "classId|posição é chave documental, não prova de cobertura ou identidade semântica.",
+    "IX, XV e XVI são dimensões distintas; não somar nem transferir status.",
+    "Não incluir especializações ou armas em efeitos ordinários.",
+    "Não converter referência cruzada em efeito próprio.",
+    "Não emendar valores impressos por extrapolação.",
+    "Não fundir custos, requisitos, rituais, limites, efeitos, progressões, cotas ou consequências.",
+    "Não concluir cobertura integral.",
+    "Preservar lacunas, sourceLocator e posições originais.",
+    "POSIÇÃO_INCERTA e AMBIGUIDADE_NÃO_RESOLVIDA impedem conclusão de conformidade.",
+    "U permanece registrado em cmScopes XIX-B, sem constituir chave adicional de candidateConflicts.",
+    "Nenhum recibo predecessor, estado, global, ficha, site ou código foi alterado."
+  ],
+  "counts": {
+    "candidateConflicts": 5,
+    "cmScopes": 6,
+    "multiUnitGroups": 41
+  }
+}
