@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 22,
+  "revision": 24,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -30,7 +30,9 @@
     "FICHA25-A03-RELEASE-REPRIORITIZE-01",
     "FICHA25-A03-REOPEN-REPRIORITIZE-01",
     "FICHA25-A02-RESERVE-02",
-    "FICHA25-A03-RESERVE-02"
+    "FICHA25-A03-RESERVE-02",
+    "FICHA25-A02-ATTACH-02",
+    "FICHA25-A03-ATTACH-02"
   ],
   "tasks": {
     "A00": {
@@ -205,7 +207,7 @@
       "attempts": 2,
       "contractPath": "tarefas/A02.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -260,7 +262,8 @@
         }
       ],
       "runId": "KG-TR-FICHA25-001-A02-02",
-      "reservedAt": "2026-12-28T19:52:40.914Z"
+      "reservedAt": "2026-12-28T19:52:40.914Z",
+      "chatRef": "CHAT-FICHA25-A02-02"
     },
     "A03": {
       "id": "A03",
@@ -287,7 +290,7 @@
       "attempts": 2,
       "contractPath": "tarefas/A03.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -341,7 +344,8 @@
         }
       ],
       "runId": "KG-TR-FICHA25-001-A03-02",
-      "reservedAt": "2026-12-28T19:52:40.914Z"
+      "reservedAt": "2026-12-28T19:52:40.914Z",
+      "chatRef": "CHAT-FICHA25-A03-02"
     },
     "B00": {
       "id": "B00",
@@ -2902,7 +2906,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T19:52:40.914Z",
+  "updatedAt": "2026-12-28T19:54:53.674Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -2991,6 +2995,14 @@
     "FICHA25-A03-RESERVE-02": {
       "fingerprint": "6ef74848a1f4228a82a3b58b07eb68549af9fa24015002005f956747a5a93922",
       "revision": 22
+    },
+    "FICHA25-A02-ATTACH-02": {
+      "fingerprint": "0620730f185b2a9865efe98d885d35e83cec74b58fd892db115da52943ade0dd",
+      "revision": 23
+    },
+    "FICHA25-A03-ATTACH-02": {
+      "fingerprint": "3c22ce3cafe4e6d8c6a30989de16e943d3a3e1f748a19fbea6b0e196977f3f5e",
+      "revision": 24
     }
   }
 }
