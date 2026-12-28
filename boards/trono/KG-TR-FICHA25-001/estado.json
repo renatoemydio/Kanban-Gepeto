@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 34,
+  "revision": 38,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -42,7 +42,11 @@
     "FICHA25-B00-AUTHORIZE-LATEST",
     "FICHA25-B00-RESERVE-LATEST",
     "FICHA25-B00-ATTACH-01",
-    "FICHA25-B00-PARTIAL-CHECKPOINT-01"
+    "FICHA25-B00-PARTIAL-CHECKPOINT-01",
+    "FICHA25-B00-RECONCILE_ABORT-PARTIAL-01",
+    "FICHA25-B00-RELEASE-PARTIAL-01",
+    "FICHA25-B00-REOPEN-PARTIAL-01",
+    "FICHA25-B00-PRIORITIZE-PARTIAL-01"
   ],
   "tasks": {
     "A00": {
@@ -415,14 +419,13 @@
       "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
-      "version": "1",
-      "priority": 97,
+      "version": "1.1",
+      "priority": 90,
       "attempts": 1,
       "contractPath": "tarefas/B00.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "PLANEJADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -448,14 +451,37 @@
         "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
       },
-      "runId": "KG-TR-FICHA25-001-B00-01",
-      "reservedAt": "2026-12-28T20:03:53.886Z",
-      "chatRef": "CHAT-FICHA25-B00-01",
-      "checkpoints": [
+      "history": [
         {
-          "commit": "ef98e87ba9435f5af58d6dd90c9661c595b32e96",
-          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00.json",
-          "blob": "fd0fb716daa6723ccbb6349a7483858b891449ae"
+          "version": "1",
+          "runId": "KG-TR-FICHA25-001-B00-01",
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": {
+            "commit": "b9766267c4d78148a3933e4910868525b6f061e7",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/RECONCILIACAO-B00-01.json",
+            "blob": "ead7d8f3f490cb6277a461cb8840ca690fc5619e",
+            "runId": "KG-TR-FICHA25-001-B00-01",
+            "outcome": "STOPPED_NO_EFFECT"
+          },
+          "releaseProof": {
+            "commit": "b9766267c4d78148a3933e4910868525b6f061e7",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/RECONCILIACAO-B00-01.json",
+            "blob": "ead7d8f3f490cb6277a461cb8840ca690fc5619e",
+            "runId": "KG-TR-FICHA25-001-B00-01",
+            "outcome": "STOPPED_NO_EFFECT"
+          },
+          "humanReceipt": null,
+          "checkpoints": [
+            {
+              "commit": "ef98e87ba9435f5af58d6dd90c9661c595b32e96",
+              "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00.json",
+              "blob": "fd0fb716daa6723ccbb6349a7483858b891449ae"
+            }
+          ],
+          "rejection": null
         }
       ]
     },
@@ -2966,7 +2992,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T20:10:40.412Z",
+  "updatedAt": "2026-12-28T20:11:57.768Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -3103,6 +3129,22 @@
     "FICHA25-B00-PARTIAL-CHECKPOINT-01": {
       "fingerprint": "a9828d1e277f50cfafa5194a20616a5c20accf804694020a4e0186369cb00d65",
       "revision": 34
+    },
+    "FICHA25-B00-RECONCILE_ABORT-PARTIAL-01": {
+      "fingerprint": "b7cc98347dfaa08721e158682cd7650ae8e3dc102f3922587223bb3dbce3e7e3",
+      "revision": 35
+    },
+    "FICHA25-B00-RELEASE-PARTIAL-01": {
+      "fingerprint": "829c5cd77a514996d2c168dbb2a1afdd01319abe311c0110377896108d67f805",
+      "revision": 36
+    },
+    "FICHA25-B00-REOPEN-PARTIAL-01": {
+      "fingerprint": "b0ff64e5a3db43f76c010f7a5626c004852bb481d51f279127ce36bb8afe5c93",
+      "revision": 37
+    },
+    "FICHA25-B00-PRIORITIZE-PARTIAL-01": {
+      "fingerprint": "60ed5f32b74ab1ca0cbd818cc3a64760e0716b7c6bd2b6787e32b4054a7926e6",
+      "revision": 38
     }
   }
 }
