@@ -111,3 +111,15 @@ test('autorizações e gatilhos explícitos não confundem gate humano com execu
  x=step(x,'HUMAN_RESULT','H',{evidence:proof('H'),verification:proof('H'),verified:true,humanReceipt:{receiptId:'export',version:'1',blob:proof('H').blob}});
  assert.deepEqual(globalReady(x.global,x.board,now),[]);x=step(x,'ACCEPT','H',{approval:{receiptId:'accept',version:'1',blob:proof('H').blob}});assert.deepEqual(globalReady(x.global,x.board,now),['I']);
 });
+
+test('checkpoint parcial não libera dependência; arquivo exige liberação',()=>{
+ let x=start(state(createGlobalState(),managed('archive',[task('A'),task('B',['A'])])));
+ x=step(x,'ATTACH_CHAT','A',{runId:'R1',chatRef:'CHAT-partial'});
+ x=step(x,'CHECKPOINT','A',{runId:'R1',evidence:proof('partial')});
+ assert.equal(x.board.tasks.A.status,'EM_EXECUCAO');assert.deepEqual(globalReady(x.global,x.board,now),[]);
+ assert.throws(()=>step(x,'ARCHIVE'));
+ x=step(x,'RESULT','A',{runId:'R1',evidence:proof('A')});x=step(x,'VERIFY','A',{runId:'R1',verification:proof('A'),verified:true});x=release(x);
+ x=step(x,'PRIORITIZE','B',{priority:10});x=step(x,'RESERVE','B',{runId:'R2',expiresAt});x=finish(x,'B','R2');
+ assert.throws(()=>step(x,'ARCHIVE'),/released/);x=release(x,'B','R2');x=step(x,'ARCHIVE');
+ assert.equal(x.board.status,'ARQUIVADO');assert.throws(()=>step(x,'ACTIVATE'));
+});
