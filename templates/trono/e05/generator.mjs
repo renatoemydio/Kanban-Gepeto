@@ -130,3 +130,59 @@ export function materializeSource(c,instance,input){
   const next=generateInstance(c,{instanceId:m.boardId,campaignRef:m.campaignRef,sessionRef:m.sessionRef,sourceRevision:input.sourceRevision,deferredSource:false,sourceAuthorizationRef:input.authorizationRef,cp3Manifest:null,unitsByOperation:m.unitsByOperation,snapshots:m.snapshots,includeManualFicha:m.includeManualFicha});
   check(same(Object.keys(instance.contracts),Object.keys(next.contracts)),"IDs alterados");return next;
 }
+
+const stable=x=>list(x)?x.map(stable):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
+const equal=(a,b)=>same(stable(a),stable(b));
+const validPath=p=>typeof p==="string"&&p.length>0&&p.length<=1024&&!p.startsWith("/")&&!p.includes("\\")&&!p.includes("://")&&!p.split("/").some(x=>x===".."||x===""||x===".")&&!/[\u0000-\u001f]/.test(p);
+const validProof=p=>p&&sha(p.commit)&&sha(p.blob)&&validPath(p.path);
+const proofTriplet=p=>({commit:p.commit,path:p.path,blob:p.blob});
+function liveReceipt(task,requireApproval){
+  check(task&&task.status==="CONCLUIDA"&&task.authorized===true&&token(task.runId)&&task.releasedRunId===task.runId,"Cartão sem execução encerrada e liberada");
+  check(validProof(task.evidence)&&validProof(task.verification)&&validProof(task.releaseProof),"Evidência, verificação ou liberação ausente");
+  check(equal(proofTriplet(task.evidence),proofTriplet(task.verification))&&equal(proofTriplet(task.evidence),proofTriplet(task.releaseProof))&&task.releaseProof.runId===task.runId&&task.releaseProof.outcome==="FINISHED","Recibos não correspondem à mesma execução");
+  if(requireApproval)check(task.approval&&token(task.approval.receiptId)&&task.approval.version===task.version&&task.approval.blob===task.evidence.blob,"Aceite ausente, obsoleto ou divergente");
+  return {taskId:task.id,version:task.version,runId:task.runId,evidence:proofTriplet(task.evidence),verification:proofTriplet(task.verification),releaseProof:{...proofTriplet(task.releaseProof),runId:task.runId,outcome:task.releaseProof.outcome},approval:requireApproval?{receiptId:task.approval.receiptId,version:task.approval.version,blob:task.approval.blob}:null};
+}
+function unstarted(task){
+  const runtime=["runId","chatRef","evidence","verification","approval","acceptance","releaseProof","releasedRunId","authorization","receipt","result","dispatch","attemptId"];
+  return task.status==="PLANEJADA"&&task.authorized===false&&task.attempts===0&&runtime.every(k=>task[k]==null);
+}
+/**
+ * Planeja somente o delta. Não grava manifesto, não aplica evento, não concede
+ * autorização de expansão. O coordenador publica e relê o pacote e vincula
+ * seu proof {commit,path,blob} à autorização explícita PLAN_EXPANSION.
+ */
+export function planLiveCP3Expansion(c,manifest,liveState,cp3Manifest){
+  validateCatalog(c);check(manifest&&manifest.templateId===c.templateId&&manifest.cp3Materialized===false&&manifest.cp3Manifest===null&&!manifest.deferredSource&&sha(manifest.sourceRevision),"Manifesto inicial com fonte real, não expandido, exigido");
+  check(liveState&&liveState.schemaVersion===1&&liveState.boardId===manifest.boardId&&Number.isInteger(liveState.revision)&&liveState.revision>0&&liveState.activationBlocked===false&&liveState.globalLockRequired===true,"Estado vivo incompatível ou fonte bloqueada");
+  check(!liveState.coordinatorLease,"Libere lease do coordenador antes de expandir");
+  const initial=buildInstance(c,{instanceId:manifest.boardId,campaignRef:manifest.campaignRef,sessionRef:manifest.sessionRef,sourceRevision:manifest.sourceRevision,deferredSource:false,sourceAuthorizationRef:manifest.sourceAuthorizationRef,cp3Manifest:null,unitsByOperation:manifest.unitsByOperation,snapshots:manifest.snapshots,includeManualFicha:manifest.includeManualFicha});
+  check(equal(initial.manifest,manifest),"Manifesto não corresponde à base imutável do modelo");
+  const cur=liveState.tasks;check(cur&&equal(Object.keys(cur).sort(),Object.keys(initial.contracts).sort()),"IDs incompatíveis ou CP3 já expandido");
+  graph(cur);
+  for(const [id,base] of Object.entries(initial.contracts)){
+    const v=cur[id];for(const [k,value] of Object.entries(base)){if(["authorized","triggerSatisfied","attempts"].includes(k))continue;check(equal(v[k],value),"Metadado imutável divergente "+id+"/"+k)}
+  }
+  const cp2=liveReceipt(cur["CP2-04"],true);
+  function verifyAncestors(id,seen=new Set()){
+    for(const d of cur[id].dependsOn){if(seen.has(d))continue;seen.add(d);check(cur[d].status==="CONCLUIDA","Antecessor não concluído "+d);if(cur[d].requiresAcceptance)liveReceipt(cur[d],true);verifyAncestors(d,seen)}
+  }
+  verifyAncestors("CP2-04");
+  const pm=cur["CP3-MANIFEST"];let pmReceipt=null;
+  if(pm.status==="CONCLUIDA")pmReceipt=liveReceipt(pm,false);else check(unstarted(pm),"CP3-MANIFEST deve estar intocado ou concluído com prova");
+  check(unstarted(cur["CP3-04"])&&cur["CP3-04"].triggerSatisfied===false,"Auditoria CP3-04 não está intocada");
+  checkManifest(cp3Manifest);
+  const expanded=buildInstance(c,{instanceId:manifest.boardId,campaignRef:manifest.campaignRef,sessionRef:manifest.sessionRef,sourceRevision:manifest.sourceRevision,deferredSource:false,sourceAuthorizationRef:manifest.sourceAuthorizationRef,cp3Manifest,unitsByOperation:manifest.unitsByOperation,snapshots:manifest.snapshots,includeManualFicha:manifest.includeManualFicha});
+  const additions={},contracts={};
+  for(const [id,t] of Object.entries(expanded.state.tasks)){
+    if(cur[id])continue;
+    check(/^CP3-B\d{2}-L\d{2}(?:-M\d{3})?$/.test(id)&&unstarted(t)&&t.trigger===null,"Adição inesperada ou não neutra "+id);
+    additions[id]=clone(t);contracts[id]=clone(expanded.contracts[id]);
+  }
+  check(Object.keys(additions).length>0,"Nenhuma adição");
+  const extended=expanded.contracts["CP3-04"].dependsOn;
+  check(cur["CP3-04"].dependsOn.every(d=>extended.includes(d)),"Dependência anterior retirada");
+  const dependencyUpdates={"CP3-04":clone(extended)},candidate=clone(cur);
+  Object.assign(candidate,clone(additions));candidate["CP3-04"].dependsOn=clone(extended);graph(candidate);
+  return {manifest:clone(expanded.manifest),contracts,additions,dependencyUpdates,proofReferences:{cp2,manifestTask:pmReceipt,sourceRevision:manifest.sourceRevision,boardId:manifest.boardId,expectedRevision:liveState.revision},requiredEvent:"EXTEND_PLAN",requiredAuthorizationScope:"PLAN_EXPANSION"};
+}
