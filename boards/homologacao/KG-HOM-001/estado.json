@@ -1,14 +1,18 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-HOM-001",
-  "revision": 3,
+  "revision": 7,
   "status": "ATIVO",
   "maxParallel": 2,
-  "updatedAt": "2026-12-28T13:41:05.653Z",
+  "updatedAt": "2026-12-28T13:41:28.323Z",
   "appliedEvents": [
     "HOM-001-activate",
     "HOM-A-01-reserve",
-    "HOM-A-01-chat"
+    "HOM-A-01-chat",
+    "HOM-A-01-result",
+    "HOM-A-01-verified",
+    "HOM-B-01-reserve",
+    "HOM-C-01-reserve"
   ],
   "tasks": {
     "KG-A": {
@@ -18,7 +22,7 @@
       "dependsOn": [],
       "priority": 10,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/A.txt"
@@ -27,7 +31,13 @@
       "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-A.json",
       "runId": "HOM-A-01",
       "reservedAt": "2026-12-28T13:39:11.425Z",
-      "chatRef": "CHAT-HOM-A-01"
+      "chatRef": "CHAT-HOM-A-01",
+      "evidence": {
+        "commit": "62fee887dca3a0a5a8a4bfb185c2677cdf65b7b4",
+        "path": "boards/homologacao/KG-HOM-001/saidas/A.txt",
+        "blob": "fbf92fb35b1e276640ececa338ce2463b43ce7d3"
+      },
+      "verification": "Releitura do arquivo no commit e em main; apenas o caminho autorizado alterado."
     },
     "KG-B": {
       "id": "KG-B",
@@ -38,13 +48,15 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "PLANEJADA",
-      "attempts": 0,
+      "status": "RESERVADA",
+      "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/B.txt"
       ],
       "requiresAcceptance": false,
-      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-B.json"
+      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-B.json",
+      "runId": "HOM-B-01",
+      "reservedAt": "2026-12-28T13:41:28.323Z"
     },
     "KG-C": {
       "id": "KG-C",
@@ -55,13 +67,15 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "PLANEJADA",
-      "attempts": 0,
+      "status": "RESERVADA",
+      "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/C.txt"
       ],
       "requiresAcceptance": false,
-      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-C.json"
+      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-C.json",
+      "runId": "HOM-C-01",
+      "reservedAt": "2026-12-28T13:41:28.323Z"
     },
     "KG-D": {
       "id": "KG-D",
