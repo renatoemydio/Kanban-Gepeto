@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 196,
+  "revision": 201,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -204,7 +204,12 @@
     "FICHA25-B00-M09-RELEASE-01",
     "FICHA25-B00-M09-REOPEN-01",
     "FICHA25-B00-M09-RESERVE-02",
-    "FICHA25-B00-M09-ATTACH_CHAT-02"
+    "FICHA25-B00-M09-ATTACH_CHAT-02",
+    "FICHA25-B00-M09-RESULT-02",
+    "FICHA25-B00-M09-VERIFY-02",
+    "FICHA25-B00-M09-RELEASE-02",
+    "FICHA25-B00-N16-AUTHORIZE-01",
+    "FICHA25-B00-N16-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -4416,10 +4421,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 96,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B00-N16.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -4441,7 +4446,13 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B00-N16-01",
+      "reservedAt": "2026-12-28T23:02:18.473Z"
     },
     "B00-CJ": {
       "id": "B00-CJ",
@@ -5148,7 +5159,7 @@
       "attempts": 2,
       "contractPath": "tarefas/B00-M09.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -5213,10 +5224,28 @@
       ],
       "runId": "KG-TR-FICHA25-001-B00-M09-02",
       "reservedAt": "2026-12-28T22:55:36.020Z",
-      "chatRef": "CHAT-FICHA25-B00-M09-02"
+      "chatRef": "CHAT-FICHA25-B00-M09-02",
+      "evidence": {
+        "commit": "c5af348665abbdaebf7ba5f05e4e7084a6615d6c",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M09.json",
+        "blob": "6d451d4805f8e4576f8edc57e05c76d505e95569"
+      },
+      "verification": {
+        "commit": "c5af348665abbdaebf7ba5f05e4e7084a6615d6c",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M09.json",
+        "blob": "6d451d4805f8e4576f8edc57e05c76d505e95569"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B00-M09-02",
+      "releaseProof": {
+        "commit": "c5af348665abbdaebf7ba5f05e4e7084a6615d6c",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M09.json",
+        "blob": "6d451d4805f8e4576f8edc57e05c76d505e95569",
+        "runId": "KG-TR-FICHA25-001-B00-M09-02",
+        "outcome": "FINISHED"
+      }
     }
   },
-  "updatedAt": "2026-12-28T23:00:00.795Z",
+  "updatedAt": "2026-12-28T23:02:18.473Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -6001,6 +6030,26 @@
     "FICHA25-B00-M09-ATTACH_CHAT-02": {
       "fingerprint": "51e2d5cb709a1f8e4c3dfa70955dd617606f60ff5676ad3de63b84ca5e47b3e2",
       "revision": 196
+    },
+    "FICHA25-B00-M09-RESULT-02": {
+      "fingerprint": "cc74fe819757ed1f8eea7e45a2dbbf549eb14cf835a07ea06dda31ef104c8d79",
+      "revision": 197
+    },
+    "FICHA25-B00-M09-VERIFY-02": {
+      "fingerprint": "89dcde1c0a5788522f97b8c4fec0c3ce5a486ccfeef58d8f4e8d7dc24ea2f0b7",
+      "revision": 198
+    },
+    "FICHA25-B00-M09-RELEASE-02": {
+      "fingerprint": "3cdf559e0843f064cb475994c3bc2108f1de6706bdc4d982edb0a7c6a76c028e",
+      "revision": 199
+    },
+    "FICHA25-B00-N16-AUTHORIZE-01": {
+      "fingerprint": "bc270ceffb8fa2005571dec6e85a38a2d6895b0f903cb6dded706b5b025af7d2",
+      "revision": 200
+    },
+    "FICHA25-B00-N16-RESERVE-01": {
+      "fingerprint": "9b1029db3c02e9a69f322fe54843dec0d7625c17b07d44172dbc8f89650c601e",
+      "revision": 201
     }
   },
   "planExpansions": [
