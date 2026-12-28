@@ -1,20 +1,21 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 6,
+  "revision": 7,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
   "maxParallel": 2,
   "coordinatorLease": null,
-  "scheduleRef": null,
+  "scheduleRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:SCHEDULE",
   "appliedEvents": [
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228",
     "FICHA25-HANDOFF-SATISFY_TRIGGER-A00-20261228",
     "FICHA25-HANDOFF-ACTIVATE-BOARD-20261228",
     "FICHA25-HANDOFF-HUMAN_RESULT-A00-20261228",
     "FICHA25-HANDOFF-AUTHORIZE-A01-20261228",
-    "FICHA25-HANDOFF-RESERVE-A01-20261228"
+    "FICHA25-HANDOFF-RESERVE-A01-20261228",
+    "FICHA25-A01-ATTACH-01"
   ],
   "tasks": {
     "A00": {
@@ -114,7 +115,7 @@
       "attempts": 1,
       "contractPath": "tarefas/A01.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -143,7 +144,8 @@
         "scope": "AUDIT_2_5_DIAGNOSTIC"
       },
       "runId": "KG-TR-FICHA25-001-A01-01",
-      "reservedAt": "2026-12-28T19:27:30.408Z"
+      "reservedAt": "2026-12-28T19:27:30.408Z",
+      "chatRef": "CHAT-FICHA25-A01-01"
     },
     "A02": {
       "id": "A02",
@@ -2804,7 +2806,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T19:27:30.408Z",
+  "updatedAt": "2026-12-28T19:31:17.626Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -2829,6 +2831,10 @@
     "FICHA25-HANDOFF-RESERVE-A01-20261228": {
       "fingerprint": "ab9da08a69083c815d28d1b3ec400f309c86b7190265c3d3cdc205fe49392e8f",
       "revision": 6
+    },
+    "FICHA25-A01-ATTACH-01": {
+      "fingerprint": "5f9ab97c81abcb4bcdea5988a8a8a4373106e1d73e5a0e8384eb6795678a8081",
+      "revision": 7
     }
   }
 }
