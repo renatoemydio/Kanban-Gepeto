@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-OPEN-SES9-001",
-  "revision": 5,
+  "revision": 12,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -13,7 +13,14 @@
     "SES9-SATISFY_TRIGGER-A01-01",
     "SES9-ACTIVATE-BOARD-01",
     "SES9-RESERVE-A01-01",
-    "SES9-ATTACH-A01-01"
+    "SES9-ATTACH-A01-01",
+    "SES9-RESULT-A01-01",
+    "SES9-VERIFY-A01-01",
+    "SES9-RELEASE-A01-01",
+    "SES9-AUTHORIZE-A02-01",
+    "SES9-AUTHORIZE-A03-01",
+    "SES9-RESERVE-A02-01",
+    "SES9-RESERVE_MANUAL-A03-01"
   ],
   "eventReceipts": {
     "SES9-AUTHORIZE-A01-01": {
@@ -35,6 +42,34 @@
     "SES9-ATTACH-A01-01": {
       "fingerprint": "3faf180322d03161ecd6624bcd84601e52cf9d26afc21b714fc43cf9bad35a12",
       "revision": 5
+    },
+    "SES9-RESULT-A01-01": {
+      "fingerprint": "edfae80481295d80cabc507463b29f6bf20cd19be3affa447f5985b1aebeedc7",
+      "revision": 6
+    },
+    "SES9-VERIFY-A01-01": {
+      "fingerprint": "f670fde7f6a6046ab99fefc0e9ef8b10e7df01cf01ff71ff0bd162fb9e95e0fa",
+      "revision": 7
+    },
+    "SES9-RELEASE-A01-01": {
+      "fingerprint": "ae15d1c5408bf623f5984f884486d42cd5f26eaed58df95b33f93a4420041b4a",
+      "revision": 8
+    },
+    "SES9-AUTHORIZE-A02-01": {
+      "fingerprint": "2b7fe755307c2b529244e6c434d422a35c711d8a24579a600a413688007242c5",
+      "revision": 9
+    },
+    "SES9-AUTHORIZE-A03-01": {
+      "fingerprint": "fa4408a02e31b667c566edca15e4dc7065c61fb8796c460d68b6f3ce942b4c2a",
+      "revision": 10
+    },
+    "SES9-RESERVE-A02-01": {
+      "fingerprint": "32d85eb3b2b191d1a0631276b6820ef827edb8920a98244fecaa2a1c8973099a",
+      "revision": 11
+    },
+    "SES9-RESERVE_MANUAL-A03-01": {
+      "fingerprint": "5eef13b44ae8a121af2c3ee9fe43899620b4ca35acf02ac41598bca992520c6f",
+      "revision": 12
     }
   },
   "tasks": {
@@ -61,7 +96,7 @@
       "authorizationScope": "SESSION_READ_AUTHORIZED",
       "version": "1",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
@@ -69,7 +104,11 @@
       "contractPath": "tarefas/A01.json",
       "triggerSatisfied": true,
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "7bb076c2aa6c749840a6958c3d3a54dcdb7c0cd2",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/saidas/A01.json",
+        "blob": "c1c7b80564ab7d283cb4332cca00ff150595c2cd"
+      },
       "authorization": {
         "receiptId": "AUTH-SES9-20261228T1937Z",
         "scope": "SESSION_READ_AUTHORIZED"
@@ -81,7 +120,20 @@
       },
       "runId": "KG-TR-OPEN-SES9-001-A01-01",
       "reservedAt": "2026-12-28T19:43:33.926Z",
-      "chatRef": "CHAT-KG-TR-OPEN-SES9-001-A01-01"
+      "chatRef": "CHAT-KG-TR-OPEN-SES9-001-A01-01",
+      "verification": {
+        "commit": "7bb076c2aa6c749840a6958c3d3a54dcdb7c0cd2",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/saidas/A01.json",
+        "blob": "c1c7b80564ab7d283cb4332cca00ff150595c2cd"
+      },
+      "releasedRunId": "KG-TR-OPEN-SES9-001-A01-01",
+      "releaseProof": {
+        "commit": "7bb076c2aa6c749840a6958c3d3a54dcdb7c0cd2",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/saidas/A01.json",
+        "blob": "c1c7b80564ab7d283cb4332cca00ff150595c2cd",
+        "runId": "KG-TR-OPEN-SES9-001-A01-01",
+        "outcome": "FINISHED"
+      }
     },
     "A02": {
       "id": "A02",
@@ -104,16 +156,22 @@
       "lockKeys": [],
       "authorizationScope": "SESSION_READ_AUTHORIZED",
       "version": "1",
-      "authorized": false,
-      "status": "PLANEJADA",
-      "attempts": 0,
+      "authorized": true,
+      "status": "RESERVADA",
+      "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
       "contractPath": "tarefas/A02.json",
       "triggerSatisfied": true,
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-20261228T1937Z",
+        "scope": "SESSION_READ_AUTHORIZED"
+      },
+      "runId": "KG-TR-OPEN-SES9-001-A02-01",
+      "reservedAt": "2026-12-28T19:46:15.360Z"
     },
     "A03": {
       "id": "A03",
@@ -138,16 +196,22 @@
       ],
       "authorizationScope": "SESSION_SNAPSHOT_READ_ONLY",
       "version": "1",
-      "authorized": false,
-      "status": "PLANEJADA",
-      "attempts": 0,
+      "authorized": true,
+      "status": "RESERVADA",
+      "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
       "contractPath": "tarefas/A03.json",
       "triggerSatisfied": true,
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-20261228T1937Z",
+        "scope": "SESSION_SNAPSHOT_READ_ONLY"
+      },
+      "runId": "KG-TR-OPEN-SES9-001-A03-01",
+      "reservedAt": "2026-12-28T19:46:15.360Z"
     },
     "A04": {
       "id": "A04",
@@ -383,5 +447,5 @@
       "evidence": null
     }
   },
-  "updatedAt": "2026-12-28T19:44:58.248Z"
+  "updatedAt": "2026-12-28T19:46:15.360Z"
 }
