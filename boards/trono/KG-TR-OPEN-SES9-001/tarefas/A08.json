@@ -1,0 +1,36 @@
+{
+  "id": "A08",
+  "title": "Registrar abertura ou recuperar registro existente",
+  "description": "Revalidar HEAD, autorização, estado vivo da sessão, hash do dossiê e parecer. NOVA: usar escritor protegido V2 e procedimento competente para emitir identidade única e documento/índice/recibo conforme contrato, sem manipular contador. RETOMADA: reutilizar autorização, identidade, abertura e base/log existentes, não emitir outra; se não houver escrita necessária, comprovar registro existente. Caso escrita autorizada seja necessária, usar V2. Escritor/capacidade não demonstrada bloqueia somente ato dependente; não contornar via publicação direta excepcional E05. Não alterar ficha, não iniciar CP, não escrever ações narradas.",
+  "criteria": "Precondições, escritor real ou não escrita comprovada, transação com causa única, commit/recibo/base/pai/alvos e leitura independente prevista. Conciliar concorrência/retorno perdido antes de tentar; se já gravado não reemitir, não forçar.",
+  "owner": "Histórico/Controle",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "dependsOn": [
+    "A07"
+  ],
+  "references": [
+    "publicacao",
+    "contratos",
+    "modelo",
+    "procedimentos",
+    "retomada"
+  ],
+  "trigger": "SESSION_PUBLICATION_GATE_VERIFIED",
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+    "campaign:trono-das-cinco-chamas:identities"
+  ],
+  "authorizationScope": "SESSION_DOCUMENTARY_OPEN_OR_RESUME",
+  "version": "1",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "attempts": 0,
+  "priority": 50,
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "contractPath": "tarefas/A08.json",
+  "triggerSatisfied": false,
+  "acceptance": null,
+  "evidence": null
+}
