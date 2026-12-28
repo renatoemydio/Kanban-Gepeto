@@ -214,16 +214,25 @@
           "position": "1.1",
           "ruleKey": "armor_arcane_failure_reduction_5",
           "reportedStatus": "Conforme quanto à redução percentual; orientação M não conforme",
-          "scope": "Redução de 5 pontos percentuais na chance de falha arcana por armadura/escudo para magias da classe; inclui efeito nominal distinto de Magias Tenazes.",
-          "limitation": "Não é bônus universal. Magias Tenazes acrescenta controle próprio à dissipação; não confundir com redução de falha."
+          "scope": "Redução de 5 pontos percentuais na chance de falha arcana por armadura/escudo para magias da classe.",
+          "limitation": "Não é bônus universal; aplica-se somente a magias dessa classe. A orientação M é controle distinto e permanece não conforme."
         },
         {
           "classId": "ref-4942",
-          "position": "3.1",
+          "position": "1.1",
+          "ruleKey": "tenacious_spells_dispel_dc_bonus",
+          "reportedStatus": "Defeito de efeito reportado",
+          "scope": "IA Magias Tenazes: +6 à CD para dissipar as magias da classe.",
+          "limitation": "Controle de efeito distinto na mesma linha nominal 1.1; não constitui posição adicional nem se confunde com a redução percentual de falha arcana."
+        },
+        {
+          "classId": "ref-4942",
+          "position": null,
+          "level": 3,
           "ruleKey": "extended_spell_duration_class_only",
           "reportedStatus": "Implementação ausente",
-          "scope": "Magias Prolongadas: duplicação da duração pessoal da magia da classe.",
-          "limitation": "Não aumenta círculo nem tempo de execução; não ampliar a duração para outros alvos."
+          "scope": "IA Magias Prolongadas: duplicar somente a duração pessoal da magia da classe, inclusive quando houver outros alvos, sem aumentar círculo ou tempo de execução.",
+          "limitation": "A fonte indica nível 3, mas não há linha/inscrição correspondente no mapa C0; manter position:null e não inventar ordinal."
         },
         {
           "classId": "ref-4942",
@@ -437,13 +446,17 @@
   "limitations": [
     "O registro é indexação de evidências já existentes, não auditoria mecânica, normativa ou repetição de testes.",
     "XIX-A conserva o controle estrutural 927/927 e os cinco ramos agregados (113, 26, 7, 42 e 739); não reenumera posições nem converte projeção estrutural em evidência semântica.",
-    "IDs e posições foram confrontados com a matriz inicial; posições não expressas permanecem null. Referências cruzadas a XV, IX, XVIII-B, XIX-C e XIX-D não foram tratadas como novas posições.",
     "Estados reportados reproduzem a classificação descrita na fonte; não constituem confirmação independente de correção mecânica.",
-    "Não foi incluído texto integral protegido, dado bruto de ficha, conteúdo privado de código, nome/link/hash privado ou alteração de ficha, site, código, estado ou global."
+    "Não foi incluído texto integral protegido, dado bruto de ficha, conteúdo privado de código, nome/link/hash privado ou alteração de ficha, site, código, estado ou global.",
+    "XX-A corrigida: em 1.1, redução percentual de falha arcana e IA Magias Tenazes (+6 à CD para dissipar) são registros distintos na mesma linha nominal; IA Magias Prolongadas é indicada no nível 3, sem linha no mapa C0, portanto position:null e level:3."
   ],
   "count": {
     "unitsIndexed": 10,
     "unitsExpected": 10,
-    "complete": true
+    "complete": true,
+    "recordsIndexed": 46,
+    "recordsWithPositionOrNull": 46,
+    "recordsWithInventedOrdinal": 0,
+    "recordsWithSourceLevelButNoPosition": 1
   }
 }
