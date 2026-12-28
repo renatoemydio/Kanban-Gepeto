@@ -62,11 +62,13 @@ const pipeline=[
 ["L12","CP3-04","Reler checkpoint e liberar lote somente com recibos","read","Checkpoint integral e evidência recuperada"]
 ];
 function buildInstance(c,p){
-  validateCatalog(c);only(p,["instanceId","sessionRef","campaignRef","sourceRevision","cp3Manifest","unitsByOperation","snapshots","includeManualFicha"]);
-  check(token(p.instanceId)&&token(p.sessionRef)&&token(p.campaignRef)&&sha(p.sourceRevision),"Identificadores ou revisão inválidos");
+  validateCatalog(c);only(p,["instanceId","sessionRef","campaignRef","sourceRevision","deferredSource","sourceAuthorizationRef","cp3Manifest","unitsByOperation","snapshots","includeManualFicha"]);
+  check(token(p.instanceId)&&token(p.sessionRef)&&token(p.campaignRef),"Identificadores inválidos");
+  check(p.deferredSource===undefined||typeof p.deferredSource==="boolean","Flag deferredSource inválida");const deferredSource=p.deferredSource===true;const sourceAuthorizationRef=p.sourceAuthorizationRef??null;
+  check(deferredSource?p.sourceRevision===null:sha(p.sourceRevision),"Revisão real exigida ou null explicitamente diferido");check(sourceAuthorizationRef===null||(!deferredSource&&token(sourceAuthorizationRef)),"Autorização opaca da fonte inválida");
   check(p.includeManualFicha===undefined||typeof p.includeManualFicha==="boolean","Flag inválida");
   const snapshotsReady=snapshotPair(p.snapshots), manifest=p.cp3Manifest??null;
-  if(manifest)checkManifest(manifest);
+  if(manifest){check(!deferredSource,"Não materializar CP3 sem fonte da sessão");checkManifest(manifest)}
   const units=p.unitsByOperation||{};only(units,Object.keys(units));const contracts={};
   for(const [id,u] of Object.entries(units)){const op=c.ops.find(o=>o.id===id);check(op&&op.parallelizable&&!id.startsWith("CP3-")&&list(u)&&u.length>0&&u.length<=999&&uniq(u)&&u.every(token),"Unidades explícitas inválidas: "+id)}
   function add(id,op,dependsOn,extra={}){
@@ -92,7 +94,7 @@ function buildInstance(c,p){
     }
     const deps=[...op.dependsOn];
     if(units[op.id]){for(const [i,u] of units[op.id].entries())add(op.id+"-M"+String(i+1).padStart(3,"0"),op,deps,{unitRef:u,requiresAcceptance:false});deps.splice(0,deps.length,...units[op.id].map((_,i)=>op.id+"-M"+String(i+1).padStart(3,"0")))}
-    add(op.id,op,deps,op.id==="CP4-01"?{trigger:"FICHA_SNAPSHOTS_VERIFIED",triggerSatisfied:false,snapshotInputStatus:snapshotsReady?"REFERENCES_PRESENT_UNVERIFIED":"MISSING"}:{});
+    add(op.id,op,deps,op.id==="CP1-01"&&(deferredSource||sourceAuthorizationRef!==null)?{trigger:"SESSION_SOURCE_READY",triggerSatisfied:false}:op.id==="CP4-01"?{trigger:"FICHA_SNAPSHOTS_VERIFIED",triggerSatisfied:false,snapshotInputStatus:snapshotsReady?"REFERENCES_PRESENT_UNVERIFIED":"MISSING"}:{});
   }
   if(p.includeManualFicha){
     let prev=["CP10-05"];
@@ -100,24 +102,31 @@ function buildInstance(c,p){
     for(const [id,title,executionMode,mode,requiresAcceptance] of steps){add(id,{id,title,description:title,criteria:"Referências opacas e recibos; sem JSON privado em GitHub público; divergências bloqueiam",owner:"Controle",mode,requiresAcceptance},prev,{executionMode,lockKeys:executionMode==="HUMAN"?[resources.fichaUI]:[],authorizationScope:"FICHA_MANUAL_SEPARATE",trigger:id==="FICHA-04"?"FICHA_MANUAL_AUTHORIZATION_AFTER_ACCEPT":id==="FICHA-01"?"FICHA_COMPLEMENT_AUTHORIZATION":null,triggerSatisfied:!(id==="FICHA-04"||id==="FICHA-01"),complementary:true});prev=[id]}
   }
   graph(contracts);
-  const state={schemaVersion:1,boardId:p.instanceId,revision:0,status:"PAUSADO",globalLockRequired:true,maxParallel:2,coordinatorLease:null,scheduleRef:null,appliedEvents:[],tasks:Object.fromEntries(Object.entries(contracts).map(([id,v])=>[id,{...v,status:"PLANEJADA",authorized:false,acceptance:null,evidence:null}]))};
-  const instance={manifest:{schemaVersion:1,templateId:c.templateId,boardId:p.instanceId,sessionRef:p.sessionRef,campaignRef:p.campaignRef,sourceRevision:p.sourceRevision,status:"PAUSADO",authorized:false,cp3Materialized:!!manifest,cp3Manifest:clone(manifest),snapshots:clone(p.snapshots??null),unitsByOperation:clone(units),includeManualFicha:!!p.includeManualFicha,globalLockRequired:true},state,contracts};
+  const state={schemaVersion:1,boardId:p.instanceId,revision:0,status:"PAUSADO",activationBlocked:deferredSource,globalLockRequired:true,maxParallel:2,coordinatorLease:null,scheduleRef:null,appliedEvents:[],tasks:Object.fromEntries(Object.entries(contracts).map(([id,v])=>[id,{...v,status:"PLANEJADA",authorized:false,acceptance:null,evidence:null}]))};
+  const instance={manifest:{schemaVersion:1,templateId:c.templateId,boardId:p.instanceId,sessionRef:p.sessionRef,campaignRef:p.campaignRef,sourceRevision:p.sourceRevision,deferredSource,sourceAuthorizationRef,status:"PAUSADO",authorized:false,cp3Materialized:!!manifest,cp3Manifest:clone(manifest),snapshots:clone(p.snapshots??null),unitsByOperation:clone(units),includeManualFicha:!!p.includeManualFicha,globalLockRequired:true},state,contracts};
   return instance;
 }
 export function generateInstance(c,p){const x=buildInstance(c,p);validateInstance(c,x);return x;}
 export function validateInstance(c,x){
   validateCatalog(c);check(x&&x.manifest&&x.state&&x.contracts,"Instância inválida");const {manifest:m,state:s,contracts:t}=x;
   check(m.status==="PAUSADO"&&m.authorized===false&&s.status==="PAUSADO"&&s.revision===0&&s.globalLockRequired===true&&s.coordinatorLease===null&&s.scheduleRef===null&&s.appliedEvents.length===0,"Exigida instância inicial pausada");
-  check(m.boardId===s.boardId&&token(m.boardId)&&sha(m.sourceRevision),"Identidade inválida");check(same(Object.keys(t),Object.keys(s.tasks)),"Contratos/estado divergentes");
+  check(m.boardId===s.boardId&&token(m.boardId)&&(m.deferredSource?m.sourceRevision===null:sha(m.sourceRevision))&&s.activationBlocked===m.deferredSource,"Identidade/fonte inválida");check(same(Object.keys(t),Object.keys(s.tasks)),"Contratos/estado divergentes");
   graph(t);for(const [id,o] of Object.entries(t)){check(o.id===id&&o.authorized===false&&s.tasks[id].authorized===false&&s.tasks[id].status==="PLANEJADA"&&s.tasks[id].acceptance===null&&s.tasks[id].evidence===null,"Estado não inicial "+id);check(o.trigger===null||o.triggerSatisfied===false,"Gatilho prematuro "+id);check(o.version==="1"&&o.attempts===0&&Number.isInteger(o.priority)&&o.contractPath==="tarefas/"+id+".json"&&list(o.lockKeys)&&uniq(o.lockKeys)&&o.lockKeys.every(k=>Object.values(resources).includes(k)),"Metadados incompatíveis "+id);check(o.mode!=="write"||o.lockKeys.includes(o.complementary?resources.fichaUI:resources.canonical),"Lock ausente "+id);check(o.mode==="write"||o.executionMode==="HUMAN"||o.lockKeys.length===0,"Lock de escrita indevido em leitura "+id);}
   for(const id of gates)check(t[id]?.requiresAcceptance===true,"Gate ausente "+id);
   check(t["CP10-04"].dependsOn.includes("CP10-03")&&t["CP11.A-01"].dependsOn.includes("CP10-05")&&t["CP11.A-01"].trigger==="CP11_AUTHORIZATION_AFTER_CP10","Barreira CP10/11 ausente");
   check(t["CP4-01"].trigger==="FICHA_SNAPSHOTS_VERIFIED"&&t["CP3-04"].trigger==="CP3_PLAN_MATERIALIZED","Barreiras ausentes");
   if(m.cp3Manifest)checkManifest(m.cp3Manifest);snapshotPair(m.snapshots);
-  const expected=buildInstance(c,{instanceId:m.boardId,campaignRef:m.campaignRef,sessionRef:m.sessionRef,sourceRevision:m.sourceRevision,cp3Manifest:m.cp3Manifest,unitsByOperation:m.unitsByOperation,snapshots:m.snapshots,includeManualFicha:m.includeManualFicha});check(same(x,expected),"Instância não corresponde ao modelo inicial");return true;
+  const expected=buildInstance(c,{instanceId:m.boardId,campaignRef:m.campaignRef,sessionRef:m.sessionRef,sourceRevision:m.sourceRevision,deferredSource:m.deferredSource,sourceAuthorizationRef:m.sourceAuthorizationRef,cp3Manifest:m.cp3Manifest,unitsByOperation:m.unitsByOperation,snapshots:m.snapshots,includeManualFicha:m.includeManualFicha});check(same(x,expected),"Instância não corresponde ao modelo inicial");return true;
 }
 export function expandCP3(c,instance,manifest){
   validateInstance(c,instance);check(!instance.manifest.cp3Materialized,"Manifesto já materializado: preserve IDs, crie revisão autorizada fora deste gerador inicial");const m=instance.manifest;
-  const expanded=generateInstance(c,{instanceId:m.boardId,campaignRef:m.campaignRef,sessionRef:m.sessionRef,sourceRevision:m.sourceRevision,cp3Manifest:manifest,unitsByOperation:m.unitsByOperation,snapshots:m.snapshots,includeManualFicha:m.includeManualFicha});
+  const expanded=generateInstance(c,{instanceId:m.boardId,campaignRef:m.campaignRef,sessionRef:m.sessionRef,sourceRevision:m.sourceRevision,deferredSource:m.deferredSource,sourceAuthorizationRef:m.sourceAuthorizationRef,cp3Manifest:manifest,unitsByOperation:m.unitsByOperation,snapshots:m.snapshots,includeManualFicha:m.includeManualFicha});
   check(Object.keys(instance.contracts).every(id=>expanded.contracts[id]),"IDs anteriores perdidos");return expanded;
+}
+
+export function materializeSource(c,instance,input){
+  validateInstance(c,instance);only(input,["sourceRevision","authorizationRef"]);const m=instance.manifest;
+  check(m.deferredSource===true&&m.sourceRevision===null,"Fonte já materializada");check(sha(input.sourceRevision)&&token(input.authorizationRef),"Revisão e referência opaca de autorização exigidas");
+  const next=generateInstance(c,{instanceId:m.boardId,campaignRef:m.campaignRef,sessionRef:m.sessionRef,sourceRevision:input.sourceRevision,deferredSource:false,sourceAuthorizationRef:input.authorizationRef,cp3Manifest:null,unitsByOperation:m.unitsByOperation,snapshots:m.snapshots,includeManualFicha:m.includeManualFicha});
+  check(same(Object.keys(instance.contracts),Object.keys(next.contracts)),"IDs alterados");return next;
 }
