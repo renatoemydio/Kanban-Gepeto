@@ -26,3 +26,17 @@ const p=generate(catalog,{instanceId:"SINTETICO-BASE"});
 ```
 
 Os testes usam somente parâmetros sintéticos e não acessam a campanha. O Kanban é uma projeção administrativa, não um banco paralelo. Sem instância de sessão 9 nem roteiro real nesta branch.
+
+## Materialização futura compatível com o motor global
+
+Quando houver solicitação real de execução e referências verificáveis, o coordenador poderá gerar um plano ainda pausado e materializar um pacote inicial usando `materializePreparationInstance(catalog, plan, {sourceRevision, mandateRef, authorizationRef})`. A função local confere a integridade estrutural do plano inicial reconstruindo-o por opções e catálogo, exige SHA Git bem-formado não nulo e referências opacas administrativas; não faz leitura remota e não certifica existência, titularidade, permissão ou sentido de uma referência. O coordenador deve conferir esses elementos na fonte real e manter o gatilho PR-00 PREPARATION_SOURCE_VERIFIED falso até prova remota efetiva. A função não persiste, ativa ou autoriza nada. O pacote retornado contém manifesto, estado e contratos com forma inicial do motor; `activationBlocked:false` apenas identifica os campos de fonte/mandato no plano, e não é autorização para ativar. O quadro fica PAUSADO, revision 0, sem lease, agenda, eventos ou tarefas autorizadas, maxParallel 2 e locks globais obrigatórios. Antes da publicação efetiva, o coordenador deve verificar direitos, recorte e estado remoto e obter a ordem competente. Cada decisão humana reservada tem apenas recibo humano explicitamente ligado ao produto e versão; não exige aceite administrativo duplicado. O gerador não testa o produto narrativo ou o executor real.
+
+Exemplo de ensaio local exclusivamente sintético:
+```js
+const mat=materializePreparationInstance(catalog,p,{
+ sourceRevision:"1234567890abcdef1234567890abcdef12345678",
+ mandateRef:"SINTETICO-MANDATO",authorizationRef:"SINTETICO-AUTORIZACAO"
+});
+// Não publique esse pacote; os valores acima são fictícios.
+// mat.state.status === "PAUSADO"; mat.state.tasks["PR-00"].triggerSatisfied === false
+```

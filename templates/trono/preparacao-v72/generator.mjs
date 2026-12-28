@@ -38,7 +38,7 @@ export function generate(c,options={}){
  const all=Object.fromEntries(c.ops.map(x=>[x.id,x])),tasks={};
  function add(id,base,deps,extras={}){check(!tasks[id],"ID duplicado");tasks[id]={...clone(all[base]),id,dependsOn:[...deps],...extras,authorized:false,status:"PLANEJADA",attempts:0,version:"1"}}
  function base(id,deps=all[id].dependsOn){add(id,id,deps)}
- function human(id,baseId,dep){add(id,baseId,[dep],{title:"Decisão expressamente reservada",description:"Aguardar ato humano específico, registrar referência/versionamento; silêncio não aceita.",criteria:"Ato expresso e verificável para este recorte; não iniciar jogo.",owner:"Autoridade humana",mode:"read",lockKeys:[],executionMode:"HUMAN",requiresAcceptance:true})}
+ function human(id,baseId,dep){add(id,baseId,[dep],{title:"Decisão expressamente reservada",description:"Aguardar ato humano específico, registrar referência/versionamento; silêncio não aceita.",criteria:"Ato expresso e verificável para este recorte; não iniciar jogo.",owner:"Autoridade humana",mode:"read",lockKeys:[],executionMode:"HUMAN",requiresAcceptance:false})}
  for(const id of ["PR-00","PR-01","PR-02"])base(id);
  if(reservedDecisions.includes("SCOPE"))human("GATE-SCOPE","PR-03","PR-02");
  base("PR-03",[reservedDecisions.includes("SCOPE")?"GATE-SCOPE":"PR-02"]);
@@ -63,7 +63,7 @@ export function generate(c,options={}){
   for(const id of ["PR-16","PR-29","PR-35","PR-58"]){tasks[id].mode="draft";tasks[id].lockKeys=[];tasks[id].criteria+=" Parecer proposto, sem escrita canônica."}
  }else{for(const id of ["PR-54","PR-55","PR-56","PR-57","PR-58"])base(id)}
  base("PR-59");graph(tasks);
- return {schemaVersion:1,templateId:c.templateId,instanceId,mode,scopeRef,taskCount:Object.keys(tasks).length,status:"PAUSADO",deferredSource:true,activationBlocked:true,authorized:false,source:null,mandate:null,acceptance:null,schedule:null,tasks};
+ return {schemaVersion:1,templateId:c.templateId,instanceId,mode,scopeRef,planOptions:{instanceId,mode,scopeRef,units:clone(units),needDeep,reservedDecisions:clone(reservedDecisions)},taskCount:Object.keys(tasks).length,status:"PAUSADO",deferredSource:true,activationBlocked:true,authorized:false,source:null,mandate:null,acceptance:null,schedule:null,tasks};
 }
 export function runnable(plan){
  // Gerador não contém função de ativação; autorização e fonte precisam ser comprovadas no coordenador.
@@ -78,4 +78,26 @@ export function canParallel(plan,a,b){
  if(a.lockKeys.some(k=>b.lockKeys.includes(k)))return false;
  if(a.pathRef&&b.pathRef&&a.pathRef===b.pathRef)return false;
  return a.mode!=="write"&&b.mode!=="write";
+}
+
+const stable=x=>list(x)?x.map(stable):x&&typeof x==="object"?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;
+const equal=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+export function materializePreparationInstance(c,pausedPlan,input){
+ validateCatalog(c);
+ check(pausedPlan?.status==="PAUSADO"&&pausedPlan.activationBlocked===true&&pausedPlan.deferredSource===true&&pausedPlan.authorized===false&&pausedPlan.source===null&&pausedPlan.mandate===null&&pausedPlan.acceptance===null&&pausedPlan.schedule===null,"Plano inicial pausado e intacto exigido");
+ check(pausedPlan.planOptions&&equal(pausedPlan,generate(c,pausedPlan.planOptions)),"Plano alterado, não corresponde a geração inicial");
+ only(input,["sourceRevision","mandateRef","authorizationRef"]);
+ check(typeof input.sourceRevision==="string"&&sha(input.sourceRevision)&&!/^0+$/.test(input.sourceRevision)&&token(input.mandateRef)&&token(input.authorizationRef),"SHA da fonte e referências opacas de mandato/autorização exigidos");
+ const contracts={};
+ for(const [id,p] of Object.entries(pausedPlan.tasks)){
+  const {unitRef,pathRef,unitKind,...base}=clone(p);
+  contracts[id]={...base,contractPath:"tarefas/"+id+".json",status:"PLANEJADA",authorized:false,attempts:0,version:"1",acceptance:null,evidence:null,
+   authorizationScope:p.executionMode==="HUMAN"?"PREPARATION_DECISION_RESERVED":p.mode==="write"?"EXPLICIT_WRITE":"EXPLICIT_READ_OR_DRAFT",
+   trigger:id==="PR-00"?"PREPARATION_SOURCE_VERIFIED":null,triggerSatisfied:id!=="PR-00",
+   ...(unitRef?{scope:{unitRef,pathRef,unitKind}}:{})};
+ }
+ graph(contracts);
+ const manifest={schemaVersion:1,templateId:c.templateId,boardId:pausedPlan.instanceId,mode:pausedPlan.mode,scopeRef:pausedPlan.scopeRef,planOptions:clone(pausedPlan.planOptions),status:"PAUSADO",authorized:false,sourceRevision:input.sourceRevision,mandateRef:input.mandateRef,authorizationRef:input.authorizationRef,deferredSource:false,globalLockRequired:true,activationBlocked:false,sourceVerificationRequired:true};
+ const state={schemaVersion:1,boardId:manifest.boardId,revision:0,status:"PAUSADO",activationBlocked:false,globalLockRequired:true,maxParallel:2,coordinatorLease:null,scheduleRef:null,appliedEvents:[],eventReceipts:{},tasks:clone(contracts)};
+ return {manifest,state,contracts};
 }
