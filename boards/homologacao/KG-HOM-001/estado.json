@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-HOM-001",
-  "revision": 9,
+  "revision": 14,
   "status": "ATIVO",
   "maxParallel": 2,
-  "updatedAt": "2026-12-28T13:43:06.131Z",
+  "updatedAt": "2026-12-28T13:43:29.405Z",
   "appliedEvents": [
     "HOM-001-activate",
     "HOM-A-01-reserve",
@@ -14,7 +14,12 @@
     "HOM-B-01-reserve",
     "HOM-C-01-reserve",
     "HOM-B-01-chat",
-    "HOM-C-01-chat"
+    "HOM-C-01-chat",
+    "HOM-B-01-result",
+    "HOM-B-01-verified",
+    "HOM-C-01-result",
+    "HOM-C-01-verified",
+    "HOM-D-01-reserve"
   ],
   "tasks": {
     "KG-A": {
@@ -50,7 +55,7 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/B.txt"
@@ -59,7 +64,13 @@
       "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-B.json",
       "runId": "HOM-B-01",
       "reservedAt": "2026-12-28T13:41:28.323Z",
-      "chatRef": "CHAT-HOM-B-01"
+      "chatRef": "CHAT-HOM-B-01",
+      "evidence": {
+        "commit": "a63038150670090406ac245f31cc38943f0d2a04",
+        "path": "boards/homologacao/KG-HOM-001/saidas/B.txt",
+        "blob": "e190c030e8d72fca7cd06a51e50b606503d2cec0"
+      },
+      "verification": "Releitura independente de commit e main; somente saída autorizada."
     },
     "KG-C": {
       "id": "KG-C",
@@ -70,7 +81,7 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/C.txt"
@@ -79,7 +90,13 @@
       "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-C.json",
       "runId": "HOM-C-01",
       "reservedAt": "2026-12-28T13:41:28.323Z",
-      "chatRef": "CHAT-HOM-C-01"
+      "chatRef": "CHAT-HOM-C-01",
+      "evidence": {
+        "commit": "1210f8bc67975445eec8e91ad6df68f713530a1b",
+        "path": "boards/homologacao/KG-HOM-001/saidas/C.txt",
+        "blob": "7b9f07c10005d38942d6fe50be2abc9a474a160b"
+      },
+      "verification": "Releitura independente de commit e main; somente saída autorizada."
     },
     "KG-D": {
       "id": "KG-D",
@@ -91,13 +108,15 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "PLANEJADA",
-      "attempts": 0,
+      "status": "RESERVADA",
+      "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/D.json"
       ],
       "requiresAcceptance": true,
-      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-D.json"
+      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-D.json",
+      "runId": "HOM-D-01",
+      "reservedAt": "2026-12-28T13:43:29.405Z"
     },
     "KG-E": {
       "id": "KG-E",
