@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 138,
+  "revision": 143,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -146,7 +146,12 @@
     "FICHA25-B00-N14-VERIFY-01",
     "FICHA25-B00-N14-RELEASE-01",
     "FICHA25-B00-M01-AUTHORIZE-01",
-    "FICHA25-B00-M01-RESERVE-01"
+    "FICHA25-B00-M01-RESERVE-01",
+    "FICHA25-B00-N15-RESULT-01",
+    "FICHA25-B00-N15-VERIFY-01",
+    "FICHA25-B00-N15-RELEASE-01",
+    "FICHA25-B00-M02-AUTHORIZE-01",
+    "FICHA25-B00-M02-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -4265,9 +4270,13 @@
       "attempts": 1,
       "contractPath": "tarefas/B00-N15.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "6cf45d893e7b695831c31838d54e7281c79b3671",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N15.json",
+        "blob": "48b8ca8efc1b6aecd440449eb3bd67eeb849a8b1"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -4294,7 +4303,20 @@
       },
       "runId": "KG-TR-FICHA25-001-B00-N15-01",
       "reservedAt": "2026-12-28T21:55:41.181Z",
-      "chatRef": "CHAT-FICHA25-B00-N15-01"
+      "chatRef": "CHAT-FICHA25-B00-N15-01",
+      "verification": {
+        "commit": "6cf45d893e7b695831c31838d54e7281c79b3671",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N15.json",
+        "blob": "48b8ca8efc1b6aecd440449eb3bd67eeb849a8b1"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B00-N15-01",
+      "releaseProof": {
+        "commit": "6cf45d893e7b695831c31838d54e7281c79b3671",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N15.json",
+        "blob": "48b8ca8efc1b6aecd440449eb3bd67eeb849a8b1",
+        "runId": "KG-TR-FICHA25-001-B00-N15-01",
+        "outcome": "FINISHED"
+      }
     },
     "B00-N16": {
       "id": "B00-N16",
@@ -4541,10 +4563,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 97,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B00-M02.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -4566,7 +4588,13 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B00-M02-01",
+      "reservedAt": "2026-12-28T22:03:44.858Z"
     },
     "B00-M03": {
       "id": "B00-M03",
@@ -4912,7 +4940,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T22:03:10.410Z",
+  "updatedAt": "2026-12-28T22:03:44.858Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -5465,6 +5493,26 @@
     "FICHA25-B00-M01-RESERVE-01": {
       "fingerprint": "d17b4c079a80bd6701cb4dea5585090e9062157a372941aecf3737d0d1c3287c",
       "revision": 138
+    },
+    "FICHA25-B00-N15-RESULT-01": {
+      "fingerprint": "6c57c8ed2758ad122f0317c3cac4df22cd95cf95a47780efb4dfffb94bc8b0a3",
+      "revision": 139
+    },
+    "FICHA25-B00-N15-VERIFY-01": {
+      "fingerprint": "80ab1fe494eda95a0e8f71d3d523619135916f0a1f51d1e623c9976bbc81a2c7",
+      "revision": 140
+    },
+    "FICHA25-B00-N15-RELEASE-01": {
+      "fingerprint": "7092e185a3ecf619329cf3cfe1ce8c233dec39dcd13a953d10ad7ef6b227ac04",
+      "revision": 141
+    },
+    "FICHA25-B00-M02-AUTHORIZE-01": {
+      "fingerprint": "71ae581fa8855150c506aba61613bfdf0c9e7b3e1c0e41c463700b4e8e77170e",
+      "revision": 142
+    },
+    "FICHA25-B00-M02-RESERVE-01": {
+      "fingerprint": "1823c649fd509c3522ea14f12e30721b43094fdbcbb73c3fe0cfe6faaa371bef",
+      "revision": 143
     }
   },
   "planExpansions": [
