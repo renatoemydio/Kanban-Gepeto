@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-HOM-001",
-  "revision": 19,
+  "revision": 21,
   "status": "ATIVO",
   "maxParallel": 2,
-  "updatedAt": "2026-12-28T13:46:53.885Z",
+  "updatedAt": "2026-12-28T13:50:04.832Z",
   "appliedEvents": [
     "HOM-001-activate",
     "HOM-A-01-reserve",
@@ -24,7 +24,9 @@
     "HOM-pause-test",
     "HOM-resume-test",
     "HOM-D-01-result",
-    "HOM-D-01-verified"
+    "HOM-D-01-verified",
+    "HOM-D-01-accept",
+    "HOM-E-01-reserve"
   ],
   "tasks": {
     "KG-A": {
@@ -113,7 +115,7 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "AGUARDANDO_ACEITE",
+      "status": "CONCLUIDA",
       "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/D.json"
@@ -128,7 +130,15 @@
         "path": "boards/homologacao/KG-HOM-001/saidas/D.json",
         "blob": "d05433c8bfbd5f2f3381d9836330ef8c5af848ed"
       },
-      "verification": "JSON consistente, commit exclusivo, releitura por blob no commit e main. Aceite humano obrigatório."
+      "verification": "JSON consistente, commit exclusivo, releitura por blob no commit e main. Aceite humano obrigatório.",
+      "approval": {
+        "receiptId": "ACEITE-HOM-D-V1-01",
+        "version": "1",
+        "blob": "d05433c8bfbd5f2f3381d9836330ef8c5af848ed",
+        "decision": "APROVADO",
+        "acceptedAt": "2026-12-28T13:50:04.832Z",
+        "scope": "Somente KG-D e liberação de KG-E do piloto sintético"
+      }
     },
     "KG-E": {
       "id": "KG-E",
@@ -139,15 +149,20 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "PLANEJADA",
-      "attempts": 0,
+      "status": "RESERVADA",
+      "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/E.txt"
       ],
       "requiresAcceptance": false,
-      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-E.json"
+      "contractPath": "boards/homologacao/KG-HOM-001/tarefas/KG-E.json",
+      "runId": "HOM-E-01",
+      "reservedAt": "2026-12-28T13:50:04.832Z"
     }
   },
-  "coordinatorLease": null,
+  "coordinatorLease": {
+    "owner": "pilot-cycle-02",
+    "until": "2026-12-28T14:20:00Z"
+  },
   "scheduleRef": null
 }
