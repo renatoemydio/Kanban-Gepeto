@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-OPEN-SES9-001",
-  "revision": 12,
+  "revision": 13,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -20,7 +20,8 @@
     "SES9-AUTHORIZE-A02-01",
     "SES9-AUTHORIZE-A03-01",
     "SES9-RESERVE-A02-01",
-    "SES9-RESERVE_MANUAL-A03-01"
+    "SES9-RESERVE_MANUAL-A03-01",
+    "SES9-ATTACH-A02-01"
   ],
   "eventReceipts": {
     "SES9-AUTHORIZE-A01-01": {
@@ -70,6 +71,10 @@
     "SES9-RESERVE_MANUAL-A03-01": {
       "fingerprint": "5eef13b44ae8a121af2c3ee9fe43899620b4ca35acf02ac41598bca992520c6f",
       "revision": 12
+    },
+    "SES9-ATTACH-A02-01": {
+      "fingerprint": "73a7e9c37a24347fdcb15d97b0e80929f843d2bf1685441ad779fbd9b3461e81",
+      "revision": 13
     }
   },
   "tasks": {
@@ -157,7 +162,7 @@
       "authorizationScope": "SESSION_READ_AUTHORIZED",
       "version": "1",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
@@ -171,7 +176,8 @@
         "scope": "SESSION_READ_AUTHORIZED"
       },
       "runId": "KG-TR-OPEN-SES9-001-A02-01",
-      "reservedAt": "2026-12-28T19:46:15.360Z"
+      "reservedAt": "2026-12-28T19:46:15.360Z",
+      "chatRef": "CHAT-KG-TR-OPEN-SES9-001-A02-01"
     },
     "A03": {
       "id": "A03",
@@ -447,5 +453,5 @@
       "evidence": null
     }
   },
-  "updatedAt": "2026-12-28T19:46:15.360Z"
+  "updatedAt": "2026-12-28T19:47:03.819Z"
 }
