@@ -176,3 +176,49 @@ test('sessão sem revisão de fonte materializada não pode ser ativada',()=>{
  assert.deepEqual(globalReady(x.global,{...b,status:'ATIVO'},now),[]);
  assert.deepEqual(globalManualReady(x.global,{...b,status:'ATIVO'},now),[]);
 });
+
+const expansion=rest=>({additions:{M:task('M',['A'],{authorized:false,attempts:0,evidence:null,acceptance:null,executionMode:'INSTANT',typeRef:'CP3',scope:{positions:['synthetic-1']}})},dependencyUpdates:{B:['A','M']},proof:proof('planned-addition'),authorization:{receiptId:'coordinator planning receipt',scope:'PLAN_EXPANSION'},...rest});
+test('extensão de plano após gate comprovado preserva estado e não autoriza tarefa',()=>{
+ let x=start(state(createGlobalState(),managed('expand',[task('A',[],{requiresAcceptance:true}),task('B',['A'],{authorized:false})])));
+ x=finish(x);x=step(x,'ACCEPT','A',{approval:{receiptId:'approved',version:'1',blob:proof('A').blob}});x=release(x);
+ const prior=structuredClone(x.board.tasks.A);
+ const evtExtend=evt(x,'EXTEND_PLAN',null,expansion());
+ x=globalTransition(x.global,x.board,evtExtend);
+ assert.deepEqual(x.board.tasks.A,prior);assert.equal(x.board.tasks.M.status,'PLANEJADA');assert.equal(x.board.tasks.M.authorized,false);
+ assert.deepEqual(x.board.tasks.B.dependsOn,['A','M']);assert.deepEqual(x.board.planExpansions[0].proof,proof('planned-addition'));assert.deepEqual(globalReady(x.global,x.board,now),[]);
+ x=step(x,'PAUSE');const replay=globalTransition(x.global,x.board,evtExtend);assert.equal(replay.replayed,true);
+ assert.deepEqual(replay.board,x.board);
+ assert.throws(()=>globalTransition(x.global,x.board,{...evtExtend,proof:proof('mutated')}),/idempotency collision/);
+});
+test('extensão rejeita tentativa ativa, revisão velha e reescrita de cartão já autorizado ou executado',()=>{
+ let x=start(state(createGlobalState(),managed('restricted',[task('A'),task('B',['A'],{authorized:false})])));
+ assert.throws(()=>step(x,'EXTEND_PLAN',null,expansion()),/active or unreleased/);
+ x=finish(x);assert.throws(()=>step(x,'EXTEND_PLAN',null,expansion()),/active or unreleased/);
+ x=release(x);const prior=evt(x,'EXTEND_PLAN',null,expansion());x=step(x,'PAUSE');
+ assert.throws(()=>globalTransition(x.global,x.board,prior),/stale/);
+ assert.throws(()=>step(x,'EXTEND_PLAN',null,expansion({dependencyUpdates:{A:['M']}})),/dependency extension/);
+ x=step(x,'AUTHORIZE','B',{authorization:{receiptId:'authorization',scope:'ordinary'}});
+ assert.throws(()=>step(x,'EXTEND_PLAN',null,expansion()),/dependency extension/);
+});
+test('adversarial: extensão recusa injeção, ciclos, escopo inválido, perda de dependência e ID reaproveitado',()=>{
+ const x=state(createGlobalState(),managed('invalid',[task('A'),task('B',['A'],{authorized:false})]));
+ const base=expansion();
+ const bad=[
+  {...base,authorization:{receiptId:'wrong',scope:'OTHER'}},
+  {...base,proof:{}},
+  {...base,additions:{A:task('A',[],{authorized:false})}},
+  {...base,additions:{M:{...base.additions.M,authorized:true}}},
+  {...base,additions:{M:{...base.additions.M,status:'CONCLUIDA'}}},
+  {...base,additions:{M:{...base.additions.M,runId:'not-authorized'}}},
+  {...base,additions:{M:{...base.additions.M,evidence:proof('fabricated')}}},
+  {...base,additions:{M:{...base.additions.M,attempts:1}}},
+  {...base,additions:{M:{...base.additions.M,approval:{receiptId:'bogus'}}}},
+  {...base,additions:{M:{...base.additions.M,trigger:'AUTH',triggerSatisfied:true}}},
+  {...base,additions:{M:{...base.additions.M,dependsOn:['B']}}},
+  {...base,additions:{M:{...base.additions.M,dependsOn:['missing']}}},
+  {...base,dependencyUpdates:{B:['M']}},
+  {...base,dependencyUpdates:{B:['A','M','M']}},
+  {...base,dependencyUpdates:{M:['A']}},
+ ];
+ for(const input of bad){const before=structuredClone(x);assert.throws(()=>step(x,'EXTEND_PLAN',null,input));assert.deepEqual(x,before)}
+});
