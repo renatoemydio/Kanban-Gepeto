@@ -46,10 +46,10 @@ export function validate(state){
 }
 const collision=(a,b)=>a.some(k=>b.includes(k));
 const localCollision=(s,t)=>Object.values(s.tasks).some(o=>o.id!==t.id&&occupied(o)&&collision(o.lockKeys||[],t.lockKeys||[]));
-export function ready(s,now,globalFilter=()=>true,allEligible=false){
-  validate(s);if(s.status!=='ATIVO')return [];
+export function ready(s,now,globalFilter=()=>true,allEligible=false,manual=false){
+  validate(s);if(s.status!=='ATIVO'||s.activationBlocked===true)return [];
   const slots=s.maxParallel-Object.values(s.tasks).filter(occupied).length;if(slots<=0)return [];
-  return Object.values(s.tasks).filter(t=>waiting.has(t.status)&&t.authorized===true&&(!t.notBefore||Date.parse(t.notBefore)<=Date.parse(now))&&(!t.trigger||t.triggerSatisfied===true)&&t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.globalLockRequired||!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))&&!localCollision(s,t)&&globalFilter(t)&&!human(t)).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id)).slice(0,allEligible?Infinity:slots).map(t=>t.id);
+  return Object.values(s.tasks).filter(t=>waiting.has(t.status)&&t.authorized===true&&(!t.notBefore||Date.parse(t.notBefore)<=Date.parse(now))&&(!t.trigger||t.triggerSatisfied===true)&&t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.globalLockRequired||!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))&&!localCollision(s,t)&&globalFilter(t)&&(manual?(human(t)&&(t.lockKeys||[]).length>0&&nonempty(t.authorization?.receiptId)):!human(t))).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id)).slice(0,allEligible?Infinity:slots).map(t=>t.id);
 }
 function proofFor(t,p){return p&&p.runId===t.runId&&evidence(p)}
 function archive(t){t.history=[...(t.history||[]),{version:t.version,runId:t.runId||null,status:t.status,evidence:t.evidence||null,verification:t.verification||null,approval:t.approval||null,reconciliation:t.reconciliation||null,releaseProof:t.releaseProof||null,humanReceipt:t.humanReceipt||null,checkpoints:t.checkpoints||[],rejection:t.rejection||null}];}
@@ -64,7 +64,7 @@ function reduceBoard(state,e,managed=false){
   const s=clone(state),t=e.taskId&&own(s.tasks,e.taskId)?s.tasks[e.taskId]:null;
   if(e.taskId&&!t)fail('unknown task');
   switch(e.type){
-    case 'ACTIVATE':if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='ATIVO';break;
+    case 'ACTIVATE':if(s.activationBlocked===true)fail('activation blocked: source revision not materialized');if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='ATIVO';break;
     case 'PAUSE':if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='PAUSADO';break;
     case 'PRIORITIZE':
       if(!t||!waiting.has(t.status)||!Number.isSafeInteger(e.priority))fail('invalid priority');t.priority=e.priority;break;
@@ -76,22 +76,23 @@ function reduceBoard(state,e,managed=false){
     case 'SATISFY_TRIGGER':
       if(!t||!waiting.has(t.status)||!t.trigger||e.trigger!==t.trigger||!evidence(e.proof))fail('trigger proof required');t.triggerSatisfied=true;t.triggerProof=e.proof;break;
     case 'HUMAN_RESULT':
-      if(!managed||!t||!human(t)||s.status!=='ATIVO'||!waiting.has(t.status)||t.authorized!==true||!nonempty(t.authorization?.receiptId)||(t.notBefore&&Date.parse(t.notBefore)>Date.parse(e.now))||(t.trigger&&t.triggerSatisfied!==true)||!t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))||!evidence(e.evidence)||!sameEvidence(e.evidence,e.verification)||e.verified!==true||!nonempty(e.humanReceipt?.receiptId)||e.humanReceipt.version!==t.version||e.humanReceipt.blob!==e.evidence.blob)fail('human proof or gate required');
+      if(!managed||!t||!human(t)||((t.lockKeys||[]).length>0?(t.status!=='RESERVADA'||e.runId!==t.runId||e.humanReceipt?.runId!==t.runId):(s.status!=='ATIVO'||s.activationBlocked===true||!waiting.has(t.status)||e.runId!==undefined))||t.authorized!==true||!nonempty(t.authorization?.receiptId)||(t.notBefore&&Date.parse(t.notBefore)>Date.parse(e.now))||(t.trigger&&t.triggerSatisfied!==true)||!t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))||!evidence(e.evidence)||!sameEvidence(e.evidence,e.verification)||e.verified!==true||!nonempty(e.humanReceipt?.receiptId)||e.humanReceipt.version!==t.version||e.humanReceipt.blob!==e.evidence.blob)fail('human proof or gate required');
       t.evidence=e.evidence;t.verification=e.verification;t.humanReceipt=e.humanReceipt;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
+    case 'RESERVE_MANUAL':
     case 'RESERVE':
-      if(!t||!ready(s,e.now,()=>true,managed).includes(t.id)||!nonempty(e.runId))fail('not eligible');
+      if(!t||(e.type==='RESERVE_MANUAL'&&!managed)||!ready(s,e.now,()=>true,managed,e.type==='RESERVE_MANUAL').includes(t.id)||!nonempty(e.runId))fail('not eligible');
       if(Object.values(s.tasks).some(x=>x.runId===e.runId||(x.history||[]).some(h=>h.runId===e.runId)))fail('duplicate run');
       t.status='RESERVADA';t.runId=e.runId;t.reservedAt=e.now;t.attempts=(t.attempts||0)+1;break;
     case 'ATTACH_CHAT':
-      if(!t||t.status!=='RESERVADA'||t.runId!==e.runId||!/^CHAT-[A-Za-z0-9-]+$/.test(e.chatRef||''))fail('bad dispatch');t.chatRef=e.chatRef;t.status='EM_EXECUCAO';break;
+      if(!t||human(t)||t.status!=='RESERVADA'||t.runId!==e.runId||!/^CHAT-[A-Za-z0-9-]+$/.test(e.chatRef||''))fail('bad dispatch');t.chatRef=e.chatRef;t.status='EM_EXECUCAO';break;
     case 'CHECKPOINT':
-      if(!t||t.status!=='EM_EXECUCAO'||t.runId!==e.runId||!evidence(e.evidence))fail('checkpoint evidence required');
+      if(!t||human(t)||t.status!=='EM_EXECUCAO'||t.runId!==e.runId||!evidence(e.evidence))fail('checkpoint evidence required');
       t.checkpoints=[...(t.checkpoints||[]),e.evidence];break;
     case 'RESULT':
       if(!t||t.status!=='EM_EXECUCAO'||t.runId!==e.runId||!evidence(e.evidence))fail('missing remote evidence');
       t.evidence=e.evidence;t.status='VERIFICACAO';break;
     case 'VERIFY':
-      if(!t||t.status!=='VERIFICACAO'||!e.verification||e.verified!==true)fail('verification required');
+      if(!t||human(t)||t.status!=='VERIFICACAO'||!e.verification||e.verified!==true)fail('verification required');
       if(managed&&(e.runId!==t.runId||!sameEvidence(t.evidence,e.verification)))fail('verification mismatch');
       t.verification=e.verification;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
     case 'ACCEPT':
@@ -139,7 +140,9 @@ export function validateGlobal(g){
   return true;
 }
 const leaseFor=(g,b,t)=>t&&own(g.leases,t.runId)&&g.leases[t.runId].boardId===b.boardId&&g.leases[t.runId].taskId===t.id?g.leases[t.runId]:null;
-export function globalReady(g,b,now){validateGlobal(g);const slots=g.maxParallel-Object.keys(g.leases).length;if(slots<=0)return [];return ready(b,now,t=>!Object.values(g.leases).some(l=>collision(l.lockKeys,t.lockKeys||[])||(l.boardId===b.boardId&&l.taskId===t.id))).slice(0,slots)}
+function globalEligible(g,b,now,manual){validateGlobal(g);const slots=g.maxParallel-Object.keys(g.leases).length;if(slots<=0)return [];return ready(b,now,t=>!Object.values(g.leases).some(l=>collision(l.lockKeys,t.lockKeys||[])||(l.boardId===b.boardId&&l.taskId===t.id)),false,manual).slice(0,slots)}
+export function globalReady(g,b,now){return globalEligible(g,b,now,false)}
+export function globalManualReady(g,b,now){return globalEligible(g,b,now,true)}
 // CAS is logical: callers must commit both output documents atomically against
 // the same observed repository head; on CAS failure reload both and recompute.
 export function globalTransition(registry,board,event){
@@ -152,10 +155,10 @@ export function globalTransition(registry,board,event){
   const g=clone(registry),b=clone(board),t=event.taskId&&own(b.tasks,event.taskId)?b.tasks[event.taskId]:null;
   const l=leaseFor(g,b,t),when=Date.parse(event.now);
   let next;
-  if(event.type==='RESERVE'){
-    if(!t||!globalReady(g,b,event.now).includes(t.id)||own(g.runs,event.runId)||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=when)fail('global reservation unavailable');
+  if(['RESERVE','RESERVE_MANUAL'].includes(event.type)){
+    if(!t||!globalEligible(g,b,event.now,event.type==='RESERVE_MANUAL').includes(t.id)||own(g.runs,event.runId)||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=when)fail('global reservation unavailable');
     next=reduceBoard(b,event,true);
-    const lease={boardId:b.boardId,taskId:t.id,runId:event.runId,lockKeys:[...(t.lockKeys||[])],version:t.version,acquiredAt:event.now,expiresAt:event.expiresAt};
+    const lease={boardId:b.boardId,taskId:t.id,runId:event.runId,lockKeys:[...(t.lockKeys||[])],mode:event.type==='RESERVE_MANUAL'?'HUMAN':'INSTANT',version:t.version,acquiredAt:event.now,expiresAt:event.expiresAt};
     record(g.leases,event.runId,lease);record(g.runs,event.runId,{boardId:b.boardId,taskId:t.id,acquiredAt:event.now});
   }else if(event.type==='RELEASE'){
     if(!l||event.runId!==l.runId||!proofFor(t,event.proof)||!['FINISHED','STOPPED_NO_EFFECT'].includes(event.proof.outcome))fail('release proof required');
@@ -171,6 +174,10 @@ export function globalTransition(registry,board,event){
     if(['ATTACH_CHAT','CHECKPOINT','RESULT','VERIFY','RECONCILE','RECONCILE_ABORT'].includes(event.type)){
       if(!l||event.runId!==l.runId)fail('lease required');
       if(event.type==='ATTACH_CHAT'&&(b.status!=='ATIVO'||when>=Date.parse(l.expiresAt)))fail('paused or expired dispatch');
+    }
+    if(event.type==='HUMAN_RESULT'&&t&&human(t)&&(t.lockKeys||[]).length>0){
+      if(!l||l.mode!=='HUMAN'||event.runId!==l.runId)fail('manual lease required');
+      if(when<Date.parse(l.acquiredAt)||when<Date.parse(g.updatedAt)||when>=Date.parse(l.expiresAt))fail('expired or stale manual lease; reconcile same attempt');
     }
     next=reduceBoard(b,event,true);
   }
