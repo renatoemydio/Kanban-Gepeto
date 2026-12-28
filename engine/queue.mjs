@@ -1,81 +1,172 @@
-// Pure queue reducer. The coordinator must persist each mutation with the
-// current GitHub blob SHA before taking an external action.
-const fail = m => { throw new Error(m); };
-const clone = s => JSON.parse(JSON.stringify(s));
-const terminal = new Set(['CONCLUIDA','CANCELADA']);
-const running = new Set(['RESERVADA','EM_EXECUCAO','VERIFICACAO']);
-export function validate(state) {
-  if (!state.boardId || !Number.isSafeInteger(state.revision) || state.revision < 0) fail('invalid board');
-  const tasks = state.tasks, ids = Object.keys(tasks);
-  const seen = new Set(), stack = new Set();
-  function visit(id) {
-    if (!tasks[id]) fail('missing dependency '+id);
-    if (stack.has(id)) fail('cycle '+id);
-    if (seen.has(id)) return;
-    stack.add(id);
-    for (const d of tasks[id].dependsOn) visit(d);
-    stack.delete(id); seen.add(id);
+// Pure reducers. Persist both board and registry in a single conditional commit
+// before dispatching. Neither a reducer call nor a lease alone proves persistence.
+import {createHash} from 'node:crypto';
+const fail=m=>{throw new Error(m)};
+const clone=x=>JSON.parse(JSON.stringify(x));
+const own=(o,k)=>Object.hasOwn(o||{},k);
+const record=(s,k,v)=>Object.defineProperty(s,k,{value:v,enumerable:true,writable:true,configurable:true});
+const terminal=new Set(['CONCLUIDA','CANCELADA']);
+const running=new Set(['RESERVADA','EM_EXECUCAO','VERIFICACAO']);
+const waiting=new Set(['PLANEJADA','AGENDADA','PRONTA']);
+const human=t=>['HUMAN','MANUAL'].includes(t.executionMode)||['HUMAN','MANUAL'].includes(t.executor);
+const occupied=t=>running.has(t.status)||(t.status==='BLOQUEADA'&&running.has(t.blockedFrom));
+const eventTime=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
+const nonempty=x=>typeof x==='string'&&x.trim()!=='';
+const evidence=x=>x&&nonempty(x.commit)&&nonempty(x.path)&&nonempty(x.blob);
+const sameEvidence=(x,y)=>evidence(x)&&evidence(y)&&['commit','path','blob'].every(k=>x[k]===y[k]);
+const canonical=x=>Array.isArray(x)?'['+x.map(canonical).join(',')+']':x&&typeof x==='object'?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}':JSON.stringify(x);
+const fingerprint=e=>{const {expectedRevision,expectedGlobalRevision,...rest}=clone(e);return createHash('sha256').update(canonical(rest)).digest('hex')};
+function eventCheck(s,e,expected){
+  if(!e||!eventTime(e.now)||!nonempty(e.idempotencyKey)) fail('invalid event metadata');
+  const key=e.idempotencyKey, fp=fingerprint(e);
+  if(own(s.eventReceipts,key)){
+    if(s.eventReceipts[key].fingerprint!==fp)fail('idempotency collision');
+    return true;
   }
-  for (const id of ids) {
-    if (tasks[id].id !== id) fail('id mismatch');
-    visit(id);
+  if((s.appliedEvents||[]).includes(key))fail('legacy event receipt unavailable; reconcile');
+  if(expected!==s.revision)fail('stale revision');
+  return false;
+}
+function remember(s,e){
+  s.revision++;s.updatedAt=e.now;
+  s.appliedEvents=[...(s.appliedEvents||[]),e.idempotencyKey];
+  s.eventReceipts=s.eventReceipts||{};
+  record(s.eventReceipts,e.idempotencyKey,{fingerprint:fingerprint(e),revision:s.revision});
+}
+export function validate(state){
+  if(!nonempty(state.boardId)||!Number.isSafeInteger(state.revision)||state.revision<0||!Number.isSafeInteger(state.maxParallel)||state.maxParallel<1||!state.tasks)fail('invalid board');
+  const tasks=state.tasks,ids=Object.keys(tasks),seen=new Set(),stack=new Set();
+  function visit(id){
+    if(!own(tasks,id))fail('missing dependency '+id);
+    if(stack.has(id))fail('cycle '+id);if(seen.has(id))return;
+    stack.add(id);for(const d of tasks[id].dependsOn)visit(d);stack.delete(id);seen.add(id);
   }
+  for(const id of ids){if(tasks[id].id!==id||!Array.isArray(tasks[id].dependsOn)||!(tasks[id].lockKeys||[]).every(nonempty))fail('invalid task '+id);visit(id)}
   return true;
 }
-const sameTime = (x, now) => !x || Date.parse(x) <= Date.parse(now);
-const resourceCollision = (s, task) => Object.values(s.tasks).some(other =>
-  other.id !== task.id && running.has(other.status) &&
-  (other.lockKeys || []).some(key => (task.lockKeys || []).includes(key)));
-export function ready(state, now) {
-  validate(state);
-  if (state.status !== 'ATIVO') return [];
-  const slots = state.maxParallel - Object.values(state.tasks).filter(x=>running.has(x.status)).length;
-  if (slots <= 0) return [];
-  return Object.values(state.tasks).filter(t => ['PLANEJADA','AGENDADA','PRONTA'].includes(t.status)
-    && t.authorized && sameTime(t.notBefore, now)
-    && (!t.trigger || t.triggerSatisfied)
-    && t.dependsOn.every(id=>state.tasks[id].status === 'CONCLUIDA')
-    && !resourceCollision(state,t)).sort((a,b)=>b.priority-a.priority||a.id.localeCompare(b.id)).slice(0,slots).map(t=>t.id);
+const collision=(a,b)=>a.some(k=>b.includes(k));
+const localCollision=(s,t)=>Object.values(s.tasks).some(o=>o.id!==t.id&&occupied(o)&&collision(o.lockKeys||[],t.lockKeys||[]));
+export function ready(s,now,globalFilter=()=>true,allEligible=false){
+  validate(s);if(s.status!=='ATIVO')return [];
+  const slots=s.maxParallel-Object.values(s.tasks).filter(occupied).length;if(slots<=0)return [];
+  return Object.values(s.tasks).filter(t=>waiting.has(t.status)&&t.authorized===true&&(!t.notBefore||Date.parse(t.notBefore)<=Date.parse(now))&&(!t.trigger||t.triggerSatisfied===true)&&t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.globalLockRequired||!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))&&!localCollision(s,t)&&globalFilter(t)&&!human(t)).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id)).slice(0,allEligible?Infinity:slots).map(t=>t.id);
 }
-export function transition(state, event) {
-  validate(state);
-  if (event.expectedRevision !== state.revision) fail('stale revision');
-  if (!event.now || Number.isNaN(Date.parse(event.now))) fail('invalid event time');
-  if (!event.idempotencyKey) fail('missing event key');
-  if ((state.appliedEvents || []).includes(event.idempotencyKey)) return clone(state);
-  const s=clone(state), t=event.taskId ? s.tasks[event.taskId]:null;
-  if(event.taskId && !t) fail('unknown task');
-  switch(event.type) {
-    case 'ACTIVATE':
-      if (s.status==='CONCLUIDO') fail('closed board'); s.status='ATIVO'; break;
-    case 'PAUSE': s.status='PAUSADO'; break;
+function proofFor(t,p){return p&&p.runId===t.runId&&evidence(p)}
+function archive(t){t.history=[...(t.history||[]),{version:t.version,runId:t.runId||null,status:t.status,evidence:t.evidence||null,verification:t.verification||null,approval:t.approval||null,reconciliation:t.reconciliation||null}];}
+function clearAttempt(t){for(const k of ['runId','chatRef','reservedAt','evidence','verification','approval','reconciliation','blockedFrom','blockReason','rejection','releasedRunId','releaseProof','humanReceipt'])delete t[k]}
+function affected(s,id){
+  const found=new Set([id]);let changed=true;while(changed){changed=false;for(const t of Object.values(s.tasks))if(!found.has(t.id)&&t.dependsOn.some(d=>found.has(d))){found.add(t.id);changed=true}}
+  return [...found];
+}
+function reduceBoard(state,e,managed=false){
+  validate(state);if(eventCheck(state,e,e.expectedRevision))return clone(state);
+  if(state.globalLockRequired===true&&!managed)fail('global coordinator required');
+  const s=clone(state),t=e.taskId&&own(s.tasks,e.taskId)?s.tasks[e.taskId]:null;
+  if(e.taskId&&!t)fail('unknown task');
+  switch(e.type){
+    case 'ACTIVATE':if(s.status==='CONCLUIDO')fail('closed board');s.status='ATIVO';break;
+    case 'PAUSE':if(s.status==='CONCLUIDO')fail('closed board');s.status='PAUSADO';break;
+    case 'AUTHORIZE':
+      if(!t||!waiting.has(t.status)||!nonempty(e.authorization?.receiptId)||!nonempty(e.authorization?.scope)||(t.authorizationScope&&e.authorization.scope!==t.authorizationScope))fail('authorization required');
+      t.authorized=true;t.authorization=e.authorization;break;
+    case 'SATISFY_TRIGGER':
+      if(!t||!waiting.has(t.status)||!t.trigger||e.trigger!==t.trigger||!evidence(e.proof))fail('trigger proof required');t.triggerSatisfied=true;t.triggerProof=e.proof;break;
+    case 'HUMAN_RESULT':
+      if(!managed||!t||!human(t)||s.status!=='ATIVO'||!waiting.has(t.status)||t.authorized!==true||(t.notBefore&&Date.parse(t.notBefore)>Date.parse(e.now))||(t.trigger&&t.triggerSatisfied!==true)||!t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))||!evidence(e.evidence)||!sameEvidence(e.evidence,e.verification)||e.verified!==true||!nonempty(e.humanReceipt?.receiptId)||e.humanReceipt.version!==t.version||e.humanReceipt.blob!==e.evidence.blob)fail('human proof or gate required');
+      t.evidence=e.evidence;t.verification=e.verification;t.humanReceipt=e.humanReceipt;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
     case 'RESERVE':
-      if (!ready(s,event.now).includes(t.id) || !event.runId) fail('not eligible');
-      if (Object.values(s.tasks).some(x=>x.runId===event.runId)) fail('duplicate run');
-      t.status='RESERVADA'; t.runId=event.runId; t.reservedAt=event.now; t.attempts=(t.attempts||0)+1; break;
+      if(!t||!ready(s,e.now,()=>true,managed).includes(t.id)||!nonempty(e.runId))fail('not eligible');
+      if(Object.values(s.tasks).some(x=>x.runId===e.runId||(x.history||[]).some(h=>h.runId===e.runId)))fail('duplicate run');
+      t.status='RESERVADA';t.runId=e.runId;t.reservedAt=e.now;t.attempts=(t.attempts||0)+1;break;
     case 'ATTACH_CHAT':
-      if(t.status!=='RESERVADA'||t.runId!==event.runId||!/^CHAT-[A-Za-z0-9-]+$/.test(event.chatRef||'')) fail('bad dispatch');
-      t.chatRef=event.chatRef; t.status='EM_EXECUCAO'; break;
+      if(!t||t.status!=='RESERVADA'||t.runId!==e.runId||!/^CHAT-[A-Za-z0-9-]+$/.test(e.chatRef||''))fail('bad dispatch');t.chatRef=e.chatRef;t.status='EM_EXECUCAO';break;
     case 'RESULT':
-      if(t.status!=='EM_EXECUCAO'||t.runId!==event.runId||!event.evidence?.commit||!event.evidence?.path||!event.evidence?.blob) fail('missing remote evidence');
-      t.evidence=event.evidence; t.status='VERIFICACAO'; break;
+      if(!t||t.status!=='EM_EXECUCAO'||t.runId!==e.runId||!evidence(e.evidence))fail('missing remote evidence');
+      t.evidence=e.evidence;t.status='VERIFICACAO';break;
     case 'VERIFY':
-      if(t.status!=='VERIFICACAO'||!event.verification||event.verified!==true) fail('verification required');
-      t.verification=event.verification;
-      t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA'; break;
+      if(!t||t.status!=='VERIFICACAO'||!e.verification||e.verified!==true)fail('verification required');
+      if(managed&&(e.runId!==t.runId||!sameEvidence(t.evidence,e.verification)))fail('verification mismatch');
+      t.verification=e.verification;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
     case 'ACCEPT':
-      if(t.status!=='AGUARDANDO_ACEITE'||!event.approval?.receiptId||event.approval.version!==t.version||event.approval.blob!==t.evidence.blob) fail('acceptance mismatch');
-      t.approval=event.approval; t.status='CONCLUIDA'; break;
+      if(!t||t.status!=='AGUARDANDO_ACEITE'||!nonempty(e.approval?.receiptId)||e.approval.version!==t.version||e.approval.blob!==t.evidence.blob)fail('acceptance mismatch');
+      t.approval=e.approval;t.status='CONCLUIDA';break;
+    case 'REJECT':
+      if(!t||t.status!=='AGUARDANDO_ACEITE'||!nonempty(e.approval?.receiptId)||e.approval.version!==t.version||e.approval.blob!==t.evidence.blob||!nonempty(e.reason))fail('rejection mismatch');
+      t.rejection=e.approval;t.blockedFrom=t.status;t.status='BLOQUEADA';t.blockReason=e.reason;break;
     case 'BLOCK':
-      if(terminal.has(t.status)||!event.reason) fail('invalid block');
-      t.blockedFrom=t.status; t.status='BLOQUEADA'; t.blockReason=event.reason; break;
+      if(!t||terminal.has(t.status)||t.status==='BLOQUEADA'||!nonempty(e.reason))fail('invalid block');
+      t.blockedFrom=t.status;t.status='BLOQUEADA';t.blockReason=e.reason;break;
     case 'RECONCILE':
-      if(t.status!=='BLOQUEADA'||!event.proof||!['RESERVADA','EM_EXECUCAO','VERIFICACAO'].includes(t.blockedFrom)) fail('reconciliation required');
-      // Reuse, never re-dispatch blindly. Proof is checked externally.
-      t.status=t.blockedFrom;t.reconciliation=event.proof;delete t.blockReason;delete t.blockedFrom;break;
-    default: fail('unknown event');
+      if(!t||t.status!=='BLOQUEADA'||!running.has(t.blockedFrom)||!e.proof||(managed&&!proofFor(t,e.proof)))fail('reconciliation required');
+      t.status=t.blockedFrom;t.reconciliation=e.proof;delete t.blockReason;delete t.blockedFrom;break;
+    case 'RECONCILE_ABORT':
+      if(!t||!occupied(t)||!proofFor(t,e.proof)||e.proof.outcome!=='STOPPED_NO_EFFECT')fail('safe abort proof required');
+      t.status='BLOQUEADA';t.blockedFrom='ABORTADA';t.blockReason='EXECUCAO_RECONCILIADA_SEM_EFEITO';t.reconciliation=e.proof;break;
+    case 'REOPEN':
+      if(!t||t.status!=='BLOQUEADA'||occupied(t)||!nonempty(e.authorization?.receiptId)||!nonempty(e.version)||e.version===t.version)fail('reopen requires new version and authorization');
+      if(managed&&t.runId&&t.releasedRunId!==t.runId)fail('release required');
+      archive(t);clearAttempt(t);t.status='PLANEJADA';t.version=e.version;t.authorized=true;t.authorization=e.authorization;
+      if(t.trigger){t.triggerSatisfied=false;delete t.triggerProof}break;
+    case 'INVALIDATE': {
+      if(!t||!nonempty(e.version)||e.version!==t.version||!nonempty(e.newVersion)||e.newVersion===t.version||!evidence(e.proof)||!nonempty(e.authorization?.receiptId)||(t.evidence&&e.blob!==t.evidence.blob))fail('material invalidation proof required');
+      const ids=affected(s,t.id);if(ids.some(id=>occupied(s.tasks[id])||(managed&&s.tasks[id].runId&&s.tasks[id].releasedRunId!==s.tasks[id].runId)))fail('active attempts must reconcile and release');
+      for(const id of ids){const a=s.tasks[id];archive(a);clearAttempt(a);a.status=id===t.id?'PLANEJADA':'BLOQUEADA';a.authorized=false;a.invalidation={source:t.id,proof:e.proof,authorization:e.authorization};delete a.authorization;
+        if(a.trigger){a.triggerSatisfied=false;delete a.triggerProof}if(id===t.id)a.version=e.newVersion;else{a.blockedFrom='INVALIDADA';a.blockReason='DEPENDENCIA_INVALIDADA';}}
+      s.status='PAUSADO';break;
+    }
+    default:fail('unknown event');
   }
-  s.revision++; s.updatedAt=event.now; s.appliedEvents=[...(s.appliedEvents||[]),event.idempotencyKey];
-  if(Object.values(s.tasks).every(t=>terminal.has(t.status)))s.status='CONCLUIDO';
+  remember(s,e);if(Object.values(s.tasks).every(a=>terminal.has(a.status)))s.status='CONCLUIDO';
   validate(s);return s;
+}
+export function transition(state,event){return reduceBoard(state,event)}
+export function createGlobalState(maxParallel=2){
+  if(!Number.isSafeInteger(maxParallel)||maxParallel<1)fail('invalid parallel limit');
+  return {schemaVersion:1,revision:0,maxParallel,leases:{},runs:{},appliedEvents:[],eventReceipts:{}};
+}
+export function validateGlobal(g){
+  if(g.schemaVersion!==1||!Number.isSafeInteger(g.revision)||g.revision<0||!Number.isSafeInteger(g.maxParallel)||g.maxParallel<1||!g.leases||!g.runs)fail('invalid registry');
+  const leases=Object.values(g.leases);if(leases.length>g.maxParallel)fail('global cap exceeded');
+  for(let i=0;i<leases.length;i++){const l=leases[i];if(!own(g.leases,l.runId)||g.leases[l.runId]!==l||!nonempty(l.boardId)||!nonempty(l.taskId)||!eventTime(l.expiresAt)||!Array.isArray(l.lockKeys)||!own(g.runs,l.runId))fail('invalid lease');
+    for(let j=0;j<i;j++)if(collision(l.lockKeys,leases[j].lockKeys)||(l.boardId===leases[j].boardId&&l.taskId===leases[j].taskId))fail('global lease collision');}
+  return true;
+}
+const leaseFor=(g,b,t)=>t&&own(g.leases,t.runId)&&g.leases[t.runId].boardId===b.boardId&&g.leases[t.runId].taskId===t.id?g.leases[t.runId]:null;
+export function globalReady(g,b,now){validateGlobal(g);const slots=g.maxParallel-Object.keys(g.leases).length;if(slots<=0)return [];return ready(b,now,t=>!Object.values(g.leases).some(l=>collision(l.lockKeys,t.lockKeys||[])||(l.boardId===b.boardId&&l.taskId===t.id))).slice(0,slots)}
+// CAS is logical: callers must commit both output documents atomically against
+// the same observed repository head; on CAS failure reload both and recompute.
+export function globalTransition(registry,board,event){
+  validateGlobal(registry);validate(board);
+  if(board.globalLockRequired!==true)fail('board not globally managed');
+  const replay=eventCheck(registry,event,event.expectedGlobalRevision);
+  const replayBoard=eventCheck(board,event,event.expectedRevision);
+  if(replay!==replayBoard)fail('split receipt; reconcile before dispatch');
+  if(replay){if(registry.eventReceipts[event.idempotencyKey].boardId!==board.boardId)fail('cross-board replay');return {global:clone(registry),board:clone(board),replayed:true}}
+  const g=clone(registry),b=clone(board),t=event.taskId&&own(b.tasks,event.taskId)?b.tasks[event.taskId]:null;
+  const l=leaseFor(g,b,t),when=Date.parse(event.now);
+  let next;
+  if(event.type==='RESERVE'){
+    if(!t||!globalReady(g,b,event.now).includes(t.id)||own(g.runs,event.runId)||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=when)fail('global reservation unavailable');
+    next=reduceBoard(b,event,true);
+    const lease={boardId:b.boardId,taskId:t.id,runId:event.runId,lockKeys:[...(t.lockKeys||[])],version:t.version,acquiredAt:event.now,expiresAt:event.expiresAt};
+    record(g.leases,event.runId,lease);record(g.runs,event.runId,{boardId:b.boardId,taskId:t.id,acquiredAt:event.now});
+  }else if(event.type==='RELEASE'){
+    if(!l||event.runId!==l.runId||!proofFor(t,event.proof)||!['FINISHED','STOPPED_NO_EFFECT'].includes(event.proof.outcome))fail('release proof required');
+    const finished=(terminal.has(t.status)||t.status==='AGUARDANDO_ACEITE'||t.blockedFrom==='AGUARDANDO_ACEITE')&&sameEvidence(t.evidence,event.proof)&&event.proof.outcome==='FINISHED';
+    const aborted=t.status==='BLOQUEADA'&&t.blockedFrom==='ABORTADA'&&sameEvidence(t.reconciliation,event.proof)&&event.proof.outcome==='STOPPED_NO_EFFECT';
+    if(!finished&&!aborted)fail('unreconciled release');
+    t.releasedRunId=l.runId;t.releaseProof=event.proof;delete g.leases[l.runId];g.runs[l.runId].releasedAt=event.now;
+    remember(b,event);next=b;
+  }else if(event.type==='RENEW'){
+    if(!l||event.runId!==l.runId||!occupied(t)||!proofFor(t,event.proof)||event.proof.outcome!=='SAME_RUN_CONFIRMED'||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=Math.max(when,Date.parse(l.expiresAt)))fail('renewal reconciliation required');
+    l.expiresAt=event.expiresAt;l.renewalProof=event.proof;remember(b,event);next=b;
+  }else{
+    if(['ATTACH_CHAT','RESULT','VERIFY','RECONCILE','RECONCILE_ABORT'].includes(event.type)){
+      if(!l||event.runId!==l.runId)fail('lease required');
+      if(event.type==='ATTACH_CHAT'&&(b.status!=='ATIVO'||when>=Date.parse(l.expiresAt)))fail('paused or expired dispatch');
+    }
+    next=reduceBoard(b,event,true);
+  }
+  remember(g,event);g.eventReceipts[event.idempotencyKey].boardId=board.boardId;
+  validateGlobal(g);validate(next);return {global:g,board:next,replayed:false};
 }
