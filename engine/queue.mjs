@@ -58,12 +58,37 @@ function affected(s,id){
   const found=new Set([id]);let changed=true;while(changed){changed=false;for(const t of Object.values(s.tasks))if(!found.has(t.id)&&t.dependsOn.some(d=>found.has(d))){found.add(t.id);changed=true}}
   return [...found];
 }
+// Only declarative contract fields may arrive in an extension. Runtime and
+// verification fields are produced by the corresponding reducer transitions.
+const planFields=new Set(['id','typeRef','title','description','criteria','owner','mode','dependsOn','requiresAcceptance','version','priority','attempts','contractPath','executionMode','authorized','authorizationScope','lockKeys','references','trigger','triggerSatisfied','scope','status','acceptance','evidence','requiresIndependentReviewer']);
+const plainMap=x=>x&&typeof x==='object'&&!Array.isArray(x);
+function neverStarted(t){
+  return waiting.has(t.status)&&t.authorized===false&&(t.attempts===undefined||t.attempts===0)&&!(t.history||[]).length&&!(t.checkpoints||[]).length&&['runId','chatRef','reservedAt','verification','approval','reconciliation','releaseProof','releasedRunId','humanReceipt','rejection','blockedFrom','blockReason','authorization','triggerProof','invalidation'].every(k=>t[k]===undefined||t[k]===null)&&(t.evidence===undefined||t.evidence===null)&&(t.acceptance===undefined||t.acceptance===null);
+}
+function extendPlan(s,e){
+  if(!['PAUSADO','ATIVO'].includes(s.status)||!evidence(e.proof)||!nonempty(e.authorization?.receiptId)||e.authorization.scope!=='PLAN_EXPANSION'||!plainMap(e.additions)||!plainMap(e.dependencyUpdates)||!Object.keys(e.additions).length)fail('plan expansion proof, scope and additions required');
+  if(Object.values(s.tasks).some(t=>occupied(t)||(t.runId&&t.releasedRunId!==t.runId)))fail('active or unreleased attempts block plan expansion');
+  const ids=new Set(Object.keys(e.additions)),oldIds=new Set(Object.keys(s.tasks));
+  for(const id of ids){
+    const t=e.additions[id];
+    if(!nonempty(id)||oldIds.has(id)||!plainMap(t)||t.id!==id||t.status!=='PLANEJADA'||!neverStarted(t)||!nonempty(t.version)||!Array.isArray(t.dependsOn)||new Set(t.dependsOn).size!==t.dependsOn.length||!t.dependsOn.every(nonempty)||!Object.keys(t).every(k=>planFields.has(k))||(t.trigger&&t.triggerSatisfied===true))fail('invalid or injected plan addition '+id);
+    record(s.tasks,id,clone(t));
+  }
+  for(const [id,deps] of Object.entries(e.dependencyUpdates)){
+    if(!oldIds.has(id)||!neverStarted(s.tasks[id])||!Array.isArray(deps)||new Set(deps).size!==deps.length||!deps.every(nonempty)||!s.tasks[id].dependsOn.every(x=>deps.includes(x))||!deps.some(d=>ids.has(d))||deps.some(d=>!s.tasks[id].dependsOn.includes(d)&&!ids.has(d)))fail('invalid dependency extension '+id);
+    s.tasks[id].dependsOn=[...deps];
+  }
+  validate(s);
+  s.planExpansions=[...(s.planExpansions||[]),{eventKey:e.idempotencyKey,proof:e.proof,authorization:e.authorization,additions:[...ids],dependencyUpdates:e.dependencyUpdates}];
+}
 function reduceBoard(state,e,managed=false){
   validate(state);if(eventCheck(state,e,e.expectedRevision))return clone(state);
   if(state.globalLockRequired===true&&!managed)fail('global coordinator required');
   const s=clone(state),t=e.taskId&&own(s.tasks,e.taskId)?s.tasks[e.taskId]:null;
   if(e.taskId&&!t)fail('unknown task');
   switch(e.type){
+    case 'EXTEND_PLAN':
+      if(!managed)fail('global coordinator required');extendPlan(s,e);break;
     case 'ACTIVATE':if(s.activationBlocked===true)fail('activation blocked: source revision not materialized');if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='ATIVO';break;
     case 'PAUSE':if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='PAUSADO';break;
     case 'PRIORITIZE':
@@ -155,6 +180,7 @@ export function globalTransition(registry,board,event){
   const g=clone(registry),b=clone(board),t=event.taskId&&own(b.tasks,event.taskId)?b.tasks[event.taskId]:null;
   const l=leaseFor(g,b,t),when=Date.parse(event.now);
   let next;
+  if(event.type==='EXTEND_PLAN'&&Object.values(g.leases).some(lease=>lease.boardId===b.boardId))fail('active or unreleased attempts block plan expansion');
   if(['RESERVE','RESERVE_MANUAL'].includes(event.type)){
     if(!t||!globalEligible(g,b,event.now,event.type==='RESERVE_MANUAL').includes(t.id)||own(g.runs,event.runId)||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=when)fail('global reservation unavailable');
     next=reduceBoard(b,event,true);
