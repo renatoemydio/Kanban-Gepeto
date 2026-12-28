@@ -1,0 +1,378 @@
+{
+  "schemaVersion": 1,
+  "templateId": "KG-TR-OPEN-RESUME",
+  "version": "1",
+  "kind": "REUSABLE_TEMPLATE",
+  "executable": false,
+  "modes": [
+    "NOVA",
+    "RETOMADA"
+  ],
+  "resourceLocks": {
+    "canonical": "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+    "identities": "campaign:trono-das-cinco-chamas:identities",
+    "fichaUI": "ficha:trono-das-cinco-chamas:ui",
+    "handoff": "campaign:trono-das-cinco-chamas:session-handoff"
+  },
+  "sourceRepository": "renatoemydio/O-Trono-das-Cinco-Chamas",
+  "referenceRevision": "b084fbe9aafdb3b0e5d5fbdc975f91c91c0a0b02",
+  "references": {
+    "procedimentos": {
+      "path": "configuracao/operacional/PROCEDIMENTOS.md",
+      "sha": "45ad8a98ef4a1c0d56a9bfad242cdc8a7f7f80fb"
+    },
+    "instrucoes": {
+      "path": "configuracao/operacional/INSTRUCOES-PROJETO.md",
+      "sha": "13139ccb282ec97448e03f09e5c81b0d65b86e78"
+    },
+    "vinculacao": {
+      "path": "configuracao/operacional/VINCULACAO-E-FONTES.md",
+      "sha": "5ddfa005620951a24933e5d1bd0525ae9c0b067a"
+    },
+    "adocao": {
+      "path": "governanca/MANIFESTO-ADOTADOS.md",
+      "sha": "9eaa2d5ba7f2eb94b25b43c58602ebb8c2c1b83a"
+    },
+    "e05": {
+      "path": "configuracao/operacional/PROTOCOLO-ENCERRAMENTO-E05.md",
+      "sha": "f16854e94ad27d88ca4f073f17c0899e580d92f2"
+    },
+    "retomada": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-COMANDOS-RETOMADA.md",
+      "sha": "90efdbabad415eaf2bb21da56eafcba985b7dfc5"
+    },
+    "ficha": {
+      "path": "instrumentos/documentacao/Consolidacao-da-Ficha-por-Sessao.md",
+      "sha": "f0e042ed4c5269539192fdf1ff709e4c8513393a"
+    },
+    "contratos": {
+      "path": "instrumentos/documentacao/Contratos-Operacionais-Gerador-V2.md",
+      "sha": "404c6d96b0063d07ca1686cbd698a3d43dcf8b77"
+    },
+    "publicacao": {
+      "path": "configuracao/operacional/PUBLICACAO-GITHUB.md",
+      "sha": "3d138acd365426fa422f48fffa05720ad38971ef"
+    },
+    "modelo": {
+      "path": "historico/MODELO-SESSAO.md",
+      "sha": "044aea8c4bb8e6385b0a3cf0072e434866433580"
+    },
+    "homologacao": {
+      "path": "governanca/atos/homologacao-tecnica-preparacao-2026-12-07.md",
+      "sha": "5838fd39896efc1204224cd87ab6d57e9790f0ac"
+    },
+    "adaptativa": {
+      "path": "governanca/direcao/DELIBERACAO-CONDUCAO-ADAPTATIVA-2026-12-06.md",
+      "sha": "44ac3d81521fc693f02ae9382c8d32ba46de0ae4"
+    },
+    "contexto": {
+      "path": "instrumentos/documentacao/Contexto-Narrativo-do-Mestre-V7.2.md",
+      "sha": "1f5e49f015499dea21717a318663012fc07d8f0d"
+    }
+  },
+  "ops": [
+    {
+      "id": "A01",
+      "title": "Identidade, modalidade e autoridade",
+      "description": "Fixar revisão real, mandato, identidade, situação da última sessão e modo NOVA/RETOMADA. Consultar índices e recibos primários; não tratar CP parcial ou índice isolado como fechamento. CP11, quando necessário, deve estar resolvido ou ter dispensa expressa suficiente; não executá-lo aqui.",
+      "criteria": "Prova inequívoca de campanha, corte, autorização e identidade; NOVA só com anterior encerrada efetivamente e nenhuma aberta, RETOMADA só da sessão aberta sem encerramento em curso. Fonte/mandato ambíguo bloqueia. Nenhuma emissão.",
+      "owner": "Direção",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "dependsOn": [],
+      "references": [
+        "instrucoes",
+        "procedimentos",
+        "adocao",
+        "vinculacao",
+        "e05",
+        "retomada",
+        "homologacao"
+      ],
+      "trigger": "OPENING_SOURCE_VERIFIED",
+      "lockKeys": [],
+      "authorizationScope": "SESSION_READ_AUTHORIZED",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    },
+    {
+      "id": "A02",
+      "title": "Marco causal e narrativo",
+      "description": "Recuperar em um só contexto o último marco, original pertinente, ocorrências, tempo/local, última ação/resolução, grupo, conhecimento, consequências e pendências. NOVA: CP9/CP10/CP11 e original pertinente; RETOMADA: abertura existente e último segmento real da sessão, inclusive chats distintos se necessário. Relatos, planos e fatos são distintos. Não repetir ação, presumir decisão, narrar ou avançar relógio. Persistir o resultado recuperável no GitHub como manifesto textual com fatos indispensáveis e referências commit/path/blob (e intervalos); não copiar o original integral.",
+      "criteria": "Dossiê causal indivisível, com corte explícito e evidência por fato, última ação já ocorrida, próxima decisão legítima, incertezas e limites. Original indispensável ausente ou conflito não resolvido bloqueia ato dependente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "dependsOn": [
+        "A01"
+      ],
+      "references": [
+        "procedimentos",
+        "retomada",
+        "modelo",
+        "contexto"
+      ],
+      "trigger": null,
+      "lockKeys": [],
+      "authorizationScope": "SESSION_READ_AUTHORIZED",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    },
+    {
+      "id": "A03",
+      "title": "Capturar ou recuperar a base da ficha",
+      "description": "Gepeto ou Renato exporta JSON oficial pela interface, somente leitura; em NOVA a captura inicial é obrigatória para o Kanban de encerramento futuro. Em RETOMADA, reusar base/log e última prova somente se suficiente e verificável, sem chamar leitura histórica de atual; recapturar apenas quando materialmente necessário. Validar par personagem/ID técnico, campanha, instalação, escopo, revisão, origem, bytes/hash e completude. Guardar JSON e links privados em local autorizado; registrar prova opaca. Nenhuma edição/importação/API.",
+      "criteria": "Recibo humano/coordenador vinculado à tentativa e export ou reuso comprovado, mesma identidade/escopo. JSON ausente, incompleto ou incompatível retém o ato dependente. Não certificar motor; não duplicar ficha, log ou saldo. Conservar exportação inicial em fonte própria autorizada e recuperável para E05; no GitHub persistir recibo de identidade/revisão/hash e referência opaca, nunca o JSON bruto.",
+      "owner": "Ficha — leitura",
+      "mode": "read",
+      "executionMode": "MANUAL",
+      "dependsOn": [
+        "A01"
+      ],
+      "references": [
+        "ficha",
+        "contratos",
+        "vinculacao",
+        "procedimentos"
+      ],
+      "trigger": null,
+      "lockKeys": [
+        "ficha:trono-das-cinco-chamas:ui"
+      ],
+      "authorizationScope": "SESSION_SNAPSHOT_READ_ONLY",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    },
+    {
+      "id": "A04",
+      "title": "Conciliação mecânica por causa",
+      "description": "Comparar base anterior válida e leitura inicial/atual, bloco cumulativo, provas/log da mesma sessão/escopo e efeitos documentados posteriores. Manter em conjunto causa, recurso, efeito e evidência, inclusive consequências não aditivas. Separar fato aplicado, apurado não aplicado, pendente de apuração, aplicação incerta. Não transferir notas para a ficha; cálculo não vale aplicação. Não refazer CP4/5 ou motor.",
+      "criteria": "Mapa de diferenças por causa, estado e prova, sem saldo paralelo, sem duplicação, sem misturar log ou confundir projeção com lançamento. Referência à mesma base inicial para futuro E05. Lacuna localizada preservada.",
+      "owner": "Histórico/Ficha — leitura",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "dependsOn": [
+        "A02",
+        "A03"
+      ],
+      "references": [
+        "ficha",
+        "contratos",
+        "procedimentos",
+        "e05"
+      ],
+      "trigger": null,
+      "lockKeys": [],
+      "authorizationScope": "SESSION_READ_AUTHORIZED",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    },
+    {
+      "id": "A05",
+      "title": "Prontidão da próxima situação",
+      "description": "No mesmo corte de A02, conferir P5/cobertura efetiva, fontes de regras, meios reais de sorteio, riscos, oportunidades perceptíveis, agentes e dependências pertinentes. Relacionar condições mecânicas ainda não conciliadas; A06 verifica com A04. Não reconstruir preparação integral, não gerar arte, não inventar oportunidade ou percurso. Se necessária produção nova, encaminhar ao modelo Preparação por ordem distinta.",
+      "criteria": "Parecer localizado de prontidão, condições/retenções e mapa de fontes. Falta de arte não bloqueia ato coberto; falta de fato/regra/geometria indispensável retém somente ato dependente. Nenhuma autorização de jogo por prontidão.",
+      "owner": "Preparação/Atlas/Núcleos",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "dependsOn": [
+        "A02"
+      ],
+      "references": [
+        "procedimentos",
+        "homologacao",
+        "adaptativa",
+        "contexto"
+      ],
+      "trigger": null,
+      "lockKeys": [],
+      "authorizationScope": "SESSION_READ_AUTHORIZED",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    },
+    {
+      "id": "A06",
+      "title": "Integrar dossiê único no contexto",
+      "description": "Reunir A02–A05 com referências primárias, causa e mesmo corte; resolver contradições cruzadas, reavaliar prontidão dependente da ficha. Criar dossiê lógico completo no GitHub: manifesto compacto versionado com os resultados, referências fixadas por commit/path/blob, intervalos, restrições e hash do conjunto; recuperar fontes diretamente, não copiar toda a história. Material privado (JSON, links de chats, credenciais) fica na fonte autorizada, associado por referência opaca. Cada chat deve poder reconstruir o contexto a partir dos checkpoints GitHub sem depender da memória de outro chat. Em falha de contexto, ampliar o recorte ou reunir tarefas. Entrega ao jogador sanitizada. Nenhuma ação de Aelar ou avanço.",
+      "criteria": "Manifesto do dossiê gravado e relido no GitHub, com hash/revisão, prova de recuperação das fontes e referências privadas acessíveis ao executor autorizado; mapa de fatos, ressalvas, dependências e conclusão. Divergência material não resolvida bloqueia; arquivo temporário não é fonte única.",
+      "owner": "Mestre — dossiê recuperável",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "dependsOn": [
+        "A04",
+        "A05"
+      ],
+      "references": [
+        "instrucoes",
+        "procedimentos",
+        "contexto",
+        "retomada",
+        "modelo"
+      ],
+      "trigger": null,
+      "lockKeys": [],
+      "authorizationScope": "SESSION_READ_AUTHORIZED",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    },
+    {
+      "id": "A07",
+      "title": "Revisão adversarial independente",
+      "description": "Outro chat Instant lê o mesmo dossiê integral (versão/hash) e fontes primárias relevantes. Testar duplicação de ações/efeitos, causalidade, identidade e data, projeção vs aplicação, preparação insuficiente, conhecimento situado, incompatibilidade de revisão e exposição indevida. Revisor não é o autor de A06; devolver somente partes afetadas e invalidar descendentes quando necessário. Reler o manifesto do dossiê no GitHub pelas referências exatas, não utilizar apenas texto repassado pelo coordenador.",
+      "criteria": "Parecer independente com mesmo hash/versão, proveniência e cobertura; todos os riscos indispensáveis resolvidos ou claramente contidos. Se contraditório, não liberar publicação; reprocessar só dependências atingidas.",
+      "owner": "Auditoria",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "dependsOn": [
+        "A06"
+      ],
+      "references": [
+        "procedimentos",
+        "retomada",
+        "contratos",
+        "contexto"
+      ],
+      "trigger": null,
+      "lockKeys": [],
+      "authorizationScope": "SESSION_READ_AUTHORIZED",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    },
+    {
+      "id": "A08",
+      "title": "Registrar abertura ou recuperar registro existente",
+      "description": "Revalidar HEAD, autorização, estado vivo da sessão, hash do dossiê e parecer. NOVA: usar escritor protegido V2 e procedimento competente para emitir identidade única e documento/índice/recibo conforme contrato, sem manipular contador. RETOMADA: reutilizar autorização, identidade, abertura e base/log existentes, não emitir outra; se não houver escrita necessária, comprovar registro existente. Caso escrita autorizada seja necessária, usar V2. Escritor/capacidade não demonstrada bloqueia somente ato dependente; não contornar via publicação direta excepcional E05. Não alterar ficha, não iniciar CP, não escrever ações narradas.",
+      "criteria": "Precondições, escritor real ou não escrita comprovada, transação com causa única, commit/recibo/base/pai/alvos e leitura independente prevista. Conciliar concorrência/retorno perdido antes de tentar; se já gravado não reemitir, não forçar.",
+      "owner": "Histórico/Controle",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "dependsOn": [
+        "A07"
+      ],
+      "references": [
+        "publicacao",
+        "contratos",
+        "modelo",
+        "procedimentos",
+        "retomada"
+      ],
+      "trigger": "SESSION_PUBLICATION_GATE_VERIFIED",
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+        "campaign:trono-das-cinco-chamas:identities"
+      ],
+      "authorizationScope": "SESSION_DOCUMENTARY_OPEN_OR_RESUME",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    },
+    {
+      "id": "A09",
+      "title": "Releitura e validação pós-registro",
+      "description": "Reler pelo commit e ramo vivo, prova de identidade, índice, registro, recibo e hashes, estado aberto e corte compatível; verificar autoria/mandato e que não houve alteração indevida. Para RETOMADA sem escrita, reler o registro real e prova de que é a mesma sessão. Verificar efeitos ausentes; não duplicar publicação. Registrar plano de retenção de derivados dispensáveis conforme config/retencao.json; sem apagar arquivos nem reescrever histórico. Verificar que o dossiê futuro pode ser reconstruído por fontes canônicas.",
+      "criteria": "Prova do resultado real com commit/path/blob, recibo conforme caso, sem duplicação, conflito ou alteração de ficha. Se falhar, reconciliar A08 e não entregar ao Mestre.",
+      "owner": "Histórico/Controle",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "dependsOn": [
+        "A08"
+      ],
+      "references": [
+        "publicacao",
+        "contratos",
+        "modelo",
+        "procedimentos"
+      ],
+      "trigger": null,
+      "lockKeys": [],
+      "authorizationScope": "SESSION_READ_AUTHORIZED",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    },
+    {
+      "id": "A10",
+      "title": "Transferir contexto ao Mestre da sessão",
+      "description": "Verificar chat comum no projeto correto, modo Instant, alvo autorizado e ferramentas pertinentes. Transferir o dossiê privado validado (originais acessíveis) ao chat de jogo, com introdução/resumo sem spoilers e no marco exato. Para RETOMADA usar chat existente ou autorizado novo chat para a mesma sessão, nunca outra identidade. Não decidir ações, abrir sessão por segunda vez, rolar dados, narrar avanço ou aplicar efeitos. Não criar conversa se destino ou entrega ambíguos. Entregar referência GitHub do dossiê e recuperar nele os documentos necessários; material privado pelo vínculo autorizado.",
+      "criteria": "Mestre confirma identidade/corte/hash, presença de fontes e limitações; apresentação legítima sem avanço. Prova do chat/resultado em Page privada e referência opaca no Kanban público. Se envio incerto, reler o chat antes de retry. Recibo final compacto no GitHub; o chat não é memória canônica.",
+      "owner": "Mestre",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "dependsOn": [
+        "A09"
+      ],
+      "references": [
+        "instrucoes",
+        "procedimentos",
+        "retomada",
+        "contexto"
+      ],
+      "trigger": "SESSION_HANDOFF_TARGET_VERIFIED",
+      "lockKeys": [
+        "campaign:trono-das-cinco-chamas:session-handoff"
+      ],
+      "authorizationScope": "SESSION_HANDOFF_AUTHORIZED",
+      "version": "1",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "attempts": 0,
+      "priority": 50,
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "contractPath": "templates/trono/abertura-retomada/catalog.json"
+    }
+  ],
+  "persistencePolicy": "config/retencao.json"
+}

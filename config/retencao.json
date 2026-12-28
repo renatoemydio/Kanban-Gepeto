@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "policyId": "KG-MEMORIA-RETENCAO-1",
+  "appliesTo": [
+    "KG-TR-ENC-E05",
+    "KG-TR-OPEN-RESUME",
+    "KG-TR-PREP-V72"
+  ],
+  "canonicalMemory": "GitHub",
+  "principles": {
+    "persistAndReadBackEveryCheckpoint": true,
+    "compactManifestWithPinnedSources": true,
+    "noPersonalOrPrivatePayloadInPublicRepo": true,
+    "noCopyOfCanonicalOriginals": true,
+    "rawFichaSnapshotPrivate": true,
+    "retainCanonicalDocumentsAndVerifiedReceipts": true,
+    "noHistoryRewrite": true,
+    "automaticDeletion": false,
+    "readOnlySizeCheckAtInstanceFinalization": true
+  },
+  "budget": {
+    "receiptTargetBytes": 65536,
+    "receiptReviewBytes": 262144,
+    "centralWarnMiB": 250,
+    "campaignWarnMiB": 500,
+    "githubIdealMiB": 1024,
+    "description": "Metas internas conservadoras, não cotas do plano. Alertar e revisar, não parar nem excluir automaticamente; originais e provas canônicas não são limitados por meta de recibo."
+  },
+  "retention": {
+    "canonical": "Indefinida: originais, CP, identidade, estado autorizado, recibos, prova, mapa de dependências, revisões e links de fonte; nenhuma remoção automática.",
+    "board": "Arquivo final compacto, histórico mínimo recuperável, provas e aceites preservados.",
+    "transient": "Evitar commit de cópias integrais. Apenas descartáveis próprios, sem função probatória, com referência de origem, classificados individualmente; sugerir remoção após 30 dias, fechamento e releitura verificados, entrega consumida, sem dependência ou lease, autorização específica. Não tratar cópia única ou checkpoint como descartável.",
+    "actionsArtifacts": "Temporários podem expirar conforme configuração existente. Extrair prova canônica antes de depender de expiração; não alterar retenção da conta ou excluir artefato nesta implantação."
+  },
+  "review": {
+    "when": [
+      "A09",
+      "A10",
+      "CP10 efetivo",
+      "CP11 concluído ou diferido explicitamente"
+    ],
+    "action": "Somente relatório/planejamento de candidatos; nenhum comando de exclusão; verificar tamanho por metadados, avisar no limite."
+  },
+  "sourceDocs": [
+    "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github",
+    "https://docs.github.com/en/repositories/creating-and-managing-repositories/repository-limits",
+    "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts"
+  ]
+}
