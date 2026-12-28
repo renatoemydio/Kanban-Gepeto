@@ -20,7 +20,7 @@
           "level": 5,
           "ruleKey": "ataque-poderoso-multiplicador-aprimorado",
           "reportedStatus": "NC",
-          "scope": "O multiplicador da parcela do talento é 1,5; com arma de duas mãos, o acréscimo indicado é +3 de dano por −1 no ataque corporal.",
+          "scope": "O multiplicador da parcela do talento é 1,5; com arma de duas mãos não dupla, o acréscimo indicado é +3 de dano por −1 no ataque corporal.",
           "limitation": "NC descritiva IX; manter o efeito restrito a 5.1."
         },
         {
@@ -29,7 +29,7 @@
           "level": 10,
           "ruleKey": "ataque-poderoso-multiplicador-supremo",
           "reportedStatus": "NC",
-          "scope": "O multiplicador da parcela do talento é 2; com arma de duas mãos, o acréscimo indicado é +4 de dano por −1 no ataque corporal.",
+          "scope": "O multiplicador da parcela do talento é 2; com arma de duas mãos não dupla, o acréscimo indicado é +4 de dano por −1 no ataque corporal.",
           "limitation": "NC descritiva IX; a linha 10.1 não conserva a descrição integral do efeito supremo."
         },
         {
@@ -53,8 +53,8 @@
           "level": 1,
           "ruleKey": "montaria-companheiro-progressao",
           "reportedStatus": "NC",
-          "scope": "Montaria e equipamento usual são descritos como recursos comunitários; a aquisição própria permanece possível. Os níveis acumulam com paladino, druida e ranger para habilidades especiais de montaria ou companheiro animal.",
-          "limitation": "NC descritiva IX; não converter a disponibilidade comunitária em concessão obrigatória nem eliminar a opção de aquisição própria."
+          "scope": "Montaria e equipamento usual são gratuitos conforme os recursos da comunidade; a aquisição própria permanece possível. Os níveis acumulam com paladino, druida e ranger para habilidades especiais de montaria ou companheiro animal.",
+          "limitation": "NC descritiva IX; a gratuidade depende dos recursos da comunidade e não constitui garantia absoluta de disponibilidade; preservar a opção de aquisição própria."
         },
         {
           "classId": "ref-62",
@@ -101,7 +101,7 @@
           "level": 10,
           "ruleKey": "ataque-mortal-contra-orc",
           "reportedStatus": "NC",
-          "scope": "Exige estudar um orc por três rodadas sem ser percebido nem reconhecido como oponente; nas três rodadas seguintes, o dano furtivo com arma branca pode impor teste de Fortitude contra morte. Resistir ou deixar expirar a janela exige novo estudo.",
+          "scope": "Exige estudar um orc por três rodadas sem ser percebido nem reconhecido como oponente; nas três rodadas seguintes, o dano furtivo com arma branca pode impor teste de Fortitude CD 10 + nível da classe + modificador de Sabedoria. Resistir ou deixar expirar a janela exige novo estudo.",
           "limitation": "NC descritiva IX; preservar o dano furtivo mesmo quando o teste evita a morte. As ações durante o estudo devem permanecer compatíveis com concentração."
         }
       ]
@@ -211,12 +211,21 @@
         },
         {
           "classId": "ref-177",
+          "position": "1.1",
+          "level": 1,
+          "ruleKey": "agarrar-aprimorado-condicao-armadura",
+          "reportedStatus": "NC",
+          "scope": "Sem armadura ou com armadura leve, recebe os benefícios de Agarrar Aprimorado mesmo sem cumprir seus requisitos.",
+          "limitation": "NC descritiva IX; a condição expressa é não usar armadura ou usar armadura leve."
+        },
+        {
+          "classId": "ref-177",
           "position": "2.1",
           "level": 2,
           "ruleKey": "agarrar-testes-resistidos-progressao",
           "reportedStatus": "NC",
-          "scope": "Sem armadura ou com armadura leve, recebe os benefícios de Agarrar Aprimorado mesmo sem cumprir seus requisitos e +1 em Agarrar e nos testes resistidos de Destreza e Força.",
-          "limitation": "NC descritiva IX; não há modificador adicional de tamanho nesta cláusula."
+          "scope": "Sem armadura ou com armadura leve, recebe +1 em Agarrar e nos testes resistidos de Destreza e Força.",
+          "limitation": "NC descritiva IX; refere-se aos bônus nos respectivos testes, sem constituir nova concessão de Agarrar Aprimorado."
         },
         {
           "classId": "ref-177",
@@ -224,8 +233,8 @@
           "level": 4,
           "ruleKey": "agarrar-testes-resistidos-progressao",
           "reportedStatus": "NC",
-          "scope": "Nas mesmas condições de armadura, o bônus em Agarrar e nos testes resistidos de Destreza e Força passa a +2.",
-          "limitation": "NC descritiva IX; preservar a condição de ausência de armadura ou armadura leve."
+          "scope": "Nas mesmas condições de armadura, recebe +2 em Agarrar e nos testes resistidos de Destreza e Força.",
+          "limitation": "NC descritiva IX; refere-se aos bônus nos respectivos testes, sem constituir nova concessão de Agarrar Aprimorado; preservar a condição de ausência de armadura ou armadura leve."
         }
       ]
     },
@@ -239,8 +248,8 @@
           "level": 3,
           "ruleKey": "contra-imobilizacao-opcao-alternativa",
           "reportedStatus": "NC",
-          "scope": "Quando agarrado ou imobilizado e falha em Agarrar ou Arte da Fuga contra Agarrar, pode tentar imediatamente a outra opção, desde que sem armadura ou com armadura leve.",
-          "limitation": "NC descritiva IX; a alternativa é uma segunda tentativa distinta, não a concessão Nocautear."
+          "scope": "Quando agarrado ou imobilizado e falha em Agarrar ou Arte da Fuga contra Agarrar, pode tentar imediatamente e livremente a outra opção, desde que sem armadura ou com armadura leve.",
+          "limitation": "NC descritiva IX; a tentativa alternativa imediata é livre e distinta da concessão Nocautear."
         },
         {
           "classId": "ref-177",
@@ -248,8 +257,8 @@
           "level": 3,
           "ruleKey": "nocautear",
           "reportedStatus": "AUSENTE_NO_RECORTE",
-          "scope": "Nocautear é descrito no recorte, mas não possui posição própria na tabela/cadastro.",
-          "limitation": "Posição ausente no nível 3; registrar position null e não duplicar 3.1."
+          "scope": "Nocautear não possui posição própria na tabela/cadastro. A imobilização deve ser mantida por uma rodada completa; ao final, o alvo testa Fortitude CD 10 + nível da classe + modificador de Sabedoria ou fica inconsciente por 1d3 rodadas.",
+          "limitation": "Posição ausente no nível 3; registrar position null sem duplicar 3.1. O efeito exclui criaturas de anatomia incompreensível."
         },
         {
           "classId": "ref-177",
@@ -257,8 +266,8 @@
           "level": 5,
           "ruleKey": "imobilizacao-sufocacao",
           "reportedStatus": "NC",
-          "scope": "Após três rodadas consecutivas sob a manobra mantida, o alvo testa Fortitude ou morre por sufocação; a descrição também admite inconsciência por 1d3 rodadas no efeito de Nocautear.",
-          "limitation": "NC descritiva IX; ambos os efeitos excluem criaturas de anatomia incompreensível e permanecem separados por escopo."
+          "scope": "Após três rodadas consecutivas sob a manobra mantida, o alvo testa Fortitude CD 10 + nível da classe + modificador de Sabedoria ou morre por sufocação.",
+          "limitation": "NC descritiva IX; efeito distinto de Nocautear, sem atribuir inconsciência à posição 5.1. Exclui criaturas de anatomia incompreensível."
         }
       ]
     },
@@ -272,8 +281,8 @@
           "level": 1,
           "ruleKey": "leitura-mental-bonus-defensivo-ofensivo",
           "reportedStatus": "NC",
-          "scope": "Após três rodadas de leitura usual e falha no teste de Vontade, contra o alvo lido soma o bônus de Carisma, limitado pelo nível da classe, à CA e como intuição aos ataques. A concentração livre no início do turno exige Concentração CD 10 + dano sofrido desde a última ação; outra conjuração ou ativação similar encerra o efeito.",
-          "limitation": "NC de descrição; conservar as condições de leitura, surpresa, perda de Destreza na CA e manutenção por concentração."
+          "scope": "Após três rodadas de leitura usual e falha no teste de Vontade, contra o alvo lido soma o bônus de Carisma, limitado pelo nível da classe, à CA e como intuição aos ataques. Perde esse bônus sob surpresa ou quando não puder aplicar seu bônus de Destreza à CA. A concentração livre no início do turno exige Concentração CD 10 + dano sofrido desde a última ação; outra conjuração ou ativação similar encerra o efeito.",
+          "limitation": "NC de descrição; conservar as condições de leitura, perda do bônus sob surpresa ou sem Destreza na CA e manutenção por concentração."
         },
         {
           "classId": "ref-185",
