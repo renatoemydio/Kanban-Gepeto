@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 229,
+  "revision": 231,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -237,7 +237,9 @@
     "FICHA25-N16-ATTACH_CHAT-02",
     "FICHA25-N16-RESULT-02",
     "FICHA25-N16-VERIFY-02",
-    "FICHA25-N16-RELEASE-02"
+    "FICHA25-N16-RELEASE-02",
+    "FICHA25-CJ-HUMAN_RESULT-02",
+    "FICHA25-CV-RESERVE-02"
   ],
   "tasks": {
     "A00": {
@@ -5950,7 +5952,7 @@
       "attempts": 0,
       "contractPath": "tarefas/B00-CJ.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -6027,6 +6029,21 @@
       "authorization": {
         "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "evidence": {
+        "commit": "5b7b0983ac3502e0739ca5af535486dbe6d9de93",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
+        "blob": "b12620426d2e5f431d5a795949e39af69c75d43a"
+      },
+      "verification": {
+        "commit": "5b7b0983ac3502e0739ca5af535486dbe6d9de93",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
+        "blob": "b12620426d2e5f431d5a795949e39af69c75d43a"
+      },
+      "humanReceipt": {
+        "receiptId": "CJ-DETERMINISTIC-READBACK-20261228-V11",
+        "version": "1.1",
+        "blob": "b12620426d2e5f431d5a795949e39af69c75d43a"
       }
     },
     "B00-CV": {
@@ -6050,10 +6067,10 @@
       "requiresIndependentReviewer": false,
       "version": "1.1",
       "priority": 94,
-      "attempts": 1,
+      "attempts": 2,
       "contractPath": "tarefas/B00-CV.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -6140,7 +6157,9 @@
       "authorization": {
         "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
-      }
+      },
+      "runId": "KG-TR-FICHA25-001-B00-CV-02",
+      "reservedAt": "2026-12-28T23:43:44.877Z"
     },
     "B00-M01": {
       "id": "B00-M01",
@@ -6878,7 +6897,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T23:41:16.447Z",
+  "updatedAt": "2026-12-28T23:43:44.877Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -7795,6 +7814,14 @@
     "FICHA25-N16-RELEASE-02": {
       "fingerprint": "c2e61f4f01cf97dc2de9ff7d6d78903f10190a8b093bcbcdef0ccc65d3db6e0c",
       "revision": 229
+    },
+    "FICHA25-CJ-HUMAN_RESULT-02": {
+      "fingerprint": "972840dbe1ec8198c7c38fbc62fde87adadaab4f3bb879432f5f37f66214c43f",
+      "revision": 230
+    },
+    "FICHA25-CV-RESERVE-02": {
+      "fingerprint": "9f9e52bad50018e70e1ad3eecb6831574c6112715132dfc076a7a40817291884",
+      "revision": 231
     }
   },
   "planExpansions": [
