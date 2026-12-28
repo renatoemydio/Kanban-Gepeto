@@ -1,6 +1,6 @@
 
 export function runChecks(api,catalog){
- const {validateCatalog,generateInstance,validateInstance,expandCP3,materializeSource}=api;
+ const {validateCatalog,generateInstance,validateInstance,expandCP3,materializeSource,planLiveCP3Expansion}=api;
  let passes=0;const ok=(v,m)=>{if(!v)throw Error(m);passes++};const rejects=(fn,m)=>{let bad=false;try{fn()}catch(e){bad=true}ok(bad,m)};
  const p={instanceId:"SYN-E05",campaignRef:"SYN",sessionRef:"SYN-SESSION",sourceRevision:"a".repeat(40)};
  const m={positions:[1,2,3,4],maxPositionsPerShard:2,lots:[{number:1,kind:"ANALYSIS",positions:[1,2,3],requiresLotAcceptance:true},{number:2,kind:"ANALYSIS",positions:[4],requiresLotAcceptance:true},{number:3,kind:"IDENTITY_AUDIT",positions:[1,4],requiresLotAcceptance:true}]};
@@ -57,5 +57,34 @@ export function runChecks(api,catalog){
  ok(JSON.stringify(Object.keys(ready.contracts))===JSON.stringify(Object.keys(planned.contracts)),"IDs preservados após fonte");
  ok(ready.contracts["CP1-01"].trigger==="SESSION_SOURCE_READY"&&!ready.contracts["CP1-01"].triggerSatisfied&&Object.values(ready.state.tasks).every(o=>o.authorized===false),"prova de fonte não autoriza execução");
  rejects(()=>materializeSource(catalog,ready,{sourceRevision:p.sourceRevision,authorizationRef:"SYN-AUTH"}),"não substituir fonte");
+ // Live expansion after real CP2 gate (synthetic receipt fixtures only).
+ const live=copy(i);live.state.revision=19;
+ function complete(task,approved=false){
+   const ev={commit:"a".repeat(40),path:"synthetic/evidence/"+task.id,blob:"b".repeat(40)};
+   Object.assign(task,{status:"CONCLUIDA",authorized:true,attempts:1,runId:"RUN-"+task.id,evidence:ev,verification:{...ev},releasedRunId:"RUN-"+task.id,releaseProof:{...ev,runId:"RUN-"+task.id,outcome:"FINISHED"},approval:approved?{receiptId:"RECEIPT-"+task.id,version:task.version,blob:ev.blob}:null});
+ }
+ for(const task of Object.values(live.state.tasks).filter(t=>/^CP[12]-/.test(t.id)))complete(task,task.requiresAcceptance);
+ const before=JSON.stringify(live.state);
+ const delta=planLiveCP3Expansion(catalog,live.manifest,live.state,m);
+ ok(delta.requiredEvent==="EXTEND_PLAN"&&delta.requiredAuthorizationScope==="PLAN_EXPANSION","delta para motor");
+ ok(Object.keys(delta.additions).length>0&&Object.keys(delta.additions).every(id=>!live.state.tasks[id]&&/^CP3-B/.test(id)),"somente cartões novos");
+ ok(Object.values(delta.additions).every(x=>x.authorized===false&&x.status==="PLANEJADA"&&x.attempts===0&&x.acceptance===null&&x.evidence===null),"novos cartões neutros");
+ ok(delta.dependencyUpdates["CP3-04"].includes("CP3-MANIFEST")&&delta.dependencyUpdates["CP3-04"].includes("CP3-B03-L12")&&Object.keys(delta.dependencyUpdates).length===1,"somente extensão dependência CP3");
+ ok(delta.proofReferences.cp2.approval.receiptId==="RECEIPT-CP2-04"&&delta.proofReferences.expectedRevision===19&&delta.proofReferences.manifestTask===null,"prova/versão/revisão vinculadas");
+ ok(before===JSON.stringify(live.state),"estado vivo não reescrito");
+ ok(JSON.stringify(delta)===JSON.stringify(planLiveCP3Expansion(catalog,live.manifest,live.state,m)),"plano repetido determinístico");
+ const applied=copy(live.state);Object.assign(applied.tasks,delta.additions);applied.tasks["CP3-04"].dependsOn=delta.dependencyUpdates["CP3-04"];applied.revision++;
+ rejects(()=>planLiveCP3Expansion(catalog,delta.manifest,applied,m),"não duplicar plano aplicado");
+ rejects(()=>planLiveCP3Expansion(catalog,live.manifest,applied,m),"não duplicar tarefas com manifesto antigo");
+ let lv=copy(live.state);lv.tasks["CP2-04"].approval.version="stale";rejects(()=>planLiveCP3Expansion(catalog,live.manifest,lv,m),"aceite versão obsoleta");
+ lv=copy(live.state);lv.tasks["CP2-04"].approval.blob="c".repeat(40);rejects(()=>planLiveCP3Expansion(catalog,live.manifest,lv,m),"aceite blob divergente");
+ lv=copy(live.state);delete lv.tasks["CP2-04"].releasedRunId;rejects(()=>planLiveCP3Expansion(catalog,live.manifest,lv,m),"run não liberado");
+ lv=copy(live.state);lv.tasks["CP3-04"].authorized=true;rejects(()=>planLiveCP3Expansion(catalog,live.manifest,lv,m),"barreira autorizada incompatível");
+ lv=copy(live.state);lv.tasks["CP3-MANIFEST"].status="EXECUTANDO";rejects(()=>planLiveCP3Expansion(catalog,live.manifest,lv,m),"manifesto em execução");
+ lv=copy(live.state);complete(lv.tasks["CP3-MANIFEST"]);const afterManifest=planLiveCP3Expansion(catalog,live.manifest,lv,m);ok(afterManifest.proofReferences.manifestTask.runId==="RUN-CP3-MANIFEST","manifesto concluído com prova");
+ lv.tasks["CP3-MANIFEST"].verification.blob="c".repeat(40);rejects(()=>planLiveCP3Expansion(catalog,live.manifest,lv,m),"manifesto evidência divergente");
+ lv=copy(live.state);lv.tasks["CP3-04"].priority=0;rejects(()=>planLiveCP3Expansion(catalog,live.manifest,lv,m),"metadado imutável adulterado");
+ lv=copy(live.state);lv.coordinatorLease={id:"SYN"};rejects(()=>planLiveCP3Expansion(catalog,live.manifest,lv,m),"lease ativo");
+ b=copy(m);b.positions=[1,3];rejects(()=>planLiveCP3Expansion(catalog,live.manifest,live.state,b),"manifesto malformado");
  return {passed:passes};
 }
