@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-OPEN-SES9-001",
-  "revision": 58,
+  "revision": 64,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -66,7 +66,13 @@
     "SES9-RELEASE-A08-01",
     "SES9-AUTHORIZE-A09-01",
     "SES9-RESERVE-A09-01",
-    "SES9-ATTACH-A09-01"
+    "SES9-ATTACH-A09-01",
+    "SES9-RESULT-A09-01",
+    "SES9-VERIFY-A09-01",
+    "SES9-RELEASE-A09-01",
+    "SES9-AUTHORIZE-A10-01",
+    "SES9-SATISFY-TRIGGER-A10-01",
+    "SES9-RESERVE-A10-01"
   ],
   "eventReceipts": {
     "SES9-AUTHORIZE-A01-01": {
@@ -300,6 +306,30 @@
     "SES9-ATTACH-A09-01": {
       "fingerprint": "45694e7ae8ee9a2cfefd9a8afdec98101a38957daacdcf166a375ac77effac9a",
       "revision": 58
+    },
+    "SES9-RESULT-A09-01": {
+      "fingerprint": "c96c2e9d931bc6873a954fb71fa10da8801ef6c3194d8f5ac0b62dcf5f3cb610",
+      "revision": 59
+    },
+    "SES9-VERIFY-A09-01": {
+      "fingerprint": "ab70a0ccb5c986a174bbf672429db15afa0c53e200d2e2b3a6aacb3bad489040",
+      "revision": 60
+    },
+    "SES9-RELEASE-A09-01": {
+      "fingerprint": "a78d4518c6fd7b58e9cac111903b4be40c2b6ecb3574340739f73f9ca29743e7",
+      "revision": 61
+    },
+    "SES9-AUTHORIZE-A10-01": {
+      "fingerprint": "d1b7aea8aa6e00e7822f0c2b7846890d031289f995b5ca491205bc9456e4e678",
+      "revision": 62
+    },
+    "SES9-SATISFY-TRIGGER-A10-01": {
+      "fingerprint": "b5967327da301a121d50ba22457d6909e12fba57af9e09f1e50df216d34842d4",
+      "revision": 63
+    },
+    "SES9-RESERVE-A10-01": {
+      "fingerprint": "b7e788789fed04e153a42fc70da2cc48689b0b39cf5be227228a3a1cea5b4727",
+      "revision": 64
     }
   },
   "tasks": {
@@ -825,7 +855,7 @@
       "authorizationScope": "SESSION_READ_AUTHORIZED",
       "version": "1",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
@@ -833,14 +863,31 @@
       "contractPath": "tarefas/A09.json",
       "triggerSatisfied": true,
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "bcd8f6ba97898a43f212a879803b95887703bcfb",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/saidas/A09.json",
+        "blob": "0db3e665bbfe602a89d5280f1bd6b07163491644"
+      },
       "authorization": {
         "receiptId": "AUTH-SES9-20261228T1937Z",
         "scope": "SESSION_READ_AUTHORIZED"
       },
       "runId": "KG-TR-OPEN-SES9-001-A09-01",
       "reservedAt": "2026-12-28T20:38:33.000Z",
-      "chatRef": "CHAT-KG-TR-OPEN-SES9-001-A09-01"
+      "chatRef": "CHAT-KG-TR-OPEN-SES9-001-A09-01",
+      "verification": {
+        "commit": "bcd8f6ba97898a43f212a879803b95887703bcfb",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/saidas/A09.json",
+        "blob": "0db3e665bbfe602a89d5280f1bd6b07163491644"
+      },
+      "releasedRunId": "KG-TR-OPEN-SES9-001-A09-01",
+      "releaseProof": {
+        "commit": "bcd8f6ba97898a43f212a879803b95887703bcfb",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/saidas/A09.json",
+        "blob": "0db3e665bbfe602a89d5280f1bd6b07163491644",
+        "runId": "KG-TR-OPEN-SES9-001-A09-01",
+        "outcome": "FINISHED"
+      }
     },
     "A10": {
       "id": "A10",
@@ -865,17 +912,28 @@
       ],
       "authorizationScope": "SESSION_HANDOFF_AUTHORIZED",
       "version": "1",
-      "authorized": false,
-      "status": "PLANEJADA",
-      "attempts": 0,
+      "authorized": true,
+      "status": "RESERVADA",
+      "attempts": 1,
       "priority": 50,
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
       "contractPath": "tarefas/A10.json",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-20261228T1937Z",
+        "scope": "SESSION_HANDOFF_AUTHORIZED"
+      },
+      "triggerProof": {
+        "commit": "96d02cc1e763db4fe5cd8e83083a415fd85a528b",
+        "path": "boards/trono/KG-TR-OPEN-SES9-001/provas/gate-A10.json",
+        "blob": "df195e50c3a61643b00139ad3ef52f9182e22ed5"
+      },
+      "runId": "KG-TR-OPEN-SES9-001-A10-01",
+      "reservedAt": "2026-12-28T20:44:50.339Z"
     }
   },
-  "updatedAt": "2026-12-28T20:41:40.591Z"
+  "updatedAt": "2026-12-28T20:44:50.339Z"
 }
