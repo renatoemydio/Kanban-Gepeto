@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validate,ready,transition,createGlobalState,validateGlobal,globalReady,globalTransition} from './queue.mjs';
+import {validate,ready,transition,createGlobalState,validateGlobal,globalReady,globalManualReady,globalTransition} from './queue.mjs';
 // Immutable synthetic specifications; each invocation builds fresh state.
 const now='2026-12-28T13:30:00Z', expiresAt='2026-12-28T13:40:00Z', later='2026-12-28T13:41:00Z';
 const task=(id,dependsOn=[],rest={})=>({id,dependsOn,lockKeys:[],authorized:true,priority:0,status:'PLANEJADA',version:'1',...rest});
@@ -122,4 +122,57 @@ test('checkpoint parcial não libera dependência; arquivo exige liberação',()
  x=step(x,'PRIORITIZE','B',{priority:10});x=step(x,'RESERVE','B',{runId:'R2',expiresAt});x=finish(x,'B','R2');
  assert.throws(()=>step(x,'ARCHIVE'),/released/);x=release(x,'B','R2');x=step(x,'ARCHIVE');
  assert.equal(x.board.status,'ARQUIVADO');assert.throws(()=>step(x,'ACTIVATE'));
+});
+
+test('reserva humana exclusiva e atômica: duas filas disputam ficha compartilhada',()=>{
+ const humanTask=()=>task('H',[],{executionMode:'HUMAN',lockKeys:['shared-character-sheet'],authorized:false,authorizationScope:'MANUAL_EDIT',trigger:'EDIT_AUTH',triggerSatisfied:false,requiresAcceptance:true});
+ const prepare=x=>step(step(step(x,'ACTIVATE'),'AUTHORIZE','H',{authorization:{receiptId:'manual authorization',scope:'MANUAL_EDIT'}}),'SATISFY_TRIGGER','H',{trigger:'EDIT_AUTH',proof:proof('authorization')});
+ let x=prepare(state(createGlobalState(2),managed('one',[humanTask()])));
+ let y=prepare(state(x.global,managed('two',[humanTask()])));
+ x=state(y.global,x.board);assert.deepEqual(globalManualReady(x.global,x.board,now),['H']);assert.deepEqual(globalReady(x.global,x.board,now),[]);
+ const resultManual={runId:'HR1',evidence:proof('H'),verification:proof('H'),verified:true,humanReceipt:{receiptId:'manual edit receipt',version:'1',blob:proof('H').blob,runId:'HR1'}};
+ assert.throws(()=>step(x,'HUMAN_RESULT','H',resultManual),/manual lease required/);
+ assert.throws(()=>step(x,'RESERVE','H',{runId:'HR1',expiresAt}));
+ const rival=evt(y,'RESERVE_MANUAL','H',{runId:'HR2',expiresAt});
+ const reserveEvent=evt(x,'RESERVE_MANUAL','H',{runId:'HR1',expiresAt});
+ x=globalTransition(x.global,x.board,reserveEvent);assert.equal(x.global.leases.HR1.mode,'HUMAN');
+ assert.throws(()=>globalTransition(x.global,y.board,rival),/stale/);
+ y=state(x.global,y.board);assert.deepEqual(globalManualReady(y.global,y.board,now),[]);
+ assert.throws(()=>step(y,'RESERVE_MANUAL','H',{runId:'HR2',expiresAt}));
+ assert.throws(()=>step(x,'ATTACH_CHAT','H',{runId:'HR1',chatRef:'CHAT-fake'}),/dispatch/);
+ assert.throws(()=>step(x,'RESULT','H',{runId:'HR1',evidence:proof('H')}),/evidence/);
+ assert.throws(()=>step(x,'HUMAN_RESULT','H',{...resultManual,humanReceipt:{...resultManual.humanReceipt,runId:'WRONG'}}),/proof or gate/);
+ x=step(x,'PAUSE');assert.deepEqual(globalManualReady(x.global,x.board,now),[]);
+ assert.throws(()=>step(x,'HUMAN_RESULT','H',{...resultManual,now:later}),/expired or stale/);
+ assert.throws(()=>step(x,'RELEASE','H',{runId:'HR1',proof:{...proof('H'),runId:'HR1',outcome:'FINISHED'}}),/unreconciled/);
+ x=step(x,'RENEW','H',{runId:'HR1',now:later,expiresAt:'2026-12-28T14:00:00Z',proof:{...proof('existing manual attempt'),runId:'HR1',outcome:'SAME_RUN_CONFIRMED'}});
+ const resultEvent=evt(x,'HUMAN_RESULT','H',{...resultManual,now:later});
+ x=globalTransition(x.global,x.board,resultEvent);assert.equal(x.board.tasks.H.status,'AGUARDANDO_ACEITE');assert.equal(x.board.tasks.H.chatRef,undefined);
+ let replay=globalTransition(x.global,x.board,resultEvent);assert.equal(replay.replayed,true);
+ assert.throws(()=>globalTransition(x.global,x.board,{...resultEvent,verified:false}),/idempotency collision/);
+ x=step(x,'REJECT','H',{now:later,approval:{receiptId:'human rejection',version:'1',blob:proof('H').blob},reason:'request correction'});
+ x=step(x,'RELEASE','H',{now:later,runId:'HR1',proof:{...proof('H'),runId:'HR1',outcome:'FINISHED'}});
+ y=state(x.global,y.board);assert.deepEqual(globalManualReady(y.global,y.board,later),['H']);
+ assert.throws(()=>step(y,'RESERVE_MANUAL','H',{runId:'HR1',now:later,expiresAt:'2026-12-28T14:00:00Z'}));
+ y=step(y,'RESERVE_MANUAL','H',{runId:'HR2',now:later,expiresAt:'2026-12-28T14:00:00Z'});assert.equal(y.global.leases.HR2.mode,'HUMAN');
+});
+test('manual reservado ocupa cap e não autoriza operação antes de gate',()=>{
+ const h=task('H',[],{executionMode:'HUMAN',lockKeys:['shared'],authorized:false,authorizationScope:'edit'});
+ let x=step(state(createGlobalState(1),managed('M',[h])),'ACTIVATE');
+ assert.deepEqual(globalManualReady(x.global,x.board,now),[]);
+ assert.throws(()=>step(x,'RESERVE_MANUAL','H',{runId:'HR',expiresAt}));
+ x=step(x,'AUTHORIZE','H',{authorization:{receiptId:'authorized',scope:'edit'}});
+ x=step(x,'RESERVE_MANUAL','H',{runId:'HR',expiresAt});
+ const y=step(state(x.global,managed('I',[task('A')])), 'ACTIVATE');
+ assert.deepEqual(globalReady(y.global,y.board,now),[]);
+ assert.throws(()=>step(y,'RESERVE','A',{runId:'IR',expiresAt}));
+});
+
+test('sessão sem revisão de fonte materializada não pode ser ativada',()=>{
+ const b={...managed('not-materialized'),activationBlocked:true};
+ const x=state(createGlobalState(),b);
+ assert.throws(()=>step(x,'ACTIVATE'),/activation blocked/);
+ assert.equal(x.board.status,'PAUSADO');
+ assert.deepEqual(globalReady(x.global,{...b,status:'ATIVO'},now),[]);
+ assert.deepEqual(globalManualReady(x.global,{...b,status:'ATIVO'},now),[]);
 });
