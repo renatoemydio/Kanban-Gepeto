@@ -1,6 +1,6 @@
 
 export function runChecks(api,catalog){
- const {validateCatalog,generateInstance,validateInstance,expandCP3}=api;
+ const {validateCatalog,generateInstance,validateInstance,expandCP3,materializeSource}=api;
  let passes=0;const ok=(v,m)=>{if(!v)throw Error(m);passes++};const rejects=(fn,m)=>{let bad=false;try{fn()}catch(e){bad=true}ok(bad,m)};
  const p={instanceId:"SYN-E05",campaignRef:"SYN",sessionRef:"SYN-SESSION",sourceRevision:"a".repeat(40)};
  const m={positions:[1,2,3,4],maxPositionsPerShard:2,lots:[{number:1,kind:"ANALYSIS",positions:[1,2,3],requiresLotAcceptance:true},{number:2,kind:"ANALYSIS",positions:[4],requiresLotAcceptance:true},{number:3,kind:"IDENTITY_AUDIT",positions:[1,4],requiresLotAcceptance:true}]};
@@ -43,5 +43,19 @@ export function runChecks(api,catalog){
  w=copy(e);delete w.contracts["CP3-B01-L10"].lockKeys;rejects(()=>validateInstance(catalog,w),"lock ausente");
  w=copy(e);w.contracts["CP10-03"].version="0";rejects(()=>validateInstance(catalog,w),"versão inválida");
  w=copy(e);w.contracts["CP3-B01-L10"].lockKeys=[];w.state.tasks["CP3-B01-L10"].lockKeys=[];rejects(()=>validateInstance(catalog,w),"lock removido em contrato e estado");
+ const planned=generateInstance(catalog,{...p,sourceRevision:null,deferredSource:true});
+ ok(planned.manifest.sourceRevision===null&&planned.state.activationBlocked===true&&planned.state.status==="PAUSADO","fonte futura não inventada");
+ ok(planned.contracts["CP1-01"].trigger==="SESSION_SOURCE_READY"&&!planned.contracts["CP1-01"].triggerSatisfied,"gate fonte inicial");
+ rejects(()=>generateInstance(catalog,{...p,sourceRevision:null}),"null sem diferimento");
+ rejects(()=>generateInstance(catalog,{...p,deferredSource:true}),"SHA fictício durante diferimento");
+ rejects(()=>expandCP3(catalog,planned,m),"CP3 sem fonte");
+ rejects(()=>generateInstance(catalog,{...p,sourceRevision:null,deferredSource:true,unitsByOperation:{"CP1-01":["A"]}}),"não fragmentar gate de fonte");
+ rejects(()=>materializeSource(catalog,planned,{sourceRevision:p.sourceRevision}),"fonte sem autorização");
+ rejects(()=>materializeSource(catalog,planned,{sourceRevision:null,authorizationRef:"SYN-AUTH"}),"autorização sem fonte");
+ const ready=materializeSource(catalog,planned,{sourceRevision:p.sourceRevision,authorizationRef:"SYN-AUTH"});
+ ok(ready.manifest.sourceRevision===p.sourceRevision&&ready.manifest.sourceAuthorizationRef==="SYN-AUTH"&&!ready.state.activationBlocked&&ready.state.status==="PAUSADO","materialização sem ativação");
+ ok(JSON.stringify(Object.keys(ready.contracts))===JSON.stringify(Object.keys(planned.contracts)),"IDs preservados após fonte");
+ ok(ready.contracts["CP1-01"].trigger==="SESSION_SOURCE_READY"&&!ready.contracts["CP1-01"].triggerSatisfied&&Object.values(ready.state.tasks).every(o=>o.authorized===false),"prova de fonte não autoriza execução");
+ rejects(()=>materializeSource(catalog,ready,{sourceRevision:p.sourceRevision,authorizationRef:"SYN-AUTH"}),"não substituir fonte");
  return {passed:passes};
 }
