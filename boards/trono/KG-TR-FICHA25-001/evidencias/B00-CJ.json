@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
   "taskId": "B00-CJ",
-  "contractVersion": "1",
+  "contractVersion": "1.1",
   "executionMode": "MANUAL",
   "method": "DETERMINISTIC_JOIN_NO_REAUDIT",
   "status": "JOIN_COMPLETE_WITH_EXPLICIT_LIMITS",
@@ -11,8 +11,8 @@
     "campaignBlob": "f92d9cf80af5da2e532fc200d6d467f01c7e962a",
     "C0Blob": "42df33db66c31031ecb07cc35b5ddc70df9fa362",
     "CMBlob": "d3129fad301348330341110a49128eb0960341ef",
-    "N16Commit": "e4a3dba339be2e34fb66ff9778c975d3b586986c",
-    "N16Blob": "107ead392b815f5780e40d4f73a6c3ef27f0deb2",
+    "N16Commit": "dae53f2a561862275ef842bcc40dc6b18532e46a",
+    "N16Blob": "966099b568b5949df845e2f80c6a887fca905414",
     "lotBlobs": [
       {
         "taskId": "B00-N01",
@@ -76,7 +76,7 @@
       },
       {
         "taskId": "B00-M01",
-        "blob": "5cd8c927745c916d900d76f740068a59fca93828"
+        "blob": "677df08da90317fa9eb85a850ad360ad58ffff98"
       },
       {
         "taskId": "B00-M02",
@@ -118,7 +118,8 @@
     "expectedBlocks": 45,
     "exactReadback": true,
     "containsAllKeys": true,
-    "includesRawCharacterData": false
+    "includesRawCharacterData": false,
+    "version": "1.1"
   },
   "counts": {
     "classes": 177,
@@ -143,12 +144,12 @@
     "sourceHeadings": 360,
     "indexedHeadings": 241,
     "candidateHeadings": 119,
-    "records": 1005,
-    "positionedRecords": 861,
+    "records": 1006,
+    "positionedRecords": 862,
     "unpositionedRecords": 144,
     "keysWithRecorte": 689,
-    "keysWithRecorteWithoutN16PositionUncertainty": 684,
-    "keysWithN16PositionUncertainty": 5,
+    "keysWithRecorteWithoutN16PositionUncertainty": 687,
+    "keysWithN16PositionUncertainty": 2,
     "onlyPriorXVNoAdditionalRecorte": 10,
     "onlyCandidate": 236,
     "noIndividualRecorteOrCandidate": 405,
@@ -162,8 +163,8 @@
       "XV_SEM_RECORTE_ADICIONAL": 10
     },
     "D": {
-      "RECORTE_INDEXADO": 219,
-      "RECORTE_POSICAO_INCERTA": 2
+      "RECORTE_INDEXADO": 220,
+      "RECORTE_POSICAO_INCERTA": 1
     },
     "F": {
       "RECORTE_INDEXADO": 21
@@ -172,16 +173,16 @@
       "RECORTE_INDEXADO": 11
     },
     "G": {
-      "RECORTE_INDEXADO": 283,
-      "RECORTE_POSICAO_INCERTA": 3,
+      "RECORTE_INDEXADO": 285,
+      "RECORTE_POSICAO_INCERTA": 1,
       "APENAS_CANDIDATO": 236,
       "SEM_INDICE_INDIVIDUAL": 405
     }
   },
   "documentaryIndexPartition": {
-    "RECORTE_INDEXADO": 684,
+    "RECORTE_INDEXADO": 687,
     "XV_SEM_RECORTE_ADICIONAL": 10,
-    "RECORTE_POSICAO_INCERTA": 5,
+    "RECORTE_POSICAO_INCERTA": 2,
     "APENAS_CANDIDATO": 236,
     "SEM_INDICE_INDIVIDUAL": 405
   },
@@ -190,30 +191,15 @@
     "cmScopes": 6,
     "multiUnitGroups": 41,
     "dispositions": {
-      "DISTINTOS": 26,
-      "COERENTES": 7,
+      "DISTINTOS": 27,
+      "COERENTES": 9,
       "REFERENCIA": 3,
-      "POSICAO_INCERTA": 5
+      "POSICAO_INCERTA": 2
     },
     "uncertainKeys": [
       {
         "classId": "ref-100",
         "position": "4.1",
-        "xv": "G"
-      },
-      {
-        "classId": "ref-281",
-        "position": "2.1",
-        "xv": "D"
-      },
-      {
-        "classId": "ref-5596",
-        "position": "2.1",
-        "xv": "G"
-      },
-      {
-        "classId": "ref-5596",
-        "position": "3.1",
         "xv": "G"
       },
       {
@@ -227,9 +213,30 @@
     "All ordinary levels and concession keys accounted for as registration identities only, not proof of mechanics.",
     "IX registration/projection, XV functional-route classifications and XVI lists/exceptions are separate dimensions; do not sum.",
     "Prior F/P/D/M classifications remain historical with their original scope; G is generic description, not absence of effect.",
-    "689 referenced keys include 5 with explicit N16 positional uncertainty; 684 without that flag are not automatically certified and may be partial, defective, absent, manual or limited.",
-    "119 individual candidate units remain unindexed, with candidate metadata and prior evidence provenance preserved privately; 236 candidate-only and 405 no-index G keys are not assumed unaudited mechanically. Three additional G keys have explicit N16 positional uncertainty.",
+    "689 referenced keys include 2 with explicit N16 positional uncertainty; 687 without that flag are not automatically certified and may be partial, defective, absent, manual or limited.",
+    "119 individual candidate units remain unindexed, with candidate metadata and prior evidence provenance preserved privately; 236 candidate-only and 405 no-index G keys are not assumed unaudited mechanically. One additional G key has explicit N16 positional uncertainty.",
     "No exact residual number of unsolved mechanical rules can be certified from these indexes; the key-level documentary partition is exact. Full source-scoped records, candidate set, unpositioned evidence, previous limitations and N16 dispositions are retained in private mapping.",
     "No functional audit, code change or release; independent CV must review and return errors to their source recuts."
-  ]
+  ],
+  "correctionOf": {
+    "commit": "be7004b2db4217c7eb291c61ab307e4977d05ba1",
+    "blob": "452fe514d15436621e32700924dc2fb976750603"
+  },
+  "revalidationSource": {
+    "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+    "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+  },
+  "corrections": {
+    "M01": {
+      "unitsPreserved": 10,
+      "previousRecords": 50,
+      "currentRecords": 51,
+      "scope": "XIX-C positional split only"
+    },
+    "N16": {
+      "correctedGroups": 3,
+      "unchangedGroups": 38,
+      "remainingPositionUncertain": 2
+    }
+  }
 }
