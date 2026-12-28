@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 20,
+  "revision": 22,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -28,7 +28,9 @@
     "FICHA25-A02-REOPEN-REPRIORITIZE-01",
     "FICHA25-A03-RECONCILE_ABORT-REPRIORITIZE-01",
     "FICHA25-A03-RELEASE-REPRIORITIZE-01",
-    "FICHA25-A03-REOPEN-REPRIORITIZE-01"
+    "FICHA25-A03-REOPEN-REPRIORITIZE-01",
+    "FICHA25-A02-RESERVE-02",
+    "FICHA25-A03-RESERVE-02"
   ],
   "tasks": {
     "A00": {
@@ -200,10 +202,10 @@
       "requiresIndependentReviewer": false,
       "version": "1.1",
       "priority": 98,
-      "attempts": 1,
+      "attempts": 2,
       "contractPath": "tarefas/A02.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -256,7 +258,9 @@
           "checkpoints": [],
           "rejection": null
         }
-      ]
+      ],
+      "runId": "KG-TR-FICHA25-001-A02-02",
+      "reservedAt": "2026-12-28T19:52:40.914Z"
     },
     "A03": {
       "id": "A03",
@@ -280,10 +284,10 @@
       "requiresIndependentReviewer": false,
       "version": "1.1",
       "priority": 98,
-      "attempts": 1,
+      "attempts": 2,
       "contractPath": "tarefas/A03.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -335,7 +339,9 @@
           "checkpoints": [],
           "rejection": null
         }
-      ]
+      ],
+      "runId": "KG-TR-FICHA25-001-A03-02",
+      "reservedAt": "2026-12-28T19:52:40.914Z"
     },
     "B00": {
       "id": "B00",
@@ -2896,7 +2902,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T19:41:36.395Z",
+  "updatedAt": "2026-12-28T19:52:40.914Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -2977,6 +2983,14 @@
     "FICHA25-A03-REOPEN-REPRIORITIZE-01": {
       "fingerprint": "18878f911f1cfad5095986e07f8800a156469dd3cf9b1e7ab62b6a5d9b1ee7c5",
       "revision": 20
+    },
+    "FICHA25-A02-RESERVE-02": {
+      "fingerprint": "5aa18d838505b9494f34c0a71bafec5ddc430a60347e9bd5f781777c7e9f636e",
+      "revision": 21
+    },
+    "FICHA25-A03-RESERVE-02": {
+      "fingerprint": "6ef74848a1f4228a82a3b58b07eb68549af9fa24015002005f956747a5a93922",
+      "revision": 22
     }
   }
 }
