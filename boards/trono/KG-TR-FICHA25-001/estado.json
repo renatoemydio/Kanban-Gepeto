@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 40,
+  "revision": 41,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -48,7 +48,8 @@
     "FICHA25-B00-REOPEN-PARTIAL-01",
     "FICHA25-B00-PRIORITIZE-PARTIAL-01",
     "FICHA25-B00-CENSO-EXT-01-0",
-    "FICHA25-B00-CENSO-EXT-01-1"
+    "FICHA25-B00-CENSO-EXT-01-1",
+    "FICHA25-B00-C0-AUTH-01"
   ],
   "tasks": {
     "A00": {
@@ -3020,7 +3021,7 @@
       "priority": 99,
       "attempts": 0,
       "contractPath": "tarefas/B00-C0.json",
-      "authorized": false,
+      "authorized": true,
       "status": "PLANEJADA",
       "acceptance": null,
       "evidence": null,
@@ -3043,6 +3044,10 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
       }
     },
     "B00-CM": {
@@ -3973,7 +3978,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T20:18:12.574Z",
+  "updatedAt": "2026-12-28T20:54:38.896Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -4134,6 +4139,10 @@
     "FICHA25-B00-CENSO-EXT-01-1": {
       "fingerprint": "7a98f225b413025c793e267f438404693fe5008e7ec15b56040c20ee221ddadf",
       "revision": 40
+    },
+    "FICHA25-B00-C0-AUTH-01": {
+      "fingerprint": "2d6b3135173bbd75995ae7d3672638deec307f20a4ab511d572c744e9fd77965",
+      "revision": 41
     }
   },
   "planExpansions": [
