@@ -6,6 +6,7 @@ on:
       - 'engine/**'
       - 'config/**'
       - 'templates/**'
+      - 'boards/p007/**'
       - '.github/workflows/validate.yml'
   workflow_dispatch:
 permissions:
@@ -16,5 +17,5 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: node --test engine/queue.test.mjs engine/e05-integration.test.mjs templates/trono/e05/generator.test.mjs templates/trono/preparacao-v72/generator.test.mjs templates/trono/abertura-retomada/generator.test.mjs templates/trono/preparacao-campanha/generator.test.mjs templates/trono/preparacao-pre-sessao/generator.test.mjs templates/trono/e05-v2/generator.test.mjs
+      - run: node --test engine/queue.test.mjs engine/e05-integration.test.mjs templates/trono/e05/generator.test.mjs templates/trono/preparacao-v72/generator.test.mjs templates/trono/abertura-retomada/generator.test.mjs templates/trono/preparacao-campanha/generator.test.mjs templates/trono/preparacao-pre-sessao/generator.test.mjs templates/trono/e05-v2/generator.test.mjs boards/p007/KG-P007-001/validate.test.mjs
       - run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s templates/trono/e05-v2 -p backup_test.py
