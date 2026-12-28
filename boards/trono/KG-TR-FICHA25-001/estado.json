@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 210,
+  "revision": 220,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -218,7 +218,17 @@
     "FICHA25-B00-CJ-HUMAN_RESULT-01",
     "FICHA25-B00-CV-AUTHORIZE-01",
     "FICHA25-B00-CV-RESERVE-01",
-    "FICHA25-B00-CV-ATTACH_CHAT-01"
+    "FICHA25-B00-CV-ATTACH_CHAT-01",
+    "FICHA25-B00-CV-CHECKPOINT-01",
+    "FICHA25-B00-CV-RECONCILE_ABORT-01",
+    "FICHA25-B00-CV-RELEASE-01",
+    "FICHA25-M01-INVALIDATE-CV01",
+    "FICHA25-M01-AUTHORIZE-02",
+    "FICHA25-REACTIVATE-CV01-CORRECTION",
+    "FICHA25-B00-N16-REOPEN-02",
+    "FICHA25-B00-CJ-REOPEN-02",
+    "FICHA25-B00-CV-REOPEN-02",
+    "FICHA25-M01-RESERVE-02"
   ],
   "tasks": {
     "A00": {
@@ -685,9 +695,8 @@
       "attempts": 0,
       "contractPath": "tarefas/B01.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -710,7 +719,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "B02": {
       "id": "B02",
@@ -737,9 +775,8 @@
       "attempts": 0,
       "contractPath": "tarefas/B02.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "RESIDUAL_B02_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -759,7 +796,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "B03": {
       "id": "B03",
@@ -786,9 +852,8 @@
       "attempts": 0,
       "contractPath": "tarefas/B03.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "RESIDUAL_B03_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -808,7 +873,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "B04": {
       "id": "B04",
@@ -836,9 +930,8 @@
       "attempts": 0,
       "contractPath": "tarefas/B04.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "RESIDUAL_B04_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -859,7 +952,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "B05": {
       "id": "B05",
@@ -888,9 +1010,8 @@
       "attempts": 0,
       "contractPath": "tarefas/B05.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "resource:private:FICHA25-TEST:isolated"
       ],
@@ -913,7 +1034,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "B06": {
       "id": "B06",
@@ -939,9 +1089,8 @@
       "attempts": 0,
       "contractPath": "tarefas/B06.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -963,7 +1112,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "C00": {
       "id": "C00",
@@ -993,9 +1171,8 @@
       "attempts": 0,
       "contractPath": "tarefas/C00.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -1018,7 +1195,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "C01": {
       "id": "C01",
@@ -1046,9 +1252,8 @@
       "attempts": 0,
       "contractPath": "tarefas/C01.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "TALENT_ACQUISITION_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1069,7 +1274,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "C02": {
       "id": "C02",
@@ -1096,9 +1330,8 @@
       "attempts": 0,
       "contractPath": "tarefas/C02.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "TALENT_EFFECT_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1118,7 +1351,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "C03": {
       "id": "C03",
@@ -1146,9 +1408,8 @@
       "attempts": 0,
       "contractPath": "tarefas/C03.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "TALENT_SPECIAL_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1169,7 +1430,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "C04": {
       "id": "C04",
@@ -1196,9 +1486,8 @@
       "attempts": 0,
       "contractPath": "tarefas/C04.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "SPELL_CATALOG_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1218,7 +1507,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "C05": {
       "id": "C05",
@@ -1249,9 +1567,8 @@
       "attempts": 0,
       "contractPath": "tarefas/C05.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "SPELL_INTERACTION_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1273,7 +1590,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "C06": {
       "id": "C06",
@@ -1303,9 +1649,8 @@
       "attempts": 0,
       "contractPath": "tarefas/C06.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "MAGIC_ITEM_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1327,7 +1672,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "C07": {
       "id": "C07",
@@ -1356,9 +1730,8 @@
       "attempts": 0,
       "contractPath": "tarefas/C07.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "resource:private:FICHA25-TEST:isolated"
       ],
@@ -1381,7 +1754,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "C08": {
       "id": "C08",
@@ -1408,9 +1810,8 @@
       "attempts": 0,
       "contractPath": "tarefas/C08.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -1433,7 +1834,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "D00": {
       "id": "D00",
@@ -1462,9 +1892,8 @@
       "attempts": 0,
       "contractPath": "tarefas/D00.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -1486,7 +1915,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "D01": {
       "id": "D01",
@@ -1513,9 +1971,8 @@
       "attempts": 0,
       "contractPath": "tarefas/D01.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "ATTACK_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1535,7 +1992,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "D02": {
       "id": "D02",
@@ -1562,9 +2048,8 @@
       "attempts": 0,
       "contractPath": "tarefas/D02.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "DEFENSE_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1584,7 +2069,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "D03": {
       "id": "D03",
@@ -1611,9 +2125,8 @@
       "attempts": 0,
       "contractPath": "tarefas/D03.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "CONDITION_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1633,7 +2146,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "D04": {
       "id": "D04",
@@ -1660,9 +2202,8 @@
       "attempts": 0,
       "contractPath": "tarefas/D04.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "EQUIPMENT_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1682,7 +2223,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "D05": {
       "id": "D05",
@@ -1710,9 +2280,8 @@
       "attempts": 0,
       "contractPath": "tarefas/D05.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "PERSISTENCE_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -1732,7 +2301,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "D06": {
       "id": "D06",
@@ -1762,9 +2360,8 @@
       "attempts": 0,
       "contractPath": "tarefas/D06.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "resource:private:FICHA25-TEST:isolated"
       ],
@@ -1788,7 +2385,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "D07": {
       "id": "D07",
@@ -1813,9 +2439,8 @@
       "attempts": 0,
       "contractPath": "tarefas/D07.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -1836,7 +2461,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "E00": {
       "id": "E00",
@@ -1863,9 +2517,8 @@
       "attempts": 0,
       "contractPath": "tarefas/E00.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "resource:private:FICHA25-TEST:isolated"
       ],
@@ -1888,7 +2541,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "E01": {
       "id": "E01",
@@ -1916,9 +2598,8 @@
       "attempts": 0,
       "contractPath": "tarefas/E01.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -1939,7 +2620,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "E02": {
       "id": "E02",
@@ -1969,9 +2679,8 @@
       "attempts": 0,
       "contractPath": "tarefas/E02.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -1994,7 +2703,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "E03": {
       "id": "E03",
@@ -2019,9 +2757,8 @@
       "attempts": 0,
       "contractPath": "tarefas/E03.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -2042,7 +2779,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "F00": {
       "id": "F00",
@@ -2069,9 +2835,8 @@
       "attempts": 0,
       "contractPath": "tarefas/F00.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -2091,7 +2856,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "F01": {
       "id": "F01",
@@ -2117,9 +2911,8 @@
       "attempts": 0,
       "contractPath": "tarefas/F01.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -2139,7 +2932,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "F02": {
       "id": "F02",
@@ -2166,9 +2988,8 @@
       "attempts": 0,
       "contractPath": "tarefas/F02.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "EXPLICIT_IMPLEMENTATION_ACCEPTANCE",
       "triggerSatisfied": false,
@@ -2189,7 +3010,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "G00": {
       "id": "G00",
@@ -2216,9 +3066,8 @@
       "attempts": 0,
       "contractPath": "tarefas/G00.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "IMPLEMENTATION_SCOPE_VERIFIED",
       "triggerSatisfied": false,
@@ -2238,7 +3087,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "G01": {
       "id": "G01",
@@ -2266,9 +3144,8 @@
       "attempts": 0,
       "contractPath": "tarefas/G01.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "PATCH_G01_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -2290,7 +3167,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "G02": {
       "id": "G02",
@@ -2319,9 +3225,8 @@
       "attempts": 0,
       "contractPath": "tarefas/G02.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "PATCH_G02_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -2344,7 +3249,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "G03": {
       "id": "G03",
@@ -2372,9 +3306,8 @@
       "attempts": 0,
       "contractPath": "tarefas/G03.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "PATCH_G03_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -2396,7 +3329,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "G04": {
       "id": "G04",
@@ -2426,9 +3388,8 @@
       "attempts": 0,
       "contractPath": "tarefas/G04.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "PATCH_G04_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -2451,7 +3412,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "G05": {
       "id": "G05",
@@ -2478,9 +3468,8 @@
       "attempts": 0,
       "contractPath": "tarefas/G05.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "PATCH_G05_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -2501,7 +3490,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "G06": {
       "id": "G06",
@@ -2529,9 +3547,8 @@
       "attempts": 0,
       "contractPath": "tarefas/G06.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "PATCH_G06_CHILDREN_MATERIALIZED",
       "triggerSatisfied": false,
@@ -2552,7 +3569,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "G07": {
       "id": "G07",
@@ -2583,9 +3629,8 @@
       "attempts": 0,
       "contractPath": "tarefas/G07.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "resource:private:FICHA25-CODE:write"
       ],
@@ -2609,7 +3654,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "H00": {
       "id": "H00",
@@ -2636,9 +3710,8 @@
       "attempts": 0,
       "contractPath": "tarefas/H00.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -2658,7 +3731,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "H01": {
       "id": "H01",
@@ -2685,9 +3787,8 @@
       "attempts": 0,
       "contractPath": "tarefas/H01.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -2707,7 +3808,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "H02": {
       "id": "H02",
@@ -2734,9 +3864,8 @@
       "attempts": 0,
       "contractPath": "tarefas/H02.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -2756,7 +3885,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "H03": {
       "id": "H03",
@@ -2783,9 +3941,8 @@
       "attempts": 0,
       "contractPath": "tarefas/H03.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -2805,7 +3962,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "H04": {
       "id": "H04",
@@ -2834,9 +4020,8 @@
       "attempts": 0,
       "contractPath": "tarefas/H04.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "resource:private:FICHA25-TEST:isolated"
       ],
@@ -2859,7 +4044,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "I00": {
       "id": "I00",
@@ -2886,9 +4100,8 @@
       "attempts": 0,
       "contractPath": "tarefas/I00.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -2908,7 +4121,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "I01": {
       "id": "I01",
@@ -2935,9 +4177,8 @@
       "attempts": 0,
       "contractPath": "tarefas/I01.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "ADVERSARIAL_MODULE_CHILDREN_VERIFIED",
       "triggerSatisfied": false,
@@ -2957,7 +4198,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "I02": {
       "id": "I02",
@@ -2984,9 +4254,8 @@
       "attempts": 0,
       "contractPath": "tarefas/I02.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "REPAIR_PLAN_RECONCILED",
       "triggerSatisfied": false,
@@ -3006,7 +4275,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "J00": {
       "id": "J00",
@@ -3033,9 +4331,8 @@
       "attempts": 0,
       "contractPath": "tarefas/J00.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": "EXPLICIT_RELEASE_ACCEPTANCE",
       "triggerSatisfied": false,
@@ -3056,7 +4353,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "J01": {
       "id": "J01",
@@ -3084,9 +4410,8 @@
       "attempts": 0,
       "contractPath": "tarefas/J01.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "resource:private:FICHA25-CODE:write",
         "resource:private:FICHA25-SITE:publish"
@@ -3112,7 +4437,36 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "J02": {
       "id": "J02",
@@ -3139,9 +4493,8 @@
       "attempts": 0,
       "contractPath": "tarefas/J02.json",
       "authorized": false,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -3164,7 +4517,36 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "PLANEJADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
+      "blockedFrom": "INVALIDADA",
+      "blockReason": "DEPENDENCIA_INVALIDADA"
     },
     "B00-C0": {
       "id": "B00-C0",
@@ -4428,18 +5810,13 @@
       "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
-      "version": "1",
+      "version": "1.1",
       "priority": 96,
       "attempts": 1,
       "contractPath": "tarefas/B00-N16.json",
       "authorized": true,
-      "status": "CONCLUIDA",
+      "status": "PLANEJADA",
       "acceptance": null,
-      "evidence": {
-        "commit": "e4a3dba339be2e34fb66ff9778c975d3b586986c",
-        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
-        "blob": "107ead392b815f5780e40d4f73a6c3ef27f0deb2"
-      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -4460,25 +5837,63 @@
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
       },
+      "history": [
+        {
+          "version": "1",
+          "runId": "KG-TR-FICHA25-001-B00-N16-01",
+          "status": "CONCLUIDA",
+          "evidence": {
+            "commit": "e4a3dba339be2e34fb66ff9778c975d3b586986c",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
+            "blob": "107ead392b815f5780e40d4f73a6c3ef27f0deb2"
+          },
+          "verification": {
+            "commit": "e4a3dba339be2e34fb66ff9778c975d3b586986c",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
+            "blob": "107ead392b815f5780e40d4f73a6c3ef27f0deb2"
+          },
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": {
+            "commit": "e4a3dba339be2e34fb66ff9778c975d3b586986c",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
+            "blob": "107ead392b815f5780e40d4f73a6c3ef27f0deb2",
+            "runId": "KG-TR-FICHA25-001-B00-N16-01",
+            "outcome": "FINISHED"
+          },
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        },
+        {
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
       "authorization": {
         "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
-      },
-      "runId": "KG-TR-FICHA25-001-B00-N16-01",
-      "reservedAt": "2026-12-28T23:02:18.473Z",
-      "chatRef": "CHAT-FICHA25-B00-N16-01",
-      "verification": {
-        "commit": "e4a3dba339be2e34fb66ff9778c975d3b586986c",
-        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
-        "blob": "107ead392b815f5780e40d4f73a6c3ef27f0deb2"
-      },
-      "releasedRunId": "KG-TR-FICHA25-001-B00-N16-01",
-      "releaseProof": {
-        "commit": "e4a3dba339be2e34fb66ff9778c975d3b586986c",
-        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-N16.json",
-        "blob": "107ead392b815f5780e40d4f73a6c3ef27f0deb2",
-        "runId": "KG-TR-FICHA25-001-B00-N16-01",
-        "outcome": "FINISHED"
       }
     },
     "B00-CJ": {
@@ -4500,18 +5915,13 @@
       "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
-      "version": "1",
+      "version": "1.1",
       "priority": 95,
       "attempts": 0,
       "contractPath": "tarefas/B00-CJ.json",
       "authorized": true,
-      "status": "CONCLUIDA",
+      "status": "PLANEJADA",
       "acceptance": null,
-      "evidence": {
-        "commit": "be7004b2db4217c7eb291c61ab307e4977d05ba1",
-        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
-        "blob": "452fe514d15436621e32700924dc2fb976750603"
-      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -4532,19 +5942,61 @@
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
       },
+      "history": [
+        {
+          "version": "1",
+          "runId": null,
+          "status": "CONCLUIDA",
+          "evidence": {
+            "commit": "be7004b2db4217c7eb291c61ab307e4977d05ba1",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
+            "blob": "452fe514d15436621e32700924dc2fb976750603"
+          },
+          "verification": {
+            "commit": "be7004b2db4217c7eb291c61ab307e4977d05ba1",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
+            "blob": "452fe514d15436621e32700924dc2fb976750603"
+          },
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": {
+            "receiptId": "CJ-DETERMINISTIC-READBACK-20261228",
+            "version": "1",
+            "blob": "452fe514d15436621e32700924dc2fb976750603"
+          },
+          "checkpoints": [],
+          "rejection": null
+        },
+        {
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
       "authorization": {
         "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
-      },
-      "verification": {
-        "commit": "be7004b2db4217c7eb291c61ab307e4977d05ba1",
-        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CJ.json",
-        "blob": "452fe514d15436621e32700924dc2fb976750603"
-      },
-      "humanReceipt": {
-        "receiptId": "CJ-DETERMINISTIC-READBACK-20261228",
-        "version": "1",
-        "blob": "452fe514d15436621e32700924dc2fb976750603"
       }
     },
     "B00-CV": {
@@ -4566,14 +6018,13 @@
       "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
-      "version": "1",
+      "version": "1.1",
       "priority": 94,
       "attempts": 1,
       "contractPath": "tarefas/B00-CV.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "PLANEJADA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -4594,13 +6045,72 @@
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
       },
+      "history": [
+        {
+          "version": "1",
+          "runId": "KG-TR-FICHA25-001-B00-CV-01",
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": {
+            "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+            "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5",
+            "runId": "KG-TR-FICHA25-001-B00-CV-01",
+            "outcome": "STOPPED_NO_EFFECT",
+            "reason": "NEGATIVE_REVIEW_RETURN_REQUIRED;TERMINAL_DOCUMENT_ONLY_NO_FUNCTIONAL_EFFECT"
+          },
+          "releaseProof": {
+            "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+            "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5",
+            "runId": "KG-TR-FICHA25-001-B00-CV-01",
+            "outcome": "STOPPED_NO_EFFECT",
+            "reason": "NEGATIVE_REVIEW_RETURN_REQUIRED;TERMINAL_DOCUMENT_ONLY_NO_FUNCTIONAL_EFFECT"
+          },
+          "humanReceipt": null,
+          "checkpoints": [
+            {
+              "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+              "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+              "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5",
+              "partial": true,
+              "reason": "INDEPENDENT_REVIEW_NOT_CERTIFIED"
+            }
+          ],
+          "rejection": null
+        },
+        {
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
       "authorization": {
         "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
-      },
-      "runId": "KG-TR-FICHA25-001-B00-CV-01",
-      "reservedAt": "2026-12-28T23:19:45.889Z",
-      "chatRef": "CHAT-FICHA25-B00-CV-01"
+      }
     },
     "B00-M01": {
       "id": "B00-M01",
@@ -4622,18 +6132,13 @@
       "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
-      "version": "1",
+      "version": "1.1",
       "priority": 97,
-      "attempts": 1,
+      "attempts": 2,
       "contractPath": "tarefas/B00-M01.json",
       "authorized": true,
-      "status": "CONCLUIDA",
+      "status": "RESERVADA",
       "acceptance": null,
-      "evidence": {
-        "commit": "7fd8466844d0a81063fad516456939a609a1b9e8",
-        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M01.json",
-        "blob": "5cd8c927745c916d900d76f740068a59fca93828"
-      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -4654,26 +6159,53 @@
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
       },
+      "history": [
+        {
+          "version": "1",
+          "runId": "KG-TR-FICHA25-001-B00-M01-01",
+          "status": "CONCLUIDA",
+          "evidence": {
+            "commit": "7fd8466844d0a81063fad516456939a609a1b9e8",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M01.json",
+            "blob": "5cd8c927745c916d900d76f740068a59fca93828"
+          },
+          "verification": {
+            "commit": "7fd8466844d0a81063fad516456939a609a1b9e8",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M01.json",
+            "blob": "5cd8c927745c916d900d76f740068a59fca93828"
+          },
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": {
+            "commit": "7fd8466844d0a81063fad516456939a609a1b9e8",
+            "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M01.json",
+            "blob": "5cd8c927745c916d900d76f740068a59fca93828",
+            "runId": "KG-TR-FICHA25-001-B00-M01-01",
+            "outcome": "FINISHED"
+          },
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "invalidation": {
+        "source": "B00-M01",
+        "proof": {
+          "commit": "325530917f9444fa2011567b81ba2d18b6fd9ca8",
+          "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-CV.json",
+          "blob": "bcada29ba6cb6baa9d2087b1c3c2e043f5c192a5"
+        },
+        "authorization": {
+          "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+          "scope": "AUDIT_2_5_DIAGNOSTIC"
+        }
+      },
       "authorization": {
         "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
       },
-      "runId": "KG-TR-FICHA25-001-B00-M01-01",
-      "reservedAt": "2026-12-28T22:03:10.410Z",
-      "chatRef": "CHAT-FICHA25-B00-M01-01",
-      "verification": {
-        "commit": "7fd8466844d0a81063fad516456939a609a1b9e8",
-        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M01.json",
-        "blob": "5cd8c927745c916d900d76f740068a59fca93828"
-      },
-      "releasedRunId": "KG-TR-FICHA25-001-B00-M01-01",
-      "releaseProof": {
-        "commit": "7fd8466844d0a81063fad516456939a609a1b9e8",
-        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-M01.json",
-        "blob": "5cd8c927745c916d900d76f740068a59fca93828",
-        "runId": "KG-TR-FICHA25-001-B00-M01-01",
-        "outcome": "FINISHED"
-      }
+      "runId": "KG-TR-FICHA25-001-B00-M01-02",
+      "reservedAt": "2026-12-28T23:30:02.846Z"
     },
     "B00-M02": {
       "id": "B00-M02",
@@ -5297,7 +6829,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T23:22:17.056Z",
+  "updatedAt": "2026-12-28T23:30:02.846Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -6138,6 +7670,46 @@
     "FICHA25-B00-CV-ATTACH_CHAT-01": {
       "fingerprint": "79eca8939efbbf9b4f7a399b433af561c0c666c413d58f26ac6330e3c3ccda7e",
       "revision": 210
+    },
+    "FICHA25-B00-CV-CHECKPOINT-01": {
+      "fingerprint": "7561a2504a7c1355f97b11e87a825ebdeb4499ae4112f53820dc878cb54eea9f",
+      "revision": 211
+    },
+    "FICHA25-B00-CV-RECONCILE_ABORT-01": {
+      "fingerprint": "3a52556f773583fd56eb789d99db2848bcdf5901a8593b7d403584b416ccf0f2",
+      "revision": 212
+    },
+    "FICHA25-B00-CV-RELEASE-01": {
+      "fingerprint": "d95ecd95dc321606e56444db79ae4ffa4ea4edf47c5c1ba87a1e5c468fab1c10",
+      "revision": 213
+    },
+    "FICHA25-M01-INVALIDATE-CV01": {
+      "fingerprint": "56c44dd239f20e609b07537122792cac0f4b8f5fcb293b376ad02b88dc47f7d9",
+      "revision": 214
+    },
+    "FICHA25-M01-AUTHORIZE-02": {
+      "fingerprint": "efe47057b6c683ef641660b85fbae091af7c468a16f8127fd30756e82bcf131f",
+      "revision": 215
+    },
+    "FICHA25-REACTIVATE-CV01-CORRECTION": {
+      "fingerprint": "a6f62f061fb7d66ac3c0b1bb8419b14b7cdeb163f3245a45d986cfa20ce908e1",
+      "revision": 216
+    },
+    "FICHA25-B00-N16-REOPEN-02": {
+      "fingerprint": "035ab2ce5c1c490e4b4d6033eeb610e5b859d54db5dd6ee2d5e6b149a895ab88",
+      "revision": 217
+    },
+    "FICHA25-B00-CJ-REOPEN-02": {
+      "fingerprint": "551cd5044d88a60573f028744c32497b981b37805d89ba5882e8969014c9030b",
+      "revision": 218
+    },
+    "FICHA25-B00-CV-REOPEN-02": {
+      "fingerprint": "e92244a6e4b254b73e3e4e61c178dd3d81572a8678bb5b29b9ef734c50672eff",
+      "revision": 219
+    },
+    "FICHA25-M01-RESERVE-02": {
+      "fingerprint": "6ea9d4eea77177e0a7ef1f817693c0f6ac647ed8ae5d489f8a8f3284394f7323",
+      "revision": 220
     }
   },
   "planExpansions": [
