@@ -1,18 +1,20 @@
 {
   "schemaVersion": 1,
   "boardId": "SYN-CAS-A",
-  "revision": 0,
+  "revision": 1,
   "status": "ATIVO",
   "globalLockRequired": true,
   "maxParallel": 2,
   "activationBlocked": false,
-  "appliedEvents": [],
+  "appliedEvents": [
+    "SYN-CAS-A-RESERVE"
+  ],
   "tasks": {
     "T": {
       "id": "T",
       "title": "Teste sintético de lock",
       "version": "1",
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "authorized": true,
       "authorization": {
         "receiptId": "SYN-TEST-ONLY",
@@ -24,9 +26,18 @@
         "synthetic:resource:one"
       ],
       "executionMode": "INSTANT",
-      "attempts": 0,
+      "attempts": 1,
       "requiresAcceptance": false,
-      "priority": 1
+      "priority": 1,
+      "runId": "SYN-CAS-RUN-A",
+      "reservedAt": "2026-12-28T14:41:00Z"
+    }
+  },
+  "updatedAt": "2026-12-28T14:41:00Z",
+  "eventReceipts": {
+    "SYN-CAS-A-RESERVE": {
+      "fingerprint": "425c2d8adb7daf761e37e7427110680ba4b5fc935a5615f5044b7cc039b1229d",
+      "revision": 1
     }
   }
 }

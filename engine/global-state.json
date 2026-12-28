@@ -1,9 +1,37 @@
 {
   "schemaVersion": 1,
-  "revision": 0,
+  "revision": 1,
   "maxParallel": 2,
-  "leases": {},
-  "runs": {},
-  "appliedEvents": [],
-  "eventReceipts": {}
+  "leases": {
+    "SYN-CAS-RUN-A": {
+      "boardId": "SYN-CAS-A",
+      "taskId": "T",
+      "runId": "SYN-CAS-RUN-A",
+      "lockKeys": [
+        "synthetic:resource:one"
+      ],
+      "mode": "INSTANT",
+      "version": "1",
+      "acquiredAt": "2026-12-28T14:41:00Z",
+      "expiresAt": "2026-12-28T15:41:00Z"
+    }
+  },
+  "runs": {
+    "SYN-CAS-RUN-A": {
+      "boardId": "SYN-CAS-A",
+      "taskId": "T",
+      "acquiredAt": "2026-12-28T14:41:00Z"
+    }
+  },
+  "appliedEvents": [
+    "SYN-CAS-A-RESERVE"
+  ],
+  "eventReceipts": {
+    "SYN-CAS-A-RESERVE": {
+      "fingerprint": "425c2d8adb7daf761e37e7427110680ba4b5fc935a5615f5044b7cc039b1229d",
+      "revision": 1,
+      "boardId": "SYN-CAS-A"
+    }
+  },
+  "updatedAt": "2026-12-28T14:41:00Z"
 }
