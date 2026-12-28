@@ -1,8 +1,8 @@
 {
   "boardId": "KG-TR-FICHA25-001",
   "taskId": "B00-M09",
-  "runId": "KG-TR-FICHA25-001-B00-M09-01",
-  "contractVersion": "1",
+  "runId": "KG-TR-FICHA25-001-B00-M09-02",
+  "contractVersion": "1.1",
   "result": "INDEXACAO_COMPLEMENTAR_DE_EVIDENCIAS_EXISTENTES",
   "source": {
     "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
@@ -19,9 +19,9 @@
           "position": "2.1",
           "level": 2,
           "ruleKey": "repeticao-de-teste-de-outra-criatura",
-          "reportedStatus": "Conforme",
-          "scope": "A ação imediata de uso diário permite escolher outra criatura visível para repetir um teste; o resultado posterior prevalece mesmo quando pior. Este é o efeito dirigido a terceiro, não uma repetição do próprio teste de quem possui a capacidade.",
-          "limitation": "Registro restrito à repetição alheia de 2.1; não confundir com a repetição própria ausente em 4.1 nem reclassificar efeitos anteriores."
+          "reportedStatus": "NC",
+          "scope": "A descrição registra uma ação imediata de uso diário para escolher outra criatura visível e fazê-la repetir um teste; o resultado posterior prevalece mesmo quando pior. O recorte não contém declaração positiva explícita de conformidade. Este é o efeito dirigido a terceiro, não uma repetição do próprio teste de quem possui a capacidade.",
+          "limitation": "NC descritiva do texto de 2.1; não atesta implementação ou efeito efetivo. Manter separado o teste próprio de 3.1 e a repetição própria ausente em 4.1."
         },
         {
           "classId": "ref-4977",
@@ -31,6 +31,24 @@
           "reportedStatus": "AUSENTE_NO_RECORTE",
           "scope": "A descrição não apresenta a repetição diária de um teste do próprio personagem, mantendo o segundo resultado mesmo se inferior.",
           "limitation": "Omissão contextual de 4.1; não transferir para este efeito a repetição de teste de outra criatura registrada em 2.1."
+        },
+        {
+          "classId": "ref-4977",
+          "position": "1.1",
+          "level": 1,
+          "ruleKey": "reserva-de-repeticoes-e-reposicao-diaria",
+          "reportedStatus": "NC",
+          "scope": "A reserva de repetições é igual ao nível da classe e é reposta junto com as magias diárias.",
+          "limitation": "NC descritiva restrita à quantidade da reserva e sua reposição; não atesta implementação."
+        },
+        {
+          "classId": "ref-4977",
+          "position": "3.1",
+          "level": 3,
+          "ruleKey": "gasto-livre-antes-da-jogada-para-cd-ou-teste-proprio",
+          "reportedStatus": "NC",
+          "scope": "Como ação livre, antes da jogada, o personagem pode gastar repetições da reserva para aumentar em igual valor a CD ou, a partir do 3º nível, o próprio teste de ataque, perícia ou resistência.",
+          "limitation": "NC descritiva do gasto antecipado e de seus usos; não confundir com repetir uma jogada já realizada nem com a repetição alheia de 2.1."
         }
       ]
     },
@@ -46,6 +64,33 @@
           "reportedStatus": "AUSENTE_NO_RECORTE",
           "scope": "No contexto do primeiro nível, Invocar Alienígena deveria substituir as criaturas celestiais e abissais por versões pseudonaturais; a opção também impede conjurar outras criaturas pela linha Invocar Criaturas.",
           "limitation": "O efeito está omitido no contexto de 1.1, mas não possui posição própria demonstrada. Registrar nível contextual 1 sem criar posição 1.1."
+        },
+        {
+          "classId": "ref-4987",
+          "position": "1.1",
+          "level": 1,
+          "ruleKey": "familiar-avanco-de-niveis-na-classe-escolhida",
+          "reportedStatus": "NC",
+          "scope": "Os níveis da classe somam-se aos níveis da classe escolhida para determinar as características, a armadura natural, a Inteligência e os poderes do familiar.",
+          "limitation": "A progressão melhora um familiar existente; não concede nem cria familiar por si só."
+        },
+        {
+          "classId": "ref-4987",
+          "position": "5.1",
+          "level": 5,
+          "ruleKey": "modelo-aplicavel-ao-familiar-atual-e-futuros",
+          "reportedStatus": "NC",
+          "scope": "O modelo pode ser aplicado ao familiar atual e aos familiares futuros.",
+          "limitation": "A aplicação do modelo preserva o indivíduo familiar e seus poderes; não implica substituição por outro indivíduo nem perda de capacidades."
+        },
+        {
+          "classId": "ref-4987",
+          "position": "6.1",
+          "level": 6,
+          "ruleKey": "vaga-diaria-exclusiva-de-invocar-criaturas-maior-circulo",
+          "reportedStatus": "NC",
+          "scope": "A classe recebe uma vaga diária adicional, exclusiva para Invocar Criaturas do maior círculo que puder conjurar.",
+          "limitation": "A vaga é restrita à linha Invocar Criaturas e acompanha o maior círculo conjurável; não é vaga de uso livre."
         }
       ]
     },
@@ -68,8 +113,8 @@
           "level": 10,
           "ruleKey": "transcendencia-tipo-extraplanar-resistencias-e-reconhecimento",
           "reportedStatus": "NC",
-          "scope": "A transformação concede tipo extraplanar, redução de dano 10/mágico e resistência 10 a ácido e eletricidade. A mutação involuntária impõe −4 em Disfarçar para ocultar a natureza; estudiosos dos Reinos Distantes recebem circunstância +2 em perícias de Carisma com o personagem, enquanto criaturas comuns podem sofrer circunstância +2 em Intimidação quando a natureza é revelada.",
-          "limitation": "NC descritiva IX restrita ao efeito de 10.1; a referência de 9.1 permanece exclusivamente em XV."
+          "scope": "A transformação concede tipo extraplanar, redução de dano 10/mágico e resistência 10 a ácido e eletricidade. A mutação involuntária impõe −4 em Disfarçar para ocultar a natureza. Estudiosos dos Reinos Distantes recebem circunstância +2 em perícias de Carisma realizadas pelo personagem com eles; criaturas normais podem sofrer circunstância +2 em Intimidação quando o personagem revela sua natureza.",
+          "limitation": "NC descritiva IX restrita ao efeito de 10.1. O bônus em perícias de Carisma pertence ao personagem quando interage com estudiosos, não aos estudiosos. O bônus de Intimidação é circunstancial quando a natureza é revelada. A referência de 9.1 permanece exclusivamente em XV."
         }
       ]
     },
@@ -118,6 +163,33 @@
           "reportedStatus": "AUSENTE_NO_RECORTE",
           "scope": "A descrição da capacidade de Teletransporte omite o aumento de 50% na distância máxima percorrida.",
           "limitation": "Omissão restrita ao efeito de distância em 1.1; manter separado o transporte adicional de uma criatura Média tocada por nível da classe, com sua carga máxima."
+        },
+        {
+          "classId": "ref-5013",
+          "position": "1.1",
+          "level": 1,
+          "ruleKey": "teletransporte-transporte-adicional-de-criatura-e-carga",
+          "reportedStatus": "NC",
+          "scope": "Ao usar Teletransporte para transportar voluntários, o personagem pode levar também uma criatura Média tocada por nível da classe, cada qual com sua carga máxima.",
+          "limitation": "Efeito de quantidade de criaturas e carga, distinto do aumento de distância máxima de 1.1; não fundir os dois efeitos."
+        },
+        {
+          "classId": "ref-5013",
+          "position": "2.1",
+          "level": 2,
+          "ruleKey": "vaga-extra-de-quinto-circulo-exclusiva-teletransporte",
+          "reportedStatus": "NC",
+          "scope": "Recebe uma vaga diária adicional de 5º círculo, utilizável exclusivamente para Teletransporte.",
+          "limitation": "A vaga não é livre nem pode ser aplicada a outra magia de 5º círculo."
+        },
+        {
+          "classId": "ref-5013",
+          "position": "3.1",
+          "level": 3,
+          "ruleKey": "destino-exato-aleatorio-duas-rolagens-e-escolha",
+          "reportedStatus": "NC",
+          "scope": "Quando o destino exato de Teletransporte for determinado aleatoriamente, são feitas duas rolagens e o personagem escolhe qual resultado utilizar.",
+          "limitation": "Aplica-se ao destino exato aleatório; não elimina a necessidade de determinar o destino nem altera outras modalidades de viagem."
         }
       ]
     },
@@ -136,12 +208,39 @@
         },
         {
           "classId": "ref-5019",
-          "position": "7.1",
-          "level": 7,
+          "position": null,
+          "level": null,
           "ruleKey": "funcionamento-das-esferas-e-protecao-pessoal-ou-de-area",
-          "reportedStatus": null,
-          "scope": "As esferas móveis duram um minuto por nível e ocultam a visão de dentro sem impedir a visão para fora; não se impõe travessia forçada eficaz. A forma pessoal ocupa o espaço do usuário e afeta atacantes por contato corporal ou arma natural, salvo a exceção indicada para haste. A forma de área alcança espaços adjacentes, permite saída segura e é ativada também pela entrada, inclusive retorno.",
-          "limitation": "Registro funcional separado da quantidade diária de proteções. Não classificar como ausente o funcionamento por causa da quarta proteção omitida."
+          "reportedStatus": "NC",
+          "scope": "Descrição funcional transversal das esferas e proteções: esferas móveis duram um minuto por nível e ocultam a visão de dentro sem impedir a visão para fora; não se impõe travessia forçada eficaz. A forma pessoal ocupa o espaço do usuário e afeta atacantes por contato corporal ou arma natural, salvo a exceção indicada para haste. A forma de área alcança espaços adjacentes, permite saída segura e é ativada também pela entrada, inclusive retorno. A CD é 18 + modificador do atributo primário; o nível de conjurador é o nível de conjurador arcano.",
+          "limitation": "NC descritiva transversal, não exclusiva de 7.1. Separar funcionamento, CD e nível de conjurador da progressão de cotas diárias. A omissão da quarta proteção permanece restrita à quantidade em 7.1."
+        },
+        {
+          "classId": "ref-5019",
+          "position": "1.1",
+          "level": 1,
+          "ruleKey": "cota-de-protecoes-diarias-1",
+          "reportedStatus": "NC",
+          "scope": "A progressão concede uma proteção diária neste marco.",
+          "limitation": "Registro da quantidade diária em 1.1; não atesta funcionamento das esferas nem altera a omissão da quarta proteção em 7.1."
+        },
+        {
+          "classId": "ref-5019",
+          "position": "3.1",
+          "level": 3,
+          "ruleKey": "cota-de-protecoes-diarias-2",
+          "reportedStatus": "NC",
+          "scope": "A progressão concede duas proteções diárias neste marco.",
+          "limitation": "Registro da quantidade diária em 3.1; não atesta funcionamento das esferas nem altera a omissão da quarta proteção em 7.1."
+        },
+        {
+          "classId": "ref-5019",
+          "position": "5.1",
+          "level": 5,
+          "ruleKey": "cota-de-protecoes-diarias-3",
+          "reportedStatus": "NC",
+          "scope": "A progressão concede três proteções diárias neste marco.",
+          "limitation": "Registro da quantidade diária em 5.1; não atesta funcionamento das esferas nem altera a omissão da quarta proteção em 7.1."
         }
       ]
     },
@@ -152,11 +251,29 @@
         {
           "classId": "ref-5019",
           "position": null,
-          "level": null,
+          "level": 6,
           "ruleKey": "dupla-protecao-dois-veus-por-um-uso",
           "reportedStatus": "AUSENTE_NO_RECORTE",
           "scope": "A opção Dupla, que permitiria manter dois véus com um único uso, está omitida; quando combinados, o véu externo mais fraco é atravessado e desfeito primeiro.",
-          "limitation": "Não há posição nem nível próprio demonstrados para esta opção. Não inventar posição de cadastro nem atribuí-la a 1.1, 4.1 ou 6.1."
+          "limitation": "Omissão contextual de nível 6; não há posição própria demonstrada. Preservar position=null e não inventar posição 6.1."
+        },
+        {
+          "classId": "ref-5019",
+          "position": "1.1",
+          "level": 1,
+          "ruleKey": "muralha-imovel-sem-moldagem-dimensoes-duracao-e-passagem",
+          "reportedStatus": "NC",
+          "scope": "A Muralha é imóvel e não pode ser moldada. Começa a até 9 m; tem até 3 m de comprimento e 1,5 m de altura por nível; dura 10 minutos por nível. Concede camuflagem dos dois lados e permite a passagem segura do criador, opcionalmente em um sentido.",
+          "limitation": "NC descritiva do efeito de 1.1; não confundir com a reação imediata de 4.1 nem com a opção Dupla."
+        },
+        {
+          "classId": "ref-5019",
+          "position": "4.1",
+          "level": 4,
+          "ruleKey": "reacao-imediata-entre-inicio-e-conclusao-do-ataque",
+          "reportedStatus": "NC",
+          "scope": "A reação é uma ação imediata e pode ser ativada no intervalo entre o começo e a conclusão do ataque.",
+          "limitation": "Registro temporal e de economia de ação restrito a 4.1; não ampliar para antes do início ou depois da conclusão do ataque."
         }
       ]
     },
@@ -171,7 +288,7 @@
           "ruleKey": "veu-verde-sexto-circulo-sopro-veneno-e-criar-passagens",
           "reportedStatus": "NC",
           "scope": "Véu Verde, magia de 6º círculo, bloqueia sopros. Veneno que o atravessa mata ou causa 1d6 de dano à Constituição se houver sucesso no teste de Fortitude; Criar Passagens o destrói.",
-          "limitation": "O número 6º identifica o círculo da magia, não o nível da classe. Preservar esta anulação individual sem fundi-la com as demais cores."
+          "limitation": "O número 6º identifica o círculo da magia, não o nível da classe. Preservar esta anulação individual sem fundi-la com as demais cores. O círculo do véu não o transforma em magia própria da classe."
         },
         {
           "classId": "ref-5019",
@@ -179,8 +296,8 @@
           "level": 5,
           "ruleKey": "veu-azul-sexto-circulo-adivinhacao-mental-e-petrificacao",
           "reportedStatus": "NC",
-          "scope": "Véu Azul, magia de 6º círculo, bloqueia adivinhação e efeitos de ação mental. Um teste de Fortitude evita a petrificação; Mísseis Mágicos o anula.",
-          "limitation": "O número 6º identifica o círculo da magia, não o nível da classe. Manter a anulação por Mísseis Mágicos separada da anulação do Véu Verde."
+          "scope": "Véu Azul, efeito de 6º círculo, bloqueia adivinhação e efeitos de ação mental. Um teste de Fortitude evita a petrificação. Mísseis Mágicos e o Véu Azul anulam-se mutuamente.",
+          "limitation": "O número 6º identifica o círculo do efeito, não nível da classe. A anulação com Mísseis Mágicos é mútua, não unilateral; o círculo do véu não o transforma em magia própria da classe."
         },
         {
           "classId": "ref-5019",
@@ -188,8 +305,8 @@
           "level": 6,
           "ruleKey": "veu-anil-setimo-circulo-magias-e-insanidade",
           "reportedStatus": "AUSENTE_NO_RECORTE",
-          "scope": "Véu Anil, magia de 7º círculo, bloqueia magias e efeitos similares; Vontade evita Insanidade. Luz do Dia é a anulação correspondente.",
-          "limitation": "Efeito omitido no recorte; nível 6 é apenas referência contextual e não autoriza criar posição própria. O 7º círculo é o círculo da magia, não nível da classe."
+          "scope": "Véu Anil, efeito de 7º círculo, bloqueia magias e efeitos similares; Vontade evita Insanidade. Luz do Dia e o Véu Anil anulam-se mutuamente.",
+          "limitation": "Efeito omitido no recorte; nível 6 é apenas referência contextual e não autoriza criar posição própria. O 7º círculo é o círculo do efeito, não nível da classe. A anulação com Luz do Dia é mútua, não unilateral; o círculo do véu não o transforma em magia própria da classe."
         },
         {
           "classId": "ref-5019",
@@ -198,7 +315,7 @@
           "ruleKey": "veu-violeta-oitavo-circulo-destruicao-e-viagem-planar",
           "reportedStatus": "AUSENTE_NO_RECORTE",
           "scope": "Véu Violeta, magia de 8º círculo, desintegra objetos e efeitos; criaturas vivas devem obter sucesso em Vontade ou são enviadas aleatoriamente a outro plano. Dissipar Magia bem-sucedido destrói o véu.",
-          "limitation": "Efeito omitido no recorte; nível 7 é apenas referência contextual e não autoriza criar posição própria. O 8º círculo é o círculo da magia, não nível da classe."
+          "limitation": "Efeito omitido no recorte; nível 7 é apenas referência contextual e não autoriza criar posição própria. O 8º círculo é o círculo da magia, não nível da classe. O círculo do véu não o transforma em magia própria da classe."
         }
       ]
     },
@@ -255,5 +372,9 @@
     "F/P/D/M/G são dimensões de classificação XV, não valores de reportedStatus. M em IX significa manejo manual, não status de conformidade.",
     "O cruzamento classId/posição com o mapa privado C0 permanece reservado ao coordenador; nenhum mapa privado, identificador privado, dado bruto de ficha, texto protegido ou hash privado foi incluído.",
     "A evidência indexa documentação existente e não atesta implementação, execução ou comportamento efetivo da ficha, código ou site."
-  ]
+  ],
+  "correctionOf": {
+    "commit": "0c43d4066c8e4ed67eaf356a1cf838b185d88ed5",
+    "blob": "88194f6c64813ed011b4c56303ee6a96116e2ac9"
+  }
 }
