@@ -13,3 +13,13 @@ Repositório **público e centralizado** da fila operacional. Projetos com ou se
 - O piloto é exclusivamente sintético.
 
 Consulte `config/projetos.json`, `config/quadros.json`, `config/politica-execucao.json` e `protocolos/COORDENADOR.md`. O módulo `engine/queue.mjs` é um redutor puro para validar transições; executar `node --test engine/queue.test.mjs`.
+
+## Modelos e instâncias
+
+O catálogo de modelos reutilizáveis fica em `config/modelos.json`. Modelos não são quadros executáveis, não têm agenda e não recebem reservas. Quando Renato solicitar uma execução, gerar uma instância nova com ID, versão/digest do modelo, fonte/mandato e histórico independentes; se faltarem fontes, permanecer bloqueada. Kanbans avulsos não exigem modelo. A referência histórica da Sessão 8 não é fila operacional.
+
+O motor global protege reservas entre quadros; `engine/README.md` documenta persistência atômica condicional. O modelo E05 do Trono fica em `templates/trono/e05/`.
+
+O modelo de preparação V7.2 fica em `templates/trono/preparacao-v72/`; 45 tipos, modo padrão preparação continuada localizada. Nenhum quadro real é criado por cadastro do modelo.
+
+Validação integrada: `node --test engine/queue.test.mjs engine/e05-integration.test.mjs templates/trono/e05/generator.test.mjs templates/trono/preparacao-v72/generator.test.mjs`.

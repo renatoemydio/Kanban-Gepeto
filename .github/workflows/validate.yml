@@ -5,6 +5,7 @@ on:
     paths:
       - 'engine/**'
       - 'config/**'
+      - 'templates/**'
       - '.github/workflows/validate.yml'
   workflow_dispatch:
 permissions:
@@ -15,4 +16,4 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: node --test engine/queue.test.mjs
+      - run: node --test engine/queue.test.mjs engine/e05-integration.test.mjs templates/trono/e05/generator.test.mjs templates/trono/preparacao-v72/generator.test.mjs
