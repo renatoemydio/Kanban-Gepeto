@@ -1,21 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 105,
+  "revision": 108,
   "maxParallel": 2,
-  "leases": {
-    "KG-TR-OPEN-SES9-001-A10-01": {
-      "boardId": "KG-TR-OPEN-SES9-001",
-      "taskId": "A10",
-      "runId": "KG-TR-OPEN-SES9-001-A10-01",
-      "lockKeys": [
-        "campaign:trono-das-cinco-chamas:session-handoff"
-      ],
-      "mode": "INSTANT",
-      "version": "1",
-      "acquiredAt": "2026-12-28T20:44:50.339Z",
-      "expiresAt": "2026-12-28T21:44:50.339Z"
-    }
-  },
+  "leases": {},
   "runs": {
     "KG-TR-FICHA25-001-A01-01": {
       "boardId": "KG-TR-FICHA25-001",
@@ -116,7 +103,8 @@
     "KG-TR-OPEN-SES9-001-A10-01": {
       "boardId": "KG-TR-OPEN-SES9-001",
       "taskId": "A10",
-      "acquiredAt": "2026-12-28T20:44:50.339Z"
+      "acquiredAt": "2026-12-28T20:44:50.339Z",
+      "releasedAt": "2026-12-28T20:53:34.994Z"
     }
   },
   "appliedEvents": [
@@ -224,7 +212,10 @@
     "SES9-AUTHORIZE-A10-01",
     "SES9-SATISFY-TRIGGER-A10-01",
     "SES9-RESERVE-A10-01",
-    "SES9-ATTACH-A10-01"
+    "SES9-ATTACH-A10-01",
+    "SES9-RESULT-A10-01",
+    "SES9-VERIFY-A10-01",
+    "SES9-RELEASE-A10-01"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -751,7 +742,22 @@
       "fingerprint": "2d1d5b9bae90bf4eb3c385cd67bf1fd0a3d0aa5dde2d0790a071a11c6cdbdc4c",
       "revision": 105,
       "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-RESULT-A10-01": {
+      "fingerprint": "bb855cde5ebdd86352ba875054cf8044232842779865129fba62a9fd21d3143c",
+      "revision": 106,
+      "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-VERIFY-A10-01": {
+      "fingerprint": "1f4bf77e64c55ace366ecc3998b782f4447f0de304de734145aa12f16e1c50fb",
+      "revision": 107,
+      "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-RELEASE-A10-01": {
+      "fingerprint": "3eefc34624499e7883a63aa63602444bf0e3aa1d3788bfd331838d36cb15662d",
+      "revision": 108,
+      "boardId": "KG-TR-OPEN-SES9-001"
     }
   },
-  "updatedAt": "2026-12-28T20:51:09.588Z"
+  "updatedAt": "2026-12-28T20:53:34.994Z"
 }
