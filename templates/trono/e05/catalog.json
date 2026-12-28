@@ -1,0 +1,1721 @@
+{
+  "schemaVersion": 1,
+  "templateId": "KG-TR-ENC-E05",
+  "references": {
+    "protocol": {
+      "path": "configuracao/operacional/PROTOCOLO-ENCERRAMENTO-E05.md",
+      "sha": "f16854e94ad27d88ca4f073f17c0899e580d92f2"
+    },
+    "contract": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-CONTRATOS-MICROTAREFAS.md",
+      "sha": "18e9389a83205042faf8f879bed6b1b0a4ec4dc2"
+    },
+    "cp1-10": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-ENCERRAMENTO-CP1-CP10.md",
+      "sha": "7667ddbd9a130f7ca2f4ed3f1e5ab3028dfeee09"
+    },
+    "cp11": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-CP11-CONTINUIDADE-TEMPORAL.md",
+      "sha": "7161ba34e9f6c629088812810f7ec0d788e5b73f"
+    }
+  },
+  "ops": [
+    {
+      "id": "CP1-01",
+      "title": "Identificar sessão e corte",
+      "description": "Confirmar identidade, fontes e limite temporal; não interpolar lacunas.",
+      "criteria": "Identidade e corte verificáveis.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP1-02",
+      "title": "Auditar original",
+      "description": "Conferir autoria, ordem, anexos, variantes e truncamento.",
+      "criteria": "Cobertura documentada e lacunas bloqueadas.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP1-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP1-03",
+      "title": "Preservar original",
+      "description": "Gravar original íntegro e manifesto apenas no destino autorizado.",
+      "criteria": "Manifesto e conteúdo imutáveis, releitura com hash.",
+      "owner": "Histórico",
+      "mode": "write",
+      "dependsOn": [
+        "CP1-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP1-04",
+      "title": "Validar CP1",
+      "description": "Releitura independente e apresentar evidências para aceite.",
+      "criteria": "Integridade, fontes e aceite humano versionado.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP1-03"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP2-01",
+      "title": "Segmentar mensagens",
+      "description": "Segmentar mensagens integrais e manter fronteiras.",
+      "criteria": "Cada posição corresponde a uma unidade completa.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP1-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP2-02",
+      "title": "Conciliar T",
+      "description": "Reconciliar identificadores T existentes sem renumerar.",
+      "criteria": "Identidades precedentes preservadas.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP2-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP2-03",
+      "title": "Emitir T faltantes",
+      "description": "Usar mecanismo competente, serial, somente para identidades comprovadamente faltantes.",
+      "criteria": "Recibo único e reconciliação transacional.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP2-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP2-04",
+      "title": "Auditar CP2",
+      "description": "Auditar cobertura e unicidade de T.",
+      "criteria": "Sem lacunas/duplicatas; aceite documentado.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP2-03"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP3-01",
+      "title": "Localizar candidatos",
+      "description": "Extrair candidatos de I por posições centrais; contexto apenas leitura; registrar ausências.",
+      "criteria": "Cobertura integral com evidências.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP2-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP3-02",
+      "title": "Conciliar ocorrências",
+      "description": "Conciliar fronteiras, causalidade e candidatos repetidos.",
+      "criteria": "Identidades e conflitos resolvidos ou bloqueados.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP3-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP3-03",
+      "title": "Consolidar I",
+      "description": "Consolidar exclusivamente pacote aceito e versão autorizada.",
+      "criteria": "Recibo transacional sem reemissão.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP3-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP3-04",
+      "title": "Auditar CP3",
+      "description": "Conferir cobertura global, unicidade, recibos e checkpoints de todos os lotes.",
+      "criteria": "Aceite explícito e nenhuma lacuna oculta.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP3-03"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP4-01",
+      "title": "Vincular ficha e bases",
+      "description": "Conciliar vínculo e revisões dos JSON inicial/final; preservar fontes e limites.",
+      "criteria": "Identidade coincidente; referências verificáveis; bloqueio se ausente/divergente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP3-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP4-02",
+      "title": "Recuperar causas",
+      "description": "Recuperar ocorrências e regras pertinentes, com IDs causais.",
+      "criteria": "Causas verificadas e sem inferência oculta.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP4-03",
+      "title": "Apurar alterações",
+      "description": "Comparar snapshots, recursos, inventário, equipamento, magias, consumíveis e condições.",
+      "criteria": "Campo/item, ID causal, saldo anterior/atual/esperado e evidência.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP4-04",
+      "title": "Conciliar estados",
+      "description": "Classificar apresentada comprovadamente, apurada não aplicada, pendente de apuração ou aplicação incerta; distinguir divergências e previamente aplicado.",
+      "criteria": "Sem aplicação ou dupla contabilização.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP4-05",
+      "title": "Validar consistência",
+      "description": "Validar regras e restrições aplicáveis, inclusive peso/valor quando pertinentes.",
+      "criteria": "Inconsistências e limites explícitos; nunca aplicar.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP4-06",
+      "title": "Consolidar CP4",
+      "description": "Produzir Markdown histórico das alterações precípuas, com estados e fontes; apresentar para aceite.",
+      "criteria": "Documento relido, sem modificar ficha; aceite.",
+      "owner": "Histórico",
+      "mode": "write",
+      "dependsOn": [
+        "CP4-05"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP5-01",
+      "title": "Identificar feitos",
+      "description": "Identificar feitos elegíveis com ocorrências causais.",
+      "criteria": "Cobertura e regra pertinente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP5-02",
+      "title": "Conciliar parâmetros",
+      "description": "Conferir ND, participantes, divisores e níveis em fontes autorizadas.",
+      "criteria": "Parâmetros verificáveis ou pendentes.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP5-03",
+      "title": "Apurar XP",
+      "description": "Calcular XP por causa e beneficiário conforme regra vigente.",
+      "criteria": "Cálculo rastreável; sem aplicação.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP5-04",
+      "title": "Conferir decisões",
+      "description": "Registrar decisões declaradas, sem decidir por jogador.",
+      "criteria": "Evidência de cada decisão.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP5-05",
+      "title": "Conciliar companheiros",
+      "description": "Conciliar elegibilidade e cálculo de companheiros com fontes.",
+      "criteria": "Sem extrapolação ou duplicação.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP5-06",
+      "title": "Consolidar CP5",
+      "description": "Comparar JSON inicial/final e apuração; Markdown com campo/item, causa, saldos, evidência e quatro estados; apresentar aceite.",
+      "criteria": "Sem progressão ou aplicação; aceite comprovado.",
+      "owner": "Histórico",
+      "mode": "write",
+      "dependsOn": [
+        "CP5-05"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP6-01",
+      "title": "Extrair consequências",
+      "description": "Identificar consequências das ocorrências I aceitas.",
+      "criteria": "Evidência e causalidade.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP6-02",
+      "title": "Determinar proprietários",
+      "description": "Mapear Livro, Atlas, Aventuras, Núcleos, Preparação, Histórico e Controle.",
+      "criteria": "Proprietário competente por alteração.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP6-03",
+      "title": "Recuperar bases",
+      "description": "Recuperar revisões e confrontar estado existente.",
+      "criteria": "Base verificável e conflitos explícitos.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP6-04",
+      "title": "Persistir consequências",
+      "description": "Publicar apenas consequências autorizadas em seus destinos competentes.",
+      "criteria": "Releitura e prova de cada alteração.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP6-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP6-05",
+      "title": "Separar CP11",
+      "description": "Distinguir ocorrido, conhecimento e futuro sujeito ao CP11.",
+      "criteria": "Não antecipar continuidade.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP6-06",
+      "title": "Auditar CP6",
+      "description": "Auditar efeitos, escopo e persistência; apresentar aceite.",
+      "criteria": "Conciliação final e aceite.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-05"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP7-01",
+      "title": "Delimitar cópia",
+      "description": "Fixar escopo finito e destinos competentes.",
+      "criteria": "Escopo aprovado e completo.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP7-02",
+      "title": "Manifestar",
+      "description": "Registrar paths, versões, tamanhos e hashes reais.",
+      "criteria": "Manifesto completo, sem inventar dados.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP7-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP7-03",
+      "title": "Preparar cópia",
+      "description": "Preparar pacote e validar manifesto.",
+      "criteria": "Pacote íntegro e recuperável.",
+      "owner": "Controle",
+      "mode": "draft",
+      "dependsOn": [
+        "CP7-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP7-04",
+      "title": "Armazenar cópia",
+      "description": "Persistir no Drive oficial apenas sob autorização.",
+      "criteria": "Recibo verificável do destino.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP7-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP7-05",
+      "title": "Recuperar cópia",
+      "description": "Recuperar e verificar integralmente; apresentar aceite.",
+      "criteria": "Igualdade integral, não só amostragem, e aceite.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP7-04"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP8-01",
+      "title": "Auditar identidades",
+      "description": "Verificar identidades e aprovações anteriores.",
+      "criteria": "Aceites ligados às versões.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP7-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP8-02",
+      "title": "Auditar original T I",
+      "description": "Verificar integridade, cobertura, originais, T e I.",
+      "criteria": "Sem lacunas ou duplicatas.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP8-03",
+      "title": "Auditar mecânica",
+      "description": "Verificar duplicidades, estados e efeitos não autorizados.",
+      "criteria": "Não aplicar alterações.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP8-04",
+      "title": "Auditar consequências",
+      "description": "Verificar consequências, conhecimento e segregação.",
+      "criteria": "Sem antecipações ou vazamentos.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP8-05",
+      "title": "Auditar cópia",
+      "description": "Recuperação integral independente da prova CP7.",
+      "criteria": "Equivalência integral comprovada.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP8-06",
+      "title": "Emitir veredicto",
+      "description": "Emitir auditoria independente e apresentar veredicto para aceite.",
+      "criteria": "Divergências bloqueiam; aceite humano.",
+      "owner": "Controle",
+      "mode": "draft",
+      "dependsOn": [
+        "CP8-05"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP9-01",
+      "title": "Fixar marcador",
+      "description": "Confirmar tempo, local e corte comprovados.",
+      "criteria": "Marcador sem avanço temporal.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP9-02",
+      "title": "Conferir dependências",
+      "description": "Conferir ações, dependências e oportunidades legítimas.",
+      "criteria": "Apenas fatos ocorridos e conhecidos.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP9-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP9-03",
+      "title": "Publicar marcador",
+      "description": "Persistir e reler marcador narrativo; apresentar aceite.",
+      "criteria": "Recibo e aceite sem decidir por jogador.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP9-02"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP10-01",
+      "title": "Reunir provas",
+      "description": "Reunir versões e aceites efetivos de CP1 a CP9.",
+      "criteria": "Todos os nove gates verificados.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP9-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP10-02",
+      "title": "Conciliar pendências",
+      "description": "Conciliar Markdown acumulado CP4/5 e limitações.",
+      "criteria": "Estados explícitos, sem efeitos.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP10-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP10-03",
+      "title": "Apresentar proposta",
+      "description": "Apresentar proposta de encerramento para aceite final explícito.",
+      "criteria": "Aceite humano da versão proposta, não presumido.",
+      "owner": "Controle",
+      "mode": "draft",
+      "dependsOn": [
+        "CP10-02"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP10-04",
+      "title": "Publicar recibo",
+      "description": "Revalidar versões aceitas e persistir recibo efetivo autorizado.",
+      "criteria": "Recibo do encerramento sem efeitos.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP10-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP10-05",
+      "title": "Reler encerramento",
+      "description": "Reler recibo e provar persistência, entregar resultado.",
+      "criteria": "Encerrado somente após recibo recuperado.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP10-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.A-01",
+      "title": "Confirmar corte",
+      "description": "Recuperar corte efetivo do CP10.",
+      "criteria": "Recibo CP10 e autorização posterior distintos.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP10-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "trigger": "CP11_AUTHORIZATION_AFTER_CP10"
+    },
+    {
+      "id": "CP11.A-02",
+      "title": "Recuperar núcleos",
+      "description": "Localizar núcleos ativos e suspensos pertinentes.",
+      "criteria": "Base real, sem antecipação.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.A-03",
+      "title": "Localizar compromissos",
+      "description": "Localizar tarefas, promessas e eventos.",
+      "criteria": "Termos e fontes comprovados.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.A-04",
+      "title": "Conciliar CP6",
+      "description": "Eliminar repetição de efeitos já registrados.",
+      "criteria": "Causas e limites verificados.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.A-05",
+      "title": "Determinar gatilhos",
+      "description": "Registrar gatilhos, dependências e condições.",
+      "criteria": "Sem avanço de tempo por inferência.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.A-06",
+      "title": "Construir fila",
+      "description": "Registrar fila referencial da continuidade.",
+      "criteria": "Fila relida; sem decisão pelo jogador.",
+      "owner": "Preparação",
+      "mode": "write",
+      "dependsOn": [
+        "CP11.A-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP11.B-01",
+      "title": "Recuperar base e objetivo",
+      "description": "Confirmar revisão e objetivo da continuidade.",
+      "criteria": "Fontes e escopo autorizados.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.B-02",
+      "title": "Delimitar intervalo",
+      "description": "Delimitar intervalo até corte autorizado.",
+      "criteria": "Sem avanço posterior.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.B-03",
+      "title": "Localizar agentes e meios",
+      "description": "Conferir agentes, meios e capacidade.",
+      "criteria": "Evidência competente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.B-04",
+      "title": "Avaliar impedimentos",
+      "description": "Avaliar oposição e impedimentos causalmente.",
+      "criteria": "Sem fato inventado.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.B-05",
+      "title": "Arbitrar",
+      "description": "Arbitrar exclusivamente dentro do intervalo autorizado.",
+      "criteria": "Regra, causa e decisão rastreáveis.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.B-06",
+      "title": "Registrar efeitos devidos",
+      "description": "Persistir apenas efeitos devidos no destino competente.",
+      "criteria": "Sem efeitos de ficha nem decisões do jogador.",
+      "owner": "Núcleos",
+      "mode": "write",
+      "dependsOn": [
+        "CP11.B-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP11.B-07",
+      "title": "Verificar continuidade",
+      "description": "Reler resultados e conciliar fila.",
+      "criteria": "Integridade e ausência de duplicação.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.C-01",
+      "title": "Confirmar termos",
+      "description": "Recuperar termos e partes de compromissos.",
+      "criteria": "Identidades e fonte válidas.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-07"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.C-02",
+      "title": "Conferir condições",
+      "description": "Conferir condições e dependências.",
+      "criteria": "Condições provadas ou bloqueadas.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.C-03",
+      "title": "Determinar compromissos",
+      "description": "Determinar compromissos devidos no corte.",
+      "criteria": "Sem obrigação presumida.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.C-04",
+      "title": "Avaliar eventos",
+      "description": "Avaliar eventos pertinentes ao intervalo autorizado.",
+      "criteria": "Causalidade e evidência.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.C-05",
+      "title": "Confirmar ocorrência",
+      "description": "Distinguir ocorrido de possível.",
+      "criteria": "Não registrar como fato sem prova.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.C-06",
+      "title": "Conciliar conhecimento",
+      "description": "Distinguir comunicação e conhecimento por agente.",
+      "criteria": "Sem divulgar oculto.",
+      "owner": "Atlas",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.C-07",
+      "title": "Integrar resultados",
+      "description": "Persistir somente resultados autorizados.",
+      "criteria": "Releitura e ausência de dupla contabilização.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP11.C-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP11.D-01",
+      "title": "Deduplicar CP6",
+      "description": "Reconciliar resultados com CP6.",
+      "criteria": "Sem dupla contabilização.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-07"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.D-02",
+      "title": "Apurar remanescentes",
+      "description": "Identificar tarefas restantes ou suspensas.",
+      "criteria": "Fila reconciliada.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.D-03",
+      "title": "Apurar oportunidades",
+      "description": "Distinguir oportunidades perceptíveis de informação oculta.",
+      "criteria": "Nenhuma escolha por jogador.",
+      "owner": "Preparação",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.D-04",
+      "title": "Integrar continuidade",
+      "description": "Integrar resultados confirmados nos proprietários competentes.",
+      "criteria": "Prova de persistência, sem ficha.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP11.D-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [
+        "canonical-write"
+      ],
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE"
+    },
+    {
+      "id": "CP11.D-05",
+      "title": "Fixar horizonte",
+      "description": "Delimitar horizonte prospectivo sem avançar tempo.",
+      "criteria": "Horizonte distinto de estado factual.",
+      "owner": "Preparação",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.D-06",
+      "title": "Preparar retomada",
+      "description": "Registrar rota referencial para retomada.",
+      "criteria": "Sem determinar ação futura do jogador.",
+      "owner": "Preparação",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    },
+    {
+      "id": "CP11.D-07",
+      "title": "Auditar CP11",
+      "description": "Rever corte, efeitos, persistência e limitações.",
+      "criteria": "Prova de continuidade; sem efeitos mecânicos.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "locks": [],
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT"
+    }
+  ]
+}
