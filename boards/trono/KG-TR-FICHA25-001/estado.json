@@ -1,14 +1,21 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 0,
-  "status": "PAUSADO",
+  "revision": 6,
+  "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
   "maxParallel": 2,
   "coordinatorLease": null,
   "scheduleRef": null,
-  "appliedEvents": [],
+  "appliedEvents": [
+    "FICHA25-HANDOFF-AUTHORIZE-A00-20261228",
+    "FICHA25-HANDOFF-SATISFY_TRIGGER-A00-20261228",
+    "FICHA25-HANDOFF-ACTIVATE-BOARD-20261228",
+    "FICHA25-HANDOFF-HUMAN_RESULT-A00-20261228",
+    "FICHA25-HANDOFF-AUTHORIZE-A01-20261228",
+    "FICHA25-HANDOFF-RESERVE-A01-20261228"
+  ],
   "tasks": {
     "A00": {
       "id": "A00",
@@ -32,13 +39,17 @@
       "priority": 100,
       "attempts": 0,
       "contractPath": "tarefas/A00.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "36815cde14081abcdc280fba9b860ca37ae63bd5",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/A00.json",
+        "blob": "2cb473bde91023dfdc82f08990289e84625aa511"
+      },
       "lockKeys": [],
       "trigger": "HANDOFF_APPROVED_AND_WRITERS_RECONCILED",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "KG",
@@ -56,6 +67,25 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir.",
           "Ação manual somente após autorização do cartão; não abrir chat Work/Codex nem simular prova."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-HANDOFF-20261228",
+        "scope": "AUDIT_HANDOFF_AUTHORIZED"
+      },
+      "triggerProof": {
+        "commit": "36815cde14081abcdc280fba9b860ca37ae63bd5",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/A00.json",
+        "blob": "2cb473bde91023dfdc82f08990289e84625aa511"
+      },
+      "verification": {
+        "commit": "36815cde14081abcdc280fba9b860ca37ae63bd5",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/A00.json",
+        "blob": "2cb473bde91023dfdc82f08990289e84625aa511"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-FICHA25-HANDOFF-20261228",
+        "version": "1",
+        "blob": "2cb473bde91023dfdc82f08990289e84625aa511"
       }
     },
     "A01": {
@@ -81,10 +111,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 99,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/A01.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -107,7 +137,13 @@
           "Sem trabalho fora do recorte ou publicação por relato.",
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-A01-01",
+      "reservedAt": "2026-12-28T19:27:30.408Z"
     },
     "A02": {
       "id": "A02",
@@ -2766,6 +2802,33 @@
           "Sem retomar lote já verificado; identificar saída por versão e commit/blob antes de repetir."
         ]
       }
+    }
+  },
+  "updatedAt": "2026-12-28T19:27:30.408Z",
+  "eventReceipts": {
+    "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
+      "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
+      "revision": 1
+    },
+    "FICHA25-HANDOFF-SATISFY_TRIGGER-A00-20261228": {
+      "fingerprint": "41e6aa6250408718b36a23732f8aa727ab33919ab6ceacb99ebdf976464a51ab",
+      "revision": 2
+    },
+    "FICHA25-HANDOFF-ACTIVATE-BOARD-20261228": {
+      "fingerprint": "8dae5ac6d2f42e7697b0cdf62e7255b032f4c1b35c102b07c33c642757c1dab6",
+      "revision": 3
+    },
+    "FICHA25-HANDOFF-HUMAN_RESULT-A00-20261228": {
+      "fingerprint": "7101a389b0d5b289196849a32f54fedd96e8ce9921ddc51dfd5608d9b50553ac",
+      "revision": 4
+    },
+    "FICHA25-HANDOFF-AUTHORIZE-A01-20261228": {
+      "fingerprint": "17ac2f1c36b4b889842b5c906ac799ebe03b0df323abd06aa2fb07c1b4c3a072",
+      "revision": 5
+    },
+    "FICHA25-HANDOFF-RESERVE-A01-20261228": {
+      "fingerprint": "ab9da08a69083c815d28d1b3ec400f309c86b7190265c3d3cdc205fe49392e8f",
+      "revision": 6
     }
   }
 }
