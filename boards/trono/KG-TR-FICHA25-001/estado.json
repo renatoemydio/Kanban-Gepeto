@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 41,
+  "revision": 46,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -49,7 +49,12 @@
     "FICHA25-B00-PRIORITIZE-PARTIAL-01",
     "FICHA25-B00-CENSO-EXT-01-0",
     "FICHA25-B00-CENSO-EXT-01-1",
-    "FICHA25-B00-C0-AUTH-01"
+    "FICHA25-B00-C0-AUTH-01",
+    "FICHA25-B00-C0-HUMAN_RESULT-CENSUS-01",
+    "FICHA25-B00-CM-AUTHORIZE-CENSUS-01",
+    "FICHA25-B00-CM-RESERVE-CENSUS-01",
+    "FICHA25-B00-N01-AUTHORIZE-CENSUS-01",
+    "FICHA25-B00-N01-RESERVE-CENSUS-01"
   ],
   "tasks": {
     "A00": {
@@ -3022,9 +3027,13 @@
       "attempts": 0,
       "contractPath": "tarefas/B00-C0.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "e06488e51fe8160eedb4ffb120ed8fb62f0a8bb4",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-C0.json",
+        "blob": "42df33db66c31031ecb07cc35b5ddc70df9fa362"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -3048,6 +3057,16 @@
       "authorization": {
         "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "verification": {
+        "commit": "e06488e51fe8160eedb4ffb120ed8fb62f0a8bb4",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B00-C0.json",
+        "blob": "42df33db66c31031ecb07cc35b5ddc70df9fa362"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "version": "1",
+        "blob": "42df33db66c31031ecb07cc35b5ddc70df9fa362"
       }
     },
     "B00-CM": {
@@ -3071,10 +3090,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 98,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B00-CM.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -3096,7 +3115,13 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B00-CM-01",
+      "reservedAt": "2026-12-28T20:56:12.488Z"
     },
     "B00-N01": {
       "id": "B00-N01",
@@ -3119,10 +3144,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 97,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B00-N01.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -3144,7 +3169,13 @@
           "Sem texto protegido, dado bruto de ficha, credencial, nome/hash/link privado; usar mapeamento opaco.",
           "Fixar fonte por commit/blob, preservar IDs estáveis, evidência remota relida antes de repetir."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B00-N01-01",
+      "reservedAt": "2026-12-28T20:56:12.488Z"
     },
     "B00-N02": {
       "id": "B00-N02",
@@ -3978,7 +4009,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-28T20:54:38.896Z",
+  "updatedAt": "2026-12-28T20:56:12.488Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -4143,6 +4174,26 @@
     "FICHA25-B00-C0-AUTH-01": {
       "fingerprint": "2d6b3135173bbd75995ae7d3672638deec307f20a4ab511d572c744e9fd77965",
       "revision": 41
+    },
+    "FICHA25-B00-C0-HUMAN_RESULT-CENSUS-01": {
+      "fingerprint": "3c1c98b97cec5b7764866c0cc39a6565405d034b8602376721c477ac0f2cb02c",
+      "revision": 42
+    },
+    "FICHA25-B00-CM-AUTHORIZE-CENSUS-01": {
+      "fingerprint": "dd36b0c5e56cf7839f78723c5a56d6010fa44076eb563a6ba193d46ad485ed49",
+      "revision": 43
+    },
+    "FICHA25-B00-CM-RESERVE-CENSUS-01": {
+      "fingerprint": "5930315db79e66a0767738fe3dd5cc811c75c2d7d889b114cc9d5851e6c47164",
+      "revision": 44
+    },
+    "FICHA25-B00-N01-AUTHORIZE-CENSUS-01": {
+      "fingerprint": "48f2cb09cffab948fa1ceb8d3651b7bb0ba3b867798e6aa9e836aca46b0555ab",
+      "revision": 45
+    },
+    "FICHA25-B00-N01-RESERVE-CENSUS-01": {
+      "fingerprint": "944f3aade1e93abf7f58526beb353f4f7a6e999540f07a541f47c1f5aa52b451",
+      "revision": 46
     }
   },
   "planExpansions": [
