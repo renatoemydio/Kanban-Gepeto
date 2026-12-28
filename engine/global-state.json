@@ -1,17 +1,20 @@
 {
   "schemaVersion": 1,
-  "revision": 85,
+  "revision": 91,
   "maxParallel": 2,
   "leases": {
-    "KG-TR-OPEN-SES9-001-A07-01": {
+    "KG-TR-OPEN-SES9-001-A08-01": {
       "boardId": "KG-TR-OPEN-SES9-001",
-      "taskId": "A07",
-      "runId": "KG-TR-OPEN-SES9-001-A07-01",
-      "lockKeys": [],
+      "taskId": "A08",
+      "runId": "KG-TR-OPEN-SES9-001-A08-01",
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+        "campaign:trono-das-cinco-chamas:identities"
+      ],
       "mode": "INSTANT",
       "version": "1",
-      "acquiredAt": "2026-12-28T20:24:01.442Z",
-      "expiresAt": "2026-12-28T21:24:01.442Z"
+      "acquiredAt": "2026-12-28T20:29:03.128Z",
+      "expiresAt": "2026-12-28T21:29:03.128Z"
     }
   },
   "runs": {
@@ -96,7 +99,13 @@
     "KG-TR-OPEN-SES9-001-A07-01": {
       "boardId": "KG-TR-OPEN-SES9-001",
       "taskId": "A07",
-      "acquiredAt": "2026-12-28T20:24:01.442Z"
+      "acquiredAt": "2026-12-28T20:24:01.442Z",
+      "releasedAt": "2026-12-28T20:29:03.128Z"
+    },
+    "KG-TR-OPEN-SES9-001-A08-01": {
+      "boardId": "KG-TR-OPEN-SES9-001",
+      "taskId": "A08",
+      "acquiredAt": "2026-12-28T20:29:03.128Z"
     }
   },
   "appliedEvents": [
@@ -184,7 +193,13 @@
     "SES9-RELEASE-A06-01",
     "SES9-AUTHORIZE-A07-01",
     "SES9-RESERVE-A07-01",
-    "SES9-ATTACH-A07-01"
+    "SES9-ATTACH-A07-01",
+    "SES9-RESULT-A07-01",
+    "SES9-VERIFY-A07-01",
+    "SES9-RELEASE-A07-01",
+    "SES9-AUTHORIZE-A08-01",
+    "SES9-SATISFY-TRIGGER-A08-01",
+    "SES9-RESERVE-A08-01"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -611,7 +626,37 @@
       "fingerprint": "d6103dcebe444126bd753e70a6acbd5c326876afeff01f7ca0bcb3e4701fd19e",
       "revision": 85,
       "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-RESULT-A07-01": {
+      "fingerprint": "2cbcc735ba33b6b4c209356fdc80718e67c4f5fcf17370b84fb6c9a44757737b",
+      "revision": 86,
+      "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-VERIFY-A07-01": {
+      "fingerprint": "8e4a612c4f9461fc189a78f0a263d17e33237f3436e7ad5e6e0140e5767179fe",
+      "revision": 87,
+      "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-RELEASE-A07-01": {
+      "fingerprint": "7605b25fb8176034853387d1997de521d4f3b7177535bcbd98b6a6ff2e3a5bd0",
+      "revision": 88,
+      "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-AUTHORIZE-A08-01": {
+      "fingerprint": "d1b71b7adefa37398c67edb36b91f281d45c84028ee267ead7c81b36aa16df7f",
+      "revision": 89,
+      "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-SATISFY-TRIGGER-A08-01": {
+      "fingerprint": "204fc9ed90c6c68ba9f454478b6cfb62d829dd40161e2831211ff7996d0410f9",
+      "revision": 90,
+      "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-RESERVE-A08-01": {
+      "fingerprint": "abbc8b96b77f56e6935c1b0caf121d08307ee7a73316db88ff1829c45836127e",
+      "revision": 91,
+      "boardId": "KG-TR-OPEN-SES9-001"
     }
   },
-  "updatedAt": "2026-12-28T20:25:55.530Z"
+  "updatedAt": "2026-12-28T20:29:03.128Z"
 }
