@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 59,
+  "revision": 62,
   "maxParallel": 2,
   "leases": {
     "KG-TR-FICHA25-001-B00-01": {
@@ -12,6 +12,18 @@
       "version": "1",
       "acquiredAt": "2026-12-28T20:03:53.886Z",
       "expiresAt": "2026-12-28T21:03:53.911Z"
+    },
+    "KG-TR-OPEN-SES9-001-A03-02": {
+      "boardId": "KG-TR-OPEN-SES9-001",
+      "taskId": "A03",
+      "runId": "KG-TR-OPEN-SES9-001-A03-02",
+      "lockKeys": [
+        "ficha:trono-das-cinco-chamas:ui"
+      ],
+      "mode": "HUMAN",
+      "version": "1.1",
+      "acquiredAt": "2026-12-28T20:11:10.131Z",
+      "expiresAt": "2026-12-28T21:11:10.131Z"
     }
   },
   "runs": {
@@ -73,6 +85,11 @@
       "boardId": "KG-TR-FICHA25-001",
       "taskId": "B00",
       "acquiredAt": "2026-12-28T20:03:53.886Z"
+    },
+    "KG-TR-OPEN-SES9-001-A03-02": {
+      "boardId": "KG-TR-OPEN-SES9-001",
+      "taskId": "A03",
+      "acquiredAt": "2026-12-28T20:11:10.131Z"
     }
   },
   "appliedEvents": [
@@ -134,7 +151,10 @@
     "FICHA25-B00-AUTHORIZE-LATEST",
     "FICHA25-B00-RESERVE-LATEST",
     "FICHA25-B00-ATTACH-01",
-    "FICHA25-B00-PARTIAL-CHECKPOINT-01"
+    "FICHA25-B00-PARTIAL-CHECKPOINT-01",
+    "SES9-REOPEN-A03-02",
+    "SES9-ACTIVATE-BOARD-02",
+    "SES9-RESERVE-A03-02"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -431,7 +451,22 @@
       "fingerprint": "a9828d1e277f50cfafa5194a20616a5c20accf804694020a4e0186369cb00d65",
       "revision": 59,
       "boardId": "KG-TR-FICHA25-001"
+    },
+    "SES9-REOPEN-A03-02": {
+      "fingerprint": "043bb2bf5889a3e3d035282dd68aee747494b697de744318489710b6b9ebdf9f",
+      "revision": 60,
+      "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-ACTIVATE-BOARD-02": {
+      "fingerprint": "0c0fc343ee3204ca20051d56171f5250b98160b4f0047001cbb3616ecec24014",
+      "revision": 61,
+      "boardId": "KG-TR-OPEN-SES9-001"
+    },
+    "SES9-RESERVE-A03-02": {
+      "fingerprint": "8972d3d7cb8604b3107dd3ff4a97ed984a3362de660985edb4c4e7297a2c0a36",
+      "revision": 62,
+      "boardId": "KG-TR-OPEN-SES9-001"
     }
   },
-  "updatedAt": "2026-12-28T20:10:40.412Z"
+  "updatedAt": "2026-12-28T20:11:10.131Z"
 }

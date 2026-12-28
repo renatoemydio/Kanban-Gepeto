@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-OPEN-SES9-001",
-  "revision": 25,
-  "status": "PAUSADO",
+  "revision": 28,
+  "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
   "maxParallel": 2,
@@ -33,7 +33,10 @@
     "SES9-RELEASE-A05-01",
     "SES9-RECONCILE-ABORT-A03-01",
     "SES9-RELEASE-ABORT-A03-01",
-    "SES9-PAUSE-WAIT-OWNER-A03-01"
+    "SES9-PAUSE-WAIT-OWNER-A03-01",
+    "SES9-REOPEN-A03-02",
+    "SES9-ACTIVATE-BOARD-02",
+    "SES9-RESERVE-A03-02"
   ],
   "eventReceipts": {
     "SES9-AUTHORIZE-A01-01": {
@@ -135,6 +138,18 @@
     "SES9-PAUSE-WAIT-OWNER-A03-01": {
       "fingerprint": "5b794d1b1d26169f91263a49970c28266052f3b650ee67acc8378f0794eeccf9",
       "revision": 25
+    },
+    "SES9-REOPEN-A03-02": {
+      "fingerprint": "043bb2bf5889a3e3d035282dd68aee747494b697de744318489710b6b9ebdf9f",
+      "revision": 26
+    },
+    "SES9-ACTIVATE-BOARD-02": {
+      "fingerprint": "0c0fc343ee3204ca20051d56171f5250b98160b4f0047001cbb3616ecec24014",
+      "revision": 27
+    },
+    "SES9-RESERVE-A03-02": {
+      "fingerprint": "8972d3d7cb8604b3107dd3ff4a97ed984a3362de660985edb4c4e7297a2c0a36",
+      "revision": 28
     }
   },
   "tasks": {
@@ -278,40 +293,49 @@
         "ficha:trono-das-cinco-chamas:ui"
       ],
       "authorizationScope": "SESSION_SNAPSHOT_READ_ONLY",
-      "version": "1",
+      "version": "1.1",
       "authorized": true,
-      "status": "BLOQUEADA",
-      "attempts": 1,
+      "status": "RESERVADA",
+      "attempts": 2,
       "priority": 50,
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
       "contractPath": "tarefas/A03.json",
       "triggerSatisfied": true,
       "acceptance": null,
-      "evidence": null,
       "authorization": {
-        "receiptId": "AUTH-SES9-20261228T1937Z",
+        "receiptId": "AUTH-SES9-RESUME-20261228T200750Z",
         "scope": "SESSION_SNAPSHOT_READ_ONLY"
       },
-      "runId": "KG-TR-OPEN-SES9-001-A03-01",
-      "reservedAt": "2026-12-28T19:46:15.360Z",
-      "blockedFrom": "ABORTADA",
-      "blockReason": "EXECUCAO_RECONCILIADA_SEM_EFEITO",
-      "reconciliation": {
-        "commit": "23101217b0fa42a306097c3dae346697d820bbf0",
-        "path": "boards/trono/KG-TR-OPEN-SES9-001/provas/A03-01-bloqueio.json",
-        "blob": "795148b8c1ed73f1fd162b1614658fb224bcee25",
-        "runId": "KG-TR-OPEN-SES9-001-A03-01",
-        "outcome": "STOPPED_NO_EFFECT"
-      },
-      "releasedRunId": "KG-TR-OPEN-SES9-001-A03-01",
-      "releaseProof": {
-        "commit": "23101217b0fa42a306097c3dae346697d820bbf0",
-        "path": "boards/trono/KG-TR-OPEN-SES9-001/provas/A03-01-bloqueio.json",
-        "blob": "795148b8c1ed73f1fd162b1614658fb224bcee25",
-        "runId": "KG-TR-OPEN-SES9-001-A03-01",
-        "outcome": "STOPPED_NO_EFFECT"
-      }
+      "history": [
+        {
+          "version": "1",
+          "runId": "KG-TR-OPEN-SES9-001-A03-01",
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": {
+            "commit": "23101217b0fa42a306097c3dae346697d820bbf0",
+            "path": "boards/trono/KG-TR-OPEN-SES9-001/provas/A03-01-bloqueio.json",
+            "blob": "795148b8c1ed73f1fd162b1614658fb224bcee25",
+            "runId": "KG-TR-OPEN-SES9-001-A03-01",
+            "outcome": "STOPPED_NO_EFFECT"
+          },
+          "releaseProof": {
+            "commit": "23101217b0fa42a306097c3dae346697d820bbf0",
+            "path": "boards/trono/KG-TR-OPEN-SES9-001/provas/A03-01-bloqueio.json",
+            "blob": "795148b8c1ed73f1fd162b1614658fb224bcee25",
+            "runId": "KG-TR-OPEN-SES9-001-A03-01",
+            "outcome": "STOPPED_NO_EFFECT"
+          },
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "runId": "KG-TR-OPEN-SES9-001-A03-02",
+      "reservedAt": "2026-12-28T20:11:10.131Z"
     },
     "A04": {
       "id": "A04",
@@ -571,5 +595,5 @@
       "evidence": null
     }
   },
-  "updatedAt": "2026-12-28T19:52:16.365Z"
+  "updatedAt": "2026-12-28T20:11:10.131Z"
 }
