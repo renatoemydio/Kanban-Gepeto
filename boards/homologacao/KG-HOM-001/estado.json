@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-HOM-001",
-  "revision": 24,
-  "status": "ATIVO",
+  "revision": 25,
+  "status": "CONCLUIDO",
   "maxParallel": 2,
-  "updatedAt": "2026-12-28T13:56:04.065Z",
+  "updatedAt": "2026-12-28T13:56:05.553Z",
   "appliedEvents": [
     "HOM-001-activate",
     "HOM-A-01-reserve",
@@ -29,7 +29,8 @@
     "HOM-E-01-reserve",
     "HOM-E-01-handoff-agenda",
     "HOM-E-01-chat",
-    "HOM-E-01-result"
+    "HOM-E-01-result",
+    "HOM-E-01-verified"
   ],
   "tasks": {
     "KG-A": {
@@ -152,7 +153,7 @@
       ],
       "priority": 10,
       "authorized": true,
-      "status": "VERIFICACAO",
+      "status": "CONCLUIDA",
       "attempts": 1,
       "lockKeys": [
         "path:boards/homologacao/KG-HOM-001/saidas/E.txt"
@@ -166,9 +167,10 @@
         "commit": "99d7d6d110fb769b0730ebb6faa74988e6fb34d2",
         "path": "boards/homologacao/KG-HOM-001/saidas/E.txt",
         "blob": "7c689ae9be72eda47bd05494f8c853b16be94c38"
-      }
+      },
+      "verification": "Releitura independente no commit e main; somente E.txt alterado pelo executor; A-D e quadro de controle preservados; recuperação autônoma após aceite humano."
     }
   },
   "coordinatorLease": null,
-  "scheduleRef": "AGENDA-KG-HOM-001-FINAL"
+  "scheduleRef": null
 }
