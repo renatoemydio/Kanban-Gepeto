@@ -1,0 +1,2419 @@
+{
+  "schemaVersion": 1,
+  "templateId": "KG-TR-ENC-E05",
+  "references": {
+    "protocol": {
+      "path": "configuracao/operacional/PROTOCOLO-ENCERRAMENTO-E05.md",
+      "sha": "f16854e94ad27d88ca4f073f17c0899e580d92f2"
+    },
+    "contract": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-CONTRATOS-MICROTAREFAS.md",
+      "sha": "18e9389a83205042faf8f879bed6b1b0a4ec4dc2"
+    },
+    "cp1-10": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-ENCERRAMENTO-CP1-CP10.md",
+      "sha": "7667ddbd9a130f7ca2f4ed3f1e5ab3028dfeee09"
+    },
+    "cp11": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-CP11-CONTINUIDADE-TEMPORAL.md",
+      "sha": "7161ba34e9f6c629088812810f7ec0d788e5b73f"
+    },
+    "common": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-PROTOCOLO-COMUM-DEFINITIVO.md",
+      "sha": "d3e90822efede247e63f93af4e38c6fd33997f56"
+    },
+    "mechanical": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-REGISTRO-ALTERACOES-MECANICAS.md",
+      "sha": "70b58d0d8a3fe659b04f6da2013a8688fb7d7bd0"
+    },
+    "publication": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-PUBLICACAO-PERSISTENCIA.md",
+      "sha": "b4b9c60c05b8c03483435c9c36811556b17d1d01"
+    },
+    "resume": {
+      "path": "governanca/direcao/revisao-encerramento/candidatos/E05-COMANDOS-RETOMADA.md",
+      "sha": "90efdbabad415eaf2bb21da56eafcba985b7dfc5"
+    }
+  },
+  "ops": [
+    {
+      "id": "CP1-01",
+      "title": "Identificar sessão e corte",
+      "description": "Confirmar identidade, fontes e limite temporal; não interpolar lacunas. Confirmar comando inequívoco, fonte/anexo recebido e recuperável, autoria, ordem, bytes, revisão e anomalias; não reconstruir original de memória ou publicar dados privados no Kanban. Original imutável, digest apenas medido. Fonte/anexo e ato de finalizar devem estar reais, vinculados à sessão; SESSION_SOURCE_READY não é autorização automática.",
+      "criteria": "Identidade e corte verificáveis. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false,
+      "trigger": "SESSION_SOURCE_READY"
+    },
+    {
+      "id": "CP1-02",
+      "title": "Auditar original",
+      "description": "Conferir autoria, ordem, anexos, variantes e truncamento. Confirmar comando inequívoco, fonte/anexo recebido e recuperável, autoria, ordem, bytes, revisão e anomalias; não reconstruir original de memória ou publicar dados privados no Kanban. Original imutável, digest apenas medido.",
+      "criteria": "Cobertura documentada e lacunas bloqueadas. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP1-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP1-03",
+      "title": "Preservar original",
+      "description": "Gravar original íntegro e manifesto apenas no destino autorizado. Confirmar comando inequívoco, fonte/anexo recebido e recuperável, autoria, ordem, bytes, revisão e anomalias; não reconstruir original de memória ou publicar dados privados no Kanban. Original imutável, digest apenas medido.",
+      "criteria": "Manifesto e conteúdo imutáveis, releitura com hash. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "write",
+      "dependsOn": [
+        "CP1-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP1-04",
+      "title": "Validar CP1",
+      "description": "Releitura independente e apresentar evidências para aceite. Confirmar comando inequívoco, fonte/anexo recebido e recuperável, autoria, ordem, bytes, revisão e anomalias; não reconstruir original de memória ou publicar dados privados no Kanban. Original imutável, digest apenas medido.",
+      "criteria": "Integridade, fontes e aceite humano versionado. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP1-03"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP2-01",
+      "title": "Segmentar mensagens",
+      "description": "Segmentar mensagens integrais e manter fronteiras. Preservar mensagens completas, ordem documental, versões, fronteiras e IDs T. Extração candidata só em contexto explícito; conciliação e emissão V2 serial, preflight da fila, recibo e releitura, sem renumeração.",
+      "criteria": "Cada posição corresponde a uma unidade completa. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP1-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP2-02",
+      "title": "Conciliar T",
+      "description": "Reconciliar identificadores T existentes sem renumerar. Preservar mensagens completas, ordem documental, versões, fronteiras e IDs T. Extração candidata só em contexto explícito; conciliação e emissão V2 serial, preflight da fila, recibo e releitura, sem renumeração.",
+      "criteria": "Identidades precedentes preservadas. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP2-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP2-03",
+      "title": "Emitir T faltantes",
+      "description": "Usar mecanismo competente, serial, somente para identidades comprovadamente faltantes. Preservar mensagens completas, ordem documental, versões, fronteiras e IDs T. Extração candidata só em contexto explícito; conciliação e emissão V2 serial, preflight da fila, recibo e releitura, sem renumeração.",
+      "criteria": "Recibo único e reconciliação transacional. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP2-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+        "campaign:trono-das-cinco-chamas:identities"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP2-04",
+      "title": "Auditar CP2",
+      "description": "Auditar cobertura e unicidade de T. Preservar mensagens completas, ordem documental, versões, fronteiras e IDs T. Extração candidata só em contexto explícito; conciliação e emissão V2 serial, preflight da fila, recibo e releitura, sem renumeração.",
+      "criteria": "Sem lacunas/duplicatas; aceite documentado. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP2-03"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP3-01",
+      "title": "Localizar candidatos",
+      "description": "Extrair candidatos de I por posições centrais; contexto apenas leitura; registrar ausências. Contexto N0–N3, fronteiras, cobertura inclusive ausência e deduplicação por causa/T/I. Ler candidatos sem emitir; conciliação causal, pacote protegido, materialização e releitura são seriais. Aceite formal único CP3; exceção de lote só por alteração material/autoridade reservada.",
+      "criteria": "Cobertura integral com evidências. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP2-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP3-02",
+      "title": "Conciliar ocorrências",
+      "description": "Conciliar fronteiras, causalidade e candidatos repetidos. Contexto N0–N3, fronteiras, cobertura inclusive ausência e deduplicação por causa/T/I. Ler candidatos sem emitir; conciliação causal, pacote protegido, materialização e releitura são seriais. Aceite formal único CP3; exceção de lote só por alteração material/autoridade reservada.",
+      "criteria": "Identidades e conflitos resolvidos ou bloqueados. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP3-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP3-03",
+      "title": "Consolidar I",
+      "description": "Consolidar exclusivamente pacote aceito e versão autorizada. Contexto N0–N3, fronteiras, cobertura inclusive ausência e deduplicação por causa/T/I. Ler candidatos sem emitir; conciliação causal, pacote protegido, materialização e releitura são seriais. Aceite formal único CP3; exceção de lote só por alteração material/autoridade reservada.",
+      "criteria": "Recibo transacional sem reemissão. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP3-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+        "campaign:trono-das-cinco-chamas:identities"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP3-04",
+      "title": "Auditar CP3",
+      "description": "Conferir cobertura global, unicidade, recibos e checkpoints de todos os lotes. Contexto N0–N3, fronteiras, cobertura inclusive ausência e deduplicação por causa/T/I. Ler candidatos sem emitir; conciliação causal, pacote protegido, materialização e releitura são seriais. Aceite formal único CP3; exceção de lote só por alteração material/autoridade reservada.",
+      "criteria": "Aceite explícito e nenhuma lacuna oculta. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP3-03"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true,
+      "trigger": "CP3_PLAN_MATERIALIZED"
+    },
+    {
+      "id": "CP4-01",
+      "title": "Vincular ficha e bases",
+      "description": "Conciliar vínculo e revisões dos JSON inicial/final; preservar fontes e limites. JSON oficial inicial A03 e final, privados, verificados e recuperáveis. Consultar somente recorte indispensável; saída exclusivamente Markdown humano (causa, alvo, quantidade, saldo anterior/atual/esperado, regra, fonte, revisão, prova). Quatro estados distintos: comprovadamente aplicada, apurada não aplicada, pendente de apuração, aplicação incerta. Não aplicar, importar, editar, reconstruir saldo paralelo nem repetir efeito. FICHA_SNAPSHOTS_VERIFIED exige verificação real dos dois recibos privados, mesma identidade/escopo, hashes, revisão e acessibilidade.",
+      "criteria": "Identidade coincidente; referências verificáveis; bloqueio se ausente/divergente. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP3-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false,
+      "trigger": "FICHA_SNAPSHOTS_VERIFIED"
+    },
+    {
+      "id": "CP4-02",
+      "title": "Recuperar causas",
+      "description": "Recuperar ocorrências e regras pertinentes, com IDs causais. JSON oficial inicial A03 e final, privados, verificados e recuperáveis. Consultar somente recorte indispensável; saída exclusivamente Markdown humano (causa, alvo, quantidade, saldo anterior/atual/esperado, regra, fonte, revisão, prova). Quatro estados distintos: comprovadamente aplicada, apurada não aplicada, pendente de apuração, aplicação incerta. Não aplicar, importar, editar, reconstruir saldo paralelo nem repetir efeito.",
+      "criteria": "Causas verificadas e sem inferência oculta. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP4-03",
+      "title": "Apurar alterações",
+      "description": "Comparar snapshots, recursos, inventário, equipamento, magias, consumíveis e condições. JSON oficial inicial A03 e final, privados, verificados e recuperáveis. Consultar somente recorte indispensável; saída exclusivamente Markdown humano (causa, alvo, quantidade, saldo anterior/atual/esperado, regra, fonte, revisão, prova). Quatro estados distintos: comprovadamente aplicada, apurada não aplicada, pendente de apuração, aplicação incerta. Não aplicar, importar, editar, reconstruir saldo paralelo nem repetir efeito.",
+      "criteria": "Campo/item, ID causal, saldo anterior/atual/esperado e evidência. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP4-04",
+      "title": "Conciliar estados",
+      "description": "Classificar apresentada comprovadamente, apurada não aplicada, pendente de apuração ou aplicação incerta; distinguir divergências e previamente aplicado. JSON oficial inicial A03 e final, privados, verificados e recuperáveis. Consultar somente recorte indispensável; saída exclusivamente Markdown humano (causa, alvo, quantidade, saldo anterior/atual/esperado, regra, fonte, revisão, prova). Quatro estados distintos: comprovadamente aplicada, apurada não aplicada, pendente de apuração, aplicação incerta. Não aplicar, importar, editar, reconstruir saldo paralelo nem repetir efeito.",
+      "criteria": "Sem aplicação ou dupla contabilização. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP4-05",
+      "title": "Validar consistência",
+      "description": "Validar regras e restrições aplicáveis, inclusive peso/valor quando pertinentes. JSON oficial inicial A03 e final, privados, verificados e recuperáveis. Consultar somente recorte indispensável; saída exclusivamente Markdown humano (causa, alvo, quantidade, saldo anterior/atual/esperado, regra, fonte, revisão, prova). Quatro estados distintos: comprovadamente aplicada, apurada não aplicada, pendente de apuração, aplicação incerta. Não aplicar, importar, editar, reconstruir saldo paralelo nem repetir efeito.",
+      "criteria": "Inconsistências e limites explícitos; nunca aplicar. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP4-06",
+      "title": "Consolidar CP4",
+      "description": "Produzir Markdown histórico das alterações precípuas, com estados e fontes; apresentar para aceite. JSON oficial inicial A03 e final, privados, verificados e recuperáveis. Consultar somente recorte indispensável; saída exclusivamente Markdown humano (causa, alvo, quantidade, saldo anterior/atual/esperado, regra, fonte, revisão, prova). Quatro estados distintos: comprovadamente aplicada, apurada não aplicada, pendente de apuração, aplicação incerta. Não aplicar, importar, editar, reconstruir saldo paralelo nem repetir efeito.",
+      "criteria": "Documento relido, sem modificar ficha; aceite. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "write",
+      "dependsOn": [
+        "CP4-05"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP5-01",
+      "title": "Identificar feitos",
+      "description": "Identificar feitos elegíveis com ocorrências causais. Usar JSON oficial inicial/final privado e CP4 aceito, XP adquirido por causa/participante, ND, divisores, RC-002, recompensa de história e decisão declarada. Retificação anterior referencia/substitui causa original, não duplica; companheiros separados, sem progresso automático. Saída Markdown.",
+      "criteria": "Cobertura e regra pertinente. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP4-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP5-02",
+      "title": "Conciliar parâmetros",
+      "description": "Conferir ND, participantes, divisores e níveis em fontes autorizadas. Usar JSON oficial inicial/final privado e CP4 aceito, XP adquirido por causa/participante, ND, divisores, RC-002, recompensa de história e decisão declarada. Retificação anterior referencia/substitui causa original, não duplica; companheiros separados, sem progresso automático. Saída Markdown.",
+      "criteria": "Parâmetros verificáveis ou pendentes. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP5-03",
+      "title": "Apurar XP",
+      "description": "Calcular XP por causa e beneficiário conforme regra vigente. Usar JSON oficial inicial/final privado e CP4 aceito, XP adquirido por causa/participante, ND, divisores, RC-002, recompensa de história e decisão declarada. Retificação anterior referencia/substitui causa original, não duplica; companheiros separados, sem progresso automático. Saída Markdown.",
+      "criteria": "Cálculo rastreável; sem aplicação. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP5-04",
+      "title": "Conferir decisões",
+      "description": "Registrar decisões declaradas, sem decidir por jogador. Usar JSON oficial inicial/final privado e CP4 aceito, XP adquirido por causa/participante, ND, divisores, RC-002, recompensa de história e decisão declarada. Retificação anterior referencia/substitui causa original, não duplica; companheiros separados, sem progresso automático. Saída Markdown.",
+      "criteria": "Evidência de cada decisão. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP5-05",
+      "title": "Conciliar companheiros",
+      "description": "Conciliar elegibilidade e cálculo de companheiros com fontes. Usar JSON oficial inicial/final privado e CP4 aceito, XP adquirido por causa/participante, ND, divisores, RC-002, recompensa de história e decisão declarada. Retificação anterior referencia/substitui causa original, não duplica; companheiros separados, sem progresso automático. Saída Markdown.",
+      "criteria": "Sem extrapolação ou duplicação. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP5-06",
+      "title": "Consolidar CP5",
+      "description": "Comparar JSON inicial/final e apuração; Markdown com campo/item, causa, saldos, evidência e quatro estados; apresentar aceite. Usar JSON oficial inicial/final privado e CP4 aceito, XP adquirido por causa/participante, ND, divisores, RC-002, recompensa de história e decisão declarada. Retificação anterior referencia/substitui causa original, não duplica; companheiros separados, sem progresso automático. Saída Markdown.",
+      "criteria": "Sem progressão ou aplicação; aceite comprovado. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "write",
+      "dependsOn": [
+        "CP5-05"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP6-01",
+      "title": "Extrair consequências",
+      "description": "Identificar consequências das ocorrências I aceitas. Deduplicar causa/alvo/evento e prova frente a registros anteriores, mapear cada proprietário e precedência; hipótese/relato/intenção não é fato, consequência única. Escrita substantiva/protegida V2 com CAS e releitura; distinguir futuro CP11.",
+      "criteria": "Evidência e causalidade. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP5-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP6-02",
+      "title": "Determinar proprietários",
+      "description": "Mapear Livro, Atlas, Aventuras, Núcleos, Preparação, Histórico e Controle. Deduplicar causa/alvo/evento e prova frente a registros anteriores, mapear cada proprietário e precedência; hipótese/relato/intenção não é fato, consequência única. Escrita substantiva/protegida V2 com CAS e releitura; distinguir futuro CP11.",
+      "criteria": "Proprietário competente por alteração. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP6-03",
+      "title": "Recuperar bases",
+      "description": "Recuperar revisões e confrontar estado existente. Deduplicar causa/alvo/evento e prova frente a registros anteriores, mapear cada proprietário e precedência; hipótese/relato/intenção não é fato, consequência única. Escrita substantiva/protegida V2 com CAS e releitura; distinguir futuro CP11.",
+      "criteria": "Base verificável e conflitos explícitos. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP6-04",
+      "title": "Persistir consequências",
+      "description": "Publicar apenas consequências autorizadas em seus destinos competentes. Deduplicar causa/alvo/evento e prova frente a registros anteriores, mapear cada proprietário e precedência; hipótese/relato/intenção não é fato, consequência única. Escrita substantiva/protegida V2 com CAS e releitura; distinguir futuro CP11.",
+      "criteria": "Releitura e prova de cada alteração. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP6-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP6-05",
+      "title": "Separar CP11",
+      "description": "Distinguir ocorrido, conhecimento e futuro sujeito ao CP11. Deduplicar causa/alvo/evento e prova frente a registros anteriores, mapear cada proprietário e precedência; hipótese/relato/intenção não é fato, consequência única. Escrita substantiva/protegida V2 com CAS e releitura; distinguir futuro CP11.",
+      "criteria": "Não antecipar continuidade. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP6-06",
+      "title": "Auditar CP6",
+      "description": "Auditar efeitos, escopo e persistência; apresentar aceite. Deduplicar causa/alvo/evento e prova frente a registros anteriores, mapear cada proprietário e precedência; hipótese/relato/intenção não é fato, consequência única. Escrita substantiva/protegida V2 com CAS e releitura; distinguir futuro CP11.",
+      "criteria": "Conciliação final e aceite. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-05"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP7-01",
+      "title": "Delimitar cópia",
+      "description": "Fixar escopo finito e destinos competentes. Cópia fechada finita, manifesto de caminhos, revisão, tamanho e SHA-256 medidos; script determinístico ZIP, prova integral e destino Drive oficial autorizado. Recuperar bytes reais e validar todos itens, CRC, digest e manifesto, não amostragem ou existência; não incluir cópia em si.",
+      "criteria": "Escopo aprovado e completo. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP6-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP7-02",
+      "title": "Manifestar",
+      "description": "Registrar paths, versões, tamanhos e hashes reais. Cópia fechada finita, manifesto de caminhos, revisão, tamanho e SHA-256 medidos; script determinístico ZIP, prova integral e destino Drive oficial autorizado. Recuperar bytes reais e validar todos itens, CRC, digest e manifesto, não amostragem ou existência; não incluir cópia em si.",
+      "criteria": "Manifesto completo, sem inventar dados. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP7-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "drive:trono-das-cinco-chamas:official-backup"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP7-03",
+      "title": "Preparar cópia",
+      "description": "Preparar pacote e validar manifesto. Cópia fechada finita, manifesto de caminhos, revisão, tamanho e SHA-256 medidos; script determinístico ZIP, prova integral e destino Drive oficial autorizado. Recuperar bytes reais e validar todos itens, CRC, digest e manifesto, não amostragem ou existência; não incluir cópia em si. Usar backup.py build sobre manifesto fechado e validar saída; execução local do coordenador, sem Work por padrão.",
+      "criteria": "Pacote íntegro e recuperável. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "draft",
+      "dependsOn": [
+        "CP7-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "CP7_FINITE_BACKUP_COORDINATOR",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "drive:trono-das-cinco-chamas:official-backup"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP7-04",
+      "title": "Armazenar cópia",
+      "description": "Persistir no Drive oficial apenas sob autorização. Cópia fechada finita, manifesto de caminhos, revisão, tamanho e SHA-256 medidos; script determinístico ZIP, prova integral e destino Drive oficial autorizado. Recuperar bytes reais e validar todos itens, CRC, digest e manifesto, não amostragem ou existência; não incluir cópia em si.",
+      "criteria": "Recibo verificável do destino. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP7-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+        "drive:trono-das-cinco-chamas:official-backup"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP7-05",
+      "title": "Recuperar cópia",
+      "description": "Recuperar e verificar integralmente; apresentar aceite. Cópia fechada finita, manifesto de caminhos, revisão, tamanho e SHA-256 medidos; script determinístico ZIP, prova integral e destino Drive oficial autorizado. Recuperar bytes reais e validar todos itens, CRC, digest e manifesto, não amostragem ou existência; não incluir cópia em si. Recuperar cópia Drive e verificar integralmente com backup.py verify; resultado e aceite CP7 vinculados.",
+      "criteria": "Igualdade integral, não só amostragem, e aceite. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP7-04"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "CP7_FINITE_BACKUP_COORDINATOR",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "drive:trono-das-cinco-chamas:official-backup"
+      ],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP8-01",
+      "title": "Auditar identidades",
+      "description": "Verificar identidades e aprovações anteriores. Auditoria independente integral com as fontes reais, mesma revisão, provas, limites e contraste de CP7 por nova recuperação do Drive, não reutilizar execução como segunda prova. Corrigir somente afetados; novo aceite se alteração material.",
+      "criteria": "Aceites ligados às versões. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP7-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP8-02",
+      "title": "Auditar original T I",
+      "description": "Verificar integridade, cobertura, originais, T e I. Auditoria independente integral com as fontes reais, mesma revisão, provas, limites e contraste de CP7 por nova recuperação do Drive, não reutilizar execução como segunda prova. Corrigir somente afetados; novo aceite se alteração material.",
+      "criteria": "Sem lacunas ou duplicatas. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP8-03",
+      "title": "Auditar mecânica",
+      "description": "Verificar duplicidades, estados e efeitos não autorizados. Auditoria independente integral com as fontes reais, mesma revisão, provas, limites e contraste de CP7 por nova recuperação do Drive, não reutilizar execução como segunda prova. Corrigir somente afetados; novo aceite se alteração material.",
+      "criteria": "Não aplicar alterações. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP8-04",
+      "title": "Auditar consequências",
+      "description": "Verificar consequências, conhecimento e segregação. Auditoria independente integral com as fontes reais, mesma revisão, provas, limites e contraste de CP7 por nova recuperação do Drive, não reutilizar execução como segunda prova. Corrigir somente afetados; novo aceite se alteração material.",
+      "criteria": "Sem antecipações ou vazamentos. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP8-05",
+      "title": "Auditar cópia",
+      "description": "Recuperação integral independente da prova CP7. Auditoria independente integral com as fontes reais, mesma revisão, provas, limites e contraste de CP7 por nova recuperação do Drive, não reutilizar execução como segunda prova. Corrigir somente afetados; novo aceite se alteração material. Nova recuperação e verificação independente por ator distinto do CP7, mesma cópia e manifesto; prova integral.",
+      "criteria": "Equivalência integral comprovada. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "CP8_INDEPENDENT_BACKUP_READ",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "drive:trono-das-cinco-chamas:official-backup"
+      ],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP8-06",
+      "title": "Emitir veredicto",
+      "description": "Emitir auditoria independente e apresentar veredicto para aceite. Auditoria independente integral com as fontes reais, mesma revisão, provas, limites e contraste de CP7 por nova recuperação do Drive, não reutilizar execução como segunda prova. Corrigir somente afetados; novo aceite se alteração material.",
+      "criteria": "Divergências bloqueiam; aceite humano. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "draft",
+      "dependsOn": [
+        "CP8-05"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    },
+    {
+      "id": "CP9-01",
+      "title": "Fixar marcador",
+      "description": "Confirmar tempo, local e corte comprovados. Distinguir marcador narrativo de operacional, última ação resolvida da seguinte já declarada; oportunidades condicionais e legítimas, sem redeclaração, narrativa, abertura ou avanço temporal.",
+      "criteria": "Marcador sem avanço temporal. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP8-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP9-02",
+      "title": "Conferir dependências",
+      "description": "Conferir ações, dependências e oportunidades legítimas. Distinguir marcador narrativo de operacional, última ação resolvida da seguinte já declarada; oportunidades condicionais e legítimas, sem redeclaração, narrativa, abertura ou avanço temporal.",
+      "criteria": "Apenas fatos ocorridos e conhecidos. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP9-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP9-03",
+      "title": "Publicar marcador",
+      "description": "Persistir e reler marcador narrativo; apresentar aceite. Distinguir marcador narrativo de operacional, última ação resolvida da seguinte já declarada; oportunidades condicionais e legítimas, sem redeclaração, narrativa, abertura ou avanço temporal.",
+      "criteria": "Recibo e aceite sem decidir por jogador. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP9-02"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP10-01",
+      "title": "Reunir provas",
+      "description": "Reunir versões e aceites efetivos de CP1 a CP9. CP1–9 aceites efetivos por versão/blob, proposta e aceite final específico, preflight de fila e SES existente, publicação protegida V2 normal e CAS sem força, recibo e releitura. Não contornar DEL-037, não criar/corrigir identidade sem ato próprio; ressalva cadastral independente só se não impede escrita competente. Sem aplicação.",
+      "criteria": "Todos os nove gates verificados. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP9-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP10-02",
+      "title": "Conciliar pendências",
+      "description": "Conciliar Markdown acumulado CP4/5 e limitações. CP1–9 aceites efetivos por versão/blob, proposta e aceite final específico, preflight de fila e SES existente, publicação protegida V2 normal e CAS sem força, recibo e releitura. Não contornar DEL-037, não criar/corrigir identidade sem ato próprio; ressalva cadastral independente só se não impede escrita competente. Sem aplicação.",
+      "criteria": "Estados explícitos, sem efeitos. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP10-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP10-03",
+      "title": "Apresentar proposta",
+      "description": "Apresentar proposta de encerramento para aceite final explícito. CP1–9 aceites efetivos por versão/blob, proposta e aceite final específico, preflight de fila e SES existente, publicação protegida V2 normal e CAS sem força, recibo e releitura. Não contornar DEL-037, não criar/corrigir identidade sem ato próprio; ressalva cadastral independente só se não impede escrita competente. Sem aplicação.",
+      "criteria": "Aceite humano da versão proposta, não presumido. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "draft",
+      "dependsOn": [
+        "CP10-02"
+      ],
+      "requiresAcceptance": true,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP10-04",
+      "title": "Publicar recibo",
+      "description": "Revalidar versões aceitas e persistir recibo efetivo autorizado. CP1–9 aceites efetivos por versão/blob, proposta e aceite final específico, preflight de fila e SES existente, publicação protegida V2 normal e CAS sem força, recibo e releitura. Não contornar DEL-037, não criar/corrigir identidade sem ato próprio; ressalva cadastral independente só se não impede escrita competente. Sem aplicação. Gate CP10_PUBLICATION_PREFLIGHT_VERIFIED posterior ao aceite final; verificar bases, fila/identidade e recibo antes de qualquer efeito; writer protegido normal.",
+      "criteria": "Recibo do encerramento sem efeitos. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP10-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "CP10_FINAL_PROTECTED_PUBLICATION",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+        "campaign:trono-das-cinco-chamas:identities"
+      ],
+      "requiresIndependentReviewer": false,
+      "trigger": "CP10_PUBLICATION_PREFLIGHT_VERIFIED"
+    },
+    {
+      "id": "CP10-05",
+      "title": "Reler encerramento",
+      "description": "Reler recibo e provar persistência, entregar resultado. CP1–9 aceites efetivos por versão/blob, proposta e aceite final específico, preflight de fila e SES existente, publicação protegida V2 normal e CAS sem força, recibo e releitura. Não contornar DEL-037, não criar/corrigir identidade sem ato próprio; ressalva cadastral independente só se não impede escrita competente. Sem aplicação.",
+      "criteria": "Encerrado somente após recibo recuperado. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP10-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp1-10",
+        "protocol",
+        "common",
+        "publication",
+        "resume",
+        "mechanical"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.A-01",
+      "title": "Confirmar corte",
+      "description": "Recuperar corte efetivo do CP10. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente. Gate CP11_AUTHORIZATION_AFTER_CP10 com ato posterior e distinto, não inferido de CP10.",
+      "criteria": "Recibo CP10 e autorização posterior distintos. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP10-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "CP11_POST_CP10",
+      "trigger": "CP11_AUTHORIZATION_AFTER_CP10",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.A-02",
+      "title": "Recuperar núcleos",
+      "description": "Localizar núcleos ativos e suspensos pertinentes. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Base real, sem antecipação. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.A-03",
+      "title": "Localizar compromissos",
+      "description": "Localizar tarefas, promessas e eventos. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Termos e fontes comprovados. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.A-04",
+      "title": "Conciliar CP6",
+      "description": "Eliminar repetição de efeitos já registrados. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Causas e limites verificados. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.A-05",
+      "title": "Determinar gatilhos",
+      "description": "Registrar gatilhos, dependências e condições. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Sem avanço de tempo por inferência. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.A-06",
+      "title": "Construir fila",
+      "description": "Registrar fila referencial da continuidade. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Fila relida; sem decisão pelo jogador. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Preparação",
+      "mode": "write",
+      "dependsOn": [
+        "CP11.A-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.B-01",
+      "title": "Recuperar base e objetivo",
+      "description": "Confirmar revisão e objetivo da continuidade. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Fontes e escopo autorizados. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.A-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.B-02",
+      "title": "Delimitar intervalo",
+      "description": "Delimitar intervalo até corte autorizado. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Sem avanço posterior. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.B-03",
+      "title": "Localizar agentes e meios",
+      "description": "Conferir agentes, meios e capacidade. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Evidência competente. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.B-04",
+      "title": "Avaliar impedimentos",
+      "description": "Avaliar oposição e impedimentos causalmente. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Sem fato inventado. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.B-05",
+      "title": "Arbitrar",
+      "description": "Arbitrar exclusivamente dentro do intervalo autorizado. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Regra, causa e decisão rastreáveis. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.B-06",
+      "title": "Registrar efeitos devidos",
+      "description": "Persistir apenas efeitos devidos no destino competente. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Sem efeitos de ficha nem decisões do jogador. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "write",
+      "dependsOn": [
+        "CP11.B-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.B-07",
+      "title": "Verificar continuidade",
+      "description": "Reler resultados e conciliar fila. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Integridade e ausência de duplicação. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.C-01",
+      "title": "Confirmar termos",
+      "description": "Recuperar termos e partes de compromissos. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Identidades e fonte válidas. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.B-07"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": true,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.C-02",
+      "title": "Conferir condições",
+      "description": "Conferir condições e dependências. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Condições provadas ou bloqueadas. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.C-03",
+      "title": "Determinar compromissos",
+      "description": "Determinar compromissos devidos no corte. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Sem obrigação presumida. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.C-04",
+      "title": "Avaliar eventos",
+      "description": "Avaliar eventos pertinentes ao intervalo autorizado. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Causalidade e evidência. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.C-05",
+      "title": "Confirmar ocorrência",
+      "description": "Distinguir ocorrido de possível. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Não registrar como fato sem prova. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Histórico",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.C-06",
+      "title": "Conciliar conhecimento",
+      "description": "Distinguir comunicação e conhecimento por agente. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Sem divulgar oculto. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Atlas",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.C-07",
+      "title": "Integrar resultados",
+      "description": "Persistir somente resultados autorizados. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Releitura e ausência de dupla contabilização. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP11.C-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.D-01",
+      "title": "Deduplicar CP6",
+      "description": "Reconciliar resultados com CP6. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Sem dupla contabilização. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.C-07"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.D-02",
+      "title": "Apurar remanescentes",
+      "description": "Identificar tarefas restantes ou suspensas. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Fila reconciliada. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Núcleos",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-01"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.D-03",
+      "title": "Apurar oportunidades",
+      "description": "Distinguir oportunidades perceptíveis de informação oculta. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Nenhuma escolha por jogador. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Preparação",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-02"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.D-04",
+      "title": "Integrar continuidade",
+      "description": "Integrar resultados confirmados nos proprietários competentes. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Prova de persistência, sem ficha. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP11.D-03"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "MANUAL",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_WRITE",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.D-05",
+      "title": "Fixar horizonte",
+      "description": "Delimitar horizonte prospectivo sem avançar tempo. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Horizonte distinto de estado factual. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Preparação",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-04"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.D-06",
+      "title": "Preparar retomada",
+      "description": "Registrar rota referencial para retomada. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Sem determinar ação futura do jogador. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Preparação",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-05"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": false
+    },
+    {
+      "id": "CP11.D-07",
+      "title": "Auditar CP11",
+      "description": "Rever corte, efeitos, persistência e limitações. CP10 efetivo relido e autorização posterior própria. A inventário/fila, B evolução causal, C compromissos/eventos, D conciliação final; dependentes e efeitos serializados. Ler em paralelo somente recortes causalmente separáveis com prova. Deduplicar CP6, preservar escolhas/conhecimento, só o devido até corte; sem antecipar tempo, aplicar ficha, abrir ou preparar automaticamente.",
+      "criteria": "Prova de continuidade; sem efeitos mecânicos. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+      "owner": "Controle",
+      "mode": "read",
+      "dependsOn": [
+        "CP11.D-06"
+      ],
+      "requiresAcceptance": false,
+      "authorized": false,
+      "executionMode": "INSTANT",
+      "parallelizable": false,
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+      "version": "2",
+      "priority": 50,
+      "attempts": 0,
+      "lockKeys": [],
+      "requiresIndependentReviewer": true
+    }
+  ],
+  "resourceLocks": {
+    "canonical": "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+    "identities": "campaign:trono-das-cinco-chamas:identities",
+    "workflow": "workflow:renatoemydio/o-trono-das-cinco-chamas:cp3",
+    "drive": "drive:trono-das-cinco-chamas:official-backup",
+    "fichaUI": "ficha:trono-das-cinco-chamas:ui"
+  },
+  "templateVersion": "2",
+  "baseTemplateVersion": "1",
+  "baseCatalogBlob": "c3317ddd1e9229fd625afaabdcc58a9fa49d3264",
+  "baseGeneratorBlob": "4fcc0a87a81087bbde48bcd4e12a4b8836001b7b",
+  "learning": {
+    "sourceRef": "SES8-MANUAL-CP1-CP11",
+    "sourceObservation": {
+      "cp3Positions": 132,
+      "cp3Occurrences": 104,
+      "cp3Candidates": 5,
+      "cp3Lots": 12,
+      "cp3MinimumInterventions": 157,
+      "elapsedApproxMinutes": 857
+    },
+    "openingRef": "SES9-OPENING-LEARNING",
+    "openingCardsVerified": 10,
+    "scope": "Observações anteriores; não previsão de volume, duração ou prova de execução deste modelo."
+  },
+  "guardrails": {
+    "maxGlobalParallel": 2,
+    "activePollTargetSeconds": 30,
+    "recoveryIntervalMinutes": 30,
+    "instantDefault": true,
+    "manualCoordinatorForDeterministic": true,
+    "allowAutomaticWorkOrCodex": false,
+    "publicPrivatePayload": false,
+    "archiveVerifiedChatsOnly": true,
+    "automaticDeletion": false,
+    "gateAfterResult": true,
+    "acceptanceGates": [
+      "CP1-04",
+      "CP2-04",
+      "CP3-04",
+      "CP4-06",
+      "CP5-06",
+      "CP6-06",
+      "CP7-05",
+      "CP8-06",
+      "CP9-03",
+      "CP10-03"
+    ],
+    "postCP10Gate": "CP11_AUTHORIZATION_AFTER_CP10"
+  },
+  "independentUnitOps": [
+    "CP1-02",
+    "CP2-01",
+    "CP4-02",
+    "CP4-03",
+    "CP5-01",
+    "CP6-01",
+    "CP8-01",
+    "CP8-02",
+    "CP8-03",
+    "CP8-04",
+    "CP11.A-02",
+    "CP11.A-03",
+    "CP11.B-03",
+    "CP11.C-01"
+  ],
+  "cp3Stages": [
+    {
+      "id": "L02",
+      "name": "Extração candidata por shard",
+      "base": "CP3-01",
+      "mode": "read",
+      "executionMode": "INSTANT"
+    },
+    {
+      "id": "L03",
+      "name": "Revisão independente por shard",
+      "base": "CP3-02",
+      "mode": "read",
+      "executionMode": "INSTANT"
+    },
+    {
+      "id": "L04",
+      "name": "Conciliação causal serial do lote",
+      "base": "CP3-02",
+      "mode": "draft",
+      "executionMode": "INSTANT"
+    },
+    {
+      "id": "L05",
+      "name": "Preparação determinística de pacote candidato",
+      "base": "CP3-02",
+      "mode": "write",
+      "executionMode": "MANUAL"
+    },
+    {
+      "id": "L09",
+      "name": "Validação independente do pacote",
+      "base": "CP3-02",
+      "mode": "read",
+      "executionMode": "INSTANT"
+    },
+    {
+      "id": "L10",
+      "name": "Materialização protegida e idempotente",
+      "base": "CP3-03",
+      "mode": "write",
+      "executionMode": "MANUAL"
+    },
+    {
+      "id": "L12",
+      "name": "Releitura integral e checkpoint do lote",
+      "base": "CP3-04",
+      "mode": "read",
+      "executionMode": "INSTANT"
+    }
+  ]
+}

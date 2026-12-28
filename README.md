@@ -18,7 +18,7 @@ Consulte `config/projetos.json`, `config/quadros.json`, `config/politica-execuca
 
 O catálogo de modelos reutilizáveis fica em `config/modelos.json`. Modelos não são quadros executáveis, não têm agenda e não recebem reservas. Quando Renato solicitar uma execução, gerar uma instância nova com ID, versão/digest do modelo, fonte/mandato e histórico independentes; se faltarem fontes, permanecer bloqueada. Kanbans avulsos não exigem modelo. A referência histórica da Sessão 8 não é fila operacional.
 
-O motor global protege reservas entre quadros; `engine/README.md` documenta persistência atômica condicional. O modelo E05 do Trono fica em `templates/trono/e05/`.
+O motor global protege reservas entre quadros; `engine/README.md` documenta persistência atômica condicional. O modelo E05 v2 do Trono fica em `templates/trono/e05-v2/` (v1 preservado em `templates/trono/e05/`); nenhum modelo é uma instância em execução.
 
 O modelo de preparação V7.2 fica em `templates/trono/preparacao-v72/`; 45 tipos, modo padrão preparação continuada localizada. Nenhum quadro real é criado por cadastro do modelo.
 
