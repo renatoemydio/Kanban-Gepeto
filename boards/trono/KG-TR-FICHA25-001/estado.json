@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 528,
+  "revision": 534,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -536,7 +536,13 @@
     "FICHA25-B03-044-RELEASE-01",
     "FICHA25-B03-045-AUTHORIZE-01",
     "FICHA25-B03-045-RESERVE-01",
-    "FICHA25-B03-045-ATTACH-01"
+    "FICHA25-B03-045-ATTACH-01",
+    "FICHA25-B03-045-RESULT-01",
+    "FICHA25-B03-045-VERIFY-01",
+    "FICHA25-B03-045-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-15",
+    "FICHA25-B03-046-AUTHORIZE-01",
+    "FICHA25-B03-046-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -10635,9 +10641,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "7de69ede2fd385a11d4cab5ce03c0c0ade73ba4b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-045.json",
+        "blob": "279ec726f88432544ac79da9be5e648ead4aa963"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -10681,10 +10691,341 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-045-01",
       "reservedAt": "2026-12-29T04:42:29.457Z",
-      "chatRef": "CHAT-FICHA25-B03-045-01"
+      "chatRef": "CHAT-FICHA25-B03-045-01",
+      "verification": {
+        "commit": "7de69ede2fd385a11d4cab5ce03c0c0ade73ba4b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-045.json",
+        "blob": "279ec726f88432544ac79da9be5e648ead4aa963"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-045-01",
+      "releaseProof": {
+        "commit": "7de69ede2fd385a11d4cab5ce03c0c0ade73ba4b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-045.json",
+        "blob": "279ec726f88432544ac79da9be5e648ead4aa963",
+        "runId": "KG-TR-FICHA25-001-B03-045-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-046": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-046",
+      "title": "E1-02 XXXIII-KG: Especialização em energia 1.1",
+      "description": "Ref-5088: exclusivamente Especialização em energia 1.1. Conferir bônus de competência em ataque, +1/dado de dano ou +1 quando sem dado, escopo de descritor força, exemplos e não duplicação; rotas estáticas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-045"
+      ],
+      "contractPath": "tarefas/B03-046.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-046:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-046.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-046-01",
+      "reservedAt": "2026-12-29T04:47:18.813Z"
+    },
+    "B03-047": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-047",
+      "title": "E1-02 XXXIII-KH: Armadura energética 2.1",
+      "description": "Ref-5088: exclusivamente Armadura energética 2.1. Conferir tipo, condição de conjuração pelo próprio sábio, bônus de armadura/escudo e aumento de +2, exemplos, não confundir com bônus geral de CA; rotas estáticas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-046"
+      ],
+      "contractPath": "tarefas/B03-047.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-047:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-047.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-048": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-048",
+      "title": "E1-02 XXXIII-KI: Energia persistente 3.1",
+      "description": "Ref-5088: exclusivamente Energia persistente 3.1. Conferir duração, restrições de Estender Magia, nível/tempo inalterados, CD de anulação/dissipação e descritor; rotas estáticas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-047"
+      ],
+      "contractPath": "tarefas/B03-048.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-048:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-048.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-049": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-049",
+      "title": "E1-02 XXXIII-KJ: Restringir energia 4.1",
+      "description": "Ref-5088: exclusivamente Restringir energia 4.1. Conferir redução pelo nível da classe, aplicação ao total do efeito de força, múltiplos ataques, limites e não confundir com resistência elemental; rotas estáticas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-048"
+      ],
+      "contractPath": "tarefas/B03-049.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-049:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-049.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-050": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-050",
+      "title": "E1-02 XXXIII-KK: Desatar energia 5.1",
+      "description": "Ref-5088: exclusivamente Desatar energia 5.1. Conferir tipo, ação, alcance, efeito único inclusive normalmente não dissipável, teste de conjuração, dano/área, criaturas e objetos; rotas estáticas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-049"
+      ],
+      "contractPath": "tarefas/B03-050.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-050:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-050.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-051": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-051",
+      "title": "E1-02 XXXIII-KL: Conciliação documental do Sábio de Prata",
+      "description": "Ref-5088: conciliar 5/5 concessões, positions 1.1–5.1, descritor [energia]/força, lacunas e rotas; preservar progressão de conjuração já diagnosticada, sem reauditar. Indicar próxima classe/recorte conforme sequência documental real.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-050"
+      ],
+      "contractPath": "tarefas/B03-051.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-051:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-051.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T04:43:12.610Z",
+  "updatedAt": "2026-12-29T04:47:18.813Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -12797,6 +13138,30 @@
     "FICHA25-B03-045-ATTACH-01": {
       "fingerprint": "767747372a259ae93df89267017b194638275061ea9409161c968f481cce55b1",
       "revision": 528
+    },
+    "FICHA25-B03-045-RESULT-01": {
+      "fingerprint": "e18e19b9bc2aa421ac41e6386d6f113fa5d8095b5a33b31995567c86b36cf2ec",
+      "revision": 529
+    },
+    "FICHA25-B03-045-VERIFY-01": {
+      "fingerprint": "9bd56a3286dcb0691dd082ba3a2b9069b997ae90583b5428153be46be849fb63",
+      "revision": 530
+    },
+    "FICHA25-B03-045-RELEASE-01": {
+      "fingerprint": "a21ed28acf5d29b01f9af6fb2df435da5b2961cc78f15d8375175e58bdf78049",
+      "revision": 531
+    },
+    "FICHA25-EXTEND-PLAN-B03-15": {
+      "fingerprint": "b2f945ab4f91d13c1b648ce1fa3b881389faa7cc7fe003fc6de7609c014f784f",
+      "revision": 532
+    },
+    "FICHA25-B03-046-AUTHORIZE-01": {
+      "fingerprint": "e6769aaa6a3fcd3a899a113c34f4e617a232408f163f3a1698f23659768129b8",
+      "revision": 533
+    },
+    "FICHA25-B03-046-RESERVE-01": {
+      "fingerprint": "44e8768b550280ca41d865c7c91cb39a10f45252c50683e7b39c3c2c0d2461ff",
+      "revision": 534
     }
   },
   "planExpansions": [
@@ -13144,6 +13509,27 @@
         "B03-043",
         "B03-044",
         "B03-045"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-15",
+      "proof": {
+        "commit": "7de69ede2fd385a11d4cab5ce03c0c0ade73ba4b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-045.json",
+        "blob": "279ec726f88432544ac79da9be5e648ead4aa963"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-046",
+        "B03-047",
+        "B03-048",
+        "B03-049",
+        "B03-050",
+        "B03-051"
       ],
       "dependencyUpdates": {}
     }
