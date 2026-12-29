@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-033",
+    "COV-034"
+  ],
+  "id": "COV-035",
+  "title": "Cobertura: candidatas de prestígio lote A",
+  "description": "ref-4957: 2.1 (XXXIII-HJ/XXXIII-HK), 3.1 (XXXIII-HJ), 4.1 (XXXIII-HI/XXXIII-HJ), 5.1 (XXXIII-HK), 6.1 (XXXIII-HJ), 7.1 (XXXIII-HI/XXXIII-HK), 8.1 (XXXIII-HK), 9.1 (XXXIII-HJ), 10.1 (XXXIII-HI/XXXIII-HL/XXXIII-HM); ref-321: 2.1 (XXXIII-GR), 3.1 (XXXIII-GR), 4.1 (XXXIII-GS), 5.1 (XXXIII-GS), 6.1 (XXXIII-GR), 7.1 (XXXIII-GS), 8.1 (XXXIII-GS), 9.1 (XXXIII-GR), 10.1 (XXXIII-GT). Reusar fonte e catálogo fixados; identificar cada candidata nominal e incerteza; conferir também exceções sem chave literal pela descrição explícita. Apenas regras abstratas de RPG fictício.",
+  "criteria": "Tabela exata de chaves, recibos existentes, lacunas e limites sem recontagem; nenhum efeito real testado.",
+  "contractPath": "tarefas/COV-035.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-035:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-035.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
