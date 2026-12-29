@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 1072,
+  "revision": 1078,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -1080,7 +1080,13 @@
     "FICHA25-EXTEND-PLAN-B03-30",
     "FICHA25-B03-133-AUTHORIZE-01",
     "FICHA25-B03-133-RESERVE-01",
-    "FICHA25-B03-133-ATTACH-01"
+    "FICHA25-B03-133-ATTACH-01",
+    "FICHA25-B03-133-RESULT-01",
+    "FICHA25-B03-133-VERIFY-01",
+    "FICHA25-B03-133-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-31",
+    "FICHA25-B03-134-AUTHORIZE-01",
+    "FICHA25-B03-134-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -17867,9 +17873,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "6dad9a6a89b415d4da041868c7bf33c0d9fd80af",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-133.json",
+        "blob": "46e09d72083cac209b2955254ad6247f69120021"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -17913,10 +17923,445 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-133-01",
       "reservedAt": "2026-12-29T10:10:42.092Z",
-      "chatRef": "CHAT-FICHA25-B03-133-01"
+      "chatRef": "CHAT-FICHA25-B03-133-01",
+      "verification": {
+        "commit": "6dad9a6a89b415d4da041868c7bf33c0d9fd80af",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-133.json",
+        "blob": "46e09d72083cac209b2955254ad6247f69120021"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-133-01",
+      "releaseProof": {
+        "commit": "6dad9a6a89b415d4da041868c7bf33c0d9fd80af",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-133.json",
+        "blob": "46e09d72083cac209b2955254ad6247f69120021",
+        "runId": "KG-TR-FICHA25-001-B03-133-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-134": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-134",
+      "title": "E1-02 XXXIII-NQ: Requisitos, progressão, perícias e proficiências",
+      "description": "Ref-5592 Fantasma Homicida (classe ficcional D&D3.5): Conferir requisitos de ingresso de BBA/tendência/talentos/4 exigências de graduação, progressão, lista 13 perícias e omissão de proficiências armas simples, comuns e armadura leve. Distinguir confirmação nominal e teste funcional. Fonte Livro Completo do Aventureiro PDF43–45 (impressas39–41) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-133"
+      ],
+      "contractPath": "tarefas/B03-134.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-134:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-134.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-134-01",
+      "reservedAt": "2026-12-29T10:15:32.450Z"
+    },
+    "B03-135": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-135",
+      "title": "E1-02 XXXIII-NR: Passo Fantasma — 1.1/4.1/6.1/7.1/10.1",
+      "description": "Ref-5592 Fantasma Homicida (classe ficcional D&D3.5): Sob, ação rápida sem reação, 1 rodada, progressão de usos 1/2/3/4, alternativa etérea no 6; remissões autorizadas a invisibilidade/etereidade e ações rápidas; preservar erro tabela 1/da e parcelas truncadas; não misturar com ninja. Fonte Livro Completo do Aventureiro PDF43–45 (impressas39–41) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-134"
+      ],
+      "contractPath": "tarefas/B03-135.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-135:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-135.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-136": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-136",
+      "title": "E1-02 XXXIII-NS: Ataque Súbito — 2.1/5.1/8.1",
+      "description": "Ref-5592 Fantasma Homicida (classe ficcional D&D3.5): Ext, progressão 1/2/3d6, negar bônus Destreza CA mesmo se inexistente, remissão ao ninja (PDF12 impressa8); exemplo e acumulação com Ataque Furtivo, limites próprios, condição flanqueamento isolado não basta. Fonte Livro Completo do Aventureiro PDF43–45 (impressas39–41) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-135"
+      ],
+      "contractPath": "tarefas/B03-136.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-136:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-136.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-137": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-137",
+      "title": "E1-02 XXXIII-NT: Ataque Aterrador — efeito no alvo primário 3.1/6.1/9.1",
+      "description": "Ref-5592 Fantasma Homicida (classe ficcional D&D3.5): Sob, 1/2/3 usos/dia, designação de ataque súbito corpo a corpo, condição Ataque Poderoso e penalidade mínima, teste Vontade, condições e duração de efeito, imunidades e limiar DV/nível de personagem; separar testemunhas. Somente jogo ficcional. Fonte Livro Completo do Aventureiro PDF43–45 (impressas39–41) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-136"
+      ],
+      "contractPath": "tarefas/B03-137.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-137:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-137.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-138": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-138",
+      "title": "E1-02 XXXIII-NU: Ataque Aterrador — efeito em testemunhas 3.1/6.1/9.1",
+      "description": "Ref-5592 Fantasma Homicida (classe ficcional D&D3.5): Sob, observação, área, exclusões, limiar DV/nível classe+Car, duração, teste de resistência; divergência visual CD 'tu' e exemplo CD12+bônus; preservar origem e incertezas, não generalizar imunidades da vítima sem fonte. Somente jogo ficcional. Fonte Livro Completo do Aventureiro PDF43–45 (impressas39–41) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-137"
+      ],
+      "contractPath": "tarefas/B03-138.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-138:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-138.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-139": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-139",
+      "title": "E1-02 XXXIII-NV: Visão Fantasmagórica — parcela 7.1",
+      "description": "Ref-5592 Fantasma Homicida (classe ficcional D&D3.5): Sob, capacidade de observar criaturas etéreas e invisíveis como materiais, não visão no escuro ou verdade genérica, limites de linha de visão e efeitos, distinguir percepção e capacidade de interagir/atacar. Fonte Livro Completo do Aventureiro PDF43–45 (impressas39–41) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-138"
+      ],
+      "contractPath": "tarefas/B03-139.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-139:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-139.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-140": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-140",
+      "title": "E1-02 XXXIII-NW: Trespassar Aterrador — parcela 10.1",
+      "description": "Ref-5592 Fantasma Homicida (classe ficcional D&D3.5): Sob, remissão ao talento Trespassar, gatilho ataque aterrador com resultado, ataque imediato adicional e condição de novo alvo, não deduz uso diário se satisfaz regra; divergência fonte corpo 1º vs tabela10º, visual confirmado, não arbitrar. Somente mecânica ficcional. Fonte Livro Completo do Aventureiro PDF43–45 (impressas39–41) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-139"
+      ],
+      "contractPath": "tarefas/B03-140.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-140:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-140.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-141": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-141",
+      "title": "E1-02 XXXIII-NX: Conciliação documental Fantasma Homicida",
+      "description": "Ref-5592 Fantasma Homicida (classe ficcional D&D3.5): Conciliar 13 concessões, 10 posições, 5 mecanismos, 9 completas/4 parciais/0 omitidas, 8 recibos B133–140; requisitos e omissão de proficiências, 1/da, CD tu, 1º vs10º, próximo ref. Sem fechar B03. Fonte Livro Completo do Aventureiro PDF43–45 (impressas39–41) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-140"
+      ],
+      "contractPath": "tarefas/B03-141.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-141:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-141.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T10:11:49.283Z",
+  "updatedAt": "2026-12-29T10:15:32.450Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -22205,6 +22650,30 @@
     "FICHA25-B03-133-ATTACH-01": {
       "fingerprint": "d79beedd4060ae0703355b8f07cf84ee2db6c51887a42a76a5162cfa0269d03e",
       "revision": 1072
+    },
+    "FICHA25-B03-133-RESULT-01": {
+      "fingerprint": "8e2ba59e6d8390713b35ea69a9289beb278658d224ac7bf8534862ffa4ce0cac",
+      "revision": 1073
+    },
+    "FICHA25-B03-133-VERIFY-01": {
+      "fingerprint": "73a814ff9ee68ab15c94bf4fc26e8d23af2462ebfdde29df4becd563f8c58961",
+      "revision": 1074
+    },
+    "FICHA25-B03-133-RELEASE-01": {
+      "fingerprint": "3198bc6a640685f7a756557a6994408cd3363e6e8b4c8675598a269c118dac65",
+      "revision": 1075
+    },
+    "FICHA25-EXTEND-PLAN-B03-31": {
+      "fingerprint": "a9bdfe21837280d02a3638ecece874fea86048ec340e4f93417bb4083ab6ae93",
+      "revision": 1076
+    },
+    "FICHA25-B03-134-AUTHORIZE-01": {
+      "fingerprint": "5f1a5ef449740f21307b4d69878d96d7296ef4a06b1fd9ab88b8da69eb2b42a0",
+      "revision": 1077
+    },
+    "FICHA25-B03-134-RESERVE-01": {
+      "fingerprint": "eeb526c5ae159b42a33dafb4230727ce2a76a806f79eda91cfb086e82751c6a5",
+      "revision": 1078
     }
   },
   "planExpansions": [
@@ -22880,6 +23349,29 @@
       },
       "additions": [
         "B03-133"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-31",
+      "proof": {
+        "commit": "6dad9a6a89b415d4da041868c7bf33c0d9fd80af",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-133.json",
+        "blob": "46e09d72083cac209b2955254ad6247f69120021"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-134",
+        "B03-135",
+        "B03-136",
+        "B03-137",
+        "B03-138",
+        "B03-139",
+        "B03-140",
+        "B03-141"
       ],
       "dependencyUpdates": {}
     }
