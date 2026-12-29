@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-041",
+    "COV-042"
+  ],
+  "id": "COV-043",
+  "title": "Cobertura: últimas candidatas de prestígio",
+  "description": "ref-4969: 3.1 (XXXIII-HO); ref-5007: 2.1 (XXXIII-HX), 3.1 (XXXIII-HX), 4.1 (XXXIII-HX); ref-5019: 6.1 (XXXIII-ID); ref-5031: 3.1 (XXXIII-IJ), 6.1 (XXXIII-IJ), 9.1 (XXXIII-IJ), 10.1 (XXXIII-IJ); ref-5038: 1.1 (XXXIII-IK), 3.1 (XXXIII-IK), 5.1 (XXXIII-IK). Reusar anexo e catálogo fixados; nenhuma promoção sem prova explícita.",
+  "criteria": "Tabela de chaves, recibos, lacunas e limites; nenhum efeito real testado.",
+  "contractPath": "tarefas/COV-043.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-043:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-043.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
