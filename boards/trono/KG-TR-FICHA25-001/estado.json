@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 1726,
+  "revision": 1732,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -1734,7 +1734,13 @@
     "FICHA25-EXTEND-PLAN-B03-66",
     "FICHA25-B03-236-AUTHORIZE-01",
     "FICHA25-B03-236-RESERVE-01",
-    "FICHA25-B03-236-ATTACH-01"
+    "FICHA25-B03-236-ATTACH-01",
+    "FICHA25-B03-236-RESULT-01",
+    "FICHA25-B03-236-VERIFY-01",
+    "FICHA25-B03-236-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-67",
+    "FICHA25-B03-237-AUTHORIZE-01",
+    "FICHA25-B03-237-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -26349,9 +26355,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "5e30c13b92b14d6ac2d12b7aee9e045daed5fe4c",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-236.json",
+        "blob": "32528666fabd271d8576e90f87eb5532e5b91a86"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -26395,10 +26405,81 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-236-01",
       "reservedAt": "2026-12-29T16:50:53.259Z",
-      "chatRef": "CHAT-FICHA25-B03-236-01"
+      "chatRef": "CHAT-FICHA25-B03-236-01",
+      "verification": {
+        "commit": "5e30c13b92b14d6ac2d12b7aee9e045daed5fe4c",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-236.json",
+        "blob": "32528666fabd271d8576e90f87eb5532e5b91a86"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-236-01",
+      "releaseProof": {
+        "commit": "5e30c13b92b14d6ac2d12b7aee9e045daed5fe4c",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-236.json",
+        "blob": "32528666fabd271d8576e90f87eb5532e5b91a86",
+        "runId": "KG-TR-FICHA25-001-B03-236-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-237": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-237",
+      "title": "E1-02 XXXIII-RP: Conciliação documental do Ollam",
+      "description": "Ref-5679: conciliar três recibos B03-234–236. Seis componentes na tabela, cinco posições, quatro famílias, três presentes nominalmente e três omitidos; duas completas, duas omitidas, uma parcial. Seis requisitos textuais, 25 graduações, 13 famílias, especializações, três categorias abstratas de proficiência ausentes; distinguir regra alternativa condicional de conjuração de três avanços ordinários, sem somar duplicações. Sem teste, alteração ou homologação.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-236"
+      ],
+      "contractPath": "tarefas/B03-237.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-237:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-237.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-237-01",
+      "reservedAt": "2026-12-29T16:54:16.546Z"
     }
   },
-  "updatedAt": "2026-12-29T16:52:02.145Z",
+  "updatedAt": "2026-12-29T16:54:16.546Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -33303,6 +33384,30 @@
     "FICHA25-B03-236-ATTACH-01": {
       "fingerprint": "f18fc7d47cd8d1e1813bb948c036d99e67a81bbb9455395704e6bd017638642c",
       "revision": 1726
+    },
+    "FICHA25-B03-236-RESULT-01": {
+      "fingerprint": "fefd1cf5a9e9eeb4ff24732a1e25b903ba02f22c72c9cd878da844ae4dab4ff2",
+      "revision": 1727
+    },
+    "FICHA25-B03-236-VERIFY-01": {
+      "fingerprint": "bfa8c499f56cc8b949399eedbb8146f5dd3b1fca42a1b2b3e99ee5b0257233ac",
+      "revision": 1728
+    },
+    "FICHA25-B03-236-RELEASE-01": {
+      "fingerprint": "b29b0ae03c612f12f8b742a1c4282b0935ca8aceca216188318852d63894cf2f",
+      "revision": 1729
+    },
+    "FICHA25-EXTEND-PLAN-B03-67": {
+      "fingerprint": "d2b34115afc61b69b78b3af546a8497e41730e0ac32c26d9b5592d20bf5b1fb9",
+      "revision": 1730
+    },
+    "FICHA25-B03-237-AUTHORIZE-01": {
+      "fingerprint": "ca2c0d6115e9745b1ae98960f0598bb3f1005a7c7318ff715c0b7e54fbb89971",
+      "revision": 1731
+    },
+    "FICHA25-B03-237-RESERVE-01": {
+      "fingerprint": "e9c4da08455c2fc7d8e7c4879da8fb777cfacaa660c14667286504b5579f73e3",
+      "revision": 1732
     }
   },
   "planExpansions": [
@@ -34621,6 +34726,22 @@
       },
       "additions": [
         "B03-236"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-67",
+      "proof": {
+        "commit": "5e30c13b92b14d6ac2d12b7aee9e045daed5fe4c",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-236.json",
+        "blob": "32528666fabd271d8576e90f87eb5532e5b91a86"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-237"
       ],
       "dependencyUpdates": {}
     }
