@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "FONTES",
+    "CODIGO"
+  ],
+  "id": "B03-023",
+  "title": "E1-02 XXXIII-JJ: triagem nominal do Punho Iluminado",
+  "description": "Ref-5070: comparar integralmente a Tabela 2–19 e descrições correspondentes do Punho Iluminado (incluindo habilidades de monge, ataque chi, punho energético, punho arcano, restauração/rejuvenescimento arcano, manter raio, alma de diamante e evolução por nível). Separar lacunas nominais, discrepâncias de nomes na fonte, posições e progressão de conjurador já auditada; não começar mecânica individual.",
+  "criteria": "Matriz por nível/nome/posição, catálogo e fonte, lacunas efetivas e propostas de recortes mínimos; separar nomes divergentes de ausência nominal, efeitos e progressão; não refazer diagnósticos válidos ou homologar. Restringir a minuta privada; coordenador materializa evidência sanitizada após validação.",
+  "dependsOn": [
+    "B03-022"
+  ],
+  "contractPath": "tarefas/B03-023.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-023:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B03-023.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+    ],
+    "restrictions": [
+      "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+      "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+      "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+    ]
+  }
+}
