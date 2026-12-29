@@ -1,0 +1,51 @@
+{
+  "owner": "Gepeto / executor determinístico",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-INDEX:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-029",
+    "COV-030"
+  ],
+  "id": "COV-032",
+  "title": "Cobertura: MATRIZ-CANDIDATOS verificar candidatos por posição",
+  "description": "Reusar recortes anteriores XXXIII e respectivos recortes canônicos. Pré-triagem determinística de todos os candidatos restantes por ID+posição explícita no recorte e índice presente no catálogo correto; excluir classes em execução; produzir tabela privada com chaves passíveis de revisão e lacunas. Não promove por si só nem substitui revisão documental. Exclusivamente dados e regras abstratas de RPG fictício.",
+  "criteria": "Tabela de candidatos elegíveis à confirmação e rejeitados, com recorte e SHA fixados, sem promover mecanicamente ou alterar produção.",
+  "contractPath": "tarefas/COV-032.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-032:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-032.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
