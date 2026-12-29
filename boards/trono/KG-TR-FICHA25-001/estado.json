@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 1935,
+  "revision": 1946,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -1943,7 +1943,18 @@
     "FICHA25-COVERAGE-COV-018-AUTHORIZE",
     "FICHA25-COVERAGE-COV-018-RESERVE",
     "FICHA25-COVERAGE-COV-017-ATTACH_CHAT",
-    "FICHA25-COVERAGE-COV-018-ATTACH_CHAT"
+    "FICHA25-COVERAGE-COV-018-ATTACH_CHAT",
+    "FICHA25-COVERAGE-COV-017-RESULT",
+    "FICHA25-COVERAGE-COV-017-VERIFY",
+    "FICHA25-COVERAGE-COV-017-RELEASE",
+    "FICHA25-COVERAGE-COV-018-RESULT",
+    "FICHA25-COVERAGE-COV-018-VERIFY",
+    "FICHA25-COVERAGE-COV-018-RELEASE",
+    "FICHA25-COVERAGE-EXTEND-019-020",
+    "FICHA25-COVERAGE-COV-019-AUTHORIZE",
+    "FICHA25-COVERAGE-COV-019-RESERVE",
+    "FICHA25-COVERAGE-COV-020-AUTHORIZE",
+    "FICHA25-COVERAGE-COV-020-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -28942,9 +28953,13 @@
       "priority": 98,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "93a839dc9f4f84e19206fdeae80bc5956fb585a9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/COV-017.json",
+        "blob": "ddafbeae9c4238445fb27a3babd3777152153ac1"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -28985,7 +29000,20 @@
       },
       "runId": "KG-TR-FICHA25-001-COV-017-01",
       "reservedAt": "2026-12-29T21:04:32.719Z",
-      "chatRef": "CHAT-FICHA25-COV-017-01"
+      "chatRef": "CHAT-FICHA25-COV-017-01",
+      "verification": {
+        "commit": "93a839dc9f4f84e19206fdeae80bc5956fb585a9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/COV-017.json",
+        "blob": "ddafbeae9c4238445fb27a3babd3777152153ac1"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-COV-017-01",
+      "releaseProof": {
+        "commit": "93a839dc9f4f84e19206fdeae80bc5956fb585a9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/COV-017.json",
+        "blob": "ddafbeae9c4238445fb27a3babd3777152153ac1",
+        "runId": "KG-TR-FICHA25-001-COV-017-01",
+        "outcome": "FINISHED"
+      }
     },
     "COV-018": {
       "owner": "Gepeto / auditor Instant",
@@ -28998,9 +29026,13 @@
       "priority": 98,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "93a839dc9f4f84e19206fdeae80bc5956fb585a9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/COV-018.json",
+        "blob": "72accff8d85dfbc4b3dbce4436a87c51f4d41c96"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -29041,10 +29073,133 @@
       },
       "runId": "KG-TR-FICHA25-001-COV-018-01",
       "reservedAt": "2026-12-29T21:04:32.719Z",
-      "chatRef": "CHAT-FICHA25-COV-018-01"
+      "chatRef": "CHAT-FICHA25-COV-018-01",
+      "verification": {
+        "commit": "93a839dc9f4f84e19206fdeae80bc5956fb585a9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/COV-018.json",
+        "blob": "72accff8d85dfbc4b3dbce4436a87c51f4d41c96"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-COV-018-01",
+      "releaseProof": {
+        "commit": "93a839dc9f4f84e19206fdeae80bc5956fb585a9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/COV-018.json",
+        "blob": "72accff8d85dfbc4b3dbce4436a87c51f4d41c96",
+        "runId": "KG-TR-FICHA25-001-COV-018-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "COV-019": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "COVERAGE"
+      ],
+      "dependsOn": [
+        "COV-017",
+        "COV-018"
+      ],
+      "id": "COV-019",
+      "title": "Cobertura: ref-5615 vincular recortes anteriores",
+      "description": "Reusar B03-171–179 e recortes canônicos. Sete chaves, três previamente indexadas (2.1/5.1/8.1); quatro sem índice (1.1/3.1/9.1/10.1); sete omissões nominais agregadas. Exclusivamente dados e regras abstratas de RPG fictício.",
+      "criteria": "Tabela exata de chaves, recibos existentes, lacunas e limites sem recontagem; nenhum efeito real testado.",
+      "contractPath": "tarefas/COV-019.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "COVERAGE",
+          "CODIGO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-019:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/COV-019.json"
+        ],
+        "restrictions": [
+          "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+          "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-COV-019-01",
+      "reservedAt": "2026-12-29T21:08:57.101Z"
+    },
+    "COV-020": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "COVERAGE"
+      ],
+      "dependsOn": [
+        "COV-017",
+        "COV-018"
+      ],
+      "id": "COV-020",
+      "title": "Cobertura: ref-5638 vincular recortes anteriores",
+      "description": "Reusar B03-206–215 e recortes canônicos. Nove chaves, três previamente indexadas (3.1/6.1/9.1); seis sem índice (1.1/2.1/5.1/7.1/8.1/10.1); nove omissões nominais agregadas. Exclusivamente dados e regras abstratas de RPG fictício.",
+      "criteria": "Tabela exata de chaves, recibos existentes, lacunas e limites sem recontagem; nenhum efeito real testado.",
+      "contractPath": "tarefas/COV-020.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "COVERAGE",
+          "CODIGO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-020:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/COV-020.json"
+        ],
+        "restrictions": [
+          "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+          "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-COV-020-01",
+      "reservedAt": "2026-12-29T21:08:57.101Z"
     }
   },
-  "updatedAt": "2026-12-29T21:06:23.744Z",
+  "updatedAt": "2026-12-29T21:08:57.101Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -36785,6 +36940,50 @@
     "FICHA25-COVERAGE-COV-018-ATTACH_CHAT": {
       "fingerprint": "576bbad2ea7e7d37deef2b6fd65f1dcbdafc309cdff542cb5c06251299c1d5ce",
       "revision": 1935
+    },
+    "FICHA25-COVERAGE-COV-017-RESULT": {
+      "fingerprint": "1a6ed8be52a7bc2bd75892efe8e945c6c328730280753a00a34d4ab470e5aed0",
+      "revision": 1936
+    },
+    "FICHA25-COVERAGE-COV-017-VERIFY": {
+      "fingerprint": "ed20dd00f620c802ed673377b6784bbd9cb8c6ac89298b7feb15cd9c0115c3f1",
+      "revision": 1937
+    },
+    "FICHA25-COVERAGE-COV-017-RELEASE": {
+      "fingerprint": "7ac4a8c8afb6f2953964db7b2bfd8265c10ca62cb59ca55793030110929e2e9e",
+      "revision": 1938
+    },
+    "FICHA25-COVERAGE-COV-018-RESULT": {
+      "fingerprint": "13eafdea1d33197239784b4d9ea486164c573b4bb0de1bbac86c0d5f586d5e3a",
+      "revision": 1939
+    },
+    "FICHA25-COVERAGE-COV-018-VERIFY": {
+      "fingerprint": "1d66571fb2b043e792e96f9118115d818685fa0e2d56fc7bfe7e1d7a63fec13c",
+      "revision": 1940
+    },
+    "FICHA25-COVERAGE-COV-018-RELEASE": {
+      "fingerprint": "ddc33c541f7689f4a8c3d6d765707983ffc53f7de3da4ac00e203f6f41eada73",
+      "revision": 1941
+    },
+    "FICHA25-COVERAGE-EXTEND-019-020": {
+      "fingerprint": "bd58b41dc971d137d9ab0f99cdbe54b077b9f0802a1aff244615416fa9a906cb",
+      "revision": 1942
+    },
+    "FICHA25-COVERAGE-COV-019-AUTHORIZE": {
+      "fingerprint": "5b7e94d6c245fc5a2ca4131a33ac1c36ee85f807e26cea366ad10ca42813c3ee",
+      "revision": 1943
+    },
+    "FICHA25-COVERAGE-COV-019-RESERVE": {
+      "fingerprint": "f47b9a999044a1c69487d2bd3a829ee60a3d7014d6c8e7ec85f77f4cddbd2961",
+      "revision": 1944
+    },
+    "FICHA25-COVERAGE-COV-020-AUTHORIZE": {
+      "fingerprint": "06a0087e024f1f300276c3905ae9b24b867a298078faceca71a6dfd5d0c59153",
+      "revision": 1945
+    },
+    "FICHA25-COVERAGE-COV-020-RESERVE": {
+      "fingerprint": "0bd050a50b7aaf011c95731259fa7ccc02223e091beb71df79f26b7e57edbbd1",
+      "revision": 1946
     }
   },
   "planExpansions": [
@@ -38466,6 +38665,23 @@
       "additions": [
         "COV-017",
         "COV-018"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-COVERAGE-EXTEND-019-020",
+      "proof": {
+        "commit": "93a839dc9f4f84e19206fdeae80bc5956fb585a9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/COV-018.json",
+        "blob": "72accff8d85dfbc4b3dbce4436a87c51f4d41c96"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "COV-019",
+        "COV-020"
       ],
       "dependencyUpdates": {}
     }
