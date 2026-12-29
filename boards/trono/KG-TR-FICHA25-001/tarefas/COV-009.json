@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-007",
+    "COV-008"
+  ],
+  "id": "COV-009",
+  "title": "Cobertura: ref-5658 vincular recortes anteriores",
+  "description": "Reutilizar B03-220–223; dez chaves 1.1–10.1, onze componentes-fonte, quatro posições com lacunas ou parciais (1/4/7/10). Mapear nominal, omissões e dependências de teste sem reconstruir prova válida.",
+  "criteria": "Vínculo chave a chave comprovável; separar omissão/efeito, sem contagem duplicada; documentação não é execução.",
+  "contractPath": "tarefas/COV-009.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-009:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-009.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

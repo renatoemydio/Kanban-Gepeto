@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / executor determinístico",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_TESTS_ISOLATED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 97,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-007",
+    "COV-008"
+  ],
+  "id": "COV-011",
+  "title": "Ensaio sintético: elegibilidade e escolha persistente de classe",
+  "description": "Verificar no motor isolado fixado os requisitos estruturados e representação de uma escolha exclusiva persistente de RPG, com fixture inteiramente sintética e sem dados reais (ref-5696/recibos COV-002/004). Executar apenas chamadas de catálogo/validação que existam; se a API de escolha não existir, documentar ausência de representação na interface testada, não inferir ausência universal.",
+  "criteria": "Fixture/esperado/observado/saída e limites verificáveis. Sem regra ou código de produção alterado, sem dados reais e sem homologação.",
+  "contractPath": "tarefas/COV-011.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-011:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-011.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
