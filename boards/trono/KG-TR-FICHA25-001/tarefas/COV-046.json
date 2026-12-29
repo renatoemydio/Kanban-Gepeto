@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-043",
+    "COV-044"
+  ],
+  "id": "COV-046",
+  "title": "Cobertura: auditoria primária Divino A",
+  "description": "Examinar 16 posições SEM_RECORTE de ref-6056 e ref-6065, Livro Completo do Divino, PDF físico 25–29; confirmar tabela e prosa e distinguir chaves do catálogo de efeitos/conjuração não registrados. ref-6056: 1.1, 5.1, 6.1, 7.1, 9.1, 10.1; ref-6065: 1.1, 2.1, 3.1, 4.1, 5.1, 6.1, 7.1, 8.1, 9.1, 10.1. Para cada chave identifique locus físico e nível, correspondência nominal, ressalvas e omissões separadas. Não reproduzir texto protegido; se sem fonte acessível, manter pendente. Somente leitura.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-046.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-046:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-046.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
