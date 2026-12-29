@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "FONTES",
+    "CODIGO"
+  ],
+  "id": "B03-005",
+  "title": "E1-02 XXXIII-IR: Mudança reflexiva",
+  "description": "Ref-5043, 7.1: apenas esta regra. Verificar condição, economia de ação, limite e rota documentada, sem inferir execução. Próximo XXXIII-IS, Variedade infinita 10.1.",
+  "criteria": "Fonte autorizada lida, cadastro, regra/descrição/efeito separados, expectativa e observação com escopo; sem alegar teste em leitura. Executor retorna minuta privada na conversa e não grava repositório público. Coordenador valida e apõe apenas o bloco documentado no anexo canônico usando CAS, preserva prefixo e relê commit/main; recibo próprio público sanitizado. Gate B03 permanece bloqueada até filhos e saldo real verificados, não basta esta sequência.",
+  "dependsOn": [
+    "B03-004"
+  ],
+  "contractPath": "tarefas/B03-005.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-005:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B03-005.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+    ],
+    "restrictions": [
+      "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+      "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+      "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+    ]
+  }
+}

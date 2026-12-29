@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "phase": "B03",
+  "scope": "PLAN_EXPANSION",
+  "proof": {
+    "commit": "d6baa2dd238066626620f67dea087c5f217bc4f2",
+    "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-002.json",
+    "blob": "b834a93965bff8e926264221d25aea3b0c19239e"
+  },
+  "canonicalBase": {
+    "commit": "f85f837fd526909b5b5a3cea6780eab76ea93809",
+    "blob": "28e65ec4f0f9b1defbfe57dfd698a868b3de10e1",
+    "next": "XXXIII-IP"
+  },
+  "additions": [
+    {
+      "id": "B03-003",
+      "dependsOn": [
+        "B03-002"
+      ],
+      "contractPath": "tarefas/B03-003.json"
+    },
+    {
+      "id": "B03-004",
+      "dependsOn": [
+        "B03-003"
+      ],
+      "contractPath": "tarefas/B03-004.json"
+    },
+    {
+      "id": "B03-005",
+      "dependsOn": [
+        "B03-004"
+      ],
+      "contractPath": "tarefas/B03-005.json"
+    },
+    {
+      "id": "B03-006",
+      "dependsOn": [
+        "B03-005"
+      ],
+      "contractPath": "tarefas/B03-006.json"
+    }
+  ],
+  "dependencyUpdates": {},
+  "parentGate": {
+    "taskId": "B03",
+    "status": "BLOQUEADA",
+    "authorization": false,
+    "reason": "DEPENDENCIA_INVALIDADA; historical engine guard forbids rewiring an invalidated task, even never executed",
+    "coordinatorRule": "Do not reopen or authorize B03 until every required child receipt across the residual scope, including future expansions, has been verified and released. These four are only the next bounded rules of ref-5043, not completion of residual coverage.",
+    "doesNotBypassAnyExistingGate": true,
+    "otherParentTasksRemainUnchanged": true
+  },
+  "privacy": {
+    "executor": "PRIVATE_CHAT_DRAFT_ONLY",
+    "publicWrites": "COORDINATOR_AFTER_SANITIZATION",
+    "privateReferencesOpaque": true
+  }
+}
