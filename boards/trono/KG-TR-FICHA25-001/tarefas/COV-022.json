@@ -1,0 +1,52 @@
+{
+  "owner": "Gepeto / executor determinístico",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_TESTS_ISOLATED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 97,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-015",
+    "COV-016",
+    "COV-020"
+  ],
+  "id": "COV-022",
+  "title": "Ensaio sintético: progressão de conjuração",
+  "description": "No pin isolado e fixture sintética, testar API casting_steps/checked_casting para ref-5629/5638/5679 em níveis com e sem progressão documentada, escolha elegível e controle positivo de classe que tem configuração. Sem dados reais; não implementar nem alterar produção. Distinguir ausência de configuração da ausência funcional universal.",
+  "criteria": "Fixture/esperado/observado/saída e limites verificáveis. Sem regra ou código de produção alterado, sem dados reais e sem homologação.",
+  "contractPath": "tarefas/COV-022.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-022:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-022.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
