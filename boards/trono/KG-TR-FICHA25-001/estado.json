@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 442,
+  "revision": 448,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -450,7 +450,13 @@
     "FICHA25-B03-030-RELEASE-01",
     "FICHA25-B03-031-AUTHORIZE-01",
     "FICHA25-B03-031-RESERVE-01",
-    "FICHA25-B03-031-ATTACH-01"
+    "FICHA25-B03-031-ATTACH-01",
+    "FICHA25-B03-031-RESULT-01",
+    "FICHA25-B03-031-VERIFY-01",
+    "FICHA25-B03-031-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-13",
+    "FICHA25-B03-032-AUTHORIZE-01",
+    "FICHA25-B03-032-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -9485,9 +9491,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "1c51bfbce49d585d46f62bf878b45cea7a93d294",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-031.json",
+        "blob": "8b4ab70fe3d90fb743a56a539b91e6af648e74c4"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -9531,10 +9541,445 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-031-01",
       "reservedAt": "2026-12-29T03:50:13.622Z",
-      "chatRef": "CHAT-FICHA25-B03-031-01"
+      "chatRef": "CHAT-FICHA25-B03-031-01",
+      "verification": {
+        "commit": "1c51bfbce49d585d46f62bf878b45cea7a93d294",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-031.json",
+        "blob": "8b4ab70fe3d90fb743a56a539b91e6af648e74c4"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-031-01",
+      "releaseProof": {
+        "commit": "1c51bfbce49d585d46f62bf878b45cea7a93d294",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-031.json",
+        "blob": "8b4ab70fe3d90fb743a56a539b91e6af648e74c4",
+        "runId": "KG-TR-FICHA25-001-B03-031-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-032": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-032",
+      "title": "E1-02 XXXIII-JS: Especialização elemental e resistência à energia",
+      "description": "Ref-5076: diagnóstico documental e mecânico estático exclusivo de Especialização elemental e resistência à energia (1.1, resistência 5 (sem posição nominal), 4.1 e 7.1; escolha do elemento, descritor, substituição/limite, resistência progressiva 5/10/20, sem somar.). Confrontar fonte autorizada e catálogo/rotas pertinentes. Não repetir progressão de conjuração nem implementar.",
+      "criteria": "Fonte por página e posição real quando existir, aquisição, parâmetros de efeito e restrições confrontados com catálogo e rotas estáticas. Distinguir ausência nominal localizada, descrição e efeito, sem inventar posição/efeito/teste/ausência universal. Minuta privada e recibo sanitizado pelo coordenador, sem homologação de classe ou B03.",
+      "dependsOn": [
+        "B03-031"
+      ],
+      "contractPath": "tarefas/B03-032.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-032:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-032.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-032-01",
+      "reservedAt": "2026-12-29T03:54:05.097Z"
+    },
+    "B03-033": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-033",
+      "title": "E1-02 XXXIII-JT: Energia Penetrante",
+      "description": "Ref-5076: diagnóstico documental e mecânico estático exclusivo de Energia Penetrante (3.1 e 8.1; mecanismo, magias elegíveis, bônus no teste de conjuração +2/+4 e regra de progressão.). Confrontar fonte autorizada e catálogo/rotas pertinentes. Não repetir progressão de conjuração nem implementar.",
+      "criteria": "Fonte por página e posição real quando existir, aquisição, parâmetros de efeito e restrições confrontados com catálogo e rotas estáticas. Distinguir ausência nominal localizada, descrição e efeito, sem inventar posição/efeito/teste/ausência universal. Minuta privada e recibo sanitizado pelo coordenador, sem homologação de classe ou B03.",
+      "dependsOn": [
+        "B03-032"
+      ],
+      "contractPath": "tarefas/B03-033.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-033:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-033.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-034": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-034",
+      "title": "E1-02 XXXIII-JU: Foco em energia",
+      "description": "Ref-5076: diagnóstico documental e mecânico estático exclusivo de Foco em energia (5.1 e nível 10 sem posição nominal; efeito sobre CD +1/+2 e magias elegíveis; distinguir Energia Penetrante.). Confrontar fonte autorizada e catálogo/rotas pertinentes. Não repetir progressão de conjuração nem implementar.",
+      "criteria": "Fonte por página e posição real quando existir, aquisição, parâmetros de efeito e restrições confrontados com catálogo e rotas estáticas. Distinguir ausência nominal localizada, descrição e efeito, sem inventar posição/efeito/teste/ausência universal. Minuta privada e recibo sanitizado pelo coordenador, sem homologação de classe ou B03.",
+      "dependsOn": [
+        "B03-033"
+      ],
+      "contractPath": "tarefas/B03-034.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-034:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-034.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-035": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-035",
+      "title": "E1-02 XXXIII-JV: Imunidade a sono",
+      "description": "Ref-5076: diagnóstico documental e mecânico estático exclusivo de Imunidade a sono (2.1; aquisição, tipo, efeito, condições e distinção da imunidade de tipo.). Confrontar fonte autorizada e catálogo/rotas pertinentes. Não repetir progressão de conjuração nem implementar.",
+      "criteria": "Fonte por página e posição real quando existir, aquisição, parâmetros de efeito e restrições confrontados com catálogo e rotas estáticas. Distinguir ausência nominal localizada, descrição e efeito, sem inventar posição/efeito/teste/ausência universal. Minuta privada e recibo sanitizado pelo coordenador, sem homologação de classe ou B03.",
+      "dependsOn": [
+        "B03-034"
+      ],
+      "contractPath": "tarefas/B03-035.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-035:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-035.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-036": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-036",
+      "title": "E1-02 XXXIII-JW: Visão no Escuro",
+      "description": "Ref-5076: diagnóstico documental e mecânico estático exclusivo de Visão no Escuro (6.1; aquisição, tipo, distância e interação com visão anterior se prevista.). Confrontar fonte autorizada e catálogo/rotas pertinentes. Não repetir progressão de conjuração nem implementar.",
+      "criteria": "Fonte por página e posição real quando existir, aquisição, parâmetros de efeito e restrições confrontados com catálogo e rotas estáticas. Distinguir ausência nominal localizada, descrição e efeito, sem inventar posição/efeito/teste/ausência universal. Minuta privada e recibo sanitizado pelo coordenador, sem homologação de classe ou B03.",
+      "dependsOn": [
+        "B03-035"
+      ],
+      "contractPath": "tarefas/B03-036.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-036:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-036.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-037": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-037",
+      "title": "E1-02 XXXIII-JX: Imunidade a paralisia e venenos",
+      "description": "Ref-5076: diagnóstico documental e mecânico estático exclusivo de Imunidade a paralisia e venenos (9.1; aquisição, tipo, condições e efeitos específicos.). Confrontar fonte autorizada e catálogo/rotas pertinentes. Não repetir progressão de conjuração nem implementar.",
+      "criteria": "Fonte por página e posição real quando existir, aquisição, parâmetros de efeito e restrições confrontados com catálogo e rotas estáticas. Distinguir ausência nominal localizada, descrição e efeito, sem inventar posição/efeito/teste/ausência universal. Minuta privada e recibo sanitizado pelo coordenador, sem homologação de classe ou B03.",
+      "dependsOn": [
+        "B03-036"
+      ],
+      "contractPath": "tarefas/B03-037.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-037:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-037.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-038": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-038",
+      "title": "E1-02 XXXIII-JY: Perfeição elemental",
+      "description": "Ref-5076: diagnóstico documental e mecânico estático exclusivo de Perfeição elemental (10.1; transformação, características do tipo, seleção elemental e remissões a estatísticas de elemental Médio, limites e exceções, sem inferir detalhes não demonstrados.). Confrontar fonte autorizada e catálogo/rotas pertinentes. Não repetir progressão de conjuração nem implementar.",
+      "criteria": "Fonte por página e posição real quando existir, aquisição, parâmetros de efeito e restrições confrontados com catálogo e rotas estáticas. Distinguir ausência nominal localizada, descrição e efeito, sem inventar posição/efeito/teste/ausência universal. Minuta privada e recibo sanitizado pelo coordenador, sem homologação de classe ou B03.",
+      "dependsOn": [
+        "B03-037"
+      ],
+      "contractPath": "tarefas/B03-038.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-038:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-038.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-039": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-039",
+      "title": "E1-02 XXXIII-JZ: Imunidade a energia",
+      "description": "Ref-5076: diagnóstico documental e mecânico estático exclusivo de Imunidade a energia (10º nível, sem posição nominal; tipo e energia associada, distinguir resistência anterior e Perfeição Elemental.). Confrontar fonte autorizada e catálogo/rotas pertinentes. Não repetir progressão de conjuração nem implementar.",
+      "criteria": "Fonte por página e posição real quando existir, aquisição, parâmetros de efeito e restrições confrontados com catálogo e rotas estáticas. Distinguir ausência nominal localizada, descrição e efeito, sem inventar posição/efeito/teste/ausência universal. Minuta privada e recibo sanitizado pelo coordenador, sem homologação de classe ou B03.",
+      "dependsOn": [
+        "B03-038"
+      ],
+      "contractPath": "tarefas/B03-039.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-039:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-039.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T03:51:30.902Z",
+  "updatedAt": "2026-12-29T03:54:05.097Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -11303,6 +11748,30 @@
     "FICHA25-B03-031-ATTACH-01": {
       "fingerprint": "315cee49b7b9847cec8af74f4670f526914bff40d294701a032f1cd79e8a77c7",
       "revision": 442
+    },
+    "FICHA25-B03-031-RESULT-01": {
+      "fingerprint": "cdc687b61053d844bb55104fceba57a7319940e3579d590c841324c65b7ce02d",
+      "revision": 443
+    },
+    "FICHA25-B03-031-VERIFY-01": {
+      "fingerprint": "1c508e141725b8b7d79d234968a5de99c303101e8d3a8f1237c7e2f76c05b1c6",
+      "revision": 444
+    },
+    "FICHA25-B03-031-RELEASE-01": {
+      "fingerprint": "95f283ca85d95d23563079c32005bf60071112d39828d61d89efe1b541125192",
+      "revision": 445
+    },
+    "FICHA25-EXTEND-PLAN-B03-13": {
+      "fingerprint": "c437b9529621a078e986e91c22c0572021407943afd6c7947b3f1a416ad8bdce",
+      "revision": 446
+    },
+    "FICHA25-B03-032-AUTHORIZE-01": {
+      "fingerprint": "b21a36a121a6b91a684899b7f07d9b0e2470022de0768c0db787396d22c9f738",
+      "revision": 447
+    },
+    "FICHA25-B03-032-RESERVE-01": {
+      "fingerprint": "7f7a817e008805109f7ffc9eb9cb8bf61c34aeaebd0e4a526e71f8e2436b4f3b",
+      "revision": 448
     }
   },
   "planExpansions": [
@@ -11606,6 +12075,29 @@
       "additions": [
         "B03-030",
         "B03-031"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-13",
+      "proof": {
+        "commit": "1c51bfbce49d585d46f62bf878b45cea7a93d294",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-031.json",
+        "blob": "8b4ab70fe3d90fb743a56a539b91e6af648e74c4"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-032",
+        "B03-033",
+        "B03-034",
+        "B03-035",
+        "B03-036",
+        "B03-037",
+        "B03-038",
+        "B03-039"
       ],
       "dependencyUpdates": {}
     }

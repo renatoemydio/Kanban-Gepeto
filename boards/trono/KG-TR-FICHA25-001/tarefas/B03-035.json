@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "FONTES",
+    "CODIGO"
+  ],
+  "id": "B03-035",
+  "title": "E1-02 XXXIII-JV: Imunidade a sono",
+  "description": "Ref-5076: diagnóstico documental e mecânico estático exclusivo de Imunidade a sono (2.1; aquisição, tipo, efeito, condições e distinção da imunidade de tipo.). Confrontar fonte autorizada e catálogo/rotas pertinentes. Não repetir progressão de conjuração nem implementar.",
+  "criteria": "Fonte por página e posição real quando existir, aquisição, parâmetros de efeito e restrições confrontados com catálogo e rotas estáticas. Distinguir ausência nominal localizada, descrição e efeito, sem inventar posição/efeito/teste/ausência universal. Minuta privada e recibo sanitizado pelo coordenador, sem homologação de classe ou B03.",
+  "dependsOn": [
+    "B03-034"
+  ],
+  "contractPath": "tarefas/B03-035.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-035:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B03-035.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+    ],
+    "restrictions": [
+      "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+      "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+      "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+    ]
+  }
+}
