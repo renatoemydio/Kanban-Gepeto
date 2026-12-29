@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "FONTES",
+    "CODIGO"
+  ],
+  "id": "B03-229",
+  "title": "E1-02 XXXIII-RH: Triagem nominal e numérica ficcional ref-5673",
+  "description": "Ref-5673, classe ficcional de D&D3.5: conferir tabela do Livro Completo do Aventureiro a partir de PDF74, requisitos, parâmetros, números, tipos e contagens de dados RPG e lacunas. Apenas identificadores nominais/numéricos abstratos, sem descrever armas, fabricação, ataques, táticas, efeitos físicos, métodos reais ou sequência de uso. Não reproduzir texto protegido nem testar/implementar. Delimitar saldo específico.",
+  "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+  "dependsOn": [
+    "B03-228"
+  ],
+  "contractPath": "tarefas/B03-229.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-229:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B03-229.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+    ],
+    "restrictions": [
+      "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+      "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+      "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+    ]
+  }
+}
