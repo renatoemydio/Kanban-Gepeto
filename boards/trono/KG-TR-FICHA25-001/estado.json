@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 257,
+  "revision": 260,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -265,7 +265,10 @@
     "FICHA25-B03-001-RELEASE-01",
     "FICHA25-B03-002-AUTHORIZE-01",
     "FICHA25-B03-002-RESERVE-01",
-    "FICHA25-B03-002-ATTACH_CHAT-01"
+    "FICHA25-B03-002-ATTACH_CHAT-01",
+    "FICHA25-B03-002-RESULT-01",
+    "FICHA25-B03-002-VERIFY-01",
+    "FICHA25-B03-002-RELEASE-01"
   ],
   "tasks": {
     "A00": {
@@ -7096,9 +7099,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "d6baa2dd238066626620f67dea087c5f217bc4f2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-002.json",
+        "blob": "b834a93965bff8e926264221d25aea3b0c19239e"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -7142,10 +7149,23 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-002-01",
       "reservedAt": "2026-12-29T00:43:26.930Z",
-      "chatRef": "CHAT-FICHA25-B03-002-01"
+      "chatRef": "CHAT-FICHA25-B03-002-01",
+      "verification": {
+        "commit": "d6baa2dd238066626620f67dea087c5f217bc4f2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-002.json",
+        "blob": "b834a93965bff8e926264221d25aea3b0c19239e"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-002-01",
+      "releaseProof": {
+        "commit": "d6baa2dd238066626620f67dea087c5f217bc4f2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-002.json",
+        "blob": "b834a93965bff8e926264221d25aea3b0c19239e",
+        "runId": "KG-TR-FICHA25-001-B03-002-01",
+        "outcome": "FINISHED"
+      }
     }
   },
-  "updatedAt": "2026-12-29T00:45:20.223Z",
+  "updatedAt": "2026-12-29T00:48:03.303Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -8174,6 +8194,18 @@
     "FICHA25-B03-002-ATTACH_CHAT-01": {
       "fingerprint": "d6586477300da5c55a4c1bf6be95acbb0e40a5052b7530d259f84e0f327dc248",
       "revision": 257
+    },
+    "FICHA25-B03-002-RESULT-01": {
+      "fingerprint": "c4377551b9663c07187e9504419624ee235af675f727b6e3ad371801eb0a368e",
+      "revision": 258
+    },
+    "FICHA25-B03-002-VERIFY-01": {
+      "fingerprint": "4e811d41e81cf58bda90214148feadc624b4a4dcc4372e69a7d62f2aa5ee8f3b",
+      "revision": 259
+    },
+    "FICHA25-B03-002-RELEASE-01": {
+      "fingerprint": "2f55e57415ca70e755c28f6ab6642d70c33234d5de947abccf393a212ea2837e",
+      "revision": 260
     }
   },
   "planExpansions": [
