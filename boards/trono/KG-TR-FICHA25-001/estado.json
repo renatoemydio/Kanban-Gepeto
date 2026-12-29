@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 1128,
+  "revision": 1134,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -1136,7 +1136,13 @@
     "FICHA25-EXTEND-PLAN-B03-32",
     "FICHA25-B03-142-AUTHORIZE-01",
     "FICHA25-B03-142-RESERVE-01",
-    "FICHA25-B03-142-ATTACH-01"
+    "FICHA25-B03-142-ATTACH-01",
+    "FICHA25-B03-142-RESULT-01",
+    "FICHA25-B03-142-VERIFY-01",
+    "FICHA25-B03-142-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-33",
+    "FICHA25-B03-143-AUTHORIZE-01",
+    "FICHA25-B03-143-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -18607,9 +18613,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "3876aae0e2614bdd003089d9469de8155dc56eb2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-142.json",
+        "blob": "e4ff756f0d186daa278a74ca7f95a432238d8b41"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -18653,10 +18663,861 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-142-01",
       "reservedAt": "2026-12-29T10:54:52.026Z",
-      "chatRef": "CHAT-FICHA25-B03-142-01"
+      "chatRef": "CHAT-FICHA25-B03-142-01",
+      "verification": {
+        "commit": "3876aae0e2614bdd003089d9469de8155dc56eb2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-142.json",
+        "blob": "e4ff756f0d186daa278a74ca7f95a432238d8b41"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-142-01",
+      "releaseProof": {
+        "commit": "3876aae0e2614bdd003089d9469de8155dc56eb2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-142.json",
+        "blob": "e4ff756f0d186daa278a74ca7f95a432238d8b41",
+        "runId": "KG-TR-FICHA25-001-B03-142-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-143": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-143",
+      "title": "E1-02 XXXIII-NZ: Requisitos, progressão, perícias e proficiências",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Conferir Prontidão e quatro requisitos somando 25 graduações, omissão Evasão e requisito especial fictício, 26 perícias, DV d6, BBA médio, Ref forte, 8+Int, nenhuma proficiência adicional. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-142"
+      ],
+      "contractPath": "tarefas/B03-143.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-143:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-143.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-143-01",
+      "reservedAt": "2026-12-29T10:59:38.889Z"
+    },
+    "B03-144": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-144",
+      "title": "E1-02 XXXIII-OA: Sentir Armadilhas em Equipe",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra de RPG Ext nos patamares 1/4/7/10, efeito nos bônus de Reflexos e CA, coletivo e cumulação; tabela –1 vs descrição e exemplo +1 confirmado visualmente, omissão nível4, nível10 parcial. Sem procedimentos de armadilhas reais. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-143"
+      ],
+      "contractPath": "tarefas/B03-144.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-144:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-144.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-145": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-145",
+      "title": "E1-02 XXXIII-OB: Encontrar Armadilhas",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Concessão Ext omitida em 1.1; relação aos testes abstratos de perícia/CD e remissão de classe RPG; distinguir condições da regra ficcional, nenhum procedimento real para encontrar, fabricar, desarmar ou contornar armadilhas. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-144"
+      ],
+      "contractPath": "tarefas/B03-145.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-145:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-145.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-146": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-146",
+      "title": "E1-02 XXXIII-OC: Postura Firme",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra Ext 2º, condições abstratas de equilíbrio/escala, defesa e modificador no jogo, exemplo; não extrapolar uso para outras perícias. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-145"
+      ],
+      "contractPath": "tarefas/B03-146.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-146:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-146.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-147": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-147",
+      "title": "E1-02 XXXIII-OD: Infiltração em Equipe",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra RPG Ext 2/8, bônus abstratos do jogo e elegibilidade coletiva, contrastar catálogo, preservar diferença de unidade no exemplo somente como anomalia documental. Não descrever técnicas operacionais, reconhecimento, entrada ou evasão em locais reais; apenas abstração estatística e censo. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-146"
+      ],
+      "contractPath": "tarefas/B03-147.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-147:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-147.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-148": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-148",
+      "title": "E1-02 XXXIII-OE: Fuga",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra RPG Ext 3º, bônus de esquiva e condição de rodada, concessão temporária a aliado; ações de jogo e limites; não confundir com técnicas reais. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-147"
+      ],
+      "contractPath": "tarefas/B03-148.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-148:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-148.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-149": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-149",
+      "title": "E1-02 XXXIII-OF: Rastro Invisível",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra RPG Ext individual 3º e compartilhada 7º, remissão druida, parâmetros abstratos, omissão da variante coletiva. Sem técnicas reais de ocultação. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-148"
+      ],
+      "contractPath": "tarefas/B03-149.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-149:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-149.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-150": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-150",
+      "title": "E1-02 XXXIII-OG: Detectar Magia",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra SM 4º, frequência sem limite diário, remissão à magia RPG do Livro do Jogador; não presumir nível de conjurador não expresso nem equiparar outras classes. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-149"
+      ],
+      "contractPath": "tarefas/B03-150.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-150:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-150.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-151": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-151",
+      "title": "E1-02 XXXIII-OH: Ataque Furtivo em Equipe",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra de RPG Ext nos patamares 4/8, testes e bônus de jogo do ator/aliados, acumulação e restrições remissivas, nomes truncados. Não extrapolar a procedimentos reais. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-150"
+      ],
+      "contractPath": "tarefas/B03-151.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-151:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-151.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-152": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-152",
+      "title": "E1-02 XXXIII-OI: Amortecer Impacto",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra Ext, tabela 5º, fonte corpo omite número do nível confirmado visualmente; remissão Ladino, efeito abstrato sobre PV, limites de fonte, sem inventar aquisição ou uso. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-151"
+      ],
+      "contractPath": "tarefas/B03-152.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-152:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-152.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-153": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-153",
+      "title": "E1-02 XXXIII-OJ: Conceder Ação de Movimento",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra Ext 5/9, frequências 1/2 por dia, economia de ações de RPG e iniciativa, aliados e exclusão própria, posições truncada/parcial, sem criar ação adicional além do texto. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-152"
+      ],
+      "contractPath": "tarefas/B03-153.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-153:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-153.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-154": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-154",
+      "title": "E1-02 XXXIII-OK: Evasão Aprimorada",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra Ext, tabela 6º e corpo 8º visualmente confirmado; testar somente interpretação documental de Reflexos e mitigação, distinguir C/I e não arbitrar conflito. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-153"
+      ],
+      "contractPath": "tarefas/B03-154.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-154:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-154.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-155": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-155",
+      "title": "E1-02 XXXIII-OL: Maestria em Perícia",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra Ext 6º e testes abstratos de jogo, quatro perícias específicas; remissão/contraste com Ladino sem transpor escolhas, nome truncado. Sem procedimentos de invasão reais. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-154"
+      ],
+      "contractPath": "tarefas/B03-155.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-155:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-155.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-156": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-156",
+      "title": "E1-02 XXXIII-OM: Instrumentos Especializados",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra RPG Ext 6º omitida, categorias de perícia, bônus e não cumulação, parâmetros abstratos de jogo e dependência de Infiltração; não descrever construção/obtenção/uso de ferramentas para intrusão ou técnicas reais. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-155"
+      ],
+      "contractPath": "tarefas/B03-156.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-156:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-156.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-157": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-157",
+      "title": "E1-02 XXXIII-ON: Mimetismo",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Regra Ext 10º, perícia fictícia em terreno natural e remissão Ranger; distinguir camuflagem/ocultação, equivalência nominal não prova funcionamento; sem técnica de evasão real. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-156"
+      ],
+      "contractPath": "tarefas/B03-157.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-157:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-157.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-158": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-158",
+      "title": "E1-02 XXXIII-OO: Conciliação Infiltrador Noturno",
+      "description": "Ref-5596 Infiltrador Noturno, classe ficcional D&D3.5: Conciliar 21 concessões/10 posições/14 mecanismos, 9 completas,8 parciais,4 omitidas (1 completa/9 parciais por posição), recibos B142–157, requisitos e conflitos de fonte; indicar próximo ref sem fechar B03. Fonte autorizada Livro Completo do Aventureiro PDF45–48 (impressas41–44) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-157"
+      ],
+      "contractPath": "tarefas/B03-158.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-158:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-158.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T10:56:04.995Z",
+  "updatedAt": "2026-12-29T10:59:38.889Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -23169,6 +24030,30 @@
     "FICHA25-B03-142-ATTACH-01": {
       "fingerprint": "1b91fdd951509c7b73587a61de632d5706da35c5a59ca59221ee148188c13d16",
       "revision": 1128
+    },
+    "FICHA25-B03-142-RESULT-01": {
+      "fingerprint": "260bb345a9d5cd2ef8de6886a29f88a02d00962722f2af22af24ad1a9fd2e128",
+      "revision": 1129
+    },
+    "FICHA25-B03-142-VERIFY-01": {
+      "fingerprint": "2aca0838bfc396ba1eb583874e67e06aacd0cdae3919735edf4f612af018ea2c",
+      "revision": 1130
+    },
+    "FICHA25-B03-142-RELEASE-01": {
+      "fingerprint": "8003970a216987aa85906355457a485ebabaadc052fa7791a9f0dce88ffa7b97",
+      "revision": 1131
+    },
+    "FICHA25-EXTEND-PLAN-B03-33": {
+      "fingerprint": "393d3331ba70f23a448648ecdd771816a6675391c275a807bfd363183d91711f",
+      "revision": 1132
+    },
+    "FICHA25-B03-143-AUTHORIZE-01": {
+      "fingerprint": "bf0534af38c70140c786905860f6223ed846c7cab68c1049a28daa9b7e5cbf0a",
+      "revision": 1133
+    },
+    "FICHA25-B03-143-RESERVE-01": {
+      "fingerprint": "3d9f0aa760ab485aa6f75d7eaa41ec4786722aae330c127a78761ad19c2d9353",
+      "revision": 1134
     }
   },
   "planExpansions": [
@@ -23883,6 +24768,37 @@
       },
       "additions": [
         "B03-142"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-33",
+      "proof": {
+        "commit": "3876aae0e2614bdd003089d9469de8155dc56eb2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-142.json",
+        "blob": "e4ff756f0d186daa278a74ca7f95a432238d8b41"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-143",
+        "B03-144",
+        "B03-145",
+        "B03-146",
+        "B03-147",
+        "B03-148",
+        "B03-149",
+        "B03-150",
+        "B03-151",
+        "B03-152",
+        "B03-153",
+        "B03-154",
+        "B03-155",
+        "B03-156",
+        "B03-157",
+        "B03-158"
       ],
       "dependencyUpdates": {}
     }
