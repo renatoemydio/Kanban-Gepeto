@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 670,
+  "revision": 676,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -678,7 +678,13 @@
     "FICHA25-EXTEND-PLAN-B03-18",
     "FICHA25-B03-068-AUTHORIZE-01",
     "FICHA25-B03-068-RESERVE-01",
-    "FICHA25-B03-068-ATTACH-01"
+    "FICHA25-B03-068-ATTACH-01",
+    "FICHA25-B03-068-RESULT-01",
+    "FICHA25-B03-068-VERIFY-01",
+    "FICHA25-B03-068-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-19",
+    "FICHA25-B03-069-AUTHORIZE-01",
+    "FICHA25-B03-069-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -12525,9 +12531,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "43cdfec6f9ca717d0c4725bbd1130bfa79706571",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-068.json",
+        "blob": "74e278b1a35508a11292b8b23fd0e9c0e52b79f0"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -12571,10 +12581,341 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-068-01",
       "reservedAt": "2026-12-29T05:59:16.480Z",
-      "chatRef": "CHAT-FICHA25-B03-068-01"
+      "chatRef": "CHAT-FICHA25-B03-068-01",
+      "verification": {
+        "commit": "43cdfec6f9ca717d0c4725bbd1130bfa79706571",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-068.json",
+        "blob": "74e278b1a35508a11292b8b23fd0e9c0e52b79f0"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-068-01",
+      "releaseProof": {
+        "commit": "43cdfec6f9ca717d0c4725bbd1130bfa79706571",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-068.json",
+        "blob": "74e278b1a35508a11292b8b23fd0e9c0e52b79f0",
+        "runId": "KG-TR-FICHA25-001-B03-068-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-069": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-069",
+      "title": "E1-02 XXXIII-LD: Detectar o mal — parcela 1.1",
+      "description": "Ref-5524: exclusivamente Detectar o mal, parcela da posição composta 1.1; uso SM sem limite, remissão Livro do Jogador, ação/concentração, cone, alcance, auras e duração/rodadas pertinentes; não confundir com requisito de ingresso ou Furtividade sagrada.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-068"
+      ],
+      "contractPath": "tarefas/B03-069.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-069:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-069.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-069-01",
+      "reservedAt": "2026-12-29T06:02:27.345Z"
+    },
+    "B03-070": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-070",
+      "title": "E1-02 XXXIII-LE: Furtividade sagrada +4/+8 — 1.1 e 7.1",
+      "description": "Ref-5524: exclusivamente Furtividade sagrada, parcela 1.1 e 7.1. Conferir Sob, sacrifício de magia divina preparada/vaga espontânea, ação rápida, duração, bônus sagrado de perícias, patamares não somados.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-069"
+      ],
+      "contractPath": "tarefas/B03-070.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-070:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-070.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-071": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-071",
+      "title": "E1-02 XXXIII-LF: Revelar subterfúgio +2/+4/+6",
+      "description": "Ref-5524: exclusivamente Revelar subterfúgio 2.1/5.1/8.1, tipo, perícias, bônus de competência, evolução não cumulativa e limites.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-070"
+      ],
+      "contractPath": "tarefas/B03-071.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-071:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-071.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-072": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-072",
+      "title": "E1-02 XXXIII-LG: Defesa sagrada 4.1",
+      "description": "Ref-5524: exclusivamente Defesa sagrada 4.1. Conferir Sob, recurso divino, ação rápida, tipo e valor de CA, duração por nível da magia sacrificada; sem duplicar bônus.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-071"
+      ],
+      "contractPath": "tarefas/B03-072.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-072:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-072.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-073": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-073",
+      "title": "E1-02 XXXIII-LH: Golpe sagrado 10.1",
+      "description": "Ref-5524: exclusivamente Golpe sagrado 10.1. Conferir Sob, ação rápida, recurso divino, cálculo/limite de dano, próximo ataque furtivo na mesma rodada, imunidades e desperdício por erro. Não reauditar progressão de ataque furtivo.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-072"
+      ],
+      "contractPath": "tarefas/B03-073.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-073:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-073.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-074": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-074",
+      "title": "E1-02 XXXIII-LI: Conciliação documental do Caçador da Luz",
+      "description": "Ref-5524: conciliar 11 concessões em 10 posições, posição composta 1.1 e patamares, cinco mecanismos e provas preservadas de ataque furtivo/conjuração. Indicar próximo saldo conforme sequência documental; sem homologar.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-073"
+      ],
+      "contractPath": "tarefas/B03-074.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-074:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-074.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T06:00:26.213Z",
+  "updatedAt": "2026-12-29T06:02:27.345Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -15255,6 +15596,30 @@
     "FICHA25-B03-068-ATTACH-01": {
       "fingerprint": "f11ac0d03824ebd31f29cf1c02826a50ca3e0d5bf2e426abe59f554f666ddcd9",
       "revision": 670
+    },
+    "FICHA25-B03-068-RESULT-01": {
+      "fingerprint": "f1e4fb58cdc8570a89ee2fa9102c69b3a05e4bdcc061143ba4d1dd3dd492cd18",
+      "revision": 671
+    },
+    "FICHA25-B03-068-VERIFY-01": {
+      "fingerprint": "4034b253b4c2ed5f95ad25509dc60a9187bd3ba72961ee84e0f74b628d70cef9",
+      "revision": 672
+    },
+    "FICHA25-B03-068-RELEASE-01": {
+      "fingerprint": "08ae861580ccbd5a85424d9051b6d366a9883d9f4afeca8d7ec4f937fe599066",
+      "revision": 673
+    },
+    "FICHA25-EXTEND-PLAN-B03-19": {
+      "fingerprint": "c245c0eea77587677975df77d2fcd24002715272313557ea94b28f561ca26bba",
+      "revision": 674
+    },
+    "FICHA25-B03-069-AUTHORIZE-01": {
+      "fingerprint": "bd88c7e67ead5c6daebc599b74835418c2c9bd299977ffbc5949dc07f5f1dc5c",
+      "revision": 675
+    },
+    "FICHA25-B03-069-RESERVE-01": {
+      "fingerprint": "ad5fb0ad8306d8bfa535de4fc81577e75fab7d4353ed1b99d58a465b081b59ed",
+      "revision": 676
     }
   },
   "planExpansions": [
@@ -15685,6 +16050,27 @@
       },
       "additions": [
         "B03-068"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-19",
+      "proof": {
+        "commit": "43cdfec6f9ca717d0c4725bbd1130bfa79706571",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-068.json",
+        "blob": "74e278b1a35508a11292b8b23fd0e9c0e52b79f0"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-069",
+        "B03-070",
+        "B03-071",
+        "B03-072",
+        "B03-073",
+        "B03-074"
       ],
       "dependencyUpdates": {}
     }
