@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 97,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-002"
+  ],
+  "id": "COV-008",
+  "title": "Cobertura: ref-76 posições pendentes",
+  "description": "ref-76: 5.1; correspondência incerta; confrontar M01/XXXII-F/4 e CM/XXXII-A/2; resolver unicamente a identidade da posição ou manter incerteza. Reutilizar evidência válida, sem reauditar nem contar o controle XV como recorte adicional.",
+  "criteria": "Mapeamento explícito chave a chave ou classificação pendente justificada. Escopo nominal, requisitos/efeitos separados; nenhum teste ou alteração, sem transcrever material protegido.",
+  "contractPath": "tarefas/COV-008.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-008:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-008.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

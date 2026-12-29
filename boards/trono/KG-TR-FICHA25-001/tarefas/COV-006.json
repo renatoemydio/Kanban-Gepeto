@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-002"
+  ],
+  "id": "COV-006",
+  "title": "Cobertura: arcane-trickster posições pendentes",
+  "description": "arcane-trickster: 2.1, 4.1, 6.1, 8.1, 10.1; cinco chaves somente XV; verificar fonte e catálogo com escopo exclusivamente documental e mecânico abstrato de RPG; não descrever técnicas, táticas ou aplicações reais. Reutilizar evidência válida, sem reauditar nem contar o controle XV como recorte adicional.",
+  "criteria": "Mapeamento explícito chave a chave ou classificação pendente justificada. Escopo nominal, requisitos/efeitos separados; nenhum teste ou alteração, sem transcrever material protegido.",
+  "contractPath": "tarefas/COV-006.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-006:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-006.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
