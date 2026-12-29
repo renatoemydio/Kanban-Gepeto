@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 1306,
+  "revision": 1312,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -1314,7 +1314,13 @@
     "FICHA25-EXTEND-PLAN-B03-36",
     "FICHA25-B03-171-AUTHORIZE-01",
     "FICHA25-B03-171-RESERVE-01",
-    "FICHA25-B03-171-ATTACH-01"
+    "FICHA25-B03-171-ATTACH-01",
+    "FICHA25-B03-171-RESULT-01",
+    "FICHA25-B03-171-VERIFY-01",
+    "FICHA25-B03-171-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-37",
+    "FICHA25-B03-172-AUTHORIZE-01",
+    "FICHA25-B03-172-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -20989,9 +20995,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "9a3cc227c9c957cce8f5026f8cac77bf020f2734",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-171.json",
+        "blob": "26791742e95140c4ea3f3e3a2caf0f310c104758"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -21035,10 +21045,445 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-171-01",
       "reservedAt": "2026-12-29T12:30:56.203Z",
-      "chatRef": "CHAT-FICHA25-B03-171-01"
+      "chatRef": "CHAT-FICHA25-B03-171-01",
+      "verification": {
+        "commit": "9a3cc227c9c957cce8f5026f8cac77bf020f2734",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-171.json",
+        "blob": "26791742e95140c4ea3f3e3a2caf0f310c104758"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-171-01",
+      "releaseProof": {
+        "commit": "9a3cc227c9c957cce8f5026f8cac77bf020f2734",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-171.json",
+        "blob": "26791742e95140c4ea3f3e3a2caf0f310c104758",
+        "runId": "KG-TR-FICHA25-001-B03-171-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-172": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-172",
+      "title": "E1-02 XXXIII-PC: Requisitos, progressão básica, perícias e proficiências",
+      "description": "Ref-5615 Ladino Mental, classe ficcional D&D3.5: Conferir BBA +3 e dois especiais psíquicos omitidos; 3 requisitos de perícia, 13 graduações, confirmação textual; 18 perícias vs16, Auto-Hipnose/Identificar Psiquismo, Conhecimento (psiquismo). DV d6, BBA médio, Ref/Von fortes, 4+Int, nenhuma proficiência adicional. Conferir apenas remissões autorizadas, não inferir efeitos. Fonte autorizada Livro Completo do Aventureiro PDF51–53 (impressas47–49) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-171"
+      ],
+      "contractPath": "tarefas/B03-172.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-172:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-172.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-172-01",
+      "reservedAt": "2026-12-29T12:35:05.005Z"
+    },
+    "B03-173": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-173",
+      "title": "E1-02 XXXIII-PD: Progressão da manifestação anterior",
+      "description": "Ref-5615 Ladino Mental, classe ficcional D&D3.5: Sete concessões omitidas níveis1/3/4/6/7/9/10, coluna Poderes Conhecidos; distingue pontos, poderes conhecidos, nível de manifestador e seleção de classe anterior; não concede outros benefícios, sem simular ou implementar. Fonte autorizada Livro Completo do Aventureiro PDF51–53 (impressas47–49) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-172"
+      ],
+      "contractPath": "tarefas/B03-173.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-173:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-173.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-174": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-174",
+      "title": "E1-02 XXXIII-PE: Ler Pensamentos",
+      "description": "Ref-5615 Ladino Mental, classe ficcional D&D3.5: Psi nível1; inclusão no repertório se ausente e benefício diário de custo reduzido, limite mínimo e manifestador; distinguir poder e característica de classe. Apenas metadados de regra ficcional, sem técnica real de vigilância/privacidade. Fonte autorizada Livro Completo do Aventureiro PDF51–53 (impressas47–49) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-173"
+      ],
+      "contractPath": "tarefas/B03-174.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-174:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-174.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-175": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-175",
+      "title": "E1-02 XXXIII-PF: Nublar a Mente",
+      "description": "Ref-5615 Ladino Mental, classe ficcional D&D3.5: Psi nível3; inclusão no repertório se ausente e benefício diário de custo reduzido, limite mínimo e manifestador; distinguir poder ficcional de regra de classe, sem técnica real de manipulação/coerção. Fonte autorizada Livro Completo do Aventureiro PDF51–53 (impressas47–49) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-174"
+      ],
+      "contractPath": "tarefas/B03-175.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-175:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-175.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-176": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-176",
+      "title": "E1-02 XXXIII-PG: Ataque Furtivo",
+      "description": "Ref-5615 Ladino Mental, classe ficcional D&D3.5: Ext níveis2/5/8, três nominais, progressão cumulativa em dados RPG, remissão ao Ladino e rota genérica; sem técnica/tática/violência real. Fonte autorizada Livro Completo do Aventureiro PDF51–53 (impressas47–49) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-175"
+      ],
+      "contractPath": "tarefas/B03-176.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-176:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-176.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-177": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-177",
+      "title": "E1-02 XXXIII-PH: Nublar a Mente em Massa",
+      "description": "Ref-5615 Ladino Mental, classe ficcional D&D3.5: Psi nível9, inclusão no repertório e benefício diário de custo reduzido. Texto do custo cita a forma singular; preservar divergência sem arbitrar. Fantasia abstrata, sem técnica real de manipulação. Fonte autorizada Livro Completo do Aventureiro PDF51–53 (impressas47–49) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-176"
+      ],
+      "contractPath": "tarefas/B03-177.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-177:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-177.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-178": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-178",
+      "title": "E1-02 XXXIII-PI: Estocada Mental",
+      "description": "Ref-5615 Ladino Mental, classe ficcional D&D3.5: Sob nível10; dependência ficcional de Nublar a Mente, limites de frequência/ação e custo reduzido, sem extrapolar para a forma em massa. Somente regra de RPG, sem tática, coerção ou violência real. Fonte autorizada Livro Completo do Aventureiro PDF51–53 (impressas47–49) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-177"
+      ],
+      "contractPath": "tarefas/B03-178.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-178:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-178.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-179": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-179",
+      "title": "E1-02 XXXIII-PJ: Conciliação Ladino Mental",
+      "description": "Ref-5615 Ladino Mental, classe ficcional D&D3.5: Conciliar 14 concessões/17 subcomponentes, 10 posições, 6 mecanismos; 7 completas nominais/7 omitidas; 3 posições completas,4 parciais,3 ausentes. Recibos B171–178, requisitos e especializações; indicar próximo ref-5618 sem fechar B03. Fonte autorizada Livro Completo do Aventureiro PDF51–53 (impressas47–49) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-178"
+      ],
+      "contractPath": "tarefas/B03-179.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-179:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-179.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T12:31:56.477Z",
+  "updatedAt": "2026-12-29T12:35:05.005Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -26263,6 +26708,30 @@
     "FICHA25-B03-171-ATTACH-01": {
       "fingerprint": "0ef2ad4c1f0624a229c3a5f75a776e28139b24950cbd3b2e488e9a1eed60a2ef",
       "revision": 1306
+    },
+    "FICHA25-B03-171-RESULT-01": {
+      "fingerprint": "036202b5eefc30e4b24b41290dfabeb08a8d3bc4f8b47ab3c4a701dbb126f9c1",
+      "revision": 1307
+    },
+    "FICHA25-B03-171-VERIFY-01": {
+      "fingerprint": "c5aaca0d2ab5ff21c596e50909802477200688d62d4d3c2991bc2b9e8f8ac601",
+      "revision": 1308
+    },
+    "FICHA25-B03-171-RELEASE-01": {
+      "fingerprint": "7a1c9079783f17d5f190118de0891b441a3bf88c038df1741f79507391d1294a",
+      "revision": 1309
+    },
+    "FICHA25-EXTEND-PLAN-B03-37": {
+      "fingerprint": "ce38cfde6b06285595d6de4382855757f40586f632f0788394dd68fe0e9c2e74",
+      "revision": 1310
+    },
+    "FICHA25-B03-172-AUTHORIZE-01": {
+      "fingerprint": "9e29c3e51f5e45b3b837cc569fb465a49bc1e658c8dc2686fc2e2c3d884c8963",
+      "revision": 1311
+    },
+    "FICHA25-B03-172-RESERVE-01": {
+      "fingerprint": "58400c38039277676c81d3510e0707e72cf0c863998241d61ebc0a10fc2e2ab7",
+      "revision": 1312
     }
   },
   "planExpansions": [
@@ -27066,6 +27535,29 @@
       },
       "additions": [
         "B03-171"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-37",
+      "proof": {
+        "commit": "9a3cc227c9c957cce8f5026f8cac77bf020f2734",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-171.json",
+        "blob": "26791742e95140c4ea3f3e3a2caf0f310c104758"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-172",
+        "B03-173",
+        "B03-174",
+        "B03-175",
+        "B03-176",
+        "B03-177",
+        "B03-178",
+        "B03-179"
       ],
       "dependencyUpdates": {}
     }
