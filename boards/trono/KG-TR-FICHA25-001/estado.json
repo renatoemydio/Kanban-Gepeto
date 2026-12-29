@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 831,
+  "revision": 836,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -839,7 +839,12 @@
     "FICHA25-EXTEND-PLAN-B03-23",
     "FICHA25-B03-094-AUTHORIZE-01",
     "FICHA25-B03-094-RESERVE-01",
-    "FICHA25-B03-094-ATTACH-01"
+    "FICHA25-B03-094-ATTACH-01",
+    "FICHA25-B03-094-RESULT-01",
+    "FICHA25-B03-094-VERIFY-01",
+    "FICHA25-B03-094-RELEASE-01",
+    "FICHA25-B03-095-AUTHORIZE-01",
+    "FICHA25-B03-095-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -14662,9 +14667,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "6f1238c84a3c1d7402e23dd028e0a3fa6a1addad",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-094.json",
+        "blob": "cbe82bf3b8f991c7d411bc84d9211c5285f1ec2f"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -14708,7 +14717,20 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-094-01",
       "reservedAt": "2026-12-29T08:01:35.539Z",
-      "chatRef": "CHAT-FICHA25-B03-094-01"
+      "chatRef": "CHAT-FICHA25-B03-094-01",
+      "verification": {
+        "commit": "6f1238c84a3c1d7402e23dd028e0a3fa6a1addad",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-094.json",
+        "blob": "cbe82bf3b8f991c7d411bc84d9211c5285f1ec2f"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-094-01",
+      "releaseProof": {
+        "commit": "6f1238c84a3c1d7402e23dd028e0a3fa6a1addad",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-094.json",
+        "blob": "cbe82bf3b8f991c7d411bc84d9211c5285f1ec2f",
+        "runId": "KG-TR-FICHA25-001-B03-094-01",
+        "outcome": "FINISHED"
+      }
     },
     "B03-095": {
       "owner": "Gepeto / auditor Instant",
@@ -14719,9 +14741,9 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 96,
-      "attempts": 0,
-      "authorized": false,
-      "status": "PLANEJADA",
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -14760,7 +14782,13 @@
           "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
           "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-095-01",
+      "reservedAt": "2026-12-29T08:04:57.508Z"
     },
     "B03-096": {
       "owner": "Gepeto / auditor Instant",
@@ -14971,7 +14999,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-29T08:02:45.741Z",
+  "updatedAt": "2026-12-29T08:04:57.508Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -18296,6 +18324,26 @@
     "FICHA25-B03-094-ATTACH-01": {
       "fingerprint": "b2e3b2b4b38432735dde5cc275f237f189e84caba7c9447f8896f524b1550d4f",
       "revision": 831
+    },
+    "FICHA25-B03-094-RESULT-01": {
+      "fingerprint": "a363415662c4c7f9be62166276ee8164b1a1aca3137876f7e3736afc5c75ba7d",
+      "revision": 832
+    },
+    "FICHA25-B03-094-VERIFY-01": {
+      "fingerprint": "8b79cc8136763a2f87cf661718498840d9ce192c346f0ed1bc79b349c2cf0502",
+      "revision": 833
+    },
+    "FICHA25-B03-094-RELEASE-01": {
+      "fingerprint": "cd8526d664c91081a2e4bd10879c2bd032d2c2945c809e00afa60cf56040fba7",
+      "revision": 834
+    },
+    "FICHA25-B03-095-AUTHORIZE-01": {
+      "fingerprint": "db43823e5c20e59e06c686551f9928a706eb1c34adc8e0c3ccb0129b10761c87",
+      "revision": 835
+    },
+    "FICHA25-B03-095-RESERVE-01": {
+      "fingerprint": "23ac3ff554d121374656d9efcc32885927e822c52be0b07de0dcc318c1803d08",
+      "revision": 836
     }
   },
   "planExpansions": [
