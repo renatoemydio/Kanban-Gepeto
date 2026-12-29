@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 285,
+  "revision": 288,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -293,7 +293,10 @@
     "FICHA25-B03-006-ATTACH-01",
     "FICHA25-B03-006-RESULT-01",
     "FICHA25-B03-006-VERIFY-01",
-    "FICHA25-B03-006-RELEASE-01"
+    "FICHA25-B03-006-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-03",
+    "FICHA25-B03-007-AUTHORIZE-01",
+    "FICHA25-B03-007-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -7492,9 +7495,67 @@
         "runId": "KG-TR-FICHA25-001-B03-006-01",
         "outcome": "FINISHED"
       }
+    },
+    "B03-007": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-007",
+      "title": "E1-02 XXXIII-IT: Enlevo da Canção",
+      "description": "Ref-5056 Peregrino da Canção: uma família de progressão, quatro marcos 1.1/4.1/7.1/10.1. Delimitar a condição comum e os quatro efeitos em separado; comparar descrição/aquisição/rota em cada posição. Não expandir para outras canções, requisitos ou música de peregrino, que poderão exigir recortes próprios. Se fonte ou associação parcial, documentar limitação.",
+      "criteria": "Fonte autorizada lida, cadastro, regra/descrição/efeito separados, expectativa e observação com escopo; sem alegar teste em leitura. Executor retorna minuta privada na conversa e não grava repositório público. Coordenador valida e apõe apenas o bloco documentado no anexo canônico usando CAS, preserva prefixo e relê commit/main; recibo próprio público sanitizado. Gate B03 permanece bloqueada até filhos e saldo real verificados, não basta esta sequência.",
+      "dependsOn": [
+        "B03-006"
+      ],
+      "contractPath": "tarefas/B03-007.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-007:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-007.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-007-01",
+      "reservedAt": "2026-12-29T01:37:50.002Z"
     }
   },
-  "updatedAt": "2026-12-29T01:37:02.002Z",
+  "updatedAt": "2026-12-29T01:37:50.002Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -8635,6 +8696,18 @@
     "FICHA25-B03-006-RELEASE-01": {
       "fingerprint": "01de668d617b01ab994bf571e68be1029831f739fc2604dbb137822ab1684468",
       "revision": 285
+    },
+    "FICHA25-EXTEND-PLAN-B03-03": {
+      "fingerprint": "c7d47d802f83483382a283e9d22206f105a812615fc4f9e32d3c9599bed6511f",
+      "revision": 286
+    },
+    "FICHA25-B03-007-AUTHORIZE-01": {
+      "fingerprint": "789806612ec65b787a1311f5acec48f8b87160dfd5fad7f1056b2222d7a4dde9",
+      "revision": 287
+    },
+    "FICHA25-B03-007-RESERVE-01": {
+      "fingerprint": "fcb0d71a347938d9c9b86a444e0729a7df251fc96d407a791c17a0acdc879ace",
+      "revision": 288
     }
   },
   "planExpansions": [
@@ -8763,6 +8836,22 @@
         "B03-004",
         "B03-005",
         "B03-006"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-03",
+      "proof": {
+        "commit": "9fe0b8255910aa2c99b0a8291439482373204211",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-006.json",
+        "blob": "43557baf762fdae8c900c1ca6d4af2747a11033b"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-007"
       ],
       "dependencyUpdates": {}
     }
