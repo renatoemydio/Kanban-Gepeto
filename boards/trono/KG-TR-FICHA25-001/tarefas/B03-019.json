@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "FONTES",
+    "CODIGO"
+  ],
+  "id": "B03-019",
+  "title": "E1-02 XXXIII-JF: Marcha do Trovão e da Dor",
+  "description": "Ref-5056: diagnóstico documental e mecânico estático exclusivo de Marcha do Trovão e da Dor (5º nível; posição não demonstrada no catálogo). Delimitar aquisição, requisitos, recurso, duração, alcance/alvos, efeitos e refrão somente se a fonte o vincular; distinguir regras gerais já diagnosticadas. Comparar fonte autorizada, catálogo e rotas pertinentes; preservar entradas anteriores. Não implementar.",
+  "criteria": "Fonte identificada por página; nome, aquisição, descrição e mecanismo confrontados com evidência estática, sem inventar posição, efeito ou teste. Distinguir ausência nominal localizada de ausência de implementação universal; minuta exclusiva na conversa privada, coordenador valida e registra apêndice mínimo e recibo sanitizado. Sem fechar ref-5056/B03 até integração e saldo restante.",
+  "dependsOn": [
+    "B03-018"
+  ],
+  "contractPath": "tarefas/B03-019.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-019:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B03-019.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+    ],
+    "restrictions": [
+      "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+      "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+      "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+    ]
+  }
+}

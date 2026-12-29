@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 336,
+  "revision": 342,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -344,7 +344,13 @@
     "FICHA25-EXTEND-PLAN-B03-08",
     "FICHA25-B03-014-AUTHORIZE-01",
     "FICHA25-B03-014-RESERVE-01",
-    "FICHA25-B03-014-ATTACH-01"
+    "FICHA25-B03-014-ATTACH-01",
+    "FICHA25-B03-014-RESULT-01",
+    "FICHA25-B03-014-VERIFY-01",
+    "FICHA25-B03-014-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-09",
+    "FICHA25-B03-015-AUTHORIZE-01",
+    "FICHA25-B03-015-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -8087,9 +8093,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "a8d749cfa34cc6a3c97d317ff522e1acd6328c62",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-014.json",
+        "blob": "9484f8991fcb037e6f28b32ec0f62b8a422e8124"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -8133,10 +8143,393 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-014-01",
       "reservedAt": "2026-12-29T02:38:31.005Z",
-      "chatRef": "CHAT-FICHA25-B03-014-01"
+      "chatRef": "CHAT-FICHA25-B03-014-01",
+      "verification": {
+        "commit": "a8d749cfa34cc6a3c97d317ff522e1acd6328c62",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-014.json",
+        "blob": "9484f8991fcb037e6f28b32ec0f62b8a422e8124"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-014-01",
+      "releaseProof": {
+        "commit": "a8d749cfa34cc6a3c97d317ff522e1acd6328c62",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-014.json",
+        "blob": "9484f8991fcb037e6f28b32ec0f62b8a422e8124",
+        "runId": "KG-TR-FICHA25-001-B03-014-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-015": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-015",
+      "title": "E1-02 XXXIII-JB: Música de Peregrino",
+      "description": "Ref-5056: diagnóstico documental e mecânico estático exclusivo de Música de Peregrino (1º nível; posição não demonstrada no catálogo). Delimitar capacidade geral, aquisição, recursos compartilhados da música, ativação, concentração e regras gerais de refrão, sem repetir canções individuais. Comparar fonte autorizada, catálogo e rotas pertinentes; preservar entradas anteriores. Não implementar.",
+      "criteria": "Fonte identificada por página; nome, aquisição, descrição e mecanismo confrontados com evidência estática, sem inventar posição, efeito ou teste. Distinguir ausência nominal localizada de ausência de implementação universal; minuta exclusiva na conversa privada, coordenador valida e registra apêndice mínimo e recibo sanitizado. Sem fechar ref-5056/B03 até integração e saldo restante.",
+      "dependsOn": [
+        "B03-014"
+      ],
+      "contractPath": "tarefas/B03-015.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-015:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-015.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-015-01",
+      "reservedAt": "2026-12-29T02:44:47.768Z"
+    },
+    "B03-016": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-016",
+      "title": "E1-02 XXXIII-JC: Melodia Ardente",
+      "description": "Ref-5056: diagnóstico documental e mecânico estático exclusivo de Melodia Ardente (1º nível; posição não demonstrada no catálogo). Delimitar aquisição, requisitos, recurso, duração, alcance/alvos, efeitos e refrão somente se a fonte o vincular; distinguir regras gerais já diagnosticadas. Comparar fonte autorizada, catálogo e rotas pertinentes; preservar entradas anteriores. Não implementar.",
+      "criteria": "Fonte identificada por página; nome, aquisição, descrição e mecanismo confrontados com evidência estática, sem inventar posição, efeito ou teste. Distinguir ausência nominal localizada de ausência de implementação universal; minuta exclusiva na conversa privada, coordenador valida e registra apêndice mínimo e recibo sanitizado. Sem fechar ref-5056/B03 até integração e saldo restante.",
+      "dependsOn": [
+        "B03-015"
+      ],
+      "contractPath": "tarefas/B03-016.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-016:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-016.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-017": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-017",
+      "title": "E1-02 XXXIII-JD: Canção de Desfazer",
+      "description": "Ref-5056: diagnóstico documental e mecânico estático exclusivo de Canção de Desfazer (2º nível; posição não demonstrada no catálogo). Delimitar aquisição, requisitos, recurso, duração, alcance/alvos, efeitos e refrão somente se a fonte o vincular; distinguir regras gerais já diagnosticadas. Comparar fonte autorizada, catálogo e rotas pertinentes; preservar entradas anteriores. Não implementar.",
+      "criteria": "Fonte identificada por página; nome, aquisição, descrição e mecanismo confrontados com evidência estática, sem inventar posição, efeito ou teste. Distinguir ausência nominal localizada de ausência de implementação universal; minuta exclusiva na conversa privada, coordenador valida e registra apêndice mínimo e recibo sanitizado. Sem fechar ref-5056/B03 até integração e saldo restante.",
+      "dependsOn": [
+        "B03-016"
+      ],
+      "contractPath": "tarefas/B03-017.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-017:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-017.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-018": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-018",
+      "title": "E1-02 XXXIII-JE: Canção da Vida",
+      "description": "Ref-5056: diagnóstico documental e mecânico estático exclusivo de Canção da Vida (4º nível; posição não demonstrada no catálogo). Delimitar aquisição, requisitos, recurso, duração, alcance/alvos, efeitos e refrão somente se a fonte o vincular; distinguir regras gerais já diagnosticadas. Comparar fonte autorizada, catálogo e rotas pertinentes; preservar entradas anteriores. Não implementar.",
+      "criteria": "Fonte identificada por página; nome, aquisição, descrição e mecanismo confrontados com evidência estática, sem inventar posição, efeito ou teste. Distinguir ausência nominal localizada de ausência de implementação universal; minuta exclusiva na conversa privada, coordenador valida e registra apêndice mínimo e recibo sanitizado. Sem fechar ref-5056/B03 até integração e saldo restante.",
+      "dependsOn": [
+        "B03-017"
+      ],
+      "contractPath": "tarefas/B03-018.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-018:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-018.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-019": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-019",
+      "title": "E1-02 XXXIII-JF: Marcha do Trovão e da Dor",
+      "description": "Ref-5056: diagnóstico documental e mecânico estático exclusivo de Marcha do Trovão e da Dor (5º nível; posição não demonstrada no catálogo). Delimitar aquisição, requisitos, recurso, duração, alcance/alvos, efeitos e refrão somente se a fonte o vincular; distinguir regras gerais já diagnosticadas. Comparar fonte autorizada, catálogo e rotas pertinentes; preservar entradas anteriores. Não implementar.",
+      "criteria": "Fonte identificada por página; nome, aquisição, descrição e mecanismo confrontados com evidência estática, sem inventar posição, efeito ou teste. Distinguir ausência nominal localizada de ausência de implementação universal; minuta exclusiva na conversa privada, coordenador valida e registra apêndice mínimo e recibo sanitizado. Sem fechar ref-5056/B03 até integração e saldo restante.",
+      "dependsOn": [
+        "B03-018"
+      ],
+      "contractPath": "tarefas/B03-019.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-019:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-019.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-020": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-020",
+      "title": "E1-02 XXXIII-JG: Balada da Agonia Renascida",
+      "description": "Ref-5056: diagnóstico documental e mecânico estático exclusivo de Balada da Agonia Renascida (7º nível; posição não demonstrada no catálogo). Delimitar aquisição, requisitos, recurso, duração, alcance/alvos, efeitos e refrão somente se a fonte o vincular; distinguir regras gerais já diagnosticadas. Comparar fonte autorizada, catálogo e rotas pertinentes; preservar entradas anteriores. Não implementar.",
+      "criteria": "Fonte identificada por página; nome, aquisição, descrição e mecanismo confrontados com evidência estática, sem inventar posição, efeito ou teste. Distinguir ausência nominal localizada de ausência de implementação universal; minuta exclusiva na conversa privada, coordenador valida e registra apêndice mínimo e recibo sanitizado. Sem fechar ref-5056/B03 até integração e saldo restante.",
+      "dependsOn": [
+        "B03-019"
+      ],
+      "contractPath": "tarefas/B03-020.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-020:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-020.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-021": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-021",
+      "title": "E1-02 XXXIII-JH: Nota de Solidão",
+      "description": "Ref-5056: diagnóstico documental e mecânico estático exclusivo de Nota de Solidão (10º nível; posição não demonstrada no catálogo). Delimitar aquisição, requisitos, recurso, duração, alcance/alvos, efeitos e refrão somente se a fonte o vincular; distinguir regras gerais já diagnosticadas. Comparar fonte autorizada, catálogo e rotas pertinentes; preservar entradas anteriores. Não implementar.",
+      "criteria": "Fonte identificada por página; nome, aquisição, descrição e mecanismo confrontados com evidência estática, sem inventar posição, efeito ou teste. Distinguir ausência nominal localizada de ausência de implementação universal; minuta exclusiva na conversa privada, coordenador valida e registra apêndice mínimo e recibo sanitizado. Sem fechar ref-5056/B03 até integração e saldo restante.",
+      "dependsOn": [
+        "B03-020"
+      ],
+      "contractPath": "tarefas/B03-021.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-021:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-021.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T02:39:46.000Z",
+  "updatedAt": "2026-12-29T02:44:47.768Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -9481,6 +9874,30 @@
     "FICHA25-B03-014-ATTACH-01": {
       "fingerprint": "e1264d9621b01cc3ccf0089ef1e20904cfcbc61c42c75c5d1cb5cf1267fe312f",
       "revision": 336
+    },
+    "FICHA25-B03-014-RESULT-01": {
+      "fingerprint": "fdc1c8c40cb7108a95ec6523f9a82c057d6937726e88b3d1beb121798a1adb68",
+      "revision": 337
+    },
+    "FICHA25-B03-014-VERIFY-01": {
+      "fingerprint": "7ea23622be5398a245cd5d04418636059851cee1e908044bb721a34eae29abd9",
+      "revision": 338
+    },
+    "FICHA25-B03-014-RELEASE-01": {
+      "fingerprint": "83dadf38186ce6492e17ef474712278b223b40573203f1599ebaa025a98af642",
+      "revision": 339
+    },
+    "FICHA25-EXTEND-PLAN-B03-09": {
+      "fingerprint": "9627226a02695fb6c4edc79ce722fe6c116b7cc4dc188b2d1ff27e92101b21bd",
+      "revision": 340
+    },
+    "FICHA25-B03-015-AUTHORIZE-01": {
+      "fingerprint": "747a4cc5f24b3fb942af56959bc7483c47b370371745d1ebe4cee7b48dfc5410",
+      "revision": 341
+    },
+    "FICHA25-B03-015-RESERVE-01": {
+      "fingerprint": "6f40ee327073d688428c4d393ea2d40b7f347baa0959ebebe4a778e6e858af1e",
+      "revision": 342
     }
   },
   "planExpansions": [
@@ -9707,6 +10124,28 @@
       },
       "additions": [
         "B03-014"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-09",
+      "proof": {
+        "commit": "a8d749cfa34cc6a3c97d317ff522e1acd6328c62",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-014.json",
+        "blob": "9484f8991fcb037e6f28b32ec0f62b8a422e8124"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-015",
+        "B03-016",
+        "B03-017",
+        "B03-018",
+        "B03-019",
+        "B03-020",
+        "B03-021"
       ],
       "dependencyUpdates": {}
     }
