@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2150,
+  "revision": 2152,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2158,7 +2158,9 @@
     "FICHA25-COVERAGE-COV-051-AUTHORIZE",
     "FICHA25-COVERAGE-COV-051-RESERVE",
     "FICHA25-COVERAGE-COV-052-AUTHORIZE",
-    "FICHA25-COVERAGE-COV-052-RESERVE"
+    "FICHA25-COVERAGE-COV-052-RESERVE",
+    "FICHA25-COVERAGE-COV-051-ATTACH_CHAT",
+    "FICHA25-COVERAGE-COV-052-ATTACH_CHAT"
   ],
   "tasks": {
     "A00": {
@@ -31652,7 +31654,7 @@
       "priority": 98,
       "attempts": 1,
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -31694,7 +31696,8 @@
         "scope": "AUDIT_2_5_DIAGNOSTIC"
       },
       "runId": "KG-TR-FICHA25-001-COV-051-01",
-      "reservedAt": "2026-12-29T23:28:21.133Z"
+      "reservedAt": "2026-12-29T23:28:21.133Z",
+      "chatRef": "CHAT-FICHA25-COV-051-01"
     },
     "COV-052": {
       "owner": "Gepeto / auditor Instant",
@@ -31707,7 +31710,7 @@
       "priority": 98,
       "attempts": 1,
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -31749,10 +31752,11 @@
         "scope": "AUDIT_2_5_DIAGNOSTIC"
       },
       "runId": "KG-TR-FICHA25-001-COV-052-01",
-      "reservedAt": "2026-12-29T23:28:21.133Z"
+      "reservedAt": "2026-12-29T23:28:21.133Z",
+      "chatRef": "CHAT-FICHA25-COV-052-01"
     }
   },
-  "updatedAt": "2026-12-29T23:28:21.133Z",
+  "updatedAt": "2026-12-29T23:30:00.853Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -40353,6 +40357,14 @@
     "FICHA25-COVERAGE-COV-052-RESERVE": {
       "fingerprint": "832e0ca6e080b759c6e66798d2a09487540161360afe7772db31739802174800",
       "revision": 2150
+    },
+    "FICHA25-COVERAGE-COV-051-ATTACH_CHAT": {
+      "fingerprint": "109a590783fe3ca932d21fa6da3134849e036d94e47b9ec3eba59aff4181b0c9",
+      "revision": 2151
+    },
+    "FICHA25-COVERAGE-COV-052-ATTACH_CHAT": {
+      "fingerprint": "9b93b6d5881106c4837e454f5df107243f818c97469fecfd36b1a88dfa40a6be",
+      "revision": 2152
     }
   },
   "planExpansions": [
