@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "FONTES",
+    "CODIGO"
+  ],
+  "id": "B03-014",
+  "title": "E1-02 XXXIII-JA: triagem de cobertura do Peregrino da Canção",
+  "description": "Ref-5056: confronto nominal da Tabela 2–18 e Música de Peregrino com catálogo e outros registros relevantes. Reconciliar dez concessões posicionais já diagnosticadas com sete entradas aparentemente ausentes (Música de Peregrino e seis canções). Separar ausência de cadastro nominal, descrição parcial e rota não demonstrada, sem auditar mecânica inteira. Propor recortes mínimos posteriores e preservar IDs, sem inventar posições ordinárias.",
+  "criteria": "Tabela e catálogo relidos, 10 entradas anteriores preservadas, matriz nominal completa por nome/nível e fonte, rotas alternativas verificadas dentro de limites; não confundir triagem com diagnóstico mecânico ou ausência universal. Saída apenas minuta privada, coordenador materializa recibo sanitizado e eventual apêndice canônico preservando prefixo; não fechar B03 ou ref-5056 antes do saldo real.",
+  "dependsOn": [
+    "B03-013"
+  ],
+  "contractPath": "tarefas/B03-014.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-014:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B03-014.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+    ],
+    "restrictions": [
+      "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+      "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+      "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+    ]
+  }
+}
