@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "phase": "B03",
+  "scope": "PLAN_EXPANSION",
+  "proof": {
+    "commit": "e96944982b440eb6fee097023f3df01ca5e5cab2",
+    "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B01.json",
+    "blob": "281cf26dda1e2855c11fa7afe8e6192533fc728d"
+  },
+  "canonicalBase": {
+    "commit": "a2505fd174e9f63ed8df31b5db2e2af77d676240",
+    "blob": "fedffb77f1197d27090fee294348e2c0ab754e86",
+    "next": "XXXIII-IN"
+  },
+  "additions": [
+    {
+      "id": "B03-001",
+      "dependsOn": [
+        "B01"
+      ],
+      "contractPath": "tarefas/B03-001.json"
+    },
+    {
+      "id": "B03-002",
+      "dependsOn": [
+        "B03-001"
+      ],
+      "contractPath": "tarefas/B03-002.json"
+    }
+  ],
+  "dependencyUpdates": {},
+  "parentGate": {
+    "taskId": "B03",
+    "status": "BLOQUEADA",
+    "authorization": false,
+    "reason": "DEPENDENCIA_INVALIDADA; historical engine guard forbids rewiring an invalidated task, even never executed",
+    "coordinatorRule": "Do not reopen or authorize B03 until all required child receipts including the documented future expansion of the real residual set and unresolved limitations are verified and released. The two children are only next bounded sequence, not complete coverage.",
+    "doesNotBypassAnyExistingGate": true,
+    "otherParentTasksRemainUnchanged": true
+  },
+  "privacy": {
+    "executor": "PRIVATE_CHAT_DRAFT_ONLY",
+    "publicWrites": "COORDINATOR_AFTER_SANITIZATION",
+    "privateReferencesOpaque": true
+  }
+}
