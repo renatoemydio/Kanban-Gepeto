@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 100,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-001"
+  ],
+  "id": "COV-003",
+  "title": "Cobertura: ref-5709 saldo documental pendente XXXIII-SE",
+  "description": "Ref-5709: vincular B03-250/251 às cinco posições cadastradas e oito componentes-fonte, seis registrados e dois nominalmente ausentes (N3/N5), com identificadores abstratos de RPG; conservar três exigências de 5 e BBA impresso 15. Distinguir posições, efeitos, requisitos e omissões, classificar pendências para teste sem técnicas reais. Não repetir prova de fonte válida.",
+  "criteria": "Correspondência chave a chave explícita ou pendência; duas omissões mapeadas sem contaminar denominador de cadastro; condição de aceite e proposta de teste abstrata. Nenhum teste no chat, alteração ou efeito real.",
+  "contractPath": "tarefas/COV-003.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-003:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-003.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

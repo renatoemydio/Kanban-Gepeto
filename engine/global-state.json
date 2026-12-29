@@ -1,19 +1,29 @@
 {
   "schemaVersion": 1,
-  "revision": 1899,
+  "revision": 1910,
   "maxParallel": 2,
   "leases": {
-    "KG-TR-FICHA25-001-B03-251-01": {
+    "KG-TR-FICHA25-001-COV-003-01": {
       "boardId": "KG-TR-FICHA25-001",
-      "taskId": "B03-251",
-      "runId": "KG-TR-FICHA25-001-B03-251-01",
-      "lockKeys": [
-        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
-      ],
+      "taskId": "COV-003",
+      "runId": "KG-TR-FICHA25-001-COV-003-01",
+      "lockKeys": [],
       "mode": "INSTANT",
       "version": "1",
-      "acquiredAt": "2026-12-29T17:57:22.882Z",
-      "expiresAt": "2026-12-29T18:57:22.882Z"
+      "acquiredAt": "2026-12-29T18:23:25.698Z",
+      "expiresAt": "2026-12-29T19:23:25.700Z"
+    },
+    "KG-TR-FICHA25-001-COV-004-01": {
+      "boardId": "KG-TR-FICHA25-001",
+      "taskId": "COV-004",
+      "runId": "KG-TR-FICHA25-001-COV-004-01",
+      "lockKeys": [
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "mode": "HUMAN",
+      "version": "1",
+      "acquiredAt": "2026-12-29T18:23:25.698Z",
+      "expiresAt": "2026-12-29T19:23:25.700Z"
     }
   },
   "runs": {
@@ -1820,7 +1830,18 @@
     "KG-TR-FICHA25-001-B03-251-01": {
       "boardId": "KG-TR-FICHA25-001",
       "taskId": "B03-251",
-      "acquiredAt": "2026-12-29T17:57:22.882Z"
+      "acquiredAt": "2026-12-29T17:57:22.882Z",
+      "releasedAt": "2026-12-29T18:23:25.698Z"
+    },
+    "KG-TR-FICHA25-001-COV-003-01": {
+      "boardId": "KG-TR-FICHA25-001",
+      "taskId": "COV-003",
+      "acquiredAt": "2026-12-29T18:23:25.698Z"
+    },
+    "KG-TR-FICHA25-001-COV-004-01": {
+      "boardId": "KG-TR-FICHA25-001",
+      "taskId": "COV-004",
+      "acquiredAt": "2026-12-29T18:23:25.698Z"
     }
   },
   "appliedEvents": [
@@ -3722,7 +3743,18 @@
     "FICHA25-EXTEND-PLAN-B03-81",
     "FICHA25-B03-251-AUTHORIZE-01",
     "FICHA25-B03-251-RESERVE-01",
-    "FICHA25-B03-251-ATTACH-01"
+    "FICHA25-B03-251-ATTACH-01",
+    "FICHA25-B03-251-RESULT-01",
+    "FICHA25-B03-251-VERIFY-01",
+    "FICHA25-B03-251-RELEASE-01",
+    "FICHA25-COVERAGE-V1-EXTEND",
+    "FICHA25-COVERAGE-COV-001-AUTHORIZE",
+    "FICHA25-COVERAGE-COV-002-AUTHORIZE",
+    "FICHA25-COVERAGE-COV-003-AUTHORIZE",
+    "FICHA25-COVERAGE-COV-004-AUTHORIZE",
+    "FICHA25-COVERAGE-COV-001-HUMAN_RESULT",
+    "FICHA25-COVERAGE-COV-003-RESERVE",
+    "FICHA25-COVERAGE-COV-004-RESERVE_MANUAL"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -13219,7 +13251,62 @@
       "fingerprint": "676cf6c783cb0c30a494598a5aae516a4941a5616ba870c78fafd17aa0d0773b",
       "revision": 1899,
       "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-B03-251-RESULT-01": {
+      "fingerprint": "b077984af1af9db0e632775a91d58d36c85117c7219aa5d00cfdaec31115da30",
+      "revision": 1900,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-B03-251-VERIFY-01": {
+      "fingerprint": "3a8edb41e755db3a77b964375a220716cf6be3452cbf4b7924b38568bc033b9c",
+      "revision": 1901,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-B03-251-RELEASE-01": {
+      "fingerprint": "2aec4e7dcc872067a70444030a3bc85447eaaf0f7d6b89375632748bec3ce5e2",
+      "revision": 1902,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-COVERAGE-V1-EXTEND": {
+      "fingerprint": "3b2936ce8b7903cac6b5b5ce6c6d94882a4e3442550596dd6a40e1bdb9ba0fd5",
+      "revision": 1903,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-COVERAGE-COV-001-AUTHORIZE": {
+      "fingerprint": "9f984ee3d453276f8d69df856e27077543373a85df0dc155dafcab8e1ae0cbbb",
+      "revision": 1904,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-COVERAGE-COV-002-AUTHORIZE": {
+      "fingerprint": "7c14b22389bf80b267486862653823f52070fda34b7e8042149c9a31011a78fd",
+      "revision": 1905,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-COVERAGE-COV-003-AUTHORIZE": {
+      "fingerprint": "316dfeebd1a11ce7450c67c0405dcbc87a332ef85e702bdb7018721e518b269f",
+      "revision": 1906,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-COVERAGE-COV-004-AUTHORIZE": {
+      "fingerprint": "13b3d837cd6e45b0e3f19e7154cf8f96db68c5f6323f93b5cd63cdd36b6ed281",
+      "revision": 1907,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-COVERAGE-COV-001-HUMAN_RESULT": {
+      "fingerprint": "7a4d3b9b3894f7aec3a20a79004b3f7bdcbf85c9bce247b265579213930f2ead",
+      "revision": 1908,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-COVERAGE-COV-003-RESERVE": {
+      "fingerprint": "011a113bc7c3f786b01fe6e289d6a13786379b490a4f032a33f3ef18e2665ce5",
+      "revision": 1909,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-COVERAGE-COV-004-RESERVE_MANUAL": {
+      "fingerprint": "c3cb1873bd93218f91043d6da28b7bb57f4674cec59ad66c71f738697b9bb8f4",
+      "revision": 1910,
+      "boardId": "KG-TR-FICHA25-001"
     }
   },
-  "updatedAt": "2026-12-29T17:58:38.437Z"
+  "updatedAt": "2026-12-29T18:23:25.698Z"
 }

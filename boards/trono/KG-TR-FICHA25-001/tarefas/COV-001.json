@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / coordenação",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 99,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "B03-251"
+  ],
+  "id": "COV-001",
+  "title": "Cobertura V1: materializar e validar matriz-base",
+  "description": "Reunir CJ v1.1 e 251 recibos seguintes; materializar matriz privada por classe/posição/dimensão, resumo agregado e política de expansão.",
+  "criteria": "177 classes, 1.340 chaves sem duplicatas, contagens reconciliadas, provas preservadas e matriz privada relida; não dizer que índice é execução.",
+  "contractPath": "tarefas/COV-001.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-001:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-001.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

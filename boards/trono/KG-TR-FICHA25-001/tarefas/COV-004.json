@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / executor determinístico",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_TESTS_ISOLATED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 99,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CODIGO",
+    "ENSAIO",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-001"
+  ],
+  "id": "COV-004",
+  "title": "Prontidão: ambiente isolado e ensaio sintético inicial",
+  "description": "Provisionar checkout descartável ou recorte auto-contido da base mecânica de referência, sem credenciais ou dados reais. Confirmar runtime, manifesto e comandos disponíveis; executar teste sintético de leitura/estrutura do catálogo ou motor, se possível, sem teste contra produção.",
+  "criteria": "Fixar referência opaca, hash, comando, fixture sintética, esperado/observado e saída; separar teste de prontidão de comportamento funcional; se indisponível registrar causa/escopo, sem inventar prova. Nenhuma alteração do motor/site.",
+  "contractPath": "tarefas/COV-004.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-004:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-004.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo.",
+      "Somente cópia descartável e leitura/ensaio sintético; nenhum Work ou publicação."
+    ]
+  }
+}
