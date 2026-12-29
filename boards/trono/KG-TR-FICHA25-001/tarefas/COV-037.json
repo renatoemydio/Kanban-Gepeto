@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-035",
+    "COV-036"
+  ],
+  "id": "COV-037",
+  "title": "Cobertura: candidatas de prestígio lote C",
+  "description": "ref-200: 1.1 (XXXIII-EL), 2.1 (XXXIII-EM), 3.1 (XXXIII-EM), 4.1 (XXXIII-EL), 5.1 (XXXIII-EN), 6.1 (XXXIII-EN), 7.1 (XXXIII-EL), 8.1 (XXXIII-EN), 10.1 (XXXIII-EL); ref-84: 1.1 (XXXIII-DA), 2.1 (XXXIII-DA), 3.1 (XXXIII-DB), 5.1 (XXXIII-DB), 6.1 (XXXIII-DA/XXXIII-DC), 8.1 (XXXIII-DC), 10.1 (XXXIII-DA/XXXIII-DB). Reusar fonte e catálogo fixados; identificar cada candidata nominal e incerteza; conferir também exceções sem chave literal pela descrição explícita. Apenas regras abstratas de RPG fictício.",
+  "criteria": "Tabela exata de chaves, recibos existentes, lacunas e limites sem recontagem; nenhum efeito real testado.",
+  "contractPath": "tarefas/COV-037.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-037:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-037.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
