@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 1362,
+  "revision": 1368,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -1370,7 +1370,13 @@
     "FICHA25-EXTEND-PLAN-B03-38",
     "FICHA25-B03-180-AUTHORIZE-01",
     "FICHA25-B03-180-RESERVE-01",
-    "FICHA25-B03-180-ATTACH-01"
+    "FICHA25-B03-180-ATTACH-01",
+    "FICHA25-B03-180-RESULT-01",
+    "FICHA25-B03-180-VERIFY-01",
+    "FICHA25-B03-180-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-39",
+    "FICHA25-B03-181-AUTHORIZE-01",
+    "FICHA25-B03-181-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -21729,9 +21735,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "ede86dceeb6ff2715e1fa169bdba28e594d6a9ba",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-180.json",
+        "blob": "0304c4ba900432ae731adf80cb243a2ec3dadfaf"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -21775,10 +21785,601 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-180-01",
       "reservedAt": "2026-12-29T12:59:08.254Z",
-      "chatRef": "CHAT-FICHA25-B03-180-01"
+      "chatRef": "CHAT-FICHA25-B03-180-01",
+      "verification": {
+        "commit": "ede86dceeb6ff2715e1fa169bdba28e594d6a9ba",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-180.json",
+        "blob": "0304c4ba900432ae731adf80cb243a2ec3dadfaf"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-180-01",
+      "releaseProof": {
+        "commit": "ede86dceeb6ff2715e1fa169bdba28e594d6a9ba",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-180.json",
+        "blob": "0304c4ba900432ae731adf80cb243a2ec3dadfaf",
+        "runId": "KG-TR-FICHA25-001-B03-180-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-181": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-181",
+      "title": "E1-02 XXXIII-PL: Requisitos, progressão, perícias e proficiências",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Confirmar três requisitos (24 graduações) em confirmação textual e Evasão omitida, 14 perícias nominais, Acrobacia/Acrobacias; DV d6, BBA médio, Ref forte, 6+Int; proficiência armas simples omitida. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-180"
+      ],
+      "contractPath": "tarefas/B03-181.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-181:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-181.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-181-01",
+      "reservedAt": "2026-12-29T13:04:56.586Z"
+    },
+    "B03-182": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-182",
+      "title": "E1-02 XXXIII-PM: Acrobacia Acelerada",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Ext nível1, três componentes de modificadores abstratos de perícias e economia de ações do jogo, sem técnica de escalada, acrobacia perigosa ou evasão real. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-181"
+      ],
+      "contractPath": "tarefas/B03-182.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-182:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-182.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-183": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-183",
+      "title": "E1-02 XXXIII-PN: Levantar-se",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Ext nível1 omitida; ação livre, condição de armadura/carga e efeito abstrato de economia de ação RPG, sem instrução de movimentos reais. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-182"
+      ],
+      "contractPath": "tarefas/B03-183.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-183:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-183.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-184": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-184",
+      "title": "E1-02 XXXIII-PO: Postura Firme",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Ext nível1 omitida; condições abstratas de defesa e modificador de teste no jogo, sem técnicas físicas reais. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-183"
+      ],
+      "contractPath": "tarefas/B03-184.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-184:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-184.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-185": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-185",
+      "title": "E1-02 XXXIII-PP: Combate Ágil",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Ext níveis2/4: duas concessões nominais (uma no rótulo composto), bônus de esquiva conforme condição de jogo, limite de equipamento e condição de estado; sem técnica/tática/violência real. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-184"
+      ],
+      "contractPath": "tarefas/B03-185.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-185:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-185.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-186": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-186",
+      "title": "E1-02 XXXIII-PQ: Queda Lenta",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Ext níveis2/4 omitidas; redução abstrata de distância em RPG 6m/9m, remissão ao Monge, cumulação expressa e limites; não tratar queda real, escalada ou acrobacia perigosa. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-185"
+      ],
+      "contractPath": "tarefas/B03-186.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-186:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-186.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-187": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-187",
+      "title": "E1-02 XXXIII-PR: Investida Acrobática",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Ext nível3, concessão nominal; condições de uso codificadas no jogo e testes de perícia hipotéticos; nenhum percurso, técnica física, tática ou instrução real. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-186"
+      ],
+      "contractPath": "tarefas/B03-187.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-187:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-187.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-188": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-188",
+      "title": "E1-02 XXXIII-PS: Amortecer Impacto / Jogada Defensiva",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Ext níveis3/5, primeiro omitido e segundo identificado por nome divergente da tabela; frequência 1/2 por dia, remissão ao Ladino e condições abstratas do jogo, não arbitrar equivalência de traduções nem reproduzir violência real. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-187"
+      ],
+      "contractPath": "tarefas/B03-188.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-188:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-188.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-189": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-189",
+      "title": "E1-02 XXXIII-PT: Maestria em Perícia",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Ext nível4, nome truncado em entrada composta; quatro perícias determinadas e regra abstrata de escolher 10 mesmo sob pressão; não importar escolha do Ladino nem técnica real. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-188"
+      ],
+      "contractPath": "tarefas/B03-189.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-189:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-189.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-190": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-190",
+      "title": "E1-02 XXXIII-PU: Evasão Aprimorada",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Ext nível5 omitida; resultados abstratos de teste de Reflexos, remissão ao Monge e distinção Evasão requisito; sem técnicas reais de evasão. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-189"
+      ],
+      "contractPath": "tarefas/B03-190.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-190:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-190.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-191": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-191",
+      "title": "E1-02 XXXIII-PV: Conciliação Ladrão Acrobata",
+      "description": "Ref-5618 Ladrão Acrobata, classe ficcional D&D3.5: Conciliar 12 concessões/5 posições/9 mecanismos, 5 completas nominais/1 parcial/6 omitidas, 5 posições parciais, 11 recibos B180–190; preservar conflito da denominação na tabela/corpo, requisitos e proficiências; indicar próximo ref-5624 sem fechar B03. Fonte autorizada Livro Completo do Aventureiro PDF53–56 (impressas49–52) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-190"
+      ],
+      "contractPath": "tarefas/B03-191.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-191:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-191.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T13:00:14.466Z",
+  "updatedAt": "2026-12-29T13:04:56.586Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -27227,6 +27828,30 @@
     "FICHA25-B03-180-ATTACH-01": {
       "fingerprint": "4ebe3e7026016d6a72fcc7e2b3fe01081c154251157d260327ed2c9f8868aac0",
       "revision": 1362
+    },
+    "FICHA25-B03-180-RESULT-01": {
+      "fingerprint": "c046e7cba1c74fed06194ae336181345b52ac5b9320b03879f559e2eb7085b61",
+      "revision": 1363
+    },
+    "FICHA25-B03-180-VERIFY-01": {
+      "fingerprint": "2c430dcf4a19ae0b94aed3722b2604abaa771a4c023e2abfee3f2fc5b0f6ce8e",
+      "revision": 1364
+    },
+    "FICHA25-B03-180-RELEASE-01": {
+      "fingerprint": "6ff13f8ccbae7ba16646d6e89aa8f3a7e3a39d27f910f832314bef55bacb807c",
+      "revision": 1365
+    },
+    "FICHA25-EXTEND-PLAN-B03-39": {
+      "fingerprint": "83bec59763750d06703e572d4b6ba47b217c4a84e12110d3ee2eac905aeaff5e",
+      "revision": 1366
+    },
+    "FICHA25-B03-181-AUTHORIZE-01": {
+      "fingerprint": "7f6d6683105b8350fda518957c4767e5994dc2e976ce5bf60950c8de1071cd59",
+      "revision": 1367
+    },
+    "FICHA25-B03-181-RESERVE-01": {
+      "fingerprint": "2adbcb081cc8cdf25f00b1a3fcab078fca8004f82f40d989f106bac9a79a1e5a",
+      "revision": 1368
     }
   },
   "planExpansions": [
@@ -28069,6 +28694,32 @@
       },
       "additions": [
         "B03-180"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-39",
+      "proof": {
+        "commit": "ede86dceeb6ff2715e1fa169bdba28e594d6a9ba",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-180.json",
+        "blob": "0304c4ba900432ae731adf80cb243a2ec3dadfaf"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-181",
+        "B03-182",
+        "B03-183",
+        "B03-184",
+        "B03-185",
+        "B03-186",
+        "B03-187",
+        "B03-188",
+        "B03-189",
+        "B03-190",
+        "B03-191"
       ],
       "dependencyUpdates": {}
     }
