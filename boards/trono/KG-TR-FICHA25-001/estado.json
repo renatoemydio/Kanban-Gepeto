@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 244,
+  "revision": 247,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -252,7 +252,10 @@
     "FICHA25-B00-RELEASE-02",
     "FICHA25-B01-REOPEN-AFTER-CV02",
     "FICHA25-B01-RESERVE-01",
-    "FICHA25-B01-ATTACH_CHAT-01"
+    "FICHA25-B01-ATTACH_CHAT-01",
+    "FICHA25-B01-RESULT-01",
+    "FICHA25-B01-VERIFY-01",
+    "FICHA25-B01-RELEASE-01"
   ],
   "tasks": {
     "A00": {
@@ -751,7 +754,7 @@
       "attempts": 1,
       "contractPath": "tarefas/B01.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
@@ -822,7 +825,25 @@
       },
       "runId": "KG-TR-FICHA25-001-B01-01",
       "reservedAt": "2026-12-28T23:53:09.708Z",
-      "chatRef": "CHAT-FICHA25-B01-01"
+      "chatRef": "CHAT-FICHA25-B01-01",
+      "evidence": {
+        "commit": "e96944982b440eb6fee097023f3df01ca5e5cab2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B01.json",
+        "blob": "281cf26dda1e2855c11fa7afe8e6192533fc728d"
+      },
+      "verification": {
+        "commit": "e96944982b440eb6fee097023f3df01ca5e5cab2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B01.json",
+        "blob": "281cf26dda1e2855c11fa7afe8e6192533fc728d"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B01-01",
+      "releaseProof": {
+        "commit": "e96944982b440eb6fee097023f3df01ca5e5cab2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B01.json",
+        "blob": "281cf26dda1e2855c11fa7afe8e6192533fc728d",
+        "runId": "KG-TR-FICHA25-001-B01-01",
+        "outcome": "FINISHED"
+      }
     },
     "B02": {
       "id": "B02",
@@ -6979,7 +7000,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-29T00:29:18.714Z",
+  "updatedAt": "2026-12-29T00:35:09.033Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -7956,6 +7977,18 @@
     "FICHA25-B01-ATTACH_CHAT-01": {
       "fingerprint": "f7934149a31c8dddbb189236ac4eb489857419ca94f5374bf910d62e848726a5",
       "revision": 244
+    },
+    "FICHA25-B01-RESULT-01": {
+      "fingerprint": "cd3e8d7227182bafff17c310e87b5cd3dcdb9ce6b03b6b4a289355cb59bfaa33",
+      "revision": 245
+    },
+    "FICHA25-B01-VERIFY-01": {
+      "fingerprint": "684e021f0b6a74750db3de71d337f4f9bc827fb968d62a075483ee09b393e178",
+      "revision": 246
+    },
+    "FICHA25-B01-RELEASE-01": {
+      "fingerprint": "03ef3197594174dccf3ef286d27b3f0fe83d048fe753ec0a4b5ce2ebf49219f8",
+      "revision": 247
     }
   },
   "planExpansions": [
