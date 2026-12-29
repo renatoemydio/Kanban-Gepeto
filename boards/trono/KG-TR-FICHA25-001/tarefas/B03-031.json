@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "FONTES",
+    "CODIGO"
+  ],
+  "id": "B03-031",
+  "title": "E1-02 XXXIII-JR: Triagem nominal do Sábio Elemental",
+  "description": "Ref-5076: confrontar integralmente Tabela 2–20 e descrições, progressão de conjuração distinta. Identificar especialização elemental, resistências 5/10/20, imunidades, energia penetrante +2/+4, foco em energia +1/+2, visão no escuro, perfeição elemental/imunidade a energia, sem inventar posições para entradas ausentes. Separar mecanismos progressivos comuns e lacunas nominais do catálogo, preservar diagnóstico de conjuração anterior.",
+  "criteria": "Matriz nominal por nível/nome/posição real e fonte; lacunas efetivas e propostas de recortes mínimos; não reauditar regras válidas nem diagnosticar individualmente nesta triagem. Sem teste funcional ou homologação. Minuta privada, coordenador grava recibo sanitizado.",
+  "dependsOn": [
+    "B03-030"
+  ],
+  "contractPath": "tarefas/B03-031.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-031:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B03-031.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+    ],
+    "restrictions": [
+      "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+      "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+      "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+    ]
+  }
+}

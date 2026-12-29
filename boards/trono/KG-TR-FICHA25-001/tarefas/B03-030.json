@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "owner": "Gepeto / auditor Instant",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "FONTES",
+    "CODIGO"
+  ],
+  "id": "B03-030",
+  "title": "E1-02 XXXIII-JQ: Conciliação documental do Punho Iluminado",
+  "description": "Ref-5070: conciliar as oito entradas especiais da tabela com as sete posições nominais e Habilidades de monge sem entrada nominal demonstrada, diagnósticos JK–JP, registros e respectivos recibos B03-024 a B03-029. Confirmar equivalência de nome Restauração/Rejuvenescimento arcana e que Punho energético é habilidade progressiva. Verificar se nota multiclasse, ingresso e conjuração já foram diagnosticados; preservar prova válida, encaminhar saldo estrutural a B04/G01, não repetir nem implementar.",
+  "criteria": "Matriz de oito entradas com posição, diagnóstico e evidência, distinção entre documentação e aplicação; nenhuma duplicação, ausência universal ou homologação. Propor próximo corte somente se conciliação documental válida; não fechar B03. Minuta privada, coordenador grava recibo sanitizado.",
+  "dependsOn": [
+    "B03-029"
+  ],
+  "contractPath": "tarefas/B03-030.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-030:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/B03-030.json",
+      "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+    ],
+    "restrictions": [
+      "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+      "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+      "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+    ]
+  }
+}
