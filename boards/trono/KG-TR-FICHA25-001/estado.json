@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 986,
+  "revision": 992,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -994,7 +994,13 @@
     "FICHA25-EXTEND-PLAN-B03-28",
     "FICHA25-B03-119-AUTHORIZE-01",
     "FICHA25-B03-119-RESERVE-01",
-    "FICHA25-B03-119-ATTACH-01"
+    "FICHA25-B03-119-ATTACH-01",
+    "FICHA25-B03-119-RESULT-01",
+    "FICHA25-B03-119-VERIFY-01",
+    "FICHA25-B03-119-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-29",
+    "FICHA25-B03-120-AUTHORIZE-01",
+    "FICHA25-B03-120-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -16717,9 +16723,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "f6fcc7f9ccf003aae69decee7c2f0145eaa3e1a4",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-119.json",
+        "blob": "9579007e41b6e0e56e7614a4e6fe2cb6b853d6da"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -16763,10 +16773,705 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-119-01",
       "reservedAt": "2026-12-29T09:28:01.628Z",
-      "chatRef": "CHAT-FICHA25-B03-119-01"
+      "chatRef": "CHAT-FICHA25-B03-119-01",
+      "verification": {
+        "commit": "f6fcc7f9ccf003aae69decee7c2f0145eaa3e1a4",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-119.json",
+        "blob": "9579007e41b6e0e56e7614a4e6fe2cb6b853d6da"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-119-01",
+      "releaseProof": {
+        "commit": "f6fcc7f9ccf003aae69decee7c2f0145eaa3e1a4",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-119.json",
+        "blob": "9579007e41b6e0e56e7614a4e6fe2cb6b853d6da",
+        "runId": "KG-TR-FICHA25-001-B03-119-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-120": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-120",
+      "title": "E1-02 XXXIII-NC: Visão no escuro — parcela 1.1",
+      "description": "Ref-5583 Explorador de Masmorras: Ext 18m se inexistente; +9m sobre alcance já possuído. Exemplo anão 27m; distinguir aquisição, ampliação e descrição de outra classe. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-119"
+      ],
+      "contractPath": "tarefas/B03-120.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-120:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-120.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-120-01",
+      "reservedAt": "2026-12-29T09:31:44.164Z"
+    },
+    "B03-121": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-121",
+      "title": "E1-02 XXXIII-ND: Sobrevivência nas profundezas — parcela truncada 1.1",
+      "description": "Ref-5583 Explorador de Masmorras: Ext, soma nível de classe a Sobrevivência subterrânea. Não generalizar ambientes/rastreio; exemplo e qualificação do nome curto. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-120"
+      ],
+      "contractPath": "tarefas/B03-121.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-121:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-121.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-122": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-122",
+      "title": "E1-02 XXXIII-NE: Sentir Armadilhas — 1.1/4.1/7.1/10.1",
+      "description": "Ref-5583 Explorador de Masmorras: Ext, remissão ao bárbaro, reflexos e CA de esquiva contra armadilhas, progressão +1/+2/+3/+4, acumulação entre classes, omissão 1 e truncamento 10; descrição comum. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-121"
+      ],
+      "contractPath": "tarefas/B03-122.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-122:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-122.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-123": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-123",
+      "title": "E1-02 XXXIII-NF: Reduzir — parcela 2.1",
+      "description": "Ref-5583 Explorador de Masmorras: SM desde 2, reduzir pessoa em si mesmo independentemente de tipo 3/dia expressos, NC nível de classe. Conferir remissão à magia e limites, corrigir ressalva da minuta, conciliar exemplo. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-122"
+      ],
+      "contractPath": "tarefas/B03-123.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-123:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-123.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-124": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-124",
+      "title": "E1-02 XXXIII-NG: Ligação com pedras — parcela 2.1",
+      "description": "Ref-5583 Explorador de Masmorras: Ext desde 2, remissão à característica racial anã e regras, bônus de competência (em lugar de racial) e acumula ambos se já possuir racial; não importar demais características. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-123"
+      ],
+      "contractPath": "tarefas/B03-124.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-124:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-124.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-125": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-125",
+      "title": "E1-02 XXXIII-NH: Augúrio — 3.1/6.1/9.1",
+      "description": "Ref-5583 Explorador de Masmorras: SM ação livre, NC classe, 1/2/3 por dia; remissão à magia, janela e limitações, não confundir ação excepcional. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-124"
+      ],
+      "contractPath": "tarefas/B03-125.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-125:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-125.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-126": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-126",
+      "title": "E1-02 XXXIII-NI: Maestria em perícia — parcela truncada 3.1",
+      "description": "Ref-5583 Explorador de Masmorras: Ext, quatro perícias expressas na descrição, escolha 10 sob pressão; confrontar divergência do exemplo Morzul, preservar sem arbitrar. Distinguir ladino e Exemplar. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-125"
+      ],
+      "contractPath": "tarefas/B03-126.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-126:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-126.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-127": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-127",
+      "title": "E1-02 XXXIII-NJ: Evasão — parcela 4.1",
+      "description": "Ref-5583 Explorador de Masmorras: Ext, remissão ao monge, alternativa de Evasão aprimorada se já possuía, condições/limites de armadura da remissão, descrição comum parcial; não inferir duplicação. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-126"
+      ],
+      "contractPath": "tarefas/B03-127.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-127:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-127.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-128": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-128",
+      "title": "E1-02 XXXIII-NK: Percepção às cegas — 5.1/10.1",
+      "description": "Ref-5583 Explorador de Masmorras: Ext ativada, 6m, 1 min/nível, 1/dia e 2/dia depois, remissão ao Monstros, não confundir visão às cegas; descrição de outra classe. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-127"
+      ],
+      "contractPath": "tarefas/B03-128.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-128:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-128.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-129": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-129",
+      "title": "E1-02 XXXIII-NL: Criar passagens — parcela 6.1",
+      "description": "Ref-5583 Explorador de Masmorras: SM 1/dia, nível de conjurador classe; remissão à magia e limites/obstáculos/duração, não ampliar a outros mecanismos. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-128"
+      ],
+      "contractPath": "tarefas/B03-129.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-129:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-129.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-130": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-130",
+      "title": "E1-02 XXXIII-NM: Encontrar o caminho — parcela 8.1",
+      "description": "Ref-5583 Explorador de Masmorras: SM 2/dia, NC classe, somente em si; remissão à magia e limites documentais, distinguir de outras classes. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-129"
+      ],
+      "contractPath": "tarefas/B03-130.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-130:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-130.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-131": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-131",
+      "title": "E1-02 XXXIII-NN: Passagem invisível — parcela 9.1",
+      "description": "Ref-5583 Explorador de Masmorras: SM 1/dia, NC18 fixo, remissão à magia, experiência de uso não amplia permissões; distinguir de Criar passagens. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-130"
+      ],
+      "contractPath": "tarefas/B03-131.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-131:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-131.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-132": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-132",
+      "title": "E1-02 XXXIII-NO: Conciliação documental do Explorador de Masmorras",
+      "description": "Ref-5583 Explorador de Masmorras: Conciliar 18 concessões/10 posições/12 mecanismos, 14 completas/3 parciais/1 omitida e 13 recibos B119–131; preservar os oito requisitos de graduações e condição especial, especificidade de Conhecimento, Ofícios ingresso, nenhuma proficiência; diferenças na descrição e exemplo; identificar próxima classe, sem fechar B03. Fonte Livro Completo do Aventureiro PDF40–42 (impressas36–38) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-131"
+      ],
+      "contractPath": "tarefas/B03-132.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-132:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-132.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T09:28:58.777Z",
+  "updatedAt": "2026-12-29T09:31:44.164Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -20711,6 +21416,30 @@
     "FICHA25-B03-119-ATTACH-01": {
       "fingerprint": "027adb92f93df40bd3e8707b58b2f431ef1059b3dda68d5b7a31091aab8a206b",
       "revision": 986
+    },
+    "FICHA25-B03-119-RESULT-01": {
+      "fingerprint": "f7de36f10117eed260cc6b051034699d57d16d07559b372d02fd79ca7b916ead",
+      "revision": 987
+    },
+    "FICHA25-B03-119-VERIFY-01": {
+      "fingerprint": "b625bae40b1918b22cccd158507885fc873aa77369ded575fa1e3ff2806d53e1",
+      "revision": 988
+    },
+    "FICHA25-B03-119-RELEASE-01": {
+      "fingerprint": "3415cabc35d1cd3e50ec18f0436ec10d0caca8a4fb18fc4d88aabd29d13f1149",
+      "revision": 989
+    },
+    "FICHA25-EXTEND-PLAN-B03-29": {
+      "fingerprint": "d69ce65479b31e81b87b83b707ea90f5f9e28aced807ee4db08949ad58078e3f",
+      "revision": 990
+    },
+    "FICHA25-B03-120-AUTHORIZE-01": {
+      "fingerprint": "13f0460fe3a28c9ae02ffed275978201959ba646f596c11ee1d1a12c9da68ff7",
+      "revision": 991
+    },
+    "FICHA25-B03-120-RESERVE-01": {
+      "fingerprint": "6b71902fe15469b32922349e6a8e714f32762b558aff1624004b1794d021f6c9",
+      "revision": 992
     }
   },
   "planExpansions": [
@@ -21342,6 +22071,34 @@
       },
       "additions": [
         "B03-119"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-29",
+      "proof": {
+        "commit": "f6fcc7f9ccf003aae69decee7c2f0145eaa3e1a4",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-119.json",
+        "blob": "9579007e41b6e0e56e7614a4e6fe2cb6b853d6da"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-120",
+        "B03-121",
+        "B03-122",
+        "B03-123",
+        "B03-124",
+        "B03-125",
+        "B03-126",
+        "B03-127",
+        "B03-128",
+        "B03-129",
+        "B03-130",
+        "B03-131",
+        "B03-132"
       ],
       "dependencyUpdates": {}
     }
