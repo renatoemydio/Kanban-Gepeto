@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-037",
+    "COV-038"
+  ],
+  "id": "COV-039",
+  "title": "Cobertura: candidatas de prestígio lote E",
+  "description": "ref-118: 1.1 (XXXIII-DJ/XXXIII-DK), 3.1 (XXXIII-DJ), 4.1 (XXXIII-DM), 6.1 (XXXIII-DJ), 9.1 (XXXIII-DJ), 10.1 (XXXIII-DM); ref-140: 1.1 (XXXIII-DV), 2.1 (XXXIII-DW), 3.1 (XXXIII-DW), 4.1 (XXXIII-DV/XXXIII-DX), 5.1 (XXXIII-DX); ref-148: 3.1 (XXXIII-DZ), 5.1 (XXXIII-DZ), 7.1 (XXXIII-EA), 8.1 (XXXIII-EB), 10.1 (XXXIII-EB); ref-216: 1.1 (XXXIII-ES), 3.1 (XXXIII-ET), 5.1 (XXXIII-ES), 7.1 (XXXIII-ET), 10.1 (XXXIII-ES). Reusar anexo e catálogo fixados, distinguir por classe e posição. Não promover sem evidência explícita, preservar incertezas e omissões separadas. Regras abstratas RPG fictício.",
+  "criteria": "Tabela exata de chaves, recibos existentes, lacunas e limites sem recontagem; nenhum efeito real testado.",
+  "contractPath": "tarefas/COV-039.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-039:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-039.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
