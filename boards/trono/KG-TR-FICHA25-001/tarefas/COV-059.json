@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-057",
+    "COV-058"
+  ],
+  "id": "COV-059",
+  "title": "Cobertura: auditoria primária Faerûn C",
+  "description": "Examinar 6 posições SEM_RECORTE do Livro do Jogador para Faerûn, PDF físico 69–81: ref-7875 Hathran, catálogo PDF69; ref-7877 Ladrão das Sombras de Amn, catálogo PDF72; ref-7878 Martelo de Moradin, catálogo PDF73; ref-7879 Monge da Morte Ampla, catálogo PDF75; ref-7880 Olho de Hórus-Re, catálogo PDF76; ref-7881 Senhor da Alvorada de Lathander, catálogo PDF78. Cada posição 1.1 é a única registrada na classe. Verificar objeto exato e tabela/prosa, correspondência, componentes omitidos. Identificar separadamente níveis posteriores sem concessão cadastrada e conjuração própria/anterior, sem ampliar denominador. Somente minuta, sem escrita/testes.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-059.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-059:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-059.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

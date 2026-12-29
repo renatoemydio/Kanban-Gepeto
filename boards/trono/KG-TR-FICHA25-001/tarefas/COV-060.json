@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-057",
+    "COV-058"
+  ],
+  "id": "COV-060",
+  "title": "Cobertura: auditoria primária Faerûn D",
+  "description": "Examinar 7 posições SEM_RECORTE do Livro do Jogador para Faerûn, PDF físico 176–191: ref-8168 Ladrão Infiltrador, catálogo PDF176; ref-8174 Caçador do Sangue Negro, catálogo PDF179; ref-8177 Campeão Martirizado de Ilmater, catálogo PDF180; ref-8178 Celebrante de Sharess, catálogo PDF182; ref-8179 Donzela da Dor, catálogo PDF184; ref-8181 Supra-Harpista, catálogo PDF187; ref-8182 Yathrinshee, catálogo PDF189. Cada posição 1.1 é a única registrada na classe. Verificar objeto exato e tabela/prosa, correspondência, componentes omitidos. Identificar separadamente níveis posteriores sem concessão cadastrada e conjuração própria/anterior, sem ampliar denominador. Somente minuta, sem escrita/testes.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-060.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-060:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-060.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
