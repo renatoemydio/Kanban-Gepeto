@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 1232,
+  "revision": 1238,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -1240,7 +1240,13 @@
     "FICHA25-EXTEND-PLAN-B03-34",
     "FICHA25-B03-159-AUTHORIZE-01",
     "FICHA25-B03-159-RESERVE-01",
-    "FICHA25-B03-159-ATTACH-01"
+    "FICHA25-B03-159-ATTACH-01",
+    "FICHA25-B03-159-RESULT-01",
+    "FICHA25-B03-159-VERIFY-01",
+    "FICHA25-B03-159-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-35",
+    "FICHA25-B03-160-AUTHORIZE-01",
+    "FICHA25-B03-160-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -20003,9 +20009,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "33231cc37452dfa06cef1548c87b4203cbb0d67b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-159.json",
+        "blob": "18482d97f91ccf8671c4f486ac4b83a828bd2a3e"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -20049,10 +20059,601 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-159-01",
       "reservedAt": "2026-12-29T11:52:16.896Z",
-      "chatRef": "CHAT-FICHA25-B03-159-01"
+      "chatRef": "CHAT-FICHA25-B03-159-01",
+      "verification": {
+        "commit": "33231cc37452dfa06cef1548c87b4203cbb0d67b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-159.json",
+        "blob": "18482d97f91ccf8671c4f486ac4b83a828bd2a3e"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-159-01",
+      "releaseProof": {
+        "commit": "33231cc37452dfa06cef1548c87b4203cbb0d67b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-159.json",
+        "blob": "18482d97f91ccf8671c4f486ac4b83a828bd2a3e",
+        "runId": "KG-TR-FICHA25-001-B03-159-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-160": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-160",
+      "title": "E1-02 XXXIII-OQ: Requisitos, progressão, perícias e proficiências",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Confirmar BBA +5, tendência, talento, três requisitos de perícia (14 graduações) e três especiais omitidos; 14 perícias, Conhecimento religião vs genérico, d10/BBA bom/Fort forte/4+Int e três categorias de proficiência omitidas. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-159"
+      ],
+      "contractPath": "tarefas/B03-160.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-160:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-160.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-160-01",
+      "reservedAt": "2026-12-29T11:55:46.260Z"
+    },
+    "B03-161": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-161",
+      "title": "E1-02 XXXIII-OR: Convicção Absoluta",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Concessão Ext de nível 1, condição de continuidade da progressão e preservação dos níveis já adquiridos; comparar cadastro e rotas estáticas de requisitos e progressão. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-160"
+      ],
+      "contractPath": "tarefas/B03-161.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-161:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-161.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-162": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-162",
+      "title": "E1-02 XXXIII-OS: Devassar as Sombras",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Concessão Sob omitida em nível 1; custo de uso de recurso ficcional, área, duração e dependência de Luz Ardente. Não extrapolar ação ou efeito ausente. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-161"
+      ],
+      "contractPath": "tarefas/B03-162.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-162:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-162.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-163": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-163",
+      "title": "E1-02 XXXIII-OT: Furtividade Sagrada",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Concessão Sob nos níveis 2/7, modificadores abstratos nas perícias de jogo, recurso mágico e duração, verificar rotas estáticas e não apresentar procedimentos reais de evasão. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-162"
+      ],
+      "contractPath": "tarefas/B03-163.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-163:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-163.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-164": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-164",
+      "title": "E1-02 XXXIII-OU: Destruir",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Concessão Sob, níveis 2/6/10, primeira ausente e duas nominais; custo, progressão de frequência e modificadores abstratos de RPG, dependência de Pureza/Fervor; não narrar violência nem aplicação real. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-163"
+      ],
+      "contractPath": "tarefas/B03-164.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-164:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-164.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-165": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-165",
+      "title": "E1-02 XXXIII-OV: Separar Aprimorado",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Talento adicional nível 3, concessão nominal, remissão ao Livro do Jogador e regra de aquisição no jogo. Não tratar técnica real de destruição ou uso de armas. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-164"
+      ],
+      "contractPath": "tarefas/B03-165.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-165:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-165.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-166": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-166",
+      "title": "E1-02 XXXIII-OW: Ataque Furtivo",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Regra Ext níveis 4/7/10; primeira nominal, últimas omitidas; preservar divergência entre tabela e corpo e cumulação abstrata no motor RPG. Sem ações ou táticas reais. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-165"
+      ],
+      "contractPath": "tarefas/B03-166.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-166:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-166.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-167": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-167",
+      "title": "E1-02 XXXIII-OX: Pureza Impiedosa",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Concessão nível 5, condição ficcional vinculada ao mecanismo Destruir, modificadores abstratos de resistência e duração/frequência; não tratar violência real. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-166"
+      ],
+      "contractPath": "tarefas/B03-167.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-167:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-167.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-168": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-168",
+      "title": "E1-02 XXXIII-OY: Fervor do Justo",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Concessão Sob nível 8, dependência de Destruir, bônus abstratos de RPG e duração; distinção entre tentativa inicial e demais aplicações, sem técnica ou tática real. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-167"
+      ],
+      "contractPath": "tarefas/B03-168.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-168:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-168.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-169": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-169",
+      "title": "E1-02 XXXIII-OZ: Luz Ardente",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Concessão Sob nível 9, recurso mágico e vínculo com Devassar as Sombras, parâmetros abstratos de fantasia e escopo de efeito, sem procedimento real. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-168"
+      ],
+      "contractPath": "tarefas/B03-169.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-169:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-169.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-170": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-170",
+      "title": "E1-02 XXXIII-PA: Conciliação Inquisidor da Luz",
+      "description": "Ref-5606 Inquisidor da Luz, classe ficcional D&D3.5: Conciliar 14 concessões/10 posições/9 mecanismos, 10 completas nominais/4 omitidas, 6 posições completas/4 parciais; 11 recibos B159–169, requisitos e conflito de fonte; indicar próximo ref sem fechar B03. Fonte autorizada Livro Completo do Aventureiro PDF48–50 (impressas44–46) e somente remissões pertinentes.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-169"
+      ],
+      "contractPath": "tarefas/B03-170.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-170:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-170.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T11:53:11.042Z",
+  "updatedAt": "2026-12-29T11:55:46.260Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -24981,6 +25582,30 @@
     "FICHA25-B03-159-ATTACH-01": {
       "fingerprint": "fd277f39025968b179f3edca74b90f16201771885067c8cd248fa8a71c99209a",
       "revision": 1232
+    },
+    "FICHA25-B03-159-RESULT-01": {
+      "fingerprint": "21d1f1932e15b7eeb1906447588beab887dc9e03c407c98762590d4f37504ef2",
+      "revision": 1233
+    },
+    "FICHA25-B03-159-VERIFY-01": {
+      "fingerprint": "73bad7043fad023d7d8685bfdcf7d97b0db27290c57747bfdb08144d65beee9d",
+      "revision": 1234
+    },
+    "FICHA25-B03-159-RELEASE-01": {
+      "fingerprint": "aed694a5196d816dfe6902ac60154c155ad8b1392d46f2ee253759b109fa257c",
+      "revision": 1235
+    },
+    "FICHA25-EXTEND-PLAN-B03-35": {
+      "fingerprint": "f6b0a56bc5654b8c65188901d30d70a99e4c2acb58028253939d6a350145da17",
+      "revision": 1236
+    },
+    "FICHA25-B03-160-AUTHORIZE-01": {
+      "fingerprint": "3a1b82b835f2caca7a8cab9823a4399e25b718cbaaa9e6604dbc55ef93485dcf",
+      "revision": 1237
+    },
+    "FICHA25-B03-160-RESERVE-01": {
+      "fingerprint": "41dcfda33f89b8c445339ce413ef9195b902c04398b8bc6d00bf537a75a26587",
+      "revision": 1238
     }
   },
   "planExpansions": [
@@ -25742,6 +26367,32 @@
       },
       "additions": [
         "B03-159"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-35",
+      "proof": {
+        "commit": "33231cc37452dfa06cef1548c87b4203cbb0d67b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-159.json",
+        "blob": "18482d97f91ccf8671c4f486ac4b83a828bd2a3e"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-160",
+        "B03-161",
+        "B03-162",
+        "B03-163",
+        "B03-164",
+        "B03-165",
+        "B03-166",
+        "B03-167",
+        "B03-168",
+        "B03-169",
+        "B03-170"
       ],
       "dependencyUpdates": {}
     }
