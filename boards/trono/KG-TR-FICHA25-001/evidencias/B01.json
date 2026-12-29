@@ -69,7 +69,7 @@
     ],
     "prohibitedActionsRespected": [
       "No campaign-document write",
-      "No code, site, character-sheet, or individual-sheet read/write",
+      "Code read-only; no site, code or character-sheet write; no individual-sheet read",
       "No board-state or global-state write",
       "No implementation or test execution",
       "No next task started"
@@ -102,32 +102,10 @@
       "examplePage": "PDF p. 60 / impressa p. 56"
     },
     "generator": {
-      "repository": "renatoemydio/Gerador-de-Campanha",
-      "branch": "main",
-      "observedHead": "ed835f8cbf32927853a29173dac86c811b9b953c",
-      "catalogue": {
-        "path": "integracoes/ficha-2.0/site/dist/motor/complementos.json",
-        "blob": "0c067e9208a04975ae0da3621067697d2efc7cdb",
-        "group": "prestige",
-        "arrayIndex": 49,
-        "publicReference": "ref-5043"
-      },
-      "classRuleRoute": {
-        "path": "integracoes/ficha-2.0/site/dist/motor/habilidades_classe.py",
-        "blob": "a40a60d60464f2b992b4ba3d2b064c053e372d93"
-      },
-      "classRuleData": {
-        "path": "integracoes/ficha-2.0/site/dist/motor/habilidades_classe.json",
-        "blob": "92400dc40bb0980edcec6f09e013b770aeaafcf2"
-      },
-      "classDefinitionRoute": {
-        "path": "integracoes/ficha-2.0/site/dist/motor/prestigio.py",
-        "blob": "727d5ea0556c5ed4b9c5c9524bb1aabd35686097"
-      },
-      "projectionRoute": {
-        "path": "integracoes/ficha-2.0/site/dist/motor/classes_basicas.py",
-        "blob": "210b625ad7126ffd9ec0f22d5804fe436efcfb15"
-      }
+      "reference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:CODIGO",
+      "scope": "Authorized read-only nominal catalogue and class-rule/projection routes in pinned mechanical baseline; no private repository metadata reproduced",
+      "publicReference": "ref-5043",
+      "coordinatorIndependentReadback": true
     }
   },
   "finding": {
@@ -137,17 +115,18 @@
     "featureName": "Manifestar sentidos",
     "sourceExpectation": "A partir do 2º nível, ao adotar uma forma predileta, o personagem adquire os sentidos correspondentes a essa forma; a fonte caracteriza esses sentidos como qualidades especiais extraordinárias e exemplifica sentido cego, percepção às cegas, visão no escuro, visão na penumbra, faro e sentido sísmico.",
     "catalogueObservation": {
-      "classification": "NOMINAL_ONLY",
+      "classification": "CONFORME_NOMINAL_NAME_AND_LEVEL_ONLY",
       "detail": "O registro de Mestre Transmogrificador contém o nome da habilidade no nível 2 e a referência ao Livro Completo do Arcano, PDF p. 58. O campo sourceNotes é genérico e special está vazio; não há descrição mecânica própria do efeito no registro."
     },
     "codeObservation": {
-      "classification": "MANUAL_APPLICATION_NO_AUTOMATIC_EFFECT_FOUND",
-      "detail": "prestigio.py constrói o registro de classe com progressões e concessões/canais vazios. habilidades_classe.json não contém regra específica para Mestre Transmogrificador. Em habilidades_classe.py, rule_for cai no texto genérico de consulta à fonte e aplicação manual; project apenas apresenta os detalhes da habilidade na projeção classRuleDetails. A leitura não encontrou rota que acrescente automaticamente os sentidos da forma adotada às capacidades do personagem."
+      "classification": "MANUAL_GUIDANCE_AUTOMATIC_EFFECT_NOT_DEMONSTRATED",
+      "detail": "The catalogue confirms the nominal grant. No dedicated rule for this feature was found in the class-rule data and lookup; the inspected projection gives generic manual-application guidance and records the acquisition. The inspected grant/effect routes did not demonstrate dynamic transfer of sensory abilities when assuming a favored form. This static reading is not a runtime test."
     },
     "diagnosticClassification": {
-      "label": "NC — efeito mecânico não automatizado no caminho examinado",
-      "complementary": "DN — presença nominal do recurso no catálogo, sem equivalência de efeito",
-      "scope": "Classificação limitada aos arquivos e rotas identificados; não afirma ausência em todo caminho possível do produto."
+      "name": "CONFORME_NOMINAL",
+      "description": "NC_IX_DESCRIPTION_GENERIC_NO_SPECIFIC_CONDITIONS",
+      "effect": "AUTOMATIC_EFFECT_NOT_DEMONSTRATED_IN_EXAMINED_ROUTES; GENERIC_MANUAL_GUIDANCE",
+      "scope": "Do not infer IA in all paths; no runtime test. DN does not mean nominal presence."
     },
     "limitations": [
       "Inspeção estática de catálogo e código; nenhum teste efetivo foi executado.",
@@ -158,7 +137,7 @@
   },
   "draftForCampaignAppendix": {
     "heading": "E1-02 • XXXIII-IM • 29/12/2026",
-    "text": "05 PDF 59 ref-5043, 2.1. NC IX: Manifestar sentidos consta nominalmente no 2º nível; a fonte determina que, ao assumir uma forma predileta, o mestre transmogrificador adquire os sentidos correspondentes a ela, limitados às qualidades especiais extraordinárias sensoriais exemplificadas no texto. O catálogo registra nome e nível, mas não descreve o efeito; a rota de habilidades de classe não possui regra específica e recai em aplicação manual. Efeito automático não demonstrado no código examinado.",
+    "text": "05 PDF 59 (impressa 55), ref-5043, 2.1. Nome e aquisição no 2º nível conferem. Ao assumir forma predileta, a capacidade sobrenatural transfere os sentidos extraordinários correspondentes àquela forma, como visão no escuro ou na penumbra, faro, sentido cego, percepção às cegas e sentido sísmico. NC IX de descrição: a rota retorna orientação genérica de aplicação manual, sem explicitar a condição e os sentidos. O registro da aquisição não demonstra que as rotas de projeção e efeitos examinadas transfiram esses sentidos automaticamente. Leitura estática, sem ensaio de execução; não afirmar ausência universal.",
     "next": "XXXIII-IN, ref-5043 Maestria do combate 3.1/6.1/9.1. Manifestar qualidades 8.1 permanece pendente."
   },
   "preservation": {
@@ -166,5 +145,11 @@
     "nextCutNotStarted": true,
     "noCampaignWrite": true,
     "noStateOrHistoryWrite": true
+  },
+  "coordinatorReview": {
+    "kind": "DOCUMENTARY_REVIEW_AND_MINIMIZATION",
+    "privateMetadataRemovedFromMain": true,
+    "historyPreserved": true,
+    "classificationScope": "Independent source and pinned code reading confirm nominal grant and generic description; automatic effect not demonstrated, not a runtime test."
   }
 }
