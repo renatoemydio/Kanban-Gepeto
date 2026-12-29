@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 824,
+  "revision": 830,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -832,7 +832,13 @@
     "FICHA25-EXTEND-PLAN-B03-22",
     "FICHA25-B03-093-AUTHORIZE-01",
     "FICHA25-B03-093-RESERVE-01",
-    "FICHA25-B03-093-ATTACH-01"
+    "FICHA25-B03-093-ATTACH-01",
+    "FICHA25-B03-093-RESULT-01",
+    "FICHA25-B03-093-VERIFY-01",
+    "FICHA25-B03-093-RELEASE-01",
+    "FICHA25-EXTEND-PLAN-B03-23",
+    "FICHA25-B03-094-AUTHORIZE-01",
+    "FICHA25-B03-094-RESERVE-01"
   ],
   "tasks": {
     "A00": {
@@ -14579,9 +14585,13 @@
       "priority": 96,
       "attempts": 1,
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "7ff7e548efd2787b77810379ea26f3dd743f0f4b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-093.json",
+        "blob": "059f20b8b5e323666cab5aa3b57671601ac57475"
+      },
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
       ],
@@ -14625,10 +14635,341 @@
       },
       "runId": "KG-TR-FICHA25-001-B03-093-01",
       "reservedAt": "2026-12-29T07:55:40.087Z",
-      "chatRef": "CHAT-FICHA25-B03-093-01"
+      "chatRef": "CHAT-FICHA25-B03-093-01",
+      "verification": {
+        "commit": "7ff7e548efd2787b77810379ea26f3dd743f0f4b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-093.json",
+        "blob": "059f20b8b5e323666cab5aa3b57671601ac57475"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B03-093-01",
+      "releaseProof": {
+        "commit": "7ff7e548efd2787b77810379ea26f3dd743f0f4b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-093.json",
+        "blob": "059f20b8b5e323666cab5aa3b57671601ac57475",
+        "runId": "KG-TR-FICHA25-001-B03-093-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "B03-094": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-094",
+      "title": "E1-02 XXXIII-MC: Companheiro Animal/Montaria Especial — 1.1",
+      "description": "Ref-5549 Cavaleiro das Planícies, Escolha irrevogável no ingresso, alternativas exclusivas, nível efetivo druida/ranger (metade) ou paladino, pré-requisito especial omitido, remissões pertinentes sem duplicar progressão. Fonte Aventureiro PDF32–34 (impressas28–30) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-093"
+      ],
+      "contractPath": "tarefas/B03-094.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-094:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-094.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-B03-094-01",
+      "reservedAt": "2026-12-29T08:01:35.539Z"
+    },
+    "B03-095": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-095",
+      "title": "E1-02 XXXIII-MD: Bônus em Cavalgar — parcela 1.1",
+      "description": "Ref-5549 Cavaleiro das Planícies, Ext, bônus de competência igual ao nível da classe, escopo Cavalgar e Adestrar Animais em relação à montaria; delimitação gramatical e cumulatividade, sem importar abrangência indevida. Fonte Aventureiro PDF32–34 (impressas28–30) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-094"
+      ],
+      "contractPath": "tarefas/B03-095.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-095:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-095.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-096": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-096",
+      "title": "E1-02 XXXIII-ME: Perseguidor das Planícies — parcela 1.1",
+      "description": "Ref-5549 Cavaleiro das Planícies, Ext, uso de graduações do cavaleiro em Esconder-se e Furtividade, preservação tamanho/Destreza/penalidades/outros modificadores da montaria, condições. Fonte Aventureiro PDF32–34 (impressas28–30) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-095"
+      ],
+      "contractPath": "tarefas/B03-096.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-096:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-096.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-097": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-097",
+      "title": "E1-02 XXXIII-MF: Rapidez das Planícies — 2.1",
+      "description": "Ref-5549 Cavaleiro das Planícies, Ext, aumento de 3 m no deslocamento básico da montaria enquanto montado, todos modos, título divergente na prosa/tabela/exemplo, sem fundir Perseguidor. Fonte Aventureiro PDF32–34 (impressas28–30) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-096"
+      ],
+      "contractPath": "tarefas/B03-097.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-097:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-097.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-098": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-098",
+      "title": "E1-02 XXXIII-MG: Ofensiva das Planícies — 3.1",
+      "description": "Ref-5549 Cavaleiro das Planícies, Ext, ataque completo corpo a corpo sob única ação de movimento da montaria; remissão às regras de combate montado e limites. Fonte Aventureiro PDF32–34 (impressas28–30) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-097"
+      ],
+      "contractPath": "tarefas/B03-098.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-098:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-098.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
+    },
+    "B03-099": {
+      "owner": "Gepeto / auditor Instant",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "references": [
+        "KG",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "id": "B03-099",
+      "title": "E1-02 XXXIII-MH: Conciliação documental Cavaleiro das Planícies",
+      "description": "Ref-5549 Cavaleiro das Planícies, 5 concessões em 3 posições, 5 mecanismos; conferir requisito especial, Conhecimento(natureza), nenhuma proficiência adicional, retorno multiclasse paladino, divergência editorial; validar recibos e indicação da próxima classe sem reexecutar. Fonte Aventureiro PDF32–34 (impressas28–30) e remissões autorizadas.",
+      "criteria": "Fonte autorizada por página e delimitação de efeitos/posição real. Comparar evidência e rotas estáticas pertinentes, sem inferir aplicação universal, teste ou mecânica não expressa. Minuta privada e evidência sanitizada pelo coordenador; nunca escrever, homologar ou encerrar B03.",
+      "dependsOn": [
+        "B03-098"
+      ],
+      "contractPath": "tarefas/B03-099.json",
+      "scope": {
+        "read": [
+          "KG",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:B03-099:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/B03-099.json",
+          "PUBLIC_REFERENCE:ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22-CLASSES.md"
+        ],
+        "restrictions": [
+          "Executor Instant somente leitura e minuta privada na conversa; exclusivamente coordenador materializa recibo público sanitizado e apêndice documental após prova.",
+          "Não divulgar nomes/paths/links/hashes privados, dados da ficha, credenciais ou texto de fonte protegido.",
+          "Sem reauditar prova válida, publicar código, alterar ficha ou site; sem simular testes, avançar corte se fonte insuficiente ou iniciar outra tarefa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-29T07:56:33.488Z",
+  "updatedAt": "2026-12-29T08:01:35.539Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -17925,6 +18266,30 @@
     "FICHA25-B03-093-ATTACH-01": {
       "fingerprint": "4a72d412cbf13cb8fd05c977f60a11c1495db63a4a7445a9ad80363eb390c66e",
       "revision": 824
+    },
+    "FICHA25-B03-093-RESULT-01": {
+      "fingerprint": "461d93ce850339854acd690c0b0694c842d98e223877877c132c8795cda55e7e",
+      "revision": 825
+    },
+    "FICHA25-B03-093-VERIFY-01": {
+      "fingerprint": "36c47e04758bb21de9162bf7bd0a58fb429512fe55f174332967cb216c4f7f02",
+      "revision": 826
+    },
+    "FICHA25-B03-093-RELEASE-01": {
+      "fingerprint": "2059e1dc5850a55b7610001f0891346698f39ff2e7a1dfe135629c32b11a1ccb",
+      "revision": 827
+    },
+    "FICHA25-EXTEND-PLAN-B03-23": {
+      "fingerprint": "866eec7f09dcd917e9a9237396d7e644f32c40eb4e01ab74e73abb03dedda38a",
+      "revision": 828
+    },
+    "FICHA25-B03-094-AUTHORIZE-01": {
+      "fingerprint": "8862c7306fda4783f1615e852e3e18b645222a9eb851a182491729ac648ad597",
+      "revision": 829
+    },
+    "FICHA25-B03-094-RESERVE-01": {
+      "fingerprint": "3d66ec0a4a4f7edbdc5203d8639d51cda945157262451e095ee0a3c70b562ee6",
+      "revision": 830
     }
   },
   "planExpansions": [
@@ -18440,6 +18805,27 @@
       },
       "additions": [
         "B03-093"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-EXTEND-PLAN-B03-23",
+      "proof": {
+        "commit": "7ff7e548efd2787b77810379ea26f3dd743f0f4b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B03-093.json",
+        "blob": "059f20b8b5e323666cab5aa3b57671601ac57475"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-PLAN-EXPANSION-B03-20261228",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B03-094",
+        "B03-095",
+        "B03-096",
+        "B03-097",
+        "B03-098",
+        "B03-099"
       ],
       "dependencyUpdates": {}
     }
