@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-059",
+    "COV-060"
+  ],
+  "id": "COV-062",
+  "title": "Triagem de fechamento posicional e próximos testes de classes",
+  "description": "Após COV-059/060, confrontar política de cobertura, resumo vivo e critérios dos cartões B02, B03, B04, B05, B06. Sem auditar novamente posições nem criar novas tarefas por contagem. Delimitar saldo documental (omissões por dimensão e níveis não cadastrados), distinguir índices de posições de completude e provas de execução; recuperar os três ensaios COV-004/011/022 e propor uma matriz finita de testes isolados e trilhas de investigação por mecanismo, que aproveite as evidências existentes. Indicar o que ainda impede B03/B05 e condições exatas de aceite. Somente minuta sem gravar/testar.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-062.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-062:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-062.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
