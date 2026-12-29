@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-039",
+    "COV-040"
+  ],
+  "id": "COV-041",
+  "title": "Cobertura: candidatas de prestígio lote G",
+  "description": "ref-62: 2.1 (XXXIII-CS), 3.1 (XXXIII-CT), 4.1 (XXXIII-CT), 5.1 (XXXIII-CT); ref-76: 1.1 (XXXIII-CW), 8.1 (XXXIII-CY); ref-195: 2.1 (XXXIII-EK), 3.1 (XXXIII-EK); ref-212: 1.1 (XXXIII-EP/XXXIII-EQ/XXXIII-ER), 3.1 (XXXIII-EP/XXXIII-EQ/XXXIII-ER), 5.1 (XXXIII-EP/XXXIII-EQ/XXXIII-ER); ref-246: 1.1 (XXXIII-FA/XXXIII-FB/XXXIII-FC), 5.1 (XXXIII-FF), 8.1 (XXXIII-FF), 10.1 (XXXIII-FG); ref-264: 4.1 (XXXIII-FK); ref-271: 1.1 (XXXIII-FL/XXXIII-FM), 2.1 (XXXIII-FM), 5.1 (XXXIII-FL/XXXIII-FM). Reusar anexo e catálogo fixados, distinguir por classe e posição. Não promover sem evidência explícita, preservar incertezas e omissões separadas; não reabrir ref-76 5.1 sem prova nova. Regras abstratas RPG fictício.",
+  "criteria": "Tabela exata de chaves, recibos existentes, lacunas e limites sem recontagem; nenhum efeito real testado.",
+  "contractPath": "tarefas/COV-041.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-041:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-041.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

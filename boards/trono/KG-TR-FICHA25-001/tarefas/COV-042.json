@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-039",
+    "COV-040"
+  ],
+  "id": "COV-042",
+  "title": "Cobertura: candidatas de prestígio lote H",
+  "description": "ref-300: 4.1 (XXXIII-GD), 5.1 (XXXIII-GD); ref-278: 1.1 (XXXIII-FO/XXXIII-FP/XXXIII-FQ), 2.1 (XXXIII-FO/XXXIII-FP/XXXIII-FQ), 3.1 (XXXIII-FO/XXXIII-FP/XXXIII-FQ); ref-328: 2.1 (XXXIII-GU), 5.1 (XXXIII-GV), 9.1 (XXXIII-GV); ref-348: 1.1 (XXXIII-GZ), 2.1 (XXXIII-GZ), 6.1 (XXXIII-GZ); ref-4939: 1.1 (XXXIII-HE), 2.1 (XXXIII-HE), 6.1 (XXXIII-HF), 10.1 (XXXIII-HF); ref-4928: 9.1 (XXXIII-HD), 10.1 (XXXIII-HD). Reusar anexo e catálogo fixados, distinguir por classe e posição. Não promover sem evidência explícita, preservar incertezas e omissões separadas; não reabrir ref-76 5.1 sem prova nova. Regras abstratas RPG fictício.",
+  "criteria": "Tabela exata de chaves, recibos existentes, lacunas e limites sem recontagem; nenhum efeito real testado.",
+  "contractPath": "tarefas/COV-042.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-042:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-042.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
