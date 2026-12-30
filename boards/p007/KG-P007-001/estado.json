@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 92,
+  "revision": 94,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -98,7 +98,9 @@
     "KG-P007-001-B14-01-HUMAN_RESULT",
     "KG-P007-001-B14-01-RELEASE",
     "KG-P007-001-B13-01-AUTHORIZE",
-    "KG-P007-001-B13-01-RESERVE_MANUAL"
+    "KG-P007-001-B13-01-RESERVE_MANUAL",
+    "KG-P007-001-B13-01-RECONCILE_ABORT",
+    "KG-P007-001-B13-01-RELEASE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -460,6 +462,14 @@
     "KG-P007-001-B13-01-RESERVE_MANUAL": {
       "fingerprint": "fe87c583daa4b50ba41e2f2d51640f46e08e4d73f1fd9d7f84033637baa38dfa",
       "revision": 92
+    },
+    "KG-P007-001-B13-01-RECONCILE_ABORT": {
+      "fingerprint": "3bbabd0957e4d655465ef717abffba81e7e6ad61f936d132f216f7b68b593825",
+      "revision": 93
+    },
+    "KG-P007-001-B13-01-RELEASE": {
+      "fingerprint": "c6f9b9e5b894a5896f809ba73db6d771e35c73025f325b09f5f5b80ed92de30d",
+      "revision": 94
     }
   },
   "tasks": {
@@ -1738,7 +1748,7 @@
       "attempts": 1,
       "contractPath": "tarefas/B13.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -1764,7 +1774,24 @@
         "scope": "P007_SCOPE_B13"
       },
       "runId": "KG-P007-001-B13-01",
-      "reservedAt": "2026-12-30T23:48:14.291Z"
+      "reservedAt": "2026-12-30T23:48:14.291Z",
+      "blockedFrom": "ABORTADA",
+      "blockReason": "EXECUCAO_RECONCILIADA_SEM_EFEITO",
+      "reconciliation": {
+        "commit": "1cb3564f61ccf4ac91f57042c911d2bc5583483e",
+        "path": "boards/p007/KG-P007-001/evidencias/B13-PARTIAL.json",
+        "blob": "f50b04502c0bc032e766de6a693673feadd170d7",
+        "runId": "KG-P007-001-B13-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      },
+      "releasedRunId": "KG-P007-001-B13-01",
+      "releaseProof": {
+        "commit": "1cb3564f61ccf4ac91f57042c911d2bc5583483e",
+        "path": "boards/p007/KG-P007-001/evidencias/B13-PARTIAL.json",
+        "blob": "f50b04502c0bc032e766de6a693673feadd170d7",
+        "runId": "KG-P007-001-B13-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      }
     },
     "B14": {
       "schemaVersion": 1,
@@ -7016,7 +7043,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T23:48:14.291Z",
+  "updatedAt": "2026-12-30T23:55:38.192Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
