@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "executorMode": "INSTANT",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "campaignPin": "0039c1a10ab0d2263c26cde537665d64bdd819f6",
+  "newTests": 0,
+  "noFunctionalPublication": true,
+  "taskId": "D03-R03",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-D03-R03-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorChat": "CHAT-FICHA25-D03-R03-01",
+  "contract": "2bafe0f5a948376e65f041249510345c4dd2b892",
+  "audit": {
+    "classification": "Bounded condition/effect life-cycle diagnostic gap; no universal failure established.",
+    "source": "Livro Jogador PDF155 printed151 duration; PDF184 printed180 antimagia duration counted during suppression; Livro Mestre PDF305 rest/fatigue, directly checked.",
+    "prior": "D03-R01 fear, D03-R02 rage, COV-069 35 scoped; C07-I23 starts supported 1 minute power, I24 export/import, I25 manual end: all matches, not auto expiry or time advancement. Explicit coordinator reconciliation.",
+    "code": [
+      "magia_itens.py 2268e42c 191–225",
+      "oficina.py 90fadfb running",
+      "previa.py 353b1ef 929–956",
+      "condicoes.py 5d38743 105–137",
+      "packed ficha35/operacoes.py 541–607 canonical time/expiration/end/suppression",
+      "rest.py f185b0b"
+    ],
+    "finding": "Canonical world timeline and end/suppress operations exist; item overlay stores duration text and activation identity, manual end and suppression/linked status, rest and conditions manual path. No proof canonical time connected to every overlay condition/effect. Preserve per-source duration/identity and adjudication, no clock from real messages.",
+    "future": "Known duration advancing game time vs messages; legitimate manual end vs unpermitted, suppressed duration continues when applicable vs expired cannot return, independent source remains, insufficient rest vs adequate. Reuse C07 manual end/reopen controls; no universal auto timer.",
+    "coordinatorReview": "Worker ZIP limitation retained, coordinator directly located pinned packed routes and normative primary. Prior C07 I23–I25 scope corrected/explicit; no new tests."
+  },
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:D03-R03:MINUTA"
+}
