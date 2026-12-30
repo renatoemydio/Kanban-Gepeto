@@ -1,0 +1,65 @@
+{
+  "run": "KG-TR-FICHA25-001-E00-V4-01",
+  "scope": "Actual installed Chromium, isolated synthetic component harness, exact pinned render fragments and 7 verified CSS blobs. No full-app or hosted parity claimed.",
+  "priorValidTestsPreserved": 46,
+  "browser": "Chrome/139.0.7258.139",
+  "viewports": [
+    1440,
+    1024,
+    390
+  ],
+  "typographyScales": [
+    1,
+    1.2
+  ],
+  "captures": 6,
+  "findings": [
+    {
+      "id": "T2-V01",
+      "description": "Desktop widths invariant at +20% typography; heights not invariant.",
+      "observed": {
+        "w1440": [
+          14.813,
+          14.813,
+          14.813,
+          14.813,
+          14.813,
+          14.813
+        ],
+        "w1024": [
+          14.813,
+          14.813,
+          14.813,
+          18.75,
+          18.75,
+          18.75
+        ]
+      },
+      "unit": "CSS px",
+      "disposition": "DIVERGENCE_FOR_IMPLEMENTATION"
+    },
+    {
+      "id": "T2-V02",
+      "description": "Desktop resistance rows show 11 px symmetrical left/right insets, label/value separated at both widths and scales.",
+      "disposition": "COMPATIBLE"
+    },
+    {
+      "id": "T2-V03",
+      "description": "No horizontal document overflow in six cases. Mobile summary displayed at 390px; desktop rail hidden by design, not evidence of resistance row or external card invariance on mobile.",
+      "disposition": "COMPATIBLE_LIMITED"
+    },
+    {
+      "id": "T2-V04",
+      "description": "Computed resistance values 15.4px to 18.48px desktop; no label-value overlap in visible resistance rows. Visual capture at 1440 and 390 inspected; decorative pseudo-elements can affect scroll sizes, so no blanket clipping conclusion.",
+      "disposition": "COMPATIBLE_LIMITED"
+    }
+  ],
+  "archiveSha256": "23e0273f4cb17fcfd9573cacccc346ee95d9b84a8637d93dc30ababda38c6c21",
+  "archiveBytes": 131203,
+  "scopeRemaining": [
+    "Full app UI and client retry/reload",
+    "mechanical residual controls"
+  ],
+  "noRealData": true,
+  "noProductionEffect": true
+}
