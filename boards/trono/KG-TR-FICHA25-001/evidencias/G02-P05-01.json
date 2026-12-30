@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "task": "G02-P05-01",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-G02-P05-01-01",
+  "status": "MINUTA_INSTANT_CONCILIADA_COM_LIMITES",
+  "candidateRef": "PRIVATE_MAPPING:FICHA25:P03_FINAL",
+  "source": "Lamina Arcana ref-253, Livro Completo do Guerreiro PDF69-70 table 2-25 and Ignore Arcane Spell Failure; source primary recovered and exact C07 receipt.",
+  "targets": [
+    "C07-AF-1 expected20 observed30",
+    "C07-AF-3 expected15 observed30",
+    "C07-AF-9 expected0 observed30"
+  ],
+  "design": "One omitted rule, class levels 1-2 reduction10; 3-4 15; 5-6 20; 7-8 25; 9-10 30 percentage points. Actual casting_review of motor/metamagia_basica.py consumes armor/shield and components; project authoritative current class level via levels_for, subtract eligible reduction after existing Bard light armor exemption, cap and floor zero, preserve conditional unknown component warning. Source does not confine reduction to channel linked to prestige advancement; apply only actual arcane casting subject to armor/shield gestural failure, not divine or separate Warlock route. UI and worker use existing review; no second formula.",
+  "controls": [
+    "AF1/3/9 exact",
+    "all table tiers and no class",
+    "armor/shield both or unequipped, never negative",
+    "divine, no gesture, metamagic no gesture, unknown conditional",
+    "Bard light armor exemption and shield, separate Warlock route"
+  ],
+  "workerTerminal": true,
+  "workerSHA256": "085ca03be1ca6567c3803c7c6e712477b98e28e05988de94d75272cb63f68c47",
+  "coordinatorVerified": [
+    "exact current motor casting_review, prior C07 data and source",
+    "live board/global lease"
+  ],
+  "limitations": [
+    "Only static design; no implementation or tests yet",
+    "Three raw discrepancies one mechanism; no universal coverage"
+  ],
+  "functionalHomologation": false,
+  "productionChanged": false,
+  "publicationAuthorized": false,
+  "asOf": "2026-12-30T16:43:14.247Z"
+}
