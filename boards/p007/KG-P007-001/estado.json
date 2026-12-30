@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 23,
+  "revision": 25,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -30,7 +30,9 @@
     "KG-P007-001-A03-01-AUTH",
     "KG-P007-001-A03-01-RESERVE",
     "KG-P007-001-A04-01-AUTH",
-    "KG-P007-001-A04-01-RESERVE"
+    "KG-P007-001-A04-01-RESERVE",
+    "KG-P007-001-A03-01-ATTACH",
+    "KG-P007-001-A04-01-ATTACH"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -120,6 +122,14 @@
     "KG-P007-001-A04-01-RESERVE": {
       "fingerprint": "5e64c7cf3ae50bbe8c26955f6d5c719638eff9294fb9b8fcd8d4fd8f445cade0",
       "revision": 23
+    },
+    "KG-P007-001-A03-01-ATTACH": {
+      "fingerprint": "dfa0486da2ed52d60fe3450a25f2ff93f3ec9027ecf3acb93825751060e52444",
+      "revision": 24
+    },
+    "KG-P007-001-A04-01-ATTACH": {
+      "fingerprint": "178b84d60759f6e4265a9ed4a9bb810c01c6917120da6765aa72b64b95ab04d1",
+      "revision": 25
     }
   },
   "tasks": {
@@ -283,7 +293,7 @@
       "attempts": 1,
       "contractPath": "tarefas/A03.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -307,7 +317,8 @@
         "scope": "P007_SCOPE_A03"
       },
       "runId": "KG-P007-001-A03-01",
-      "reservedAt": "2026-12-30T19:45:16.486Z"
+      "reservedAt": "2026-12-30T19:45:16.486Z",
+      "chatRef": "CHAT-KG-P007-001-A03-01"
     },
     "A04": {
       "schemaVersion": 1,
@@ -332,7 +343,7 @@
       "attempts": 1,
       "contractPath": "tarefas/A04.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -356,7 +367,8 @@
         "scope": "P007_SCOPE_A04"
       },
       "runId": "KG-P007-001-A04-01",
-      "reservedAt": "2026-12-30T19:45:16.486Z"
+      "reservedAt": "2026-12-30T19:45:16.486Z",
+      "chatRef": "CHAT-KG-P007-001-A04-01"
     },
     "A05": {
       "schemaVersion": 1,
@@ -6278,7 +6290,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T19:45:16.486Z",
+  "updatedAt": "2026-12-30T19:53:03.893Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
