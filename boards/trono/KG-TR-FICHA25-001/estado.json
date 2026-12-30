@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2989,
+  "revision": 2997,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2997,7 +2997,15 @@
     "KG-TR-FICHA25-001-G01-P06-04-01-FINISH-2-REOPEN",
     "KG-TR-FICHA25-001-G01-P06-04-01-FINISH-3-SATISFY_TRIGGER",
     "KG-TR-FICHA25-001-G01-P06-04-01-FINISH-4-RESERVE",
-    "KG-TR-FICHA25-001-G01-V2-01-ATTACH"
+    "KG-TR-FICHA25-001-G01-V2-01-ATTACH",
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-0-RESULT",
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-1-VERIFY",
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-2-RELEASE",
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-3-EXTEND_PLAN",
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-4-AUTHORIZE",
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-5-RESERVE",
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-6-AUTHORIZE",
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-7-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -7246,7 +7254,7 @@
       "attempts": 1,
       "contractPath": "tarefas/G01.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "PATCH_G01_CHILDREN_MATERIALIZED",
@@ -7321,7 +7329,25 @@
       },
       "runId": "KG-TR-FICHA25-001-G01-V2-01",
       "reservedAt": "2026-12-30T15:19:25.275Z",
-      "chatRef": "CHAT-FICHA25-G01-V2-01"
+      "chatRef": "CHAT-FICHA25-G01-V2-01",
+      "evidence": {
+        "commit": "0b8b01c2f32203f053b6a9f0e300b72fa7693f62",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01.json",
+        "blob": "fb1fc6dcf7b796ea491583811f1a3c9235a2a88a"
+      },
+      "verification": {
+        "commit": "0b8b01c2f32203f053b6a9f0e300b72fa7693f62",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01.json",
+        "blob": "fb1fc6dcf7b796ea491583811f1a3c9235a2a88a"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G01-V2-01",
+      "releaseProof": {
+        "commit": "0b8b01c2f32203f053b6a9f0e300b72fa7693f62",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01.json",
+        "blob": "fb1fc6dcf7b796ea491583811f1a3c9235a2a88a",
+        "runId": "KG-TR-FICHA25-001-G01-V2-01",
+        "outcome": "FINISHED"
+      }
     },
     "G02": {
       "id": "G02",
@@ -41791,9 +41817,625 @@
         "runId": "KG-TR-FICHA25-001-G01-P06-B04-01",
         "outcome": "FINISHED"
       }
+    },
+    "G02-P03-01": {
+      "id": "G02-P03-01",
+      "title": "P03-01: Yathrinshee: progressao dupla",
+      "description": "Localizar B05 actual guided tier 2 e COV-067 ref-8182 nos tiers 2/4/9. Conferir fonte adotada e distinguir canal arcano e divino, escolhas independentes, níveis efetivos e efeitos do mesmo avanço. Mapear posição/residual por identidade, função real e minuta de patch/controles; sem escrever/testar.",
+      "criteria": "Minuta somente leitura: fonte adotada ou ressalva explícita; identidade/posição e casos existentes, rota real, mudança mínima, positivos/negativos e riscos; pare somente em conflito real.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "B-02",
+        "B-06"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "contractPath": "tarefas/G02-P03-01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-01.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G02-P03-01-01",
+      "reservedAt": "2026-12-30T15:24:08.013Z"
+    },
+    "G02-P03-02": {
+      "id": "G02-P03-02",
+      "title": "P03-02: Sacerdote de Ur: conjuracao propria",
+      "description": "Localizar B05 Ur Priest own casting profile em tier 2, canal próprio, acesso/slots/atributo/NC nos tiers pertinentes, sem elevar outra classe. Reconciliar residual por identidade e fonte adotada e mapear motor de aquisição, reconstrução, persistência; minuta/controles.",
+      "criteria": "Minuta somente leitura: fonte adotada ou ressalva explícita; identidade/posição e casos existentes, rota real, mudança mínima, positivos/negativos e riscos; pare somente em conflito real.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "B-02",
+        "B-06"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 1,
+      "contractPath": "tarefas/G02-P03-02.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-02.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G02-P03-02-01",
+      "reservedAt": "2026-12-30T15:24:08.013Z"
+    },
+    "G02-P03-03": {
+      "id": "G02-P03-03",
+      "title": "P03-03: Lamina Arcana: ingresso e progressao",
+      "description": "Localizar COV-067 quatro alvos comprovados: 5 vs 6 graduações, 1º vs 2º círculo, concessões de conjuração próprias dos tiers 1 e 3, tier 2 negativo. Separar requisito codificável de atestação narrativa e P05 falha arcana. Fonte, rota real e minuta, sem alterar ficha ou misturar requisitos retroativos.",
+      "criteria": "Minuta somente leitura: fonte adotada ou ressalva explícita; identidade/posição e casos existentes, rota real, mudança mínima, positivos/negativos e riscos; pare somente em conflito real.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "B-02",
+        "B-06"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-03.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      }
+    },
+    "G02-P03-04": {
+      "id": "G02-P03-04",
+      "title": "P03-04: Maestro: avancos de conjuracao",
+      "description": "COV-022 ref-5629 quatro posições divergentes: recuperar fonte/posições originais e distinguir escolhas condicionais, canal próprio/anterior, tiers negativos e controles de persistência. Mapear rota e minuta, não generalizar.",
+      "criteria": "Minuta somente leitura: fonte adotada ou ressalva explícita; identidade/posição e casos existentes, rota real, mudança mínima, positivos/negativos e riscos; pare somente em conflito real.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "B-02",
+        "B-06"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 95,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-04.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      }
+    },
+    "G02-P03-05": {
+      "id": "G02-P03-05",
+      "title": "P03-05: Mago das Adagas Misticas: avancos",
+      "description": "COV-022 ref-5638 nove posições divergentes: fonte, posições exatas, canal correto e tiers com/sem avanço, não contar nove mecanismos independentes. Minuta mínima/controles.",
+      "criteria": "Minuta somente leitura: fonte adotada ou ressalva explícita; identidade/posição e casos existentes, rota real, mudança mínima, positivos/negativos e riscos; pare somente em conflito real.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "B-02",
+        "B-06"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 94,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-05.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-05:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-05.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      }
+    },
+    "G02-P03-06": {
+      "id": "G02-P03-06",
+      "title": "P03-06: Ollam: avancos de conjuracao",
+      "description": "COV-022 ref-5679 três posições divergentes: recuperar identidades, fonte e critérios de escolha/ramo sem conjurador anterior; mapear canal ativo e negativos. Minuta/controles.",
+      "criteria": "Minuta somente leitura: fonte adotada ou ressalva explícita; identidade/posição e casos existentes, rota real, mudança mínima, positivos/negativos e riscos; pare somente em conflito real.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "B-02",
+        "B-06"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 93,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-06.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-06:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-06.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      }
+    },
+    "G02-P03-07": {
+      "id": "G02-P03-07",
+      "title": "P03-07: Devoto da Guerra: vinculo de conjuracao",
+      "description": "COV-067 ref-6078 original tiers 2/3/10, dois alvos, negativo tier 3 e tradição real conforme fonte. Mapear eventual regra compartilhada e minuta/controles.",
+      "criteria": "Minuta somente leitura: fonte adotada ou ressalva explícita; identidade/posição e casos existentes, rota real, mudança mínima, positivos/negativos e riscos; pare somente em conflito real.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "B-02",
+        "B-06"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 92,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-07.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-07:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-07.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      }
+    },
+    "G02-P03-08": {
+      "id": "G02-P03-08",
+      "title": "P03-08: Discipulo do Vacuo: escolha conjuracao",
+      "description": "COV-067 ref-6091 original tiers 2/3/5, dois alvos, negativo tier 3, tradição/fonte e rota real. Minuta/controles.",
+      "criteria": "Minuta somente leitura: fonte adotada ou ressalva explícita; identidade/posição e casos existentes, rota real, mudança mínima, positivos/negativos e riscos; pare somente em conflito real.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "B-02",
+        "B-06"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 91,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-08.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-08:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-08.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      }
+    },
+    "G02-P03-09": {
+      "id": "G02-P03-09",
+      "title": "P03: implementar e consolidar canais",
+      "description": "Conciliar as oito minutas de mecanismos e evidencias; materializar filhos de patch/ensaio apenas por mecanismo comprovado, serializar arquivos compartilhados; concluir P03 só com casos mapeados implementados, testes positivos/negativos/sem duplicação/controles Teurgo e evidência independente, preservando P02/P06.",
+      "criteria": "B05 dois alvos e COV-022/067 controles pertinentes, limites de adoção e fontes; candidata exata, rollback e revisão; sem produção.",
+      "dependsOn": [
+        "G02-P03-01",
+        "G02-P03-02",
+        "G02-P03-03",
+        "G02-P03-04",
+        "G02-P03-05",
+        "G02-P03-06",
+        "G02-P03-07",
+        "G02-P03-08"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "G01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-09.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-09:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-09.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      }
+    },
+    "G02-P05-01": {
+      "id": "G02-P05-01",
+      "title": "P05: fonte e rota de falha arcana",
+      "description": "Após P03, conferir exatamente C07-AF-1/3/9, redução de Lâmina Arcana adotada, escopo de canal elegível, armadura/escudo, piso zero, casos não elegíveis; verificar rota atual e minuta mínima. Não executar.",
+      "criteria": "Fonte e mecanismo rastreados, controle 20/15/0 e negativos, não reaproveitar redução de canal inelegível.",
+      "dependsOn": [
+        "G02-P03-09"
+      ],
+      "references": [
+        "F00-P05",
+        "C07",
+        "C-01",
+        "B-06"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 89,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P05-01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P05-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P05-01.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      }
+    },
+    "G02-P05-02": {
+      "id": "G02-P05-02",
+      "title": "P05: corrigir falha arcana",
+      "description": "Aplicar somente patch mínimo validado por P05-01, em candidata privada, testar AF-1/3/9, canal/armadura/escudo, piso zero e regressão elegível/inelegível.",
+      "criteria": "Três discrepâncias 20/15/0 corrigidas, controles negativos preservados, rollback e revisão independente; ficha real intacta.",
+      "dependsOn": [
+        "G02-P05-01"
+      ],
+      "references": [
+        "F00-P05",
+        "C07",
+        "C-01",
+        "B-06"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 88,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P05-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P05-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P05-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-30T15:20:34.386Z",
+  "updatedAt": "2026-12-30T15:24:08.013Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -53750,6 +54392,38 @@
     "KG-TR-FICHA25-001-G01-V2-01-ATTACH": {
       "fingerprint": "523f3f6f4ef883ba529a3e1249d31798120eccf908844c85150c47c2e68196f6",
       "revision": 2989
+    },
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-0-RESULT": {
+      "fingerprint": "e366f86a9a42551756f2e3ef56fca334f21777730c90e4c6d493ed306f35c721",
+      "revision": 2990
+    },
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-1-VERIFY": {
+      "fingerprint": "3806847dc7f0280483e2cd4bccdce6e818472cc845b94bc3ae2275112bc6b15e",
+      "revision": 2991
+    },
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-2-RELEASE": {
+      "fingerprint": "d1db8c0d952cfc0f54b91cb3b6bc23bd90c074a3043316719dd97277e7df03ed",
+      "revision": 2992
+    },
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-3-EXTEND_PLAN": {
+      "fingerprint": "338c4c149e50151b13398a2aec40aae45197a85cff0bfa7342008d9972ed211b",
+      "revision": 2993
+    },
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-4-AUTHORIZE": {
+      "fingerprint": "fb0196cd94d765ef93493fa85b65d0dc22a1c1745649463cc28ecc0614c47738",
+      "revision": 2994
+    },
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-5-RESERVE": {
+      "fingerprint": "aed94d5e702633a9ee8f0805e9e8dd4e4c38111295d982978e2208bcd0c4d690",
+      "revision": 2995
+    },
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-6-AUTHORIZE": {
+      "fingerprint": "9257048f0fba33d37789fd79c015a62326b49efb758e54bd7c92c21252777464",
+      "revision": 2996
+    },
+    "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-7-RESERVE": {
+      "fingerprint": "208c6b476f9afea931bf07d5675f4e4a7207e1bcf91779994c19377156de453b",
+      "revision": 2997
     }
   },
   "planExpansions": [
@@ -56148,6 +56822,32 @@
           "G01-P06-B04"
         ]
       }
+    },
+    {
+      "eventKey": "KG-TR-FICHA25-001-G01-V2-01-FINISH-AND-EXTEND-3-EXTEND_PLAN",
+      "proof": {
+        "commit": "0b8b01c2f32203f053b6a9f0e300b72fa7693f62",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/G02-contratos-p03-p05.json",
+        "blob": "e8ca66480668cc35da180e2a50865d13542f850e"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "G02-P03-01",
+        "G02-P03-02",
+        "G02-P03-03",
+        "G02-P03-04",
+        "G02-P03-05",
+        "G02-P03-06",
+        "G02-P03-07",
+        "G02-P03-08",
+        "G02-P03-09",
+        "G02-P05-01",
+        "G02-P05-02"
+      ],
+      "dependencyUpdates": {}
     }
   ]
 }
