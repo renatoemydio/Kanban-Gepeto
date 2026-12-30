@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 41,
+  "revision": 43,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -49,7 +49,9 @@
     "KG-TR-ENC-SES9-001-CP2-02-01-FINISH-3",
     "KG-TR-ENC-SES9-001-CP2-02-01-FINISH-4",
     "KG-TR-ENC-SES9-001-CP2-03-01-WAIT-DECISION-0",
-    "KG-TR-ENC-SES9-001-CP2-03-01-WAIT-DECISION-1"
+    "KG-TR-ENC-SES9-001-CP2-03-01-WAIT-DECISION-1",
+    "KG-TR-ENC-SES9-001-CP2-03-02-REOPEN-0",
+    "KG-TR-ENC-SES9-001-CP2-03-02-REOPEN-1"
   ],
   "tasks": {
     "CP1-01": {
@@ -433,9 +435,9 @@
         "CP2-02"
       ],
       "requiresAcceptance": false,
-      "version": "2",
+      "version": "3",
       "priority": 50,
-      "attempts": 1,
+      "attempts": 2,
       "contractPath": "tarefas/CP2-03.json",
       "executionMode": "MANUAL",
       "authorized": true,
@@ -455,32 +457,41 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "BLOQUEADA",
+      "status": "RESERVADA",
       "acceptance": null,
-      "evidence": null,
       "authorization": {
-        "receiptId": "AUTH-SES9-CP1-ACEITE-20261230-1447",
+        "receiptId": "AUTH-SES9-PUBLICACAO-PROTEGIDA-20261230-1504",
         "scope": "EXPLICIT_WRITE"
       },
-      "runId": "KG-TR-ENC-SES9-001-CP2-03-01",
-      "reservedAt": "2026-12-30T18:01:52.704Z",
-      "blockedFrom": "ABORTADA",
-      "blockReason": "EXECUCAO_RECONCILIADA_SEM_EFEITO",
-      "reconciliation": {
-        "commit": "a75957856400712783e3a771cbfa1de2c93247d1",
-        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP2-03-preflight-blocked.json",
-        "blob": "41aa980f24d827191054e0be5a29e82f5fefb721",
-        "runId": "KG-TR-ENC-SES9-001-CP2-03-01",
-        "outcome": "STOPPED_NO_EFFECT"
-      },
-      "releasedRunId": "KG-TR-ENC-SES9-001-CP2-03-01",
-      "releaseProof": {
-        "commit": "a75957856400712783e3a771cbfa1de2c93247d1",
-        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP2-03-preflight-blocked.json",
-        "blob": "41aa980f24d827191054e0be5a29e82f5fefb721",
-        "runId": "KG-TR-ENC-SES9-001-CP2-03-01",
-        "outcome": "STOPPED_NO_EFFECT"
-      }
+      "history": [
+        {
+          "version": "2",
+          "runId": "KG-TR-ENC-SES9-001-CP2-03-01",
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": {
+            "commit": "a75957856400712783e3a771cbfa1de2c93247d1",
+            "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP2-03-preflight-blocked.json",
+            "blob": "41aa980f24d827191054e0be5a29e82f5fefb721",
+            "runId": "KG-TR-ENC-SES9-001-CP2-03-01",
+            "outcome": "STOPPED_NO_EFFECT"
+          },
+          "releaseProof": {
+            "commit": "a75957856400712783e3a771cbfa1de2c93247d1",
+            "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP2-03-preflight-blocked.json",
+            "blob": "41aa980f24d827191054e0be5a29e82f5fefb721",
+            "runId": "KG-TR-ENC-SES9-001-CP2-03-01",
+            "outcome": "STOPPED_NO_EFFECT"
+          },
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "runId": "KG-TR-ENC-SES9-001-CP2-03-02",
+      "reservedAt": "2026-12-30T18:06:16.550Z"
     },
     "CP2-04": {
       "id": "CP2-04",
@@ -3213,7 +3224,15 @@
     "KG-TR-ENC-SES9-001-CP2-03-01-WAIT-DECISION-1": {
       "fingerprint": "7246a936510afa483f4599a295b2150f6f6eb939c4d7ba12e44b9e854d46a2f4",
       "revision": 41
+    },
+    "KG-TR-ENC-SES9-001-CP2-03-02-REOPEN-0": {
+      "fingerprint": "db9808e4f66a793336ecb37a50ee3b3c3fd4a4688166fe4d9aec9b8c5bc0ab88",
+      "revision": 42
+    },
+    "KG-TR-ENC-SES9-001-CP2-03-02-REOPEN-1": {
+      "fingerprint": "c1a408534cf11e8651b2cd91bc9f7c02c49185bd60de981c61a4fd3a23390a3d",
+      "revision": 43
     }
   },
-  "updatedAt": "2026-12-30T18:03:17.946Z"
+  "updatedAt": "2026-12-30T18:06:16.550Z"
 }
