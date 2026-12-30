@@ -1,0 +1,51 @@
+{
+  "id": "C01-M02",
+  "title": "Manuais: proficiência em recarga e crítico",
+  "description": "Conferir somente as duas cláusulas manuais restantes de proficiência; parâmetro de arma e requisito do talento abstrato, não efeitos e combate. Não reexecutar provas anteriores.",
+  "criteria": "Cada ID/rota no escopo com fonte/localizador, comportamento ou requisito no pin, classificação delimitada, ressalva e resultado; identidade distinta de aplicação mecânica; reusar provas existentes, sem reproduzir fonte protegida e sem gravar/testar.",
+  "dependsOn": [
+    "C00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "TALENTOS",
+    "MAGIAS",
+    "FONTES",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/C01-M02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "TALENTOS",
+      "MAGIAS",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C01-M02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/C01-M02.json"
+    ],
+    "restrictions": [
+      "Execução Instant somente leitura/minuta; coordenador valida e grava recibo minimizado. Sem editar ficha/sessão, código, regra, publicação ou fonte original.",
+      "Não repetir provas aceitas; não presumir efeito implementado/ausente sem evidência. Não divulgar conteúdo protegido, dados de ficha ou referência privada."
+    ]
+  }
+}

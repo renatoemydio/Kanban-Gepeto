@@ -1,0 +1,51 @@
+{
+  "id": "C02-I01",
+  "title": "Inventário residual dos efeitos em projeção",
+  "description": "Somente mapear regras concretas de efeitos passivos em efeitos_basicos.py (funções e IDs consumidos, sem ler todos os benefícios de livros). Reusar 5 controles positivos §33.4 e outras observações documentadas; distinguir cálculo/projeção e execução. Produzir contagem finita de mecanismos e IDs cobertos por rota, lista exata de candidatos sem prova, sem concluir efeito ausente nem repetir 579 aquisições. Este é um índice, não auditoria de cada benefício.",
+  "criteria": "Cada ID/rota no escopo com fonte/localizador, comportamento ou requisito no pin, classificação delimitada, ressalva e resultado; identidade distinta de aplicação mecânica; reusar provas existentes, sem reproduzir fonte protegida e sem gravar/testar.",
+  "dependsOn": [
+    "C00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "TALENTOS",
+    "MAGIAS",
+    "FONTES",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "contractPath": "tarefas/C02-I01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "TALENTOS",
+      "MAGIAS",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C02-I01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/C02-I01.json"
+    ],
+    "restrictions": [
+      "Execução Instant somente leitura/minuta; coordenador valida e grava recibo minimizado. Sem editar ficha/sessão, código, regra, publicação ou fonte original.",
+      "Não repetir provas aceitas; não presumir efeito implementado/ausente sem evidência. Não divulgar conteúdo protegido, dados de ficha ou referência privada."
+    ]
+  }
+}

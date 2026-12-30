@@ -1,0 +1,51 @@
+{
+  "id": "C01-R12",
+  "title": "Requisitos: Jogador II: familiar e companheiro",
+  "description": "Verificar exclusivamente sup-9971 / Bonded Familiar / 16:75→75/J; sup-9978 / Companion Spellbond / 16:77→77/J das 46 identidades textuais §33.4 já aceitas após confirmação. Confrontar requisito na fonte primária localizada e predicado atual (requisitos_talento.py, talentos_basicos/suplementos); separar mecânico omitido, condição manual/narrativa lícita, restrição de escolha, referência especial e NA. Não reexecutar aquisição histórica ou avaliar benefícios. Retornar ID, locus, requisito abstrato, estado codificado e limite.",
+  "criteria": "Cada ID/rota no escopo com fonte/localizador, comportamento ou requisito no pin, classificação delimitada, ressalva e resultado; identidade distinta de aplicação mecânica; reusar provas existentes, sem reproduzir fonte protegida e sem gravar/testar.",
+  "dependsOn": [
+    "C00"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "TALENTOS",
+    "MAGIAS",
+    "FONTES",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/C01-R12.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "TALENTOS",
+      "MAGIAS",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C01-R12:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/C01-R12.json"
+    ],
+    "restrictions": [
+      "Execução Instant somente leitura/minuta; coordenador valida e grava recibo minimizado. Sem editar ficha/sessão, código, regra, publicação ou fonte original.",
+      "Não repetir provas aceitas; não presumir efeito implementado/ausente sem evidência. Não divulgar conteúdo protegido, dados de ficha ou referência privada."
+    ]
+  }
+}
