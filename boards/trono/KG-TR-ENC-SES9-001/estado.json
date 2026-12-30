@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 39,
+  "revision": 41,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -47,7 +47,9 @@
     "KG-TR-ENC-SES9-001-CP2-02-01-FINISH-1",
     "KG-TR-ENC-SES9-001-CP2-02-01-FINISH-2",
     "KG-TR-ENC-SES9-001-CP2-02-01-FINISH-3",
-    "KG-TR-ENC-SES9-001-CP2-02-01-FINISH-4"
+    "KG-TR-ENC-SES9-001-CP2-02-01-FINISH-4",
+    "KG-TR-ENC-SES9-001-CP2-03-01-WAIT-DECISION-0",
+    "KG-TR-ENC-SES9-001-CP2-03-01-WAIT-DECISION-1"
   ],
   "tasks": {
     "CP1-01": {
@@ -453,7 +455,7 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "RESERVADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
       "evidence": null,
       "authorization": {
@@ -461,7 +463,24 @@
         "scope": "EXPLICIT_WRITE"
       },
       "runId": "KG-TR-ENC-SES9-001-CP2-03-01",
-      "reservedAt": "2026-12-30T18:01:52.704Z"
+      "reservedAt": "2026-12-30T18:01:52.704Z",
+      "blockedFrom": "ABORTADA",
+      "blockReason": "EXECUCAO_RECONCILIADA_SEM_EFEITO",
+      "reconciliation": {
+        "commit": "a75957856400712783e3a771cbfa1de2c93247d1",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP2-03-preflight-blocked.json",
+        "blob": "41aa980f24d827191054e0be5a29e82f5fefb721",
+        "runId": "KG-TR-ENC-SES9-001-CP2-03-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      },
+      "releasedRunId": "KG-TR-ENC-SES9-001-CP2-03-01",
+      "releaseProof": {
+        "commit": "a75957856400712783e3a771cbfa1de2c93247d1",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP2-03-preflight-blocked.json",
+        "blob": "41aa980f24d827191054e0be5a29e82f5fefb721",
+        "runId": "KG-TR-ENC-SES9-001-CP2-03-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      }
     },
     "CP2-04": {
       "id": "CP2-04",
@@ -3186,7 +3205,15 @@
     "KG-TR-ENC-SES9-001-CP2-02-01-FINISH-4": {
       "fingerprint": "7bbde454725190fa27755ae3aeb5026244d5cd199e7edc4dfdd179a444805d67",
       "revision": 39
+    },
+    "KG-TR-ENC-SES9-001-CP2-03-01-WAIT-DECISION-0": {
+      "fingerprint": "8f05708981fbf61cbdd22dfadd903534a8c309c35e2604ecf78f378febc8aae5",
+      "revision": 40
+    },
+    "KG-TR-ENC-SES9-001-CP2-03-01-WAIT-DECISION-1": {
+      "fingerprint": "7246a936510afa483f4599a295b2150f6f6eb939c4d7ba12e44b9e854d46a2f4",
+      "revision": 41
     }
   },
-  "updatedAt": "2026-12-30T18:01:52.704Z"
+  "updatedAt": "2026-12-30T18:03:17.946Z"
 }
