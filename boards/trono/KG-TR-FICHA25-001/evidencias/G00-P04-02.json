@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "task": "G00-P04-02",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-G00-P04-02-01",
+  "status": "FAVORAVEL_PATCH_ISOLADO_COM_RESSALVAS",
+  "package": "P04",
+  "candidateRef": "PRIVATE_MAPPING:FICHA25:CANDIDATE_P04",
+  "sourceChanges": {
+    "files": 3,
+    "insertions": 102,
+    "deletions": 15,
+    "baseAndPrivateBranchVerified": true,
+    "originalMainUnchanged": true,
+    "allThreeCandidateBlobsReadBack": true
+  },
+  "observations": {
+    "checks": 36,
+    "matches": 36,
+    "counts": [
+      9,
+      15,
+      5,
+      2,
+      1,
+      2,
+      2
+    ],
+    "preservedHarnessFailures": 2,
+    "notDistinctDefectCount": true
+  },
+  "tests": [
+    "reload after uncertain confirmation: same destination and operation",
+    "simultaneous two tabs: one row and operation; explicit independent copy",
+    "authenticated scope, wrong file/account/campaign/revision, stale recovery, atomic revision guard",
+    "storage and clearing failure, corrupt and invalid records, malformed acknowledgment, network retry",
+    "ordinary write and legacy local migration"
+  ],
+  "proofSHA256": "0a4f55208b07ca4546cde0f6ac0cf4b47095dc9dd05f72a1424f045113b7ae9a",
+  "reviewSHA256": "6816b373b94162d632550854d1ce7dd72ed85d0b9c864f96cc0dce6c05ba13d7",
+  "review": "Independent Instant static review favorable; candidate delta and base verified, no material defect identified; coordinator separately checked branch heads, blobs, authorization and private test proof. Reviewer did not execute tests or inspect private logs.",
+  "limits": [
+    "same origin/profile and preserved local storage",
+    "no cross-device idempotence",
+    "operation history must remain available",
+    "context change may block pending recovery; no automatic discard",
+    "hosted parity pending"
+  ],
+  "functionalHomologation": false,
+  "productionChanged": false,
+  "publicationAuthorized": false,
+  "asOf": "2026-12-30T14:11:21.364Z"
+}
