@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "D05",
+  "version": "2",
+  "runId": "KG-TR-FICHA25-001-D05-V2-01",
+  "authorizationReceipt": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-D05-V2-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "coordinatorValidation": {
+    "state": "r2838/global2906",
+    "allChildrenVerifiedAndReleased": 3,
+    "sidecar": {
+      "commit": "7d7482323a5cc6f5eeadf3a7900e6ee18c3c943e",
+      "path": "boards/trono/KG-TR-FICHA25-001/cobertura/D05-persistence-status.json",
+      "blob": "cda39de4cfd802075e14c798d71308c1336e2fb7"
+    },
+    "all3ExactOriginalPaths": true
+  },
+  "independentReview": {
+    "terminal": true,
+    "favorable": true,
+    "all3ReceiptsVerified": true,
+    "correctionRequired": false,
+    "scope": "Bounded documentary diagnosis. No new general persistence fault or functional proof. Same-intent import recovery after reload remains candidate; intentional independent identical imports must be distinct. Composite atomicity, durable state and isolation remain experimental."
+  },
+  "audit": {
+    "scope": "Transfer, consumption, independent resources/balances, revision, re-opening, export/import and collection/account isolation",
+    "priorEvidenceReuse": [
+      "22,723 byte equivalence",
+      "six collection controls",
+      "11 tables",
+      "B05",
+      "C07"
+    ],
+    "remainingControls": [
+      "Synthetic split/transfer invalid destination conservation",
+      "Mixed batch valid/invalid, no unauthorized partial commit",
+      "Same intent lost response/reload vs deliberately independent import",
+      "Same key different payload conflict; compound checkpoint and replay; separate accounts/collection scope"
+    ],
+    "testStatus": "D06_OWN_GATE_REQUIRED"
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:D05:V2:REVIEW",
+  "noFunctionalPublication": true
+}
