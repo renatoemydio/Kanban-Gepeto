@@ -1,0 +1,206 @@
+{
+  "run": "KG-TR-FICHA25-001-E00-V2-01",
+  "pin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "scope": "real loopback HTTP requests to exact pinned worker, SQLite preview; synthetic account identifiers only, no hosted environment, browser or D1 parity claimed",
+  "results": [
+    {
+      "id": "H01 registered owner create",
+      "expected": [
+        200,
+        1
+      ],
+      "observed": [
+        200,
+        1
+      ],
+      "match": true,
+      "scope": "actual local HTTP into pinned worker and SQLite preview"
+    },
+    {
+      "id": "H02 independent second account same sheet id",
+      "expected": [
+        200,
+        1
+      ],
+      "observed": [
+        200,
+        1
+      ],
+      "match": true,
+      "scope": "two synthetic owners same UUID separate owner scope"
+    },
+    {
+      "id": "H03 separate persisted state",
+      "expected": [
+        "08fcec4fe386548db7f1a3c8a13db57761a3c9040aa01a2f8c20f1181ff70a46",
+        "e59b6ca355e925b1b2b94322973b02d677b4488823b11f17532b5b8ca5108e8f"
+      ],
+      "observed": [
+        "08fcec4fe386548db7f1a3c8a13db57761a3c9040aa01a2f8c20f1181ff70a46",
+        "e59b6ca355e925b1b2b94322973b02d677b4488823b11f17532b5b8ca5108e8f"
+      ],
+      "match": true,
+      "scope": "actual separate HTTP readback"
+    },
+    {
+      "id": "H04 other campaign not readable",
+      "expected": 404,
+      "observed": 404,
+      "match": true,
+      "scope": "campaign not same though owner valid"
+    },
+    {
+      "id": "H05 unauthenticated denied",
+      "expected": 401,
+      "observed": 401,
+      "match": true,
+      "scope": "no synthetic actor header"
+    },
+    {
+      "id": "H06 two competing revisions one wins",
+      "expected": [
+        200,
+        409
+      ],
+      "observed": [
+        200,
+        409
+      ],
+      "match": true,
+      "scope": "HTTP concurrency, preview SQLite adapter; retain actual errors if unexpected"
+    },
+    {
+      "id": "H07 durable revision and winning checkpoint",
+      "expected": [
+        2,
+        "485474e56ed6539bfcd0460b1459870e5150db69b0e8c7decb248201f6ec4e38"
+      ],
+      "observed": [
+        2,
+        "485474e56ed6539bfcd0460b1459870e5150db69b0e8c7decb248201f6ec4e38"
+      ],
+      "match": true,
+      "scope": "after competing writes"
+    },
+    {
+      "id": "H08 no duplicate registry commit",
+      "expected": [
+        200,
+        2
+      ],
+      "observed": [
+        200,
+        2
+      ],
+      "match": true,
+      "scope": "actual DB-backed registry creation and one winning change"
+    },
+    {
+      "id": "H09 restart durable same hash",
+      "expected": [
+        2,
+        "485474e56ed6539bfcd0460b1459870e5150db69b0e8c7decb248201f6ec4e38"
+      ],
+      "observed": [
+        2,
+        "485474e56ed6539bfcd0460b1459870e5150db69b0e8c7decb248201f6ec4e38"
+      ],
+      "match": true,
+      "scope": "server restart on isolated SQLite file, not browser reload"
+    },
+    {
+      "id": "H10 same intent retry after restart",
+      "expected": [
+        200,
+        true,
+        2
+      ],
+      "observed": [
+        200,
+        true,
+        2
+      ],
+      "match": true,
+      "scope": "same payload and operation id"
+    },
+    {
+      "id": "H11 same op id different state conflict",
+      "expected": 409,
+      "observed": 409,
+      "match": true,
+      "scope": "actual worker hash validation"
+    },
+    {
+      "id": "H12 injected second write refuses",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "synthetic transaction rollback condition, not product defect"
+    },
+    {
+      "id": "H13 rollback state and registry remain unchanged",
+      "expected": [
+        2,
+        "485474e56ed6539bfcd0460b1459870e5150db69b0e8c7decb248201f6ec4e38",
+        2
+      ],
+      "observed": [
+        2,
+        "485474e56ed6539bfcd0460b1459870e5150db69b0e8c7decb248201f6ec4e38",
+        2
+      ],
+      "match": true,
+      "scope": "actual durable transaction rollback"
+    },
+    {
+      "id": "H14 new attempt after rollback commits once",
+      "expected": [
+        200,
+        3
+      ],
+      "observed": [
+        200,
+        3
+      ],
+      "match": true,
+      "scope": "same intended op after failure removed"
+    },
+    {
+      "id": "H15 registry no duplicate after corrected attempt",
+      "expected": 3,
+      "observed": 3,
+      "match": true,
+      "scope": "transactional readback"
+    },
+    {
+      "id": "H16 unaffected other account",
+      "expected": [
+        1,
+        "e59b6ca355e925b1b2b94322973b02d677b4488823b11f17532b5b8ca5108e8f"
+      ],
+      "observed": [
+        1,
+        "e59b6ca355e925b1b2b94322973b02d677b4488823b11f17532b5b8ca5108e8f"
+      ],
+      "match": true,
+      "scope": "owner isolation after concurrency and rollback"
+    },
+    {
+      "id": "H17 independent identical checkpoint new identity",
+      "expected": [
+        200,
+        1
+      ],
+      "observed": [
+        200,
+        1
+      ],
+      "match": true,
+      "scope": "deliberate independent new sheet, not client import/reload"
+    }
+  ],
+  "errors": [],
+  "executed": 17,
+  "matches": 17,
+  "rawNonmatches": 0
+}
