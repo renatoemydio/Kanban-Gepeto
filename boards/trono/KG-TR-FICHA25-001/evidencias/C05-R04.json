@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "C05-R04",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-C05-R04-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-C05-R04-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "sourceCode": {
+    "edicao": "a09e3d14806b6791b44edb77d206a0ba233f384a",
+    "supplementRoutes": "77c7af298d08f5f797daeb82997e7647a5c89eb2",
+    "packedKernel": "999f49e6b3ab26009da9712630109a74a7e67611",
+    "packedMembers": {
+      "castingProgression": "5e5384ce2ea850320d8063bf5cfc212676948b9e",
+      "castingEffects": "1f6e63b1906eced3b87aba74a6d7ad2be47e3f99"
+    },
+    "coordinatorReadback": true
+  },
+  "audit": {
+    "scope": "M-003/004/019, nine channels and previous B06 proofs reused; no 1740 reexecution.",
+    "findings": [
+      "edicao.caster_spaces separates effective class progression, caster level, score and bonus spaces. Slot ability override is used for bonus modifier but minimum score is computed from permanent attribute plus explicit delta; verify end-to-end attribute propagation only (historical simulations reused).",
+      "Packed casting_progression.compute has distinct legacy wizard/ranger profile, reads permanent or override, adds slots from table; apply_profile grows missing slots and updates NC. edicao.sync_class_casting reconciles active classes, preserves resources, disables excess/dormant slots, independent from prep presets. Verify selected profile path and resource conservation without reviving inactive ranger; M004 historical positive not new defect.",
+      "M019 historical epic progression divergence and slot 9 ceiling preserved; no repeated 5→9/6→10 tests.",
+      "Selûne +5 NC exclusively for Augury and Divination, Faerûn PDF82; sup-7891 access logic is not NC implementation. Packed casting_effects.project has scoped spell/group effects configured by acquisition and active status, but no dedicated automatic grant evidenced by store_feats and initiates. Expected only named spells with active talent, not channel-wide NC or slots."
+    ],
+    "minimumChecks": [
+      "attribute effective/permanent/override propagation and capacity with profile changes, no repeated M003 numeric control",
+      "one scoped Selune NC effect and one unrelated negative, active/inactive, slots and effective progression unchanged",
+      "profile conservation of spent resource and disabled inactive channel where not already covered by B06"
+    ],
+    "coordinatorReview": "Terminal UI verified. Worker ZIP extraction unavailable; coordinator directly verified SHA of packed archive and exact byte equality of member files to local copy, supplying missing static comparison. No full functional proof."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:C05-R04:MINUTA",
+  "noFunctionalPublication": true
+}
