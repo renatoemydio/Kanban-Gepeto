@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 48,
+  "revision": 51,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -54,7 +54,10 @@
     "KG-P007-001-A07-01-VERIFY",
     "KG-P007-001-A07-01-RELEASE",
     "KG-P007-001-A06-01-HUMAN_RESULT",
-    "KG-P007-001-A06-01-RELEASE"
+    "KG-P007-001-A06-01-RELEASE",
+    "KG-P007-001-A08-R-01-EXTEND_PLAN",
+    "KG-P007-001-A08-R-01-AUTHORIZE",
+    "KG-P007-001-A08-R-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -240,6 +243,18 @@
     "KG-P007-001-A06-01-RELEASE": {
       "fingerprint": "b41a305b2a417ed15c72aec1529617e3cb8aae4d74aeab5edb826e82f4b45859",
       "revision": 48
+    },
+    "KG-P007-001-A08-R-01-EXTEND_PLAN": {
+      "fingerprint": "260611151e31acaa29a2b0318b1b5924515a251eea3ed50181bfa1696c94fa76",
+      "revision": 49
+    },
+    "KG-P007-001-A08-R-01-AUTHORIZE": {
+      "fingerprint": "650834c95394d52ecae0671bd3bcdf009f0c04b12dd576b05770bdf3ea0136aa",
+      "revision": 50
+    },
+    "KG-P007-001-A08-R-01-RESERVE": {
+      "fingerprint": "0501f352edddc7b74691ad185462ccf88bb5f6e5721cc21e91a7008f37c3d183",
+      "revision": 51
     }
   },
   "tasks": {
@@ -734,7 +749,8 @@
       "dependsOn": [
         "A05",
         "A06",
-        "A07"
+        "A07",
+        "A08-R"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:A08:CONTRACT"
@@ -6509,9 +6525,58 @@
         "runId": "KG-P007-001-A01-R-01",
         "outcome": "FINISHED"
       }
+    },
+    "A08-R": {
+      "id": "A08-R",
+      "title": "Revisão independente do resumo de retomada",
+      "description": "Revisar o parecer de retomada e limites A01–A07, sem executar ação ou aprovar em nome do titular.",
+      "criteria": "Provas privadas relidas, 42 casos, 8 suítes e 12 áreas, conexão e quotas atuais, riscos de reversão e próximo gate explicitados.",
+      "dependsOn": [
+        "A05",
+        "A06",
+        "A07"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:A08:CONTRACT"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_A08",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 100,
+      "attempts": 1,
+      "contractPath": "tarefas/A08-R.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:A08:PREVIEW"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:A08-R:EVIDENCIA",
+          "boards/p007/KG-P007-001/evidencias/A08-R.json"
+        ],
+        "restrictions": [
+          "Somente revisão documental; sem publicação, mutação ou dados privados no repositório público."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-START-INDEPENDENT-20261230-1608",
+        "scope": "P007_SCOPE_A08"
+      },
+      "runId": "KG-P007-001-A08-R-01",
+      "reservedAt": "2026-12-30T20:35:30.506Z"
     }
   },
-  "updatedAt": "2026-12-30T20:34:56.906Z",
+  "updatedAt": "2026-12-30T20:35:30.506Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -6531,6 +6596,29 @@
         "A02": [
           "A01",
           "A01-R"
+        ]
+      }
+    },
+    {
+      "eventKey": "KG-P007-001-A08-R-01-EXTEND_PLAN",
+      "proof": {
+        "commit": "9098e1f85d7d8a1b0b89e367693ab6b6cbeb079d",
+        "path": "boards/p007/KG-P007-001/evidencias/A08-review-expansion.json",
+        "blob": "7305516d691ced81da52cdb49e9c689551af0401"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-START-INDEPENDENT-20261230-1608",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "A08-R"
+      ],
+      "dependencyUpdates": {
+        "A08": [
+          "A05",
+          "A06",
+          "A07",
+          "A08-R"
         ]
       }
     }
