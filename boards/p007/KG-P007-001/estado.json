@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 4,
+  "revision": 7,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -11,7 +11,10 @@
   "appliedEvents": [
     "P007-A01-START-20261230-0",
     "P007-A01-START-20261230-1",
-    "P007-A01-START-20261230-2"
+    "P007-A01-START-20261230-2",
+    "P007-A01-REVIEW-PLAN",
+    "KG-P007-001-A01-R-01-AUTH",
+    "KG-P007-001-A01-R-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -25,6 +28,18 @@
     "P007-A01-START-20261230-2": {
       "fingerprint": "8e46677392fd017e33c5340fb2e7cdb36ae927b14e9c4ccb17b753f1a16233d4",
       "revision": 4
+    },
+    "P007-A01-REVIEW-PLAN": {
+      "fingerprint": "60e8d65b48ec0227bad7dd8a0f1dab22c45a13819fc8968ef0835a130a8394c9",
+      "revision": 5
+    },
+    "KG-P007-001-A01-R-01-AUTH": {
+      "fingerprint": "cb98e6f058fdf1215b62dc55e6efcf8193b9a2696721aa7cb34ba65f6c9445ef",
+      "revision": 6
+    },
+    "KG-P007-001-A01-R-01-RESERVE": {
+      "fingerprint": "92026084eec88e4cea21d1ba0d86d81d4e5ccda0e9ae4fd87f9b00de46f61064",
+      "revision": 7
     }
   },
   "tasks": {
@@ -85,7 +100,8 @@
       "description": "Executar somente contrato privado correspondente a PRIVATE_MAPPING:KG-P007-001:A02:CONTRACT; conferir versão e autoridade reais, sem copiar conteúdo privado.",
       "criteria": "Prova privada relida pelo coordenador; atestação pública sanitizada e opaca; respeitar o gate e a revisão.",
       "dependsOn": [
-        "A01"
+        "A01",
+        "A01-R"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:A02:CONTRACT"
@@ -6062,7 +6078,75 @@
           "Sem autorização de execução implícita; não alterar estado/global pelo executor."
         ]
       }
+    },
+    "A01-R": {
+      "id": "A01-R",
+      "title": "Revisão independente do preflight A01",
+      "description": "Verificar exclusivamente identidade/mandato e prova privada da A01; parecer independente antes do gate, sem qualquer ação operacional.",
+      "criteria": "Evidência privada relida, autoridade e corte verificados, limites preservados; não aprovar implementação nem alterar dados.",
+      "dependsOn": [],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:A01:CONTRACT"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_A01",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 100,
+      "attempts": 1,
+      "contractPath": "tarefas/A01-R.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:A01:PREFLIGHT"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:A01-R:EVIDENCIA",
+          "boards/p007/KG-P007-001/evidencias/A01-R.json"
+        ],
+        "restrictions": [
+          "Apenas diagnóstico/parecer; sem material privado no repo público; nenhuma alteração ao sistema, site ou campanhas."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-START-INDEPENDENT-20261230-1608",
+        "scope": "P007_SCOPE_A01"
+      },
+      "runId": "KG-P007-001-A01-R-01",
+      "reservedAt": "2026-12-30T19:20:53.958Z"
     }
   },
-  "updatedAt": "2026-12-30T19:17:45.559Z"
+  "updatedAt": "2026-12-30T19:20:53.958Z",
+  "planExpansions": [
+    {
+      "eventKey": "P007-A01-REVIEW-PLAN",
+      "proof": {
+        "commit": "7a2dea8d0ba5e554ecc47a85796a370dc0a7b35c",
+        "path": "boards/p007/KG-P007-001/provas/plan-A01-review.json",
+        "blob": "40616ee42c192dca83369768db4dad9ad23b7bd1"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-START-INDEPENDENT-20261230-1608",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "A01-R"
+      ],
+      "dependencyUpdates": {
+        "A02": [
+          "A01",
+          "A01-R"
+        ]
+      }
+    }
+  ]
 }
