@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 35,
+  "revision": 37,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -43,7 +43,9 @@
     "KG-TR-FICHA40-14A1-001-A01-R07-01-AUTH",
     "KG-TR-FICHA40-14A1-001-A01-R07-01-RESERVE",
     "KG-TR-FICHA40-14A1-001-A01-R08-01-AUTH",
-    "KG-TR-FICHA40-14A1-001-A01-R08-01-RESERVE"
+    "KG-TR-FICHA40-14A1-001-A01-R08-01-RESERVE",
+    "KG-TR-FICHA40-14A1-001-A01-R07-01-ATTACH",
+    "KG-TR-FICHA40-14A1-001-A01-R08-01-ATTACH"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -185,6 +187,14 @@
     "KG-TR-FICHA40-14A1-001-A01-R08-01-RESERVE": {
       "fingerprint": "40f4af59153896a2d300b63efc41aaedbad622b8fe2629a66e2b21e27bedffbe",
       "revision": 35
+    },
+    "KG-TR-FICHA40-14A1-001-A01-R07-01-ATTACH": {
+      "fingerprint": "4cd04ac4cb73f58822511f5bb036ca87ea5c6f9877d77692fd09722379c267aa",
+      "revision": 36
+    },
+    "KG-TR-FICHA40-14A1-001-A01-R08-01-ATTACH": {
+      "fingerprint": "e478d9df55754e950ba43c85b4b7dc882b83016aa78f15f40c811009cd1a2aae",
+      "revision": 37
     }
   },
   "tasks": {
@@ -648,7 +658,7 @@
       "attempts": 1,
       "contractPath": "tarefas/A01-R07.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -680,7 +690,8 @@
         "scope": "FICHA40_14A1_DIAGNOSTICO"
       },
       "runId": "KG-TR-FICHA40-14A1-001-A01-R07-01",
-      "reservedAt": "2026-12-30T19:30:36.914Z"
+      "reservedAt": "2026-12-30T19:30:36.914Z",
+      "chatRef": "CHAT-KG-TR-FICHA40-14A1-001-A01-R07-01"
     },
     "A01-R08": {
       "schemaVersion": 1,
@@ -708,7 +719,7 @@
       "attempts": 1,
       "contractPath": "tarefas/A01-R08.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -740,7 +751,8 @@
         "scope": "FICHA40_14A1_DIAGNOSTICO"
       },
       "runId": "KG-TR-FICHA40-14A1-001-A01-R08-01",
-      "reservedAt": "2026-12-30T19:30:36.914Z"
+      "reservedAt": "2026-12-30T19:30:36.914Z",
+      "chatRef": "CHAT-KG-TR-FICHA40-14A1-001-A01-R08-01"
     },
     "A01-R09": {
       "schemaVersion": 1,
@@ -2111,5 +2123,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T19:30:36.914Z"
+  "updatedAt": "2026-12-30T19:31:57.054Z"
 }

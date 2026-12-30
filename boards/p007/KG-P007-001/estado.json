@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 12,
+  "revision": 14,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -19,7 +19,9 @@
     "KG-P007-001-A01-R-01-RESULT",
     "KG-P007-001-A01-R-01-VERIFY",
     "KG-P007-001-A01-R-01-RELEASE",
-    "KG-P007-001-A01-HUMAN_RESULT"
+    "KG-P007-001-A01-HUMAN_RESULT",
+    "AUTH-P007-A01-ACEITE-A02-20261230-1631-ACCEPT",
+    "AUTH-P007-A01-ACEITE-A02-20261230-1631-AUTHORIZE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -65,6 +67,14 @@
     "KG-P007-001-A01-HUMAN_RESULT": {
       "fingerprint": "37783ab83a1825b46cd0c4f2ed4d0fb86a57f35e9e0da9561d375683b14f7d40",
       "revision": 12
+    },
+    "AUTH-P007-A01-ACEITE-A02-20261230-1631-ACCEPT": {
+      "fingerprint": "867080a433d13ac7cc32f80dd590a6dd0baad04e9ad6636ca50a282eed6d8e28",
+      "revision": 13
+    },
+    "AUTH-P007-A01-ACEITE-A02-20261230-1631-AUTHORIZE": {
+      "fingerprint": "0c5c8a4bb599b77fa6b5d8906903be65ebf80dfc6af4207583bbefb799f37130",
+      "revision": 14
     }
   },
   "tasks": {
@@ -89,7 +99,7 @@
       "attempts": 0,
       "contractPath": "tarefas/A01.json",
       "authorized": true,
-      "status": "AGUARDANDO_ACEITE",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "evidence": {
         "commit": "0392fdc7df4532bafb5ce6478a83486b534d939c",
@@ -130,6 +140,11 @@
         "receiptId": "COORD-P007-A01-PREFLIGHT-20261230",
         "version": "1",
         "blob": "f56f096db3aff94313ca28238e257e4ba1835506"
+      },
+      "approval": {
+        "receiptId": "AUTH-P007-A01-ACEITE-A02-20261230-1631",
+        "version": "1",
+        "blob": "f56f096db3aff94313ca28238e257e4ba1835506"
       }
     },
     "A02": {
@@ -155,7 +170,7 @@
       "priority": 99,
       "attempts": 0,
       "contractPath": "tarefas/A02.json",
-      "authorized": false,
+      "authorized": true,
       "status": "PLANEJADA",
       "acceptance": null,
       "evidence": null,
@@ -174,6 +189,10 @@
           "Nenhum dado privado ou vínculo resolvível ao público.",
           "Sem autorização de execução implícita; não alterar estado/global pelo executor."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-A01-ACEITE-A02-20261230-1631",
+        "scope": "P007_SCOPE_A02"
       }
     },
     "A03": {
@@ -6182,7 +6201,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T19:28:55.301Z",
+  "updatedAt": "2026-12-30T19:31:57.054Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
