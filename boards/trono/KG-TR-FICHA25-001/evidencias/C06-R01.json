@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "C06-R01",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-C06-R01-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-C06-R01-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "sourceCode": {
+    "magiaItens": "2268e42c220335123d2a968e5cce864dbd86e423",
+    "especiais": "53d8502eb3b5c5196bbb8379dff8daec8abbaf2d",
+    "previa": "353b1efbd8139bc8d48ac9acde5cd3cbd12f9db7",
+    "packedKernel": "999f49e6b3ab26009da9712630109a74a7e67611",
+    "coordinatorReadback": true
+  },
+  "audit": {
+    "scope": "M025 Faervian, storage hit specific. Faerun PDF122 and Livro Mestre PDF228 reread by coordinator. Prior §46 negative proof and 990 capacity checks reused.",
+    "findings": [
+      "Faervian arcane-user restriction, weapon Spell Storing separate from three daily Still Spell uses. Weapon storage one spell up to circle3, one-action casting time, elective discharge immediately after damaging hit (free action). Duration distinct from time.",
+      "Pinned spell_row records only name/circle/NC, storage charge validates capacity/confirmation but not casting time. Release checks triggerConfirmed only for counter mode, hit mode can remove without confirmed event. Prior isolated 1-minute acceptance and false-confirmation discharge reused, no new test.",
+      "Counterspell ring semantically distinct; earlier counter-mode rejection and nine model checks preserved. No demonstration of actual UI misuse; interface sends true, adjudication vs verified combat event distinguished."
+    ],
+    "minimumChecks": [
+      "one-action eligible, confirmed damaging hit and optional declaration -> discharge once",
+      "miss or hit without damage/declared discharge -> retention; prior one-minute/direct false trigger controls not repeated except necessary regression after correction"
+    ],
+    "coordinatorReview": "Source and pinned implementation directly confirmed; diagnosis targeted, no broad defect or functional proof."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:C06-R01:MINUTA",
+  "noFunctionalPublication": true
+}
