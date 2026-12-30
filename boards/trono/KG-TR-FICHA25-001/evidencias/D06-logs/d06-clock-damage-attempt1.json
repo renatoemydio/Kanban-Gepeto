@@ -1,0 +1,75 @@
+{
+  "task": "D06-V2-01-clock-damage",
+  "pin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "results": [
+    {
+      "id": "D06-M10 canonical time actually advances",
+      "expected": {
+        "marco": "inicio",
+        "deslocamento": {
+          "n": 120,
+          "d": 1
+        },
+        "unidade": "segundo"
+      },
+      "observed": {
+        "marco": "inicio",
+        "deslocamento": {
+          "n": 120,
+          "d": 1
+        },
+        "unidade": "segundo"
+      },
+      "match": true,
+      "scope": "packed reducer, synthetic only"
+    },
+    {
+      "id": "D06-M11 elapsed item activity automatic expiry candidate",
+      "expected": true,
+      "observed": false,
+      "match": false,
+      "scope": "Exploratory: actual canonical time crossed explicit item duration but no declared binding of activity to clock; no universal auto-expiry requirement inferred."
+    },
+    {
+      "id": "D06-M12 backwards canonical time is rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual time reducer guard"
+    },
+    {
+      "id": "D06-M13 mixed physical/energy and nonlethal with explicit temp pool",
+      "expected": [
+        9,
+        2,
+        0
+      ],
+      "observed": [
+        9,
+        2,
+        0
+      ],
+      "match": true,
+      "scope": "actual canonical compound route without additional RD or resistance; prior B05 separate divergence preserved"
+    },
+    {
+      "id": "D06-M14 source state remains unchanged",
+      "expected": [
+        12,
+        0,
+        3
+      ],
+      "observed": [
+        12,
+        0,
+        3
+      ],
+      "match": true,
+      "scope": "same pure fixture separate"
+    }
+  ],
+  "errors": [],
+  "executed": 5,
+  "matches": 4,
+  "rawNonmatches": 1
+}

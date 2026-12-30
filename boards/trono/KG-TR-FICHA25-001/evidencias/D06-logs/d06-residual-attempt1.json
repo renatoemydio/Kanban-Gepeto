@@ -1,0 +1,86 @@
+{
+  "task": "D06-V2-01-residual",
+  "pin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "results": [
+    {
+      "id": "D06-M06 nonlethal equality one permitted action",
+      "expected": [
+        12,
+        3
+      ],
+      "observed": [
+        12,
+        3
+      ],
+      "match": true,
+      "scope": "actual equality and single command, cannot prove per-round action limits"
+    },
+    {
+      "id": "D06-M07 greater than HP blocks resource action",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual command guard, not merely projection"
+    },
+    {
+      "id": "D06-M08 panic generic non-escape resource control candidate",
+      "expected": false,
+      "observed": true,
+      "match": false,
+      "scope": "Exploratory: generic resource accounting may represent escape; no actual combat action or blanket prohibition assumed. M018 already high projection deficiency; distinguish this separate route."
+    },
+    {
+      "id": "D06-M09 cowering blocks generic resource action",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "independent actual negative control"
+    },
+    {
+      "id": "D06-P12 nested placement preserves references",
+      "expected": [
+        "item-5cf6dc46e7cd8eb60963",
+        "item-49e5818e9465380bda66",
+        1
+      ],
+      "observed": [
+        "item-5cf6dc46e7cd8eb60963",
+        "item-49e5818e9465380bda66",
+        1
+      ],
+      "match": true,
+      "scope": "actual recursive container placement; no overcapacity repeated"
+    },
+    {
+      "id": "D06-P13 cycle rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual invalid topology; structural not game restriction"
+    },
+    {
+      "id": "D06-P14 rejected cycle leaves original hash",
+      "expected": "675e7e7b256eb8f816e677bc44a4897e673c8e790109cf393b329a15e4bdf923",
+      "observed": "675e7e7b256eb8f816e677bc44a4897e673c8e790109cf393b329a15e4bdf923",
+      "match": true,
+      "scope": "actual input atomicity"
+    },
+    {
+      "id": "D06-P15 nested move retains child",
+      "expected": [
+        "item-49e5818e9465380bda66",
+        1
+      ],
+      "observed": [
+        "item-49e5818e9465380bda66",
+        1
+      ],
+      "match": true,
+      "scope": "actual parent relocation, physical item conservation"
+    }
+  ],
+  "errors": [],
+  "executed": 8,
+  "matches": 7,
+  "rawNonmatches": 1
+}

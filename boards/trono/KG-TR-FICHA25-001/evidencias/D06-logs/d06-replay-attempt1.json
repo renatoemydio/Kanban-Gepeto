@@ -1,0 +1,31 @@
+{
+  "task": "D06-V2-01-replay",
+  "pin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "results": [
+    {
+      "id": "D06-P16 actual event chain verifies compound state",
+      "expected": "1939612a5277116f2cbea29ba5ed07c2df8d71405c7235961dd4fd172623ba4c",
+      "observed": "1939612a5277116f2cbea29ba5ed07c2df8d71405c7235961dd4fd172623ba4c",
+      "match": true,
+      "scope": "actual packed check_backup replays second command and validates honest restore; not HTTP"
+    },
+    {
+      "id": "D06-P17 changed replay command with recomputed hashes still rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "semantic replay check, not simple outer hash"
+    },
+    {
+      "id": "D06-P18 same op key different content cannot debit again",
+      "expected": 3,
+      "observed": 3,
+      "match": true,
+      "scope": "actual replay route direct state; not server HTTP 409"
+    }
+  ],
+  "errors": [],
+  "executed": 3,
+  "matches": 3,
+  "rawNonmatches": 0
+}

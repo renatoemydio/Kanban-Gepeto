@@ -1,0 +1,165 @@
+{
+  "task": "D06-V2-01",
+  "pin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "scope": "isolated synthetic actual adapter and packed kernel only; no production or real character",
+  "results": [
+    {
+      "id": "D06-M01 CON effect on wounded actual HP",
+      "expected": [
+        14,
+        11
+      ],
+      "observed": [
+        14,
+        11
+      ],
+      "match": true,
+      "scope": "level one, not temp HP"
+    },
+    {
+      "id": "D06-M02 CON reversal restores wound",
+      "expected": [
+        12,
+        9
+      ],
+      "observed": [
+        12,
+        9
+      ],
+      "match": true,
+      "scope": "same wound before effect"
+    },
+    {
+      "id": "D06-M03 resolved hit uses 2 temporary then one real HP",
+      "expected": 8,
+      "observed": 8,
+      "match": true,
+      "scope": "compound wound and temporary pool; no raw RD expectation"
+    },
+    {
+      "id": "D06-M04 expiring spent pool does not subtract again",
+      "expected": 8,
+      "observed": 8,
+      "match": true,
+      "scope": "same independent pool"
+    },
+    {
+      "id": "D06-P01 split conservation",
+      "expected": [
+        18,
+        7
+      ],
+      "observed": [
+        18,
+        7
+      ],
+      "match": true,
+      "scope": "actual coin split and destination stored"
+    },
+    {
+      "id": "D06-P02 invalid destination rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "synthetic invalid destination, no cross-account assumptions"
+    },
+    {
+      "id": "D06-P03 original state unchanged",
+      "expected": "7a28f75111e81d6669b99eb1cd776111f446d0ff277cdc9f5557d0be94248b27",
+      "observed": "7a28f75111e81d6669b99eb1cd776111f446d0ff277cdc9f5557d0be94248b27",
+      "match": true,
+      "scope": "caller state immutable after rejected operation"
+    },
+    {
+      "id": "D06-P04 returned coins maintain total",
+      "expected": 25,
+      "observed": 25,
+      "match": true,
+      "scope": "return movement, not forced merge identity"
+    },
+    {
+      "id": "D06-P05 mixed batch balances",
+      "expected": [
+        2,
+        1
+      ],
+      "observed": [
+        2,
+        1
+      ],
+      "match": true,
+      "scope": "actual grouped monotone debit plus independent second resource"
+    },
+    {
+      "id": "D06-P06 later invalid item fails",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual command returns only final state; no DB assertion"
+    },
+    {
+      "id": "D06-P07 no partial caller state after batch failure",
+      "expected": "b16243e976dc348d134c7f001d006c13e3ef707b433d60cfcb2fe253e005d9cb",
+      "observed": "b16243e976dc348d134c7f001d006c13e3ef707b433d60cfcb2fe253e005d9cb",
+      "match": true,
+      "scope": "direct pure adapter; not HTTP commit"
+    },
+    {
+      "id": "D06-P08 duplicate inner ID rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "real quick_batch checked route"
+    },
+    {
+      "id": "D06-P09 compound checkpoint fields",
+      "expected": [
+        17,
+        3,
+        3,
+        10,
+        1
+      ],
+      "observed": [
+        17,
+        3,
+        3,
+        10,
+        1
+      ],
+      "match": true,
+      "scope": "actual snapshot validation, item/resource/coin/wound/activity"
+    },
+    {
+      "id": "D06-P10 compound hash identical",
+      "expected": "ef5e34e6d1c968803abe2efae0cb09b2973bb37fc7603de4f865ddaa324b4193",
+      "observed": "ef5e34e6d1c968803abe2efae0cb09b2973bb37fc7603de4f865ddaa324b4193",
+      "match": true,
+      "scope": "snapshot byte semantics after serialize/reopen, not actual browser/HTTP"
+    },
+    {
+      "id": "D06-P11 changed checkpoint fails hash",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual backup hash check"
+    },
+    {
+      "id": "D06-M05 fatigue stage replacement",
+      "expected": [
+        1,
+        -1
+      ],
+      "observed": [
+        1,
+        -1
+      ],
+      "match": true,
+      "scope": "strength MOD not raw score: no stacked prior fatigue"
+    }
+  ],
+  "errors": [],
+  "executed": 16,
+  "matches": 16,
+  "rawNonmatches": 0
+}

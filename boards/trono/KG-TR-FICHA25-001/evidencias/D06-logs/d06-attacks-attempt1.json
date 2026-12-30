@@ -1,0 +1,56 @@
+{
+  "task": "D06-V2-01-attacks",
+  "pin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "results": [
+    {
+      "id": "D06-A01 actual declared capability improves both hands",
+      "expected": [
+        1,
+        1
+      ],
+      "observed": [
+        1,
+        1
+      ],
+      "match": true,
+      "scope": "actual named two weapon full consultation path, low level light secondary; default -4/-8 to -2/-2"
+    },
+    {
+      "id": "D06-A02 manual flag without capability cannot improve fixed automatic eligibility",
+      "expected": [
+        -1,
+        -5
+      ],
+      "observed": [
+        1,
+        -5
+      ],
+      "match": false,
+      "scope": "Candidate M010 manual flag is allowed as input; distinguish declared override versus normative eligibility. Actual full different state not prior numeric fixture."
+    },
+    {
+      "id": "D06-A03 consultation does not change held identity",
+      "expected": {
+        "main": "item-00065d6d4fb37035bc50",
+        "off": "item-afa928ed7d9150988dce"
+      },
+      "observed": {
+        "main": "item-00065d6d4fb37035bc50",
+        "off": "item-afa928ed7d9150988dce"
+      },
+      "match": true,
+      "scope": "actual equipped hand identities, consultation pure"
+    },
+    {
+      "id": "D06-A04 same physical exemplar cannot be distinct two weapon partner",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual consultation guard"
+    }
+  ],
+  "errors": [],
+  "executed": 4,
+  "matches": 3,
+  "rawNonmatches": 1
+}
