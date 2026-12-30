@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "version": "1",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "campaignPin": "0039c1a10ab0d2263c26cde537665d64bdd819f6",
+  "newTests": 0,
+  "noFunctionalPublication": true,
+  "taskId": "D03-R02",
+  "runId": "KG-TR-FICHA25-001-D03-R02-01",
+  "executorChat": "CHAT-FICHA25-D03-R02-01",
+  "contract": "b16f6394f48fc992c76c8f51248ebe21acf70107",
+  "audit": {
+    "classification": "Bounded operational integration gap, not proof of universal absence.",
+    "source": "Livro do Jogador PDF24–25 / printed22–23, directly checked. The Portuguese source says exausto but defines −2 STR/DEX and inability to run; this is fatigue magnitude, not Exausto −6. Preserve translation discrepancy; resolve on semantic rule not label.",
+    "prior": "B05/COV-069 35/35 scoped checks establish resource/conditions, not activation. Do not repeat.",
+    "code": [
+      "classes_basicas.py 210b625 line277,322",
+      "habilidades_classe.json 92400dc lines124–128",
+      "condicoes.py 5d38743",
+      "previa.py 353b1ef",
+      "edicao.py alignment gate"
+    ],
+    "finding": "Daily class resource, descriptive class features, generic fatigue and rest paths present; worker/packed source do not establish activation, temporary effects, duration and ending link. Do not equate resource consumption with actual rage.",
+    "future": "Eligible level with resource and activation; no resource/ineligible; ordinary ending removes effects and applies Fatigado below level17 with proper scoped duration; level17 exception only to rage-induced fatigue; preserve independent effects. Distinguish extra HP from temporary HP terminology; no assumption of automatic timer.",
+    "coordinatorReview": "Terminal source and pinned code checked. Corrected worker's literal exausto wording using source's explicit −2 mechanics and catalog/condition distinction; retain term discrepancy, not −6 effect. No new test or write."
+  },
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:D03-R02:MINUTA"
+}
