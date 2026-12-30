@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3017,
+  "revision": 3022,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3025,7 +3025,12 @@
     "G02-P03-03-FINISH-2-RELEASE",
     "G02-P03-03-FINISH-3-AUTHORIZE",
     "G02-P03-03-FINISH-4-RESERVE",
-    "KG-TR-FICHA25-001-G02-P03-05-01-ATTACH"
+    "KG-TR-FICHA25-001-G02-P03-05-01-ATTACH",
+    "G02-P03-04-FINISH-0-RESULT",
+    "G02-P03-04-FINISH-1-VERIFY",
+    "G02-P03-04-FINISH-2-RELEASE",
+    "G02-P03-04-FINISH-3-AUTHORIZE",
+    "G02-P03-04-FINISH-4-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -42099,9 +42104,13 @@
       "attempts": 1,
       "contractPath": "tarefas/G02-P03-04.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "d6bb6df8d88b6a7315a3f835ef04221d353f73b0",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-04.json",
+        "blob": "4e73b16db205a97a44641402a262672bd3ec5579"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -42131,7 +42140,20 @@
       },
       "runId": "KG-TR-FICHA25-001-G02-P03-04-01",
       "reservedAt": "2026-12-30T15:30:36.599Z",
-      "chatRef": "CHAT-FICHA25-G02-P03-04-01"
+      "chatRef": "CHAT-FICHA25-G02-P03-04-01",
+      "verification": {
+        "commit": "d6bb6df8d88b6a7315a3f835ef04221d353f73b0",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-04.json",
+        "blob": "4e73b16db205a97a44641402a262672bd3ec5579"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G02-P03-04-01",
+      "releaseProof": {
+        "commit": "d6bb6df8d88b6a7315a3f835ef04221d353f73b0",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-04.json",
+        "blob": "4e73b16db205a97a44641402a262672bd3ec5579",
+        "runId": "KG-TR-FICHA25-001-G02-P03-04-01",
+        "outcome": "FINISHED"
+      }
     },
     "G02-P03-05": {
       "id": "G02-P03-05",
@@ -42218,10 +42240,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 93,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/G02-P03-06.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -42246,7 +42268,13 @@
           "Sem Work/raciocinio alto sem autorizacao expressa.",
           "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G02-P03-06-01",
+      "reservedAt": "2026-12-30T15:38:13.636Z"
     },
     "G02-P03-07": {
       "id": "G02-P03-07",
@@ -42529,7 +42557,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T15:37:31.736Z",
+  "updatedAt": "2026-12-30T15:38:13.636Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -54598,6 +54626,26 @@
     "KG-TR-FICHA25-001-G02-P03-05-01-ATTACH": {
       "fingerprint": "216c1cf793293fe0ac50ee37cf568df72bcc12a74734e17543efa638f37fa5d5",
       "revision": 3017
+    },
+    "G02-P03-04-FINISH-0-RESULT": {
+      "fingerprint": "e22d8be4180cd44782b8c2c0ebb1abf2939514f139006a2aabcf6ac567993ca3",
+      "revision": 3018
+    },
+    "G02-P03-04-FINISH-1-VERIFY": {
+      "fingerprint": "63ef0df3fd19c9cefa462f1ec87cc0e9995381a39f1f0b8382a8b5e3b2d8b2b7",
+      "revision": 3019
+    },
+    "G02-P03-04-FINISH-2-RELEASE": {
+      "fingerprint": "ac68cf9dc06fb71ff15c7eff35bde480b92da7d806b0c70f0106558bdfed9d18",
+      "revision": 3020
+    },
+    "G02-P03-04-FINISH-3-AUTHORIZE": {
+      "fingerprint": "18c04fc0863a27784d9571c7d30e2317ee3c3cd035f1825a887b5508f7fc85ca",
+      "revision": 3021
+    },
+    "G02-P03-04-FINISH-4-RESERVE": {
+      "fingerprint": "0e8aefdbd74bafc93a53cd5010967f670cc99e6d9a7bc6be37acc22a5dbbe038",
+      "revision": 3022
     }
   },
   "planExpansions": [
