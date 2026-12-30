@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 31,
+  "revision": 35,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -39,7 +39,11 @@
     "KG-TR-FICHA40-14A1-001-A01-R06-01-ATTACH",
     "KG-TR-FICHA40-14A1-001-A01-R04-01-RESULT",
     "KG-TR-FICHA40-14A1-001-A01-R04-01-VERIFY",
-    "KG-TR-FICHA40-14A1-001-A01-R04-01-RELEASE"
+    "KG-TR-FICHA40-14A1-001-A01-R04-01-RELEASE",
+    "KG-TR-FICHA40-14A1-001-A01-R07-01-AUTH",
+    "KG-TR-FICHA40-14A1-001-A01-R07-01-RESERVE",
+    "KG-TR-FICHA40-14A1-001-A01-R08-01-AUTH",
+    "KG-TR-FICHA40-14A1-001-A01-R08-01-RESERVE"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -165,6 +169,22 @@
     "KG-TR-FICHA40-14A1-001-A01-R04-01-RELEASE": {
       "fingerprint": "3d1ad3864a6b51693a81f295ec254478851b764aebe3fe52586445a06d1db425",
       "revision": 31
+    },
+    "KG-TR-FICHA40-14A1-001-A01-R07-01-AUTH": {
+      "fingerprint": "ae91d3c17fe832cdfca0f5d1caeceaee9d5a6054ee0cbf6799669c06a9d2fff4",
+      "revision": 32
+    },
+    "KG-TR-FICHA40-14A1-001-A01-R07-01-RESERVE": {
+      "fingerprint": "ab77697cfe520b2aad483a2850e06f980e3a8d1f937c43b334236dfc72678a2d",
+      "revision": 33
+    },
+    "KG-TR-FICHA40-14A1-001-A01-R08-01-AUTH": {
+      "fingerprint": "0613c583fb3ba36c3bd186aaf9af53719ffcf9d9a59c92abe55b12bd573998ba",
+      "revision": 34
+    },
+    "KG-TR-FICHA40-14A1-001-A01-R08-01-RESERVE": {
+      "fingerprint": "40f4af59153896a2d300b63efc41aaedbad622b8fe2629a66e2b21e27bedffbe",
+      "revision": 35
     }
   },
   "tasks": {
@@ -625,10 +645,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 100,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/A01-R07.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -654,7 +674,13 @@
           "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
           "Sem Work automático; respeitar premissas, locks, autorização e CAS."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "scope": "FICHA40_14A1_DIAGNOSTICO"
+      },
+      "runId": "KG-TR-FICHA40-14A1-001-A01-R07-01",
+      "reservedAt": "2026-12-30T19:30:36.914Z"
     },
     "A01-R08": {
       "schemaVersion": 1,
@@ -679,10 +705,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 100,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/A01-R08.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -708,7 +734,13 @@
           "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
           "Sem Work automático; respeitar premissas, locks, autorização e CAS."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "scope": "FICHA40_14A1_DIAGNOSTICO"
+      },
+      "runId": "KG-TR-FICHA40-14A1-001-A01-R08-01",
+      "reservedAt": "2026-12-30T19:30:36.914Z"
     },
     "A01-R09": {
       "schemaVersion": 1,
@@ -2079,5 +2111,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T19:28:55.301Z"
+  "updatedAt": "2026-12-30T19:30:36.914Z"
 }
