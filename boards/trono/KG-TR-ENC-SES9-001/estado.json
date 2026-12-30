@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 116,
+  "revision": 118,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -122,7 +122,9 @@
     "KG-TR-ENC-SES9-001-CP3-B02-L03-M001-01-ATTACH",
     "KG-TR-ENC-SES9-001-CP3-B02-L03-M001-01-RESULT",
     "KG-TR-ENC-SES9-001-CP3-B02-L03-M001-01-VERIFY",
-    "KG-TR-ENC-SES9-001-CP3-B02-L03-M001-01-RELEASE"
+    "KG-TR-ENC-SES9-001-CP3-B02-L03-M001-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP3-B02-L02-M002-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP3-B02-L02-M002-01-RESERVE"
   ],
   "tasks": {
     "CP1-01": {
@@ -4492,10 +4494,10 @@
       "requiresAcceptance": false,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP3-B02-L02-M002.json",
       "executionMode": "INSTANT",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
       "lockKeys": [],
       "references": [
@@ -4560,9 +4562,15 @@
         "independenceProofRef": null
       },
       "requiresIndependentReviewer": false,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-CP2-ACEITE-20261230-1515",
+        "scope": "EXPLICIT_READ_OR_DRAFT"
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP3-B02-L02-M002-01",
+      "reservedAt": "2026-12-30T20:48:54.806Z"
     },
     "CP3-B02-L03-M002": {
       "id": "CP3-B02-L03-M002",
@@ -8794,9 +8802,17 @@
     "KG-TR-ENC-SES9-001-CP3-B02-L03-M001-01-RELEASE": {
       "fingerprint": "658c121a9939467c6a80beebac22a7bb4c050e8060fa25a5479d7c4051cb02cc",
       "revision": 116
+    },
+    "KG-TR-ENC-SES9-001-CP3-B02-L02-M002-01-AUTHORIZE": {
+      "fingerprint": "4b41949176d0af615e000437d434f112e50db01bc850fbcacb3fae3473ad6930",
+      "revision": 117
+    },
+    "KG-TR-ENC-SES9-001-CP3-B02-L02-M002-01-RESERVE": {
+      "fingerprint": "5b677d5e349edc3eb00373a7fcdd935df277f57e1913d948d8b7619ae9b2476c",
+      "revision": 118
     }
   },
-  "updatedAt": "2026-12-30T20:46:27.020Z",
+  "updatedAt": "2026-12-30T20:48:54.806Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
