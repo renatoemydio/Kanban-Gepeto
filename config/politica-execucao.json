@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "model": "Instant",
   "allowWorkOrCodex": false,
-  "globalMaxParallel": 2,
+  "globalMaxParallel": 8,
   "maxRepeatedFailure": 2,
   "scheduleMode": "PER_ACTIVE_BOARD",
   "recoveryIntervalMinutes": 30,
@@ -27,5 +27,8 @@
   "manualFichaOnlyAfterSeparateAuthorization": true,
   "retentionPolicyPath": "config/retencao.json",
   "canonicalMemory": "GITHUB",
-  "autoDeleteArtifacts": false
+  "autoDeleteArtifacts": false,
+  "capacityPolicy": "DISPATCH_ALL_READY_WITHIN_CAP_AND_LOCKS",
+  "capacityApprovalRef": "AUTH-CAPACITY-20261230-1605",
+  "capacityPilotPrevious": 2
 }
