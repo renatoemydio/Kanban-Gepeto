@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "C03-R02",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-C03-R02-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-C03-R02-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "sourceCode": {
+    "supplements": "d2f5fc74b5fd97e72c3af0b8b814d88f5bdeb000",
+    "supplementRoutes": "77c7af298d08f5f797daeb82997e7647a5c89eb2",
+    "requirements": "533c5d0331d5e15db79dbd13cd401b0916047993",
+    "coordinatorReadback": true
+  },
+  "audit": {
+    "families": {
+      "initiate": 11,
+      "divine": 25,
+      "divineTurningPredicates": 23,
+      "elementalEmptyPreviouslyReviewed": [
+        "sup-6258",
+        "sup-6262"
+      ],
+      "historicPermissionRoutes": 87,
+      "historicPermissionChecks": 1740,
+      "notRepeated": true
+    },
+    "individual": [
+      {
+        "id": "sup-7891",
+        "source": "Faerûn PDF82 visual",
+        "classification": "NC_OPTION_LIMITATION_AND_QUALIFICATION_BOUNDARY",
+        "scope": "source lists cleric/druid/harper agent/hathran/ranger, registry three only; allowed acquisition class min3 versus destination list distinct. Contrary to worker, source does not expressly require the selected list itself be level3; Cleric3/Ranger1 boundary requires adjudication, not automatic NC. Source bonus +5 NC for augury/divination separate C05. Do not create unsupported channels or permissions."
+      },
+      {
+        "id": "sup-7885/sup-7886/sup-7888/sup-7889",
+        "source": "Faerûn PDF81/82 visual",
+        "classification": "C_CLERIC_LIST_DESTINATION_SOURCE_EXPLICIT",
+        "scope": "Source permits alternative qualifying classes but grant text explicitly names cleric list. Worker proposed alternative list routing false positive corrected. No automatic grant to paladin/druid from this source; source rules about category and other benefits separate."
+      },
+      {
+        "id": "turning",
+        "source": "Divino PDF72; Guerreiro PDF103; B06 class mechanisms",
+        "classification": "NC_CLASS_ONLY_PREDICATE_COVERAGE",
+        "scope": "missing() turning path hard-coded cleric >=1, paladin >=4, blackguard >=3; actual capability from other class/creature not modeled by this predicate. Exact future synthetic counterexample only where supported class grant proves capability, no assumption of arbitrary prestige."
+      }
+    ],
+    "coordinatorReview": "Independent primary visual read Faerun PDF81/82 proves correction; eligibility does not equal destination list. Other inidividual benefit not blanket homologated. 23 of 25 divine checks use turning; 2 elementary exceptions already treated. Prior C01 §30 and C04 access matrix unchanged. Retain source-supported NC and ambiguous selected-level boundary as distinct, not three new independent defects."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:C03-R02:MINUTA",
+  "noFunctionalPublication": true
+}
