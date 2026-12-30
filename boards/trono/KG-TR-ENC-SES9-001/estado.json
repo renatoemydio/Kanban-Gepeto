@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 28,
+  "revision": 33,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -36,7 +36,12 @@
     "AUTH-SES9-CP1-ACEITE-20261230-1447-0",
     "AUTH-SES9-CP1-ACEITE-20261230-1447-1",
     "KG-TR-ENC-SES9-001-CP2-01-01-RESERVE",
-    "KG-TR-ENC-SES9-001-CP2-01-01-ATTACH"
+    "KG-TR-ENC-SES9-001-CP2-01-01-ATTACH",
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-0",
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-1",
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-2",
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-3",
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-4"
   ],
   "tasks": {
     "CP1-01": {
@@ -321,16 +326,33 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "b8ea72d2124865aa0de12fb9408c6061376b362c",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP2-01.json",
+        "blob": "1835297e6fb0e6c9a449691a22279d1f903d68a3"
+      },
       "authorization": {
         "receiptId": "AUTH-SES9-CP1-ACEITE-20261230-1447",
         "scope": "EXPLICIT_READ_OR_DRAFT"
       },
       "runId": "KG-TR-ENC-SES9-001-CP2-01-01",
       "reservedAt": "2026-12-30T17:49:08.895Z",
-      "chatRef": "CHAT-SES9-CP2-01-01"
+      "chatRef": "CHAT-SES9-CP2-01-01",
+      "verification": {
+        "commit": "b8ea72d2124865aa0de12fb9408c6061376b362c",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP2-01.json",
+        "blob": "1835297e6fb0e6c9a449691a22279d1f903d68a3"
+      },
+      "releasedRunId": "KG-TR-ENC-SES9-001-CP2-01-01",
+      "releaseProof": {
+        "commit": "b8ea72d2124865aa0de12fb9408c6061376b362c",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP2-01.json",
+        "blob": "1835297e6fb0e6c9a449691a22279d1f903d68a3",
+        "runId": "KG-TR-ENC-SES9-001-CP2-01-01",
+        "outcome": "FINISHED"
+      }
     },
     "CP2-02": {
       "id": "CP2-02",
@@ -346,10 +368,10 @@
       "requiresAcceptance": false,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP2-02.json",
       "executionMode": "INSTANT",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
       "lockKeys": [],
       "references": [
@@ -363,9 +385,15 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-CP1-ACEITE-20261230-1447",
+        "scope": "EXPLICIT_READ_OR_DRAFT"
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP2-02-01",
+      "reservedAt": "2026-12-30T17:54:55.937Z"
     },
     "CP2-03": {
       "id": "CP2-03",
@@ -3084,7 +3112,27 @@
     "KG-TR-ENC-SES9-001-CP2-01-01-ATTACH": {
       "fingerprint": "11df1626fab3209b2d0595e6e8456dba299abac2df1dba64e345abe86de86bca",
       "revision": 28
+    },
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-0": {
+      "fingerprint": "73ef139296da9f1e5e168d35f38c3bfd591c84edfd676802ce8cf5992c24b200",
+      "revision": 29
+    },
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-1": {
+      "fingerprint": "2666dc511411199eba26fe886f46302d7abee8f369f90f4eb4a740c9c462b69d",
+      "revision": 30
+    },
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-2": {
+      "fingerprint": "79c2bd1b831996add7cfde7c50bc2f14671c918d3cffd7a6817c420948bd885c",
+      "revision": 31
+    },
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-3": {
+      "fingerprint": "2273c726d3c4201fac5f7c0016b4eaf6555a246e9dc0621af32d9ffc30d0c63f",
+      "revision": 32
+    },
+    "KG-TR-ENC-SES9-001-CP2-01-01-FINISH-4": {
+      "fingerprint": "64c228381f69f0e23505f37084b60b2aed97b13bc04bc8361a616ba89326ae81",
+      "revision": 33
     }
   },
-  "updatedAt": "2026-12-30T17:52:27.315Z"
+  "updatedAt": "2026-12-30T17:54:55.937Z"
 }
