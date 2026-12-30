@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 24,
+  "revision": 26,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -32,7 +32,9 @@
     "KG-TR-ENC-SES9-001-CP1-04-01-ATTACH",
     "KG-TR-ENC-SES9-001-CP1-04-01-FINISH-0",
     "KG-TR-ENC-SES9-001-CP1-04-01-FINISH-1",
-    "KG-TR-ENC-SES9-001-CP1-04-01-FINISH-2"
+    "KG-TR-ENC-SES9-001-CP1-04-01-FINISH-2",
+    "AUTH-SES9-CP1-ACEITE-20261230-1447-0",
+    "AUTH-SES9-CP1-ACEITE-20261230-1447-1"
   ],
   "tasks": {
     "CP1-01": {
@@ -253,7 +255,7 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": true,
-      "status": "AGUARDANDO_ACEITE",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "evidence": {
         "commit": "684b77b0bb0d5525c6fd5988d7f4ce412cafc8c4",
@@ -279,6 +281,11 @@
         "blob": "c1c20e5bc0752861c46bc7593b00607bdff9d7f8",
         "runId": "KG-TR-ENC-SES9-001-CP1-04-01",
         "outcome": "FINISHED"
+      },
+      "approval": {
+        "receiptId": "AUTH-SES9-CP1-ACEITE-20261230-1447",
+        "version": "2",
+        "blob": "c1c20e5bc0752861c46bc7593b00607bdff9d7f8"
       }
     },
     "CP2-01": {
@@ -298,7 +305,7 @@
       "attempts": 0,
       "contractPath": "tarefas/CP2-01.json",
       "executionMode": "INSTANT",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
       "lockKeys": [],
       "references": [
@@ -314,7 +321,11 @@
       "requiresIndependentReviewer": false,
       "status": "PLANEJADA",
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-CP1-ACEITE-20261230-1447",
+        "scope": "EXPLICIT_READ_OR_DRAFT"
+      }
     },
     "CP2-02": {
       "id": "CP2-02",
@@ -3052,7 +3063,15 @@
     "KG-TR-ENC-SES9-001-CP1-04-01-FINISH-2": {
       "fingerprint": "ebba662bce8ca0ca0ed411768e31e4a3169588173925d9ec55449d2f8024bd82",
       "revision": 24
+    },
+    "AUTH-SES9-CP1-ACEITE-20261230-1447-0": {
+      "fingerprint": "b9faae2b015db069cc1d190d0c19eff5c895097568cc40d229bb379f45495493",
+      "revision": 25
+    },
+    "AUTH-SES9-CP1-ACEITE-20261230-1447-1": {
+      "fingerprint": "7bc9cd5fe363d884682c0ee0f951d3d0534c620b8fb96fc6ce011dcca06dce87",
+      "revision": 26
     }
   },
-  "updatedAt": "2026-12-30T17:37:19.425Z"
+  "updatedAt": "2026-12-30T17:48:03.096Z"
 }
