@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "version": "1",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "campaignPin": "0039c1a10ab0d2263c26cde537665d64bdd819f6",
+  "newTests": 0,
+  "noFunctionalPublication": true,
+  "taskId": "D02-R01",
+  "runId": "KG-TR-FICHA25-001-D02-R01-01",
+  "executorChat": "CHAT-FICHA25-D02-R01-01",
+  "contract": "8d87f6655751ad7d3868df623ea5e0efb6334f27",
+  "audit": {
+    "classification": "Three bounded evidence gaps, not three established defects.",
+    "source": "Livro Jogador PDF128–129 / printed124–125, and PDF25 CON-derived HP vs genuine temporary HP, direct coordinator check.",
+    "prior": "M011 90 historical reconciliation (42+48), +5/+7 gives 82/98, −2 gives 26; B05 and C07 valid prior results retained; existing isolated 3 temp then 5 damage control not repeat.",
+    "code": [
+      "previa.py 353b1ef lines1134–1204",
+      "origem.py c3da739",
+      "condicoes.py 5d38743",
+      "packed projecoes.py 640–668"
+    ],
+    "finding": "Actual current=max minus lethal wounds; nonlethal tracked separately; temp resources separate. Constitution modifier affects max but activation/removal and action restriction need bounded integrated evidence. Mod./Teste distinct; no use of real character.",
+    "future": "Effective CON effect lowered/raised and ending with wounds invariant; genuine temp HP depletion/expiration without double subtraction; nonlethal exactly PV allows limited action and above PV unconscious, healing treatment. Distinguish staggered from stunned.",
+    "coordinatorReview": "Terminal source checked; packed code and historical controls reused, no new test. Not a conclusion of universal absence."
+  },
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:D02-R01:MINUTA"
+}
