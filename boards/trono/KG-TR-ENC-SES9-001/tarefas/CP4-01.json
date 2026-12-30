@@ -1,0 +1,34 @@
+{
+  "id": "CP4-01",
+  "typeRef": "CP4-01",
+  "title": "Vincular ficha e bases",
+  "description": "Conciliar vínculo e revisões dos JSON inicial/final; preservar fontes e limites. JSON oficial inicial A03 e final, privados, verificados e recuperáveis. Consultar somente recorte indispensável; saída exclusivamente Markdown humano (causa, alvo, quantidade, saldo anterior/atual/esperado, regra, fonte, revisão, prova). Quatro estados distintos: comprovadamente aplicada, apurada não aplicada, pendente de apuração, aplicação incerta. Não aplicar, importar, editar, reconstruir saldo paralelo nem repetir efeito. FICHA_SNAPSHOTS_VERIFIED exige verificação real dos dois recibos privados, mesma identidade/escopo, hashes, revisão e acessibilidade. N0: identidade/corte/escopo/autorização; N1: contrato e normas; N2: dependências e provas; N3: originais e fontes estritamente necessárias. Cada saída/lote registra cobertura, causa, versão, prova, pendência e próximo intervalo; publicar e reler antes de atualizar marco. Não repetir escrita/efeito em retorno incerto. Confirmar modo Instant e chip GitHub realmente selecionado em cada envio. O contrato declarativo não é o estado vivo: conferir CAS de RESERVE/ATTACH_CHAT, tentativa, chatRef, lease válida, autorização vigente e dependências antes do diagnóstico. Recuperar checkpoint e destino antes de retry; nunca exigir aceite administrativo de conveniência.",
+  "criteria": "Identidade coincidente; referências verificáveis; bloqueio se ausente/divergente. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+  "owner": "Histórico",
+  "mode": "read",
+  "dependsOn": [
+    "CP3-04"
+  ],
+  "requiresAcceptance": false,
+  "version": "2",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/CP4-01.json",
+  "executionMode": "INSTANT",
+  "authorized": false,
+  "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+  "lockKeys": [],
+  "references": [
+    "contract",
+    "cp1-10",
+    "protocol",
+    "common",
+    "publication",
+    "resume",
+    "mechanical"
+  ],
+  "trigger": "FICHA_SNAPSHOTS_VERIFIED",
+  "triggerSatisfied": false,
+  "snapshotInputStatus": "REFERENCES_PRESENT_UNVERIFIED",
+  "requiresIndependentReviewer": false
+}

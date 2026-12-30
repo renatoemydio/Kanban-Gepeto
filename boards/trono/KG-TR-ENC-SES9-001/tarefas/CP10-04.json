@@ -1,0 +1,36 @@
+{
+  "id": "CP10-04",
+  "typeRef": "CP10-04",
+  "title": "Publicar recibo",
+  "description": "Revalidar versões aceitas e persistir recibo efetivo autorizado. CP1–9 aceites efetivos por versão/blob, proposta e aceite final específico, preflight de fila e SES existente, publicação protegida V2 normal e CAS sem força, recibo e releitura. Não contornar DEL-037, não criar/corrigir identidade sem ato próprio; ressalva cadastral independente só se não impede escrita competente. Sem aplicação. Gate CP10_PUBLICATION_PREFLIGHT_VERIFIED posterior ao aceite final; verificar bases, fila/identidade e recibo antes de qualquer efeito; writer protegido normal. N0: identidade/corte/escopo/autorização; N1: contrato e normas; N2: dependências e provas; N3: originais e fontes estritamente necessárias. Cada saída/lote registra cobertura, causa, versão, prova, pendência e próximo intervalo; publicar e reler antes de atualizar marco. Não repetir escrita/efeito em retorno incerto. Execução técnica pelo coordenador, sem Work/Codex por padrão, em reserva manual global válida quando houver lock. Conferir autorização e recibo real, não tratar prova de execução técnica como aceite do jogador.",
+  "criteria": "Recibo do encerramento sem efeitos. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+  "owner": "Controle",
+  "mode": "write",
+  "dependsOn": [
+    "CP10-03"
+  ],
+  "requiresAcceptance": false,
+  "version": "2",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/CP10-04.json",
+  "executionMode": "MANUAL",
+  "authorized": false,
+  "authorizationScope": "CP10_FINAL_PROTECTED_PUBLICATION",
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+    "campaign:trono-das-cinco-chamas:identities"
+  ],
+  "references": [
+    "contract",
+    "cp1-10",
+    "protocol",
+    "common",
+    "publication",
+    "resume",
+    "mechanical"
+  ],
+  "trigger": "CP10_PUBLICATION_PREFLIGHT_VERIFIED",
+  "triggerSatisfied": false,
+  "requiresIndependentReviewer": false
+}

@@ -1,0 +1,32 @@
+{
+  "id": "FICHA-04",
+  "typeRef": "FICHA-04",
+  "title": "Editar via interface apenas sob autorização separada",
+  "description": "Somente com autorização própria posterior à proposta aceita e lock fichaUI: Gepeto utiliza interface oficial, confirma revisão antes, aplica apenas deltas autorizados não aplicados; retorno incerto exige prova, jamais repetir. Sem ferramenta técnica/API no Instant. N0: identidade/corte/escopo/autorização; N1: contrato e normas; N2: dependências e provas; N3: originais e fontes estritamente necessárias. Cada saída/lote registra cobertura, causa, versão, prova, pendência e próximo intervalo; publicar e reler antes de atualizar marco. Não repetir escrita/efeito em retorno incerto. Execução técnica pelo coordenador, sem Work/Codex por padrão, em reserva manual global válida quando houver lock. Conferir autorização e recibo real, não tratar prova de execução técnica como aceite do jogador.",
+  "criteria": "Causa e revisão exatas, prova recuperável, sem duplicidade; JSON bruto privado; nenhum efeito por conclusão documental.",
+  "owner": "Controle",
+  "mode": "write",
+  "dependsOn": [
+    "FICHA-03"
+  ],
+  "requiresAcceptance": false,
+  "version": "2",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/FICHA-04.json",
+  "executionMode": "MANUAL",
+  "authorized": false,
+  "authorizationScope": "FICHA_MANUAL_SEPARATE",
+  "lockKeys": [
+    "ficha:trono-das-cinco-chamas:ui"
+  ],
+  "references": [
+    "contract",
+    "cp1-10",
+    "protocol"
+  ],
+  "trigger": "FICHA_MANUAL_AUTHORIZATION_AFTER_ACCEPT",
+  "triggerSatisfied": false,
+  "complementary": true,
+  "requiresIndependentReviewer": false
+}

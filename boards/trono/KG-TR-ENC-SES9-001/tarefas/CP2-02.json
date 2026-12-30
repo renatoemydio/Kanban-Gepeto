@@ -1,0 +1,32 @@
+{
+  "id": "CP2-02",
+  "typeRef": "CP2-02",
+  "title": "Conciliar T",
+  "description": "Reconciliar identificadores T existentes sem renumerar. Preservar mensagens completas, ordem documental, versões, fronteiras e IDs T. Extração candidata só em contexto explícito; conciliação e emissão V2 serial, preflight da fila, recibo e releitura, sem renumeração. N0: identidade/corte/escopo/autorização; N1: contrato e normas; N2: dependências e provas; N3: originais e fontes estritamente necessárias. Cada saída/lote registra cobertura, causa, versão, prova, pendência e próximo intervalo; publicar e reler antes de atualizar marco. Não repetir escrita/efeito em retorno incerto. Confirmar modo Instant e chip GitHub realmente selecionado em cada envio. O contrato declarativo não é o estado vivo: conferir CAS de RESERVE/ATTACH_CHAT, tentativa, chatRef, lease válida, autorização vigente e dependências antes do diagnóstico. Recuperar checkpoint e destino antes de retry; nunca exigir aceite administrativo de conveniência.",
+  "criteria": "Identidades precedentes preservadas. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+  "owner": "Histórico",
+  "mode": "read",
+  "dependsOn": [
+    "CP2-01"
+  ],
+  "requiresAcceptance": false,
+  "version": "2",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/CP2-02.json",
+  "executionMode": "INSTANT",
+  "authorized": false,
+  "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
+  "lockKeys": [],
+  "references": [
+    "contract",
+    "cp1-10",
+    "protocol",
+    "common",
+    "publication",
+    "resume"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "requiresIndependentReviewer": false
+}

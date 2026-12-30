@@ -1,0 +1,35 @@
+{
+  "id": "CP7-04",
+  "typeRef": "CP7-04",
+  "title": "Armazenar cópia",
+  "description": "Persistir no Drive oficial apenas sob autorização. Cópia fechada finita, manifesto de caminhos, revisão, tamanho e SHA-256 medidos; script determinístico ZIP, prova integral e destino Drive oficial autorizado. Recuperar bytes reais e validar todos itens, CRC, digest e manifesto, não amostragem ou existência; não incluir cópia em si. N0: identidade/corte/escopo/autorização; N1: contrato e normas; N2: dependências e provas; N3: originais e fontes estritamente necessárias. Cada saída/lote registra cobertura, causa, versão, prova, pendência e próximo intervalo; publicar e reler antes de atualizar marco. Não repetir escrita/efeito em retorno incerto. Execução técnica pelo coordenador, sem Work/Codex por padrão, em reserva manual global válida quando houver lock. Conferir autorização e recibo real, não tratar prova de execução técnica como aceite do jogador.",
+  "criteria": "Recibo verificável do destino. Prova exata, revisão e readback antes de liberar; limitações explícitas, sem certificar ausência por busca insuficiente.",
+  "owner": "Controle",
+  "mode": "write",
+  "dependsOn": [
+    "CP7-03"
+  ],
+  "requiresAcceptance": false,
+  "version": "2",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/CP7-04.json",
+  "executionMode": "MANUAL",
+  "authorized": false,
+  "authorizationScope": "EXPLICIT_WRITE",
+  "lockKeys": [
+    "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+    "drive:trono-das-cinco-chamas:official-backup"
+  ],
+  "references": [
+    "contract",
+    "cp1-10",
+    "protocol",
+    "common",
+    "publication",
+    "resume"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "requiresIndependentReviewer": false
+}

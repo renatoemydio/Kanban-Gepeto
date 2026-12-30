@@ -1,0 +1,32 @@
+{
+  "id": "FICHA-01",
+  "typeRef": "FICHA-01",
+  "title": "Confirmar exportações inicial e final",
+  "description": "Ato complementar posterior ao CP10, somente se solicitado separadamente. Recuperar exportações privadas e revisão atual real; verifique identidade/vínculo, revisão e bytes; não repetir CP4/5. N0: identidade/corte/escopo/autorização; N1: contrato e normas; N2: dependências e provas; N3: originais e fontes estritamente necessárias. Cada saída/lote registra cobertura, causa, versão, prova, pendência e próximo intervalo; publicar e reler antes de atualizar marco. Não repetir escrita/efeito em retorno incerto. Execução técnica pelo coordenador, sem Work/Codex por padrão, em reserva manual global válida quando houver lock. Conferir autorização e recibo real, não tratar prova de execução técnica como aceite do jogador.",
+  "criteria": "Causa e revisão exatas, prova recuperável, sem duplicidade; JSON bruto privado; nenhum efeito por conclusão documental.",
+  "owner": "Controle",
+  "mode": "read",
+  "dependsOn": [
+    "CP10-05"
+  ],
+  "requiresAcceptance": false,
+  "version": "2",
+  "priority": 50,
+  "attempts": 0,
+  "contractPath": "tarefas/FICHA-01.json",
+  "executionMode": "MANUAL",
+  "authorized": false,
+  "authorizationScope": "FICHA_MANUAL_SEPARATE",
+  "lockKeys": [
+    "ficha:trono-das-cinco-chamas:ui"
+  ],
+  "references": [
+    "contract",
+    "cp1-10",
+    "protocol"
+  ],
+  "trigger": "FICHA_COMPLEMENT_AUTHORIZATION",
+  "triggerSatisfied": false,
+  "complementary": true,
+  "requiresIndependentReviewer": false
+}
