@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "parent": "D05",
+  "trigger": "PERSISTENCE_CHILDREN_MATERIALIZED",
+  "asOf": "2026-12-30T07:45:23.610Z",
+  "boardRevision": 2814,
+  "authorization": "AUTH-FICHA25-COVERAGE-20261229",
+  "scope": "Three bounded residual diagnosis contracts required by D05 parent gate; no new census, no duplicate tests or real accounts; no automatic authorization of D06, F02 or J00.",
+  "dependencies": [
+    {
+      "id": "D03",
+      "status": "CONCLUIDA",
+      "evidence": {
+        "commit": "3f0c63841a85f843bca2f0964aab31f6639b3177",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/D03.json",
+        "blob": "2708d92a22988f5f29ae91640a20e2d6917d57cd"
+      },
+      "releaseProof": {
+        "commit": "3f0c63841a85f843bca2f0964aab31f6639b3177",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/D03.json",
+        "blob": "2708d92a22988f5f29ae91640a20e2d6917d57cd",
+        "runId": "KG-TR-FICHA25-001-D03-V2-01",
+        "outcome": "FINISHED"
+      }
+    },
+    {
+      "id": "D04",
+      "status": "CONCLUIDA",
+      "evidence": {
+        "commit": "e95ac4e246796272cc1734c20c6c009f6ad54eb4",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/D04.json",
+        "blob": "7e70cec0155501d3fbedc2de26eb7579a90f6052"
+      },
+      "releaseProof": {
+        "commit": "e95ac4e246796272cc1734c20c6c009f6ad54eb4",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/D04.json",
+        "blob": "7e70cec0155501d3fbedc2de26eb7579a90f6052",
+        "runId": "KG-TR-FICHA25-001-D04-V2-01",
+        "outcome": "FINISHED"
+      }
+    }
+  ],
+  "priorProofs": [
+    "D00 finite inventory",
+    "D01–D04 terminal diagnosis",
+    "§§37,39.3 prior synthetic XP/transfer/identity and migration",
+    "B05 and C07 actual bounded tests"
+  ],
+  "children": [
+    {
+      "id": "D05-R01",
+      "contract": "tarefas/D05-R01.json",
+      "description": "§33.5, §44.1, D04-R02: distinguir valor declarado/estimado, moedas e transferência de itens/portadores com identidade única; confrontar dominio coin, inventory_bulk, inventario_unidades, inventario_carga e movimentos/quantidades. Caso residual composto antes/depois para saldo e massa, cisão/reunião e destino inválido; não repetir limites 234, provas de XP nem alterar inventário real.",
+      "criteria": "Fonte/localizador, pin do código, prova anterior ou lacuna concreta e caso mínimo positivo/negativo futuro; sem repetição, sem novos testes.",
+      "mode": "INSTANT"
+    },
+    {
+      "id": "D05-R02",
+      "contract": "tarefas/D05-R02.json",
+      "description": "C07 I07–I25, B05 e D01/D03: reutilizar débito idempotente, gasto rejeitado, wand esgotada e duração explícita; confrontar quick_use, quick_batch, consumables, inventory_lifecycle, equipamentos_combate e comandos reais. Delimitar somente combinação diferente de consumo/recurso/estado, lote/rejeição e preservação de saldos; distinguir cálculo e adjudicação, sem novo teste nesta fase.",
+      "criteria": "Fonte/localizador, pin do código, prova anterior ou lacuna concreta e caso mínimo positivo/negativo futuro; sem repetição, sem novos testes.",
+      "mode": "INSTANT"
+    },
+    {
+      "id": "D05-R03",
+      "contract": "tarefas/D05-R03.json",
+      "description": "§§37,39.3 e B05/C07: preservar teste XP 22.723 bytes, seis testes coleção, simulações autoria/replay/revogação e 11 tabelas; não repetir. Confrontar browser_bridge, worker/index.mjs, histórico, revisão e chave idempotente, export/import com saldos e efeitos independentes, isolamento sintético de coleções/contas e reabertura. Identificar somente lacuna composta real, teste mínimo futuro positivo/negativo e limite técnico, sem acessar contas reais.",
+      "criteria": "Fonte/localizador, pin do código, prova anterior ou lacuna concreta e caso mínimo positivo/negativo futuro; sem repetição, sem novos testes.",
+      "mode": "INSTANT"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2811,
+  "revision": 2814,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2819,7 +2819,10 @@
     "FICHA25-D03-GATE-D03-TRIGGER",
     "FICHA25-D03-GATE-D03-PRIO",
     "FICHA25-D03-GATE-RESERVE-D03-V2",
-    "FICHA25-D03-GATE-ATTACH"
+    "FICHA25-D03-GATE-ATTACH",
+    "FICHA25-D03-V2-RESULT-D03",
+    "FICHA25-D03-V2-VERIFY-D03",
+    "FICHA25-D03-V2-RELEASE-D03"
   ],
   "tasks": {
     "A00": {
@@ -5461,7 +5464,7 @@
       "attempts": 1,
       "contractPath": "tarefas/D03.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "CONDITION_CHILDREN_MATERIALIZED",
@@ -5534,7 +5537,25 @@
       },
       "runId": "KG-TR-FICHA25-001-D03-V2-01",
       "reservedAt": "2026-12-30T07:40:56.805Z",
-      "chatRef": "CHAT-FICHA25-D03-V2-01"
+      "chatRef": "CHAT-FICHA25-D03-V2-01",
+      "evidence": {
+        "commit": "3f0c63841a85f843bca2f0964aab31f6639b3177",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/D03.json",
+        "blob": "2708d92a22988f5f29ae91640a20e2d6917d57cd"
+      },
+      "verification": {
+        "commit": "3f0c63841a85f843bca2f0964aab31f6639b3177",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/D03.json",
+        "blob": "2708d92a22988f5f29ae91640a20e2d6917d57cd"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-D03-V2-01",
+      "releaseProof": {
+        "commit": "3f0c63841a85f843bca2f0964aab31f6639b3177",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/D03.json",
+        "blob": "2708d92a22988f5f29ae91640a20e2d6917d57cd",
+        "runId": "KG-TR-FICHA25-001-D03-V2-01",
+        "outcome": "FINISHED"
+      }
     },
     "D04": {
       "id": "D04",
@@ -39644,7 +39665,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T07:42:05.456Z",
+  "updatedAt": "2026-12-30T07:44:44.407Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -50889,6 +50910,18 @@
     "FICHA25-D03-GATE-ATTACH": {
       "fingerprint": "41f02bc96bedad3de9d428916a81ee7ba9770a9d1c643a4c89da8a045719b5f4",
       "revision": 2811
+    },
+    "FICHA25-D03-V2-RESULT-D03": {
+      "fingerprint": "ed4f1f6a97012c20500a1fa1a97aabd00d6efc4769f982bc636f02733b128655",
+      "revision": 2812
+    },
+    "FICHA25-D03-V2-VERIFY-D03": {
+      "fingerprint": "80e7ccd8ed19a7b972c19acbf5f980f15ec030882624c769f7051c8308fc29e5",
+      "revision": 2813
+    },
+    "FICHA25-D03-V2-RELEASE-D03": {
+      "fingerprint": "56683023a9fc501f5a6fc472144bdf72b33a018f4ca9bfcac5a5b8fd77b48e11",
+      "revision": 2814
     }
   },
   "planExpansions": [

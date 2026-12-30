@@ -1,0 +1,51 @@
+{
+  "id": "D05-R01",
+  "title": "Tesouro e transferência física: conservação",
+  "description": "§33.5, §44.1, D04-R02: distinguir valor declarado/estimado, moedas e transferência de itens/portadores com identidade única; confrontar dominio coin, inventory_bulk, inventario_unidades, inventario_carga e movimentos/quantidades. Caso residual composto antes/depois para saldo e massa, cisão/reunião e destino inválido; não repetir limites 234, provas de XP nem alterar inventário real.",
+  "criteria": "Fonte/localizador, pin do código, prova anterior ou lacuna concreta e caso mínimo positivo/negativo futuro; sem repetição, sem novos testes.",
+  "dependsOn": [
+    "D03",
+    "D04"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CODIGO",
+    "ENSAIO",
+    "FONTES"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 95,
+  "attempts": 0,
+  "contractPath": "tarefas/D05-R01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D05-R01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/D05-R01.json"
+    ],
+    "restrictions": [
+      "Somente leitura/minuta, sem teste, alteração de ficha/sessão/código/regra ou publicação.",
+      "Preservar provas aceitas e fonte protegida, não inferir ausência de implementação por falta de demonstração."
+    ]
+  }
+}
