@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "observedBoardRevision": 2640,
+  "observedGlobalRevision": 2708,
+  "reason": "Five reducer events reused a literal receipt pathname from M01; task identity, version, run, commit, and blob were correct. Exact canonical receipt read at original commit and main; recorded pathname resolves to another task's blob. This append-only crosswalk rectifies receipt lookup, not the historic events, content, authorization, result or status.",
+  "coverage": "All 414 concluded task evidence path basenames scanned; these five mismatches found. No other mismatch by task basename; this is not a full audit of every historic blob.",
+  "corrections": [
+    {
+      "taskId": "C05-R03",
+      "version": "1",
+      "runId": "KG-TR-FICHA25-001-C05-R03-01",
+      "recordedPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M01.json",
+      "recordedPathActualBlob": "b61085a9358c7acc0a81a1a9e9b4149e3d142e9b",
+      "canonicalPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-R03.json",
+      "commit": "3da8f3548e1a16794e75e52dd609ef8abea815af",
+      "blob": "c19aa2dcc68eced95ab15c37357f70de4ebe4241",
+      "actualAtCommitAndMain": true,
+      "taskRunInReceipt": true,
+      "released": true
+    },
+    {
+      "taskId": "C05-R04",
+      "version": "1",
+      "runId": "KG-TR-FICHA25-001-C05-R04-01",
+      "recordedPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M01.json",
+      "recordedPathActualBlob": "b61085a9358c7acc0a81a1a9e9b4149e3d142e9b",
+      "canonicalPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-R04.json",
+      "commit": "0518a3b41fc64e8853d610c25cd9f1b252d730fe",
+      "blob": "bbc5755e39d1e880659346ab68efaedb946c307b",
+      "actualAtCommitAndMain": true,
+      "taskRunInReceipt": true,
+      "released": true
+    },
+    {
+      "taskId": "C05-M03",
+      "version": "1",
+      "runId": "KG-TR-FICHA25-001-C05-M03-01",
+      "recordedPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M01.json",
+      "recordedPathActualBlob": "b61085a9358c7acc0a81a1a9e9b4149e3d142e9b",
+      "canonicalPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M03.json",
+      "commit": "2022bb61b23ac309b19a3137de4d8e08776b4d5e",
+      "blob": "d73403255fbbdaa11409c3d1d27643d56b4d73c0",
+      "actualAtCommitAndMain": true,
+      "taskRunInReceipt": true,
+      "released": true
+    },
+    {
+      "taskId": "C05-M04",
+      "version": "1",
+      "runId": "KG-TR-FICHA25-001-C05-M04-01",
+      "recordedPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M01.json",
+      "recordedPathActualBlob": "b61085a9358c7acc0a81a1a9e9b4149e3d142e9b",
+      "canonicalPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M04.json",
+      "commit": "02ed205c3937029b82866e845ca628c466cdde14",
+      "blob": "df7131307e35dcd8fcf21653b197a660227cd7e7",
+      "actualAtCommitAndMain": true,
+      "taskRunInReceipt": true,
+      "released": true
+    },
+    {
+      "taskId": "C05-M05",
+      "version": "1",
+      "runId": "KG-TR-FICHA25-001-C05-M05-01",
+      "recordedPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M01.json",
+      "recordedPathActualBlob": "b61085a9358c7acc0a81a1a9e9b4149e3d142e9b",
+      "canonicalPath": "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M05.json",
+      "commit": "ce5cfc30f53dd61508060385bc52efcebe292f2a",
+      "blob": "81aade1ec8dd0741575c2fdb52b18cf25bf68f66",
+      "actualAtCommitAndMain": true,
+      "taskRunInReceipt": true,
+      "released": true
+    }
+  ],
+  "policy": "Use canonicalPath with unchanged commit/blob for all five joins. Parent C05 independent reviewer must verify original evidence before acceptance. Do not repeat audit or overwrite M01, do not silently mutate immutable event history.",
+  "noFunctionalPublication": true
+}
