@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "C06-R02",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-C06-R02-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-C06-R02-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "sourceCode": {
+    "consumables": "6c2bfec93dd3be722de351cac4a45b227ca0b260",
+    "equipamentosCombate": "a58bb3e1e061b4a800d13d9fee3298743191fb05",
+    "magiaItens": "2268e42c220335123d2a968e5cce864dbd86e423",
+    "packedKernel": "999f49e6b3ab26009da9712630109a74a7e67611"
+  },
+  "audit": {
+    "scope": "Scrolls and wands, not repeat prior §46 eligibility 15 and 87 permissions; Livro Mestre printed 237–238 and 245 corroborated main source.",
+    "findings": [
+      "Pinned equipamentos_combate.use rejects unavailable items/blocked actions and requires manual confirmation where configured; dispatches consume or resource_use. Existing mechanism, not proof automated prerequisites, failed activation or UI idempotence.",
+      "Scrolls are exhausted only after all applicable inscription resources are depleted; charge_counters uses expiringReserves, scroll names or explicitly exhaustsItem, not blanket removal of ordinary wands; retirement requires policy or equipment model. Ordinary spent wand is no longer magical, but physical retention must not be called a defect.",
+      "Livro Mestre states scroll inscription disappears on actual activation and mishap can create harmful effect. Failure before activation is distinct from a mishap; no universal charge-consumption assertion for unsuccessful activation. Prior C05-R03 packed kernel after_use in dominio/quick_batch retained."
+    ],
+    "minimumChecks": [
+      "Valid scroll activation consumes one inscription once; failure before activation consumes none; retain if another inscription remains.",
+      "Valid wand activation consumes one charge once; no charge on failure before activation. Distinguish explicitly expendable scroll/model from ordinary empty wand.",
+      "Mishap and repeated identical command/key must be tested separately, with rules and explicit activation result."
+    ],
+    "coordinatorReview": "Terminal worker read in actual chat; local pinned content independently checked. Clarified retirement condition and direct route; remaining end-to-end controls not executed and not inferred absent."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:C06-R02:MINUTA",
+  "noFunctionalPublication": true
+}
