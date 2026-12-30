@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2903,
+  "revision": 2909,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2911,7 +2911,13 @@
     "KG-TR-FICHA25-001-G00-V2-01-REOPEN",
     "KG-TR-FICHA25-001-G00-V2-01-SATISFY_TRIGGER",
     "KG-TR-FICHA25-001-G00-V2-01-RESERVE",
-    "KG-TR-FICHA25-001-G00-V2-01-ATTACH"
+    "KG-TR-FICHA25-001-G00-V2-01-ATTACH",
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-0-RESULT",
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-1-VERIFY",
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-2-RELEASE",
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-3-EXTEND_PLAN",
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-4-AUTHORIZE",
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-5-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -7041,7 +7047,7 @@
       "attempts": 1,
       "contractPath": "tarefas/G00.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "IMPLEMENTATION_SCOPE_VERIFIED",
@@ -7114,7 +7120,25 @@
       },
       "runId": "KG-TR-FICHA25-001-G00-V2-01",
       "reservedAt": "2026-12-30T13:25:36.061Z",
-      "chatRef": "CHAT-FICHA25-G00-V2-01"
+      "chatRef": "CHAT-FICHA25-G00-V2-01",
+      "evidence": {
+        "commit": "48ff3ed6796f5ee1994ef1ef7a566f6165556bc3",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G00.json",
+        "blob": "e23adbaae8e2946cd0f37fa6600c977eed9a3fee"
+      },
+      "verification": {
+        "commit": "48ff3ed6796f5ee1994ef1ef7a566f6165556bc3",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G00.json",
+        "blob": "e23adbaae8e2946cd0f37fa6600c977eed9a3fee"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G00-V2-01",
+      "releaseProof": {
+        "commit": "48ff3ed6796f5ee1994ef1ef7a566f6165556bc3",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G00.json",
+        "blob": "e23adbaae8e2946cd0f37fa6600c977eed9a3fee",
+        "runId": "KG-TR-FICHA25-001-G00-V2-01",
+        "outcome": "FINISHED"
+      }
     },
     "G01": {
       "id": "G01",
@@ -40465,9 +40489,163 @@
         "runId": "KG-TR-FICHA25-001-D05-R03-01",
         "outcome": "FINISHED"
       }
+    },
+    "G00-P01": {
+      "id": "G00-P01",
+      "title": "P01: confirmar preflight de integridade/isolamento",
+      "description": "Revisar apenas prova de branch, backup isolado e 150 arquivos de origem conferidos, identidade/campanha/autorizacao e controles ja existentes E00; definir restauracao por arquivo e base, sem reexecutar ensaios validos. Se erro material, indicar caso exato e fixture necessaria.",
+      "criteria": "Parecer independente sobre isolamento, base, backup e limites; controle errado deve ser rejeitado nas rotas modificadas, nao alegar homologacao.",
+      "dependsOn": [
+        "G00"
+      ],
+      "references": [
+        "KG",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 100,
+      "attempts": 1,
+      "contractPath": "tarefas/G00-P01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G00-P01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G00-P01.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores sem repetir por rotina.",
+          "Sem divulgar codigo privado, dados brutos ou links privados no registro publico.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G00-P01-01",
+      "reservedAt": "2026-12-30T13:34:34.811Z"
+    },
+    "G00-P04-01": {
+      "id": "G00-P04-01",
+      "title": "P04: minuta de correcao para retomada idempotente",
+      "description": "Com GitHub privado e base validada, examinar rota cliente/worker/persistencia pinada e propor diff pequeno para persistir identidade minima da intencao por conta/campanha/digest antes da gravação; nunca persistir conteudo bruto, descartar/retomar explicitamente, tratar arquivo ausente/digest ou escopo divergente sem criar nova operacao silenciosa. Nova copia deliberada continua possivel. Sem escrever/testar neste chat.",
+      "criteria": "Minuta por simbolo/caminho e precondicao de commit; preservar validacao existente, durabilidade e recuperacao, definir ensaios reproduziveis positivos, negativos, casos de confirmacao perdida, reload, outra conta/campanha, outra copia deliberada; rollback.",
+      "dependsOn": [
+        "G00-P01"
+      ],
+      "references": [
+        "KG",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 99,
+      "attempts": 0,
+      "contractPath": "tarefas/G00-P04-01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G00-P04-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G00-P04-01.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores sem repetir por rotina.",
+          "Sem divulgar codigo privado, dados brutos ou links privados no registro publico.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
+    },
+    "G00-P04-02": {
+      "id": "G00-P04-02",
+      "title": "P04: aplicar e provar patch isolado",
+      "description": "Aplicar exclusivamente minuta aprovada P04-01 na branch privada no pin/HEAD revalidado, backup, patch minimo, teste com Chrome/worker/SQLite sintetico, confirmar repeticao da mesma intencao, nova copia deliberada, arquivo ausente/digest diferente e isolamento; conservar resultados negativos, nao publicar.",
+      "criteria": "Diff e commit privado relidos, antes/depois reproduzivel, testes positivos/negativos e regressao adjacente, prova de nao duplicacao e rollback; revisar independentemente; nada real.",
+      "dependsOn": [
+        "G00-P04-01"
+      ],
+      "references": [
+        "KG",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 98,
+      "attempts": 0,
+      "contractPath": "tarefas/G00-P04-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G00-P04-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G00-P04-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores sem repetir por rotina.",
+          "Sem divulgar codigo privado, dados brutos ou links privados no registro publico.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-30T13:26:36.457Z",
+  "updatedAt": "2026-12-30T13:34:34.811Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -52080,6 +52258,30 @@
     "KG-TR-FICHA25-001-G00-V2-01-ATTACH": {
       "fingerprint": "25b0eebda3d66490e1848abd80b67460acfb976d779be6116e57633fb9751c8d",
       "revision": 2903
+    },
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-0-RESULT": {
+      "fingerprint": "c178a371602107c8c81fb133e7b610ea0ebd10af28e13b22af31cd5eaffd3f3c",
+      "revision": 2904
+    },
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-1-VERIFY": {
+      "fingerprint": "0804bca169ebe637f7aa9c867ea7efb20be966587c4675949ab57657ab380d20",
+      "revision": 2905
+    },
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-2-RELEASE": {
+      "fingerprint": "7070eb2a36d82f76f8ccdd2dc3363a07cfae0c38313ad8e7e1bba0a5a9cce5ab",
+      "revision": 2906
+    },
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-3-EXTEND_PLAN": {
+      "fingerprint": "300435c6e4c2dcaf621f0d9cdcda995b035290a4f3c4250d251ed1b5e15ec7e6",
+      "revision": 2907
+    },
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-4-AUTHORIZE": {
+      "fingerprint": "0ba1dd41fdd1c6486e456c865e6f6e14ea6fda8b3ccf25c31fd9ba02eb8b242e",
+      "revision": 2908
+    },
+    "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-5-RESERVE": {
+      "fingerprint": "d2eb92d849b48c17fd39b8e6bdf565666bbc44a555169cacf9c018b80b195b1b",
+      "revision": 2909
     }
   },
   "planExpansions": [
@@ -54408,6 +54610,24 @@
         "D05-R01",
         "D05-R02",
         "D05-R03"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "KG-TR-FICHA25-001-G00-V2-01-FINISH-AND-EXTEND-3-EXTEND_PLAN",
+      "proof": {
+        "commit": "48ff3ed6796f5ee1994ef1ef7a566f6165556bc3",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/G00-primeiros-contratos.json",
+        "blob": "9a92e8f16500b23d38616159b71ea4ece0967323"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "G00-P01",
+        "G00-P04-01",
+        "G00-P04-02"
       ],
       "dependencyUpdates": {}
     }
