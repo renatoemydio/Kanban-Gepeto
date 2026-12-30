@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "C02-R06",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-C02-R06-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-C02-R06-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "sourceCode": {
+    "supplementRoutes": "77c7af298d08f5f797daeb82997e7647a5c89eb2",
+    "effects": "22d07b8a3a0f6523a1416544190e38cf3f6e4b8e",
+    "progressao": "a58735dc7863e535f75551282af7939f6b8171c6",
+    "equipagem": "f6cf3dd599ac220786928036f0117511496a1c94",
+    "previa": "353b1efbd8139bc0ffb8310b2cd4ddc49a5b2825af",
+    "coordinatorReadback": true
+  },
+  "audit": {
+    "total": 6,
+    "individual": [
+      {
+        "id": "sup-10010",
+        "source": "PHB II PDF82",
+        "classification": "STATIC_CONSUMER_CONFIRMED_RUNTIME_RESIDUAL",
+        "scope": "shield_specializations/gain and equipagem.contextual_armor; matching equipped shield type, one extra shield AC, no same-type repeat stacking, C01-R13 prerequisite diagnosis separate"
+      },
+      {
+        "id": "sup-10011",
+        "source": "PHB II PDF82",
+        "classification": "PARTIAL_STATIC_TOUCH_CONSUMER_OTHER_EFFECTS_UNPROVEN",
+        "scope": "shield touch marker and previa.install_shield_ward static; source also checks resisting 5 maneuvers, not represented in inspected passives. Direct shield proficiency is not in CHECKS, only dependent sup-10010 whose profic check was omitted; record cross-cutting prerequisite, not repeat C01."
+      },
+      {
+        "id": "sup-10017",
+        "source": "PHB II PDF83",
+        "classification": "PARTIAL_STATIC_ATTRIBUTE_CONSUMER_OTHER_CLAUSE",
+        "scope": "choice CON-WIS delta in Will; source also natural 1 Fortitude not automatic failure; not represented in inspected passive route, action adjudication separate"
+      },
+      {
+        "id": "sup-5799",
+        "source": "Aventureiro PDF115",
+        "classification": "PARTIAL_STATIC_INITIATIVE_OTHER_CLAUSE",
+        "scope": "+2 initiative, one active Listen/Spot each as free action is game action timing, not proven by passive projection"
+      },
+      {
+        "id": "sup-5801",
+        "source": "Aventureiro PDF116",
+        "classification": "STATIC_MATCH_PRIOR_SCALAR_REUSED",
+        "scope": "INT-DEX delta Reflex; prior scalar observation does not certify all saves"
+      },
+      {
+        "id": "sup-5760",
+        "source": "Aventureiro PDF107",
+        "classification": "NC_STATIC_CONDITIONAL_EXCEPTION",
+        "scope": "DEX-INT delta relevant skills; source exempts darkness/blindness penalties; condicoes still applies blindness penalty to Search/general eligible skills with no exact exception in inspected branch"
+      }
+    ],
+    "coordinatorReview": "Worker lacked direct suplementos.py; coordinator verified pinned exact source, equipagem.py contextual_armor, previa.py special touch projection, condicoes.py blindness route and source PDFs. Source PHBII confirms five maneuver resistances and natural-one exception distinct from numeric defense; verify supported game action scope, no global claim. Acquisition sup-10011 has indirect dependency but not direct shield proficiency predicate; preserve as explicit cross-cutting diagnosis separate from 46 identity set.",
+    "residualTests": "C07 minimal supported synthetic cases: selected/lowered/suppressed or wrong shield, touch/shield bonus type, supported maneuver path separately; selected CON vs WIS with greater/lower modifier, INT vs DEX, blindness and darkness route for two skills. Do not claim event integration from numeric projection."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:C02-R06:MINUTA",
+  "noFunctionalPublication": true
+}
