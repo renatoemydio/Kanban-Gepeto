@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "C02-R04",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-C02-R04-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-C02-R04-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "sourceCode": {
+    "effects": "22d07b8a3a0f6523a1416544190e38cf3f6e4b8e",
+    "domain": "f14b6b07cb79aaf2790c07a3ca2590657528757f",
+    "mechanics": "3628121e604a1c1d7c432a3d5bad06988237cef9",
+    "coordinatorReadback": true
+  },
+  "audit": {
+    "total": 8,
+    "individual": [
+      {
+        "id": "sup-524",
+        "target": "attack",
+        "amount": 2,
+        "source": "Guerreiro PDF157",
+        "classification": "DOCUMENTARY_MATCH_RUNTIME_PARAMETER_RESIDUAL"
+      },
+      {
+        "id": "weapon-focus",
+        "target": "attack",
+        "amount": 1,
+        "source": "Jogador PDF85",
+        "classification": "STATIC_MATCH"
+      },
+      {
+        "id": "greater-weapon-focus",
+        "target": "attack",
+        "amount": 1,
+        "source": "Jogador PDF85",
+        "classification": "STATIC_MATCH"
+      },
+      {
+        "id": "weapon-specialization",
+        "target": "damage",
+        "amount": 2,
+        "source": "Jogador PDF84",
+        "classification": "STATIC_MATCH"
+      },
+      {
+        "id": "greater-weapon-specialization",
+        "target": "damage",
+        "amount": 2,
+        "source": "Jogador PDF84",
+        "classification": "STATIC_MATCH"
+      },
+      {
+        "id": "weapon-finesse",
+        "target": "eligible attack ability",
+        "source": "Jogador PDF79",
+        "classification": "CONSUMER_STATIC_CONFIRMED_RUNTIME_RESIDUAL"
+      },
+      {
+        "id": "improved-critical",
+        "target": "selected weapon threat range",
+        "source": "Jogador PDF88",
+        "classification": "CONSUMER_STATIC_CONFIRMED_RUNTIME_RESIDUAL"
+      },
+      {
+        "id": "ref-9140",
+        "target": "max HP",
+        "source": "Monstros III PDF208",
+        "classification": "PRIOR_SCALAR_POSITIVE_REUSED_DV_VS_CLASS_LEVEL_EDGE",
+        "scope": "sum of base_classes levels and Fortitude base/exception; distinction racial DV only if supported"
+      }
+    ],
+    "coordinatorCorrection": "Verified epic focus source PDF157 explicitly +2 stacks with ordinary and greater, same weapon, no repeat stacking on same target. Corrected worker consumer gap: domain line 826 actually uses finesse on eligible melee and positive Dex-Str differential; line 804 doubles threat from set capability (also set by keen), checks filtered weapon via mechanics.capabilities. These are static consumers, not runtime homologation. §33.4 Improved Toughness positive prior, no repeat; ref-9140 sums base class levels, total-DV equivalence not independently proven under racial DV. Assessed scope of §30 not a correction.",
+    "residualTests": "Shared group: selected vs different weapon and simultaneous additive attack/damage, duplicate/specific parameter resolution, eligible/noneligible finesse and shield penalty, improved critical vs keen separately/together and unrelated weapon, ref-9140 level/DV distinction with supported racial DV. No blanket defect count."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:C02-R04:MINUTA",
+  "noFunctionalPublication": true
+}
