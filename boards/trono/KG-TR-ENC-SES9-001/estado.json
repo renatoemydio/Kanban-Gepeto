@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 53,
+  "revision": 54,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -61,7 +61,8 @@
     "KG-TR-ENC-SES9-001-CP2-04-01-FINISH-1",
     "KG-TR-ENC-SES9-001-CP2-04-01-FINISH-2",
     "AUTH-SES9-CP2-ACEITE-20261230-1515-0",
-    "AUTH-SES9-CP2-ACEITE-20261230-1515-1"
+    "AUTH-SES9-CP2-ACEITE-20261230-1515-1",
+    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-RESERVE"
   ],
   "tasks": {
     "CP1-01": {
@@ -605,7 +606,7 @@
       "requiresAcceptance": false,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP3-MANIFEST.json",
       "executionMode": "INSTANT",
       "authorized": true,
@@ -622,13 +623,15 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "authorization": {
         "receiptId": "AUTH-SES9-CP2-ACEITE-20261230-1515",
         "scope": "EXPLICIT_READ_OR_DRAFT"
-      }
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP3-MANIFEST-01",
+      "reservedAt": "2026-12-30T18:17:13.939Z"
     },
     "CP3-04": {
       "id": "CP3-04",
@@ -3339,7 +3342,11 @@
     "AUTH-SES9-CP2-ACEITE-20261230-1515-1": {
       "fingerprint": "cc2fda3dd230c22e93d54aaadffba9d8973bc9f8bfab9395b3993f628f2f2b2e",
       "revision": 53
+    },
+    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-RESERVE": {
+      "fingerprint": "55041c6f4ff77f53c098396ec36e55eea359227cd95141c394519553988c998c",
+      "revision": 54
     }
   },
-  "updatedAt": "2026-12-30T18:16:30.824Z"
+  "updatedAt": "2026-12-30T18:17:13.939Z"
 }
