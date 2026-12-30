@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2314,
+  "revision": 2316,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2322,7 +2322,9 @@
     "FICHA25-COVERAGE-B02-RESERVE-V2",
     "FICHA25-COVERAGE-B03-REOPEN-V2",
     "FICHA25-COVERAGE-B03-MATERIALIZED-V2",
-    "FICHA25-COVERAGE-B03-RESERVE-V2"
+    "FICHA25-COVERAGE-B03-RESERVE-V2",
+    "FICHA25-COVERAGE-B02-ATTACH_CHAT-V2",
+    "FICHA25-COVERAGE-B03-ATTACH_CHAT-V2"
   ],
   "tasks": {
     "A00": {
@@ -2937,7 +2939,7 @@
       "attempts": 1,
       "contractPath": "tarefas/B02.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "RESIDUAL_B02_CHILDREN_MATERIALIZED",
@@ -3009,7 +3011,8 @@
         "blob": "e54d914ceae2f31c5f795da8fe3d939df96ac81c"
       },
       "runId": "KG-TR-FICHA25-001-B02-V2-01",
-      "reservedAt": "2026-12-30T01:23:52.443Z"
+      "reservedAt": "2026-12-30T01:23:52.443Z",
+      "chatRef": "CHAT-FICHA25-B02-V2-01"
     },
     "B03": {
       "id": "B03",
@@ -3036,7 +3039,7 @@
       "attempts": 1,
       "contractPath": "tarefas/B03.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "RESIDUAL_B03_CHILDREN_MATERIALIZED",
@@ -3108,7 +3111,8 @@
         "blob": "fa11fe14004ad33792a580b04f85bcd05ba89ea2"
       },
       "runId": "KG-TR-FICHA25-001-B03-V2-01",
-      "reservedAt": "2026-12-30T01:23:52.443Z"
+      "reservedAt": "2026-12-30T01:23:52.443Z",
+      "chatRef": "CHAT-FICHA25-B03-V2-01"
     },
     "B04": {
       "id": "B04",
@@ -33769,7 +33773,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T01:23:52.443Z",
+  "updatedAt": "2026-12-30T01:25:27.707Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -43026,6 +43030,14 @@
     "FICHA25-COVERAGE-B03-RESERVE-V2": {
       "fingerprint": "88ce3ab3d446d35bebbe401b61ef2521255e033d9e373a70af2bca1ee700e6f9",
       "revision": 2314
+    },
+    "FICHA25-COVERAGE-B02-ATTACH_CHAT-V2": {
+      "fingerprint": "1aba62a7a90612d6ea90619c0ad9efdf6437b15574add687f2b1b89029af3ec8",
+      "revision": 2315
+    },
+    "FICHA25-COVERAGE-B03-ATTACH_CHAT-V2": {
+      "fingerprint": "d15bda23de8f66f9badc85e4e0173bf66d22033a72d12440f0289c7266c04433",
+      "revision": 2316
     }
   },
   "planExpansions": [
