@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "G02-P03-O02",
+  "title": "P03-O02: prova integrada Ollam",
+  "description": "Provar fluxos vinculados e own, escolhas, reabertura/reconstrução e rollback, política registrada e UI/worker real, preserve Ur/Bardo/Teurgo.",
+  "criteria": "Casos positivos/negativos e dois regimes não simultâneos; sem publicação, prova independente.",
+  "dependsOn": [
+    "G02-P03-O01"
+  ],
+  "references": [
+    "F00-P03",
+    "B05",
+    "COV-022",
+    "COV-067",
+    "G02-contratos-p03-p05"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 93,
+  "attempts": 0,
+  "contractPath": "tarefas/G02-P03-O02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "MAGIAS",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G02-P03-O02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-O02.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Sem divulgar codigo privado, material bruto ou links privados.",
+      "Sem Work/raciocinio alto sem autorizacao expressa.",
+      "No re-audit or blanket rule changes; only source-linked mechanism."
+    ]
+  }
+}

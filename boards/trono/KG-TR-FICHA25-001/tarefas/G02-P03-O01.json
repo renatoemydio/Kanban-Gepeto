@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "G02-P03-O01",
+  "title": "P03-O01: Ollam dois caminhos e politica",
+  "description": "Canal condicional Ollam ref5679 conforme regra anterior ao ingresso: linked2/3/4 ou own NC tier−1, ramos exclusivos fixados historicamente. Implementar política de domínios/conversão somente após aprovação específica do usuário; reutilizar infraestrutura Ur sem confundir NC nem acrescentar níveis clérigo.",
+  "criteria": "Três casos COV022, tier1/5 negativos linked, own tier1 sem slots/tier5 NC4, política aprovada, outro caster posterior não muda ramo; reconstrução e não duplicação.",
+  "dependsOn": [
+    "G02-P03-U02"
+  ],
+  "references": [
+    "F00-P03",
+    "B05",
+    "COV-022",
+    "COV-067",
+    "G02-contratos-p03-p05"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 94,
+  "attempts": 0,
+  "contractPath": "tarefas/G02-P03-O01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": "OLLAM_POLICY_EXPLICIT",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "MAGIAS",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G02-P03-O01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-O01.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Sem divulgar codigo privado, material bruto ou links privados.",
+      "Sem Work/raciocinio alto sem autorizacao expressa.",
+      "No re-audit or blanket rule changes; only source-linked mechanism."
+    ]
+  }
+}

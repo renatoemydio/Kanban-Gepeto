@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "G02-P03-L01",
+  "title": "P03-L01: elegibilidade historica da conjuracao",
+  "description": "Motor historico: fonte exige classes antes do primeiro ingresso e, especificamente para Discípulo do Vácuo, terceiro círculo naquela data. Implementar mecanismo seletivo por dados e provenance de entrada, prévia/avanço/reconstrução, sem filtro global para classes sem regra. Capturar identidades e círculo elegível pré-ingresso (não círculos atuais) em avanço confirmado; legado somente evidência histórica válida, sem inferir. Uma escolha por concessão salvo both, preserve Teurgo e Bardo.",
+  "criteria": "Teste de classe adquirida depois e círculo atingido depois vs anterior já elegível, prévia/reconstrução e não duplicação; sem alterar produção.",
+  "dependsOn": [
+    "G02-P03-01",
+    "G02-P03-02",
+    "G02-P03-03",
+    "G02-P03-04",
+    "G02-P03-05",
+    "G02-P03-06",
+    "G02-P03-07",
+    "G02-P03-08"
+  ],
+  "references": [
+    "F00-P03",
+    "B05",
+    "COV-022",
+    "COV-067",
+    "G02-contratos-p03-p05"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "contractPath": "tarefas/G02-P03-L01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "MAGIAS",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G02-P03-L01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-L01.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Sem divulgar codigo privado, material bruto ou links privados.",
+      "Sem Work/raciocinio alto sem autorizacao expressa.",
+      "No re-audit or blanket rule changes; only source-linked mechanism."
+    ]
+  }
+}
