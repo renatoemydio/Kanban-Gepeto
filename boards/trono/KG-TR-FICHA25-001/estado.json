@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2923,
+  "revision": 2928,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2931,7 +2931,12 @@
     "KG-TR-FICHA25-001-G00-P04-01-01-FINISH-3-AUTHORIZE",
     "KG-TR-FICHA25-001-G00-P04-01-01-FINISH-4-RESERVE_MANUAL",
     "KG-TR-FICHA25-001-G00-P04-02-01-FINISH-0-HUMAN_RESULT",
-    "KG-TR-FICHA25-001-G00-P04-02-01-FINISH-1-RELEASE"
+    "KG-TR-FICHA25-001-G00-P04-02-01-FINISH-1-RELEASE",
+    "G01-EXPAND-0-EXTEND_PLAN",
+    "G01-EXPAND-1-AUTHORIZE",
+    "G01-EXPAND-2-RESERVE",
+    "G01-EXPAND-3-AUTHORIZE",
+    "G01-EXPAND-4-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -40728,9 +40733,396 @@
         "runId": "KG-TR-FICHA25-001-G00-P04-02-01",
         "outcome": "FINISHED"
       }
+    },
+    "G01-P02-01": {
+      "id": "G01-P02-01",
+      "title": "P02: fonte e caso de retorno a classe de prestigio",
+      "description": "Conferir fonte primaria adotada e recibo B05 do retorno Hospitalario, ordem e historico de ingresso, caso licito equivalente; distinguir reingresso proibido de requisito inicial ou regra narrativa. Minuta somente leitura.",
+      "criteria": "Fonte/localizador exatos e condicao positiva/negativa verificavel; preservar excecoes e nao reescrever historico.",
+      "dependsOn": [
+        "G00-P04-02"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 99,
+      "attempts": 1,
+      "contractPath": "tarefas/G01-P02-01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P02-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P02-01.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G01-P02-01-01",
+      "reservedAt": "2026-12-30T14:12:43.123Z"
+    },
+    "G01-P02-02": {
+      "id": "G01-P02-02",
+      "title": "P02: rota do motor e desenho de correcao",
+      "description": "No pin candidato, ler caminhos de ingresso, historico e reconstrucao; rastrear chamada do ponto de entrada real e localizar causa de aceite de retorno proibido. Propor patch minimo e ensaios, sem escrever.",
+      "criteria": "Corpo e chamadores no pin, proposta por simbolo e teste positivo/negativo e rollback.",
+      "dependsOn": [
+        "G00-P04-02"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "contractPath": "tarefas/G01-P02-02.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P02-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P02-02.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G01-P02-02-01",
+      "reservedAt": "2026-12-30T14:12:43.123Z"
+    },
+    "G01-P02-03": {
+      "id": "G01-P02-03",
+      "title": "P02: aplicar e provar correcao de historico",
+      "description": "Conciliar P02-01/02, validar normativa e diff, aplicar patch minimo no candidato privado e ensaiar entrada/retorno legal e bloqueio de retorno proibido sem alterar fichas reais. Revisao independente.",
+      "criteria": "Provas antes/depois, regressao de reconstrucao e historico, commit readback e rollback.",
+      "dependsOn": [
+        "G01-P02-01",
+        "G01-P02-02"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/G01-P02-03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P02-03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P02-03.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
+    },
+    "G01-P06-01": {
+      "id": "G01-P06-01",
+      "title": "P06: pericias de dominio do clerigo",
+      "description": "Conferir os tres casos B05 de pericias de dominio e relacao com custos e limites; ler rotas atuais da candidata, minuta por simbolo, teste negativo sem dominio elegivel. Sem escrever/testar.",
+      "criteria": "Tres casos exatos, preservar outros dominios e custos/limites; teste de sucesso e rejeicao, rollback.",
+      "dependsOn": [
+        "G01-P02-03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "contractPath": "tarefas/G01-P06-01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P06-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-01.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
+    },
+    "G01-P06-02": {
+      "id": "G01-P06-02",
+      "title": "P06: beneficios e idioma do druida",
+      "description": "Conferir tres casos B05 de druida, fonte adotada, escolhas e automaticidade; identificar ponto exato de mudanca e controles de nao duplicacao. Sem escrever/testar.",
+      "criteria": "Tres casos com fonte, efeitos esperados, negativo nao elegivel, nao duplicacao; diff proposto.",
+      "dependsOn": [
+        "G01-P02-03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 95,
+      "attempts": 0,
+      "contractPath": "tarefas/G01-P06-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P06-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-02.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
+    },
+    "G01-P06-03": {
+      "id": "G01-P06-03",
+      "title": "P06: proficiencia Hospitalario e escolha do Bardo",
+      "description": "Conferir os dois casos B05 de proficiencia e escolha eletiva, requisitos e concessao; proposta separada por mecanismo, preservar alternativas, historico, nao duplicar. Sem escrever/testar.",
+      "criteria": "Dois casos exatos e controles de elegibilidade/concessao, sem regressao de outras classes.",
+      "dependsOn": [
+        "G01-P02-03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 94,
+      "attempts": 0,
+      "contractPath": "tarefas/G01-P06-03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P06-03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-03.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
+    },
+    "G01-P06-04": {
+      "id": "G01-P06-04",
+      "title": "P06: implementar e provar oito casos",
+      "description": "Conciliar tres minutas P06, subdividir somente se houver conflito concreto, aplicar patch minimo na branch privada com testes positivos/negativos 8 casos B05, regressao adjacente e revisão independente.",
+      "criteria": "8/8 casos ou saldo explicitado e corrigido, testes de nao duplicacao e elegibilidade, commit/pin e rollback; sem producao.",
+      "dependsOn": [
+        "G01-P06-01",
+        "G01-P06-02",
+        "G01-P06-03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 93,
+      "attempts": 0,
+      "contractPath": "tarefas/G01-P06-04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P06-04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-04.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-30T14:11:42.176Z",
+  "updatedAt": "2026-12-30T14:12:43.123Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -52423,6 +52815,26 @@
     "KG-TR-FICHA25-001-G00-P04-02-01-FINISH-1-RELEASE": {
       "fingerprint": "42e2d65c74781dd61d72f1d395ffc976c7d09000c6b17fbd35e77299e5fb4888",
       "revision": 2923
+    },
+    "G01-EXPAND-0-EXTEND_PLAN": {
+      "fingerprint": "002efbf07f2c859c68e7e20232a10cc33cf34c00670d4ef48c80dc6bf63852f8",
+      "revision": 2924
+    },
+    "G01-EXPAND-1-AUTHORIZE": {
+      "fingerprint": "4a3609399fe82db046421408e2f5aa49b772a536bef7cd1c02582aba16b9b0fc",
+      "revision": 2925
+    },
+    "G01-EXPAND-2-RESERVE": {
+      "fingerprint": "1ea39adef08306f1b7deed3cb657c24fad7d75e972da75052270f55cfbd8e1b9",
+      "revision": 2926
+    },
+    "G01-EXPAND-3-AUTHORIZE": {
+      "fingerprint": "a557f7ec3eca162034e236ec75a5deb60a5a2271e8c5ef53cb9265780e912075",
+      "revision": 2927
+    },
+    "G01-EXPAND-4-RESERVE": {
+      "fingerprint": "db5e771107052aa8e31465ab4569df97a46cbd020148563339b68e6df2cdf12d",
+      "revision": 2928
     }
   },
   "planExpansions": [
@@ -54769,6 +55181,28 @@
         "G00-P01",
         "G00-P04-01",
         "G00-P04-02"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "G01-EXPAND-0-EXTEND_PLAN",
+      "proof": {
+        "commit": "85a4819b8523a20e64b7fb3549098a16cf738f78",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/G01-contratos-p02-p06.json",
+        "blob": "f390c0108f15b31a0435c88ab24467ef2692176d"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "G01-P02-01",
+        "G01-P02-02",
+        "G01-P02-03",
+        "G01-P06-01",
+        "G01-P06-02",
+        "G01-P06-03",
+        "G01-P06-04"
       ],
       "dependencyUpdates": {}
     }
