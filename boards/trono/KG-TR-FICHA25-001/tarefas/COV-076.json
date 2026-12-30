@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-073",
+    "COV-074"
+  ],
+  "id": "COV-076",
+  "title": "B03: fechamento diagnóstico dos genéricos e exceções conciliadas",
+  "description": "Usar cobertura/posicional-v1.json (927 G com fonte/recibo), residual-unificado-v1.json (656 classificados), COV-072/073/074, COV-067, lote IX e §51–52/anexo CLASSES. Distinguir 927 fallback de descrição da prova de efeito, mapear evidência sem recontar; consolidar critérios sete categorias do diagnóstico e registrar somente IDs/cláusulas que ainda impedem encerramento. Indicar explicitamente quais podem seguir implementação/B05 e quais precisam prova adicional, sem exigir homologação agora. Se não couber, delimitar fronteira com IDs e evidência, não recomendação abstrata. Sem escrita/testes.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-076.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-076:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-076.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

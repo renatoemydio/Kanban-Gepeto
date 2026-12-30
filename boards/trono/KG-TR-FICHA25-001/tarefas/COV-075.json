@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-073",
+    "COV-074"
+  ],
+  "id": "COV-075",
+  "title": "B02: fechamento diagnóstico documental por prova existente",
+  "description": "Usar cobertura/posicional-v1.json (413 F/P/D/M com referências exatas), residual-unificado-v1.json (656 classificados), COV-063/068/069/071/073/074 e anexo CLASSES lotes XV e XVII-XXXII, §51–52. Reconciliar sete classes de diagnóstico da matriz XI com recortes já existentes: conforme, não conforme, implementação ausente no recorte, decisão necessária, limitação documental, limitação técnica, não aplicável. Separar estado por posição/efeito, descrição e prova funcional. Entregar conclusão defensável B02: lista finita de posições/cláusulas ainda sem classificação explícita, não reabrir 413 por contagem; identificar os que podem ser enviados a B05 e por quê. Não afirmar homologação, não fazer escrita/teste.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-075.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-075:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-075.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
