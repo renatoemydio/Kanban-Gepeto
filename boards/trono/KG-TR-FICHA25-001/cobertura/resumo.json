@@ -1,16 +1,16 @@
 {
   "schemaVersion": "coverage-v1",
   "board": "KG-TR-FICHA25-001",
-  "asOf": "2026-12-30T01:55:43.045Z",
-  "boardRevision": 2331,
-  "globalRevision": 2399,
+  "asOf": "2026-12-30T02:28:04.557Z",
+  "boardRevision": 2342,
+  "globalRevision": 2410,
   "cards": {
     "total": 410,
-    "complete": 365,
-    "reserved": 1,
+    "complete": 367,
+    "reserved": 0,
     "planned": 0,
-    "blocked": 44,
-    "executing": 0
+    "blocked": 42,
+    "executing": 1
   },
   "catalog": {
     "classes": 177,
@@ -93,13 +93,13 @@
   ],
   "moduleGates": {
     "classes": {
-      "diagnosis": "IN_PROGRESS",
-      "test": "ISOLATED_PARTIAL_DIAGNOSTIC_WITH_GAPS",
+      "diagnosis": "CONCLUIDA_E1_02_DIAGNOSTICO_DELIMITADO",
+      "test": "ISOLATED_INTEGRATED_DIAGNOSTIC_25_WITH_13_DIVERGENCES",
       "implementation": "NOT_STARTED"
     },
     "talentsAndSpells": {
-      "diagnosis": "WAITING_DEPENDENCY",
-      "test": "NOT_PROVEN",
+      "diagnosis": "C00_INVENTARIO_RESIDUAL_EM_EXECUCAO",
+      "test": "HISTORICAL_PROOFS_REUSE_BY_SCOPE",
       "implementation": "NOT_STARTED"
     },
     "mechanicsAndItems": {
@@ -114,7 +114,8 @@
     "B03": "CONCLUIDA_DIAGNOSTICO_DOCUMENTAL",
     "B02": "CONCLUIDA_DIAGNOSTICO_DOCUMENTAL",
     "B04": "CONCLUIDA_DIAGNOSTICO_DOCUMENTAL",
-    "B05": "RESERVADA_TESTE_ISOLADO_MANUAL"
+    "B05": "CONCLUIDA_DIAGNOSTICO_TESTE_ISOLADO",
+    "B06": "CONCLUIDA_DIAGNOSTICO_CANONICO"
   },
   "identifiedSourceOmissionIds": 657,
   "runtimeSmokeTests": {
@@ -139,7 +140,11 @@
     "basicDirectAndSyntheticStateDivergences": 0,
     "residualB04DirectChecks": 21,
     "residualB04DirectMatches": 18,
-    "residualB04DirectDivergences": 3
+    "residualB04DirectDivergences": 3,
+    "additionalB05IntegratedChecks": 25,
+    "additionalB05Matches": 12,
+    "additionalB05Divergences": 13,
+    "additionalB05Scope": "25 actual integrated synthetic checks, 12 match and 13 related divergent observations, not distinct defects; previous valid proof reused; no real production or sheet"
   },
   "coverageWorkflowDocumentaryReceipts": 68,
   "coverageWorkflowExactPositionKeys": 570,
@@ -238,5 +243,25 @@
     "units": 9,
     "routes": 5,
     "notIntegrated": true
+  },
+  "classDiagnosticClosure": {
+    "canonicalCommit": "0303ee7ea4fb84a032cfd4a4315f5d4dafee8317",
+    "receipt": "B06.json",
+    "proofBlob": "c6784360cd0233225ad69898d45333b170a750fe",
+    "classes": 177,
+    "registeredKeys": 1340,
+    "structuralPositions": 1884,
+    "sourceResidualIds": 657,
+    "ref5709PointerResolved": true,
+    "scope": "Bounded diagnosis, not global functional homologation. Remaining named limits transferred without repeating accepted controls."
+  },
+  "talentsAndSpellsInventory": {
+    "status": "C00_EXECUTING",
+    "historicalTalentEntries": 579,
+    "historicalProcessedSpellEntries": 666,
+    "historicalConsultiveSpellEntries": 470,
+    "historicalExecutablePredicates": 939,
+    "historicalPermissionRoutes": 87,
+    "scope": "Reconcile historical evidence and residual units; not new verified coverage yet."
   }
 }
