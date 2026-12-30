@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2326,
+  "revision": 2331,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2334,7 +2334,12 @@
     "FICHA25-COVERAGE-B04-ATTACH-V2",
     "FICHA25-COVERAGE-B04-RESULT-V2",
     "FICHA25-COVERAGE-B04-VERIFY-V2",
-    "FICHA25-COVERAGE-B04-RELEASE-V2"
+    "FICHA25-COVERAGE-B04-RELEASE-V2",
+    "FICHA25-COVERAGE-B02-RESULT-V2",
+    "FICHA25-COVERAGE-B02-VERIFY-V2",
+    "FICHA25-COVERAGE-B02-RELEASE-V2",
+    "FICHA25-COVERAGE-B05-REOPEN-V2",
+    "FICHA25-COVERAGE-B05-RESERVE-V2"
   ],
   "tasks": {
     "A00": {
@@ -2949,7 +2954,7 @@
       "attempts": 1,
       "contractPath": "tarefas/B02.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "RESIDUAL_B02_CHILDREN_MATERIALIZED",
@@ -3022,7 +3027,25 @@
       },
       "runId": "KG-TR-FICHA25-001-B02-V2-01",
       "reservedAt": "2026-12-30T01:23:52.443Z",
-      "chatRef": "CHAT-FICHA25-B02-V2-01"
+      "chatRef": "CHAT-FICHA25-B02-V2-01",
+      "evidence": {
+        "commit": "c5e1341caa8e7cddc805fcf7b36ba84686e54ffd",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B02.json",
+        "blob": "b5872531024f2c8c204b7cb85b2f53b019dca461"
+      },
+      "verification": {
+        "commit": "c5e1341caa8e7cddc805fcf7b36ba84686e54ffd",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B02.json",
+        "blob": "b5872531024f2c8c204b7cb85b2f53b019dca461"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-B02-V2-01",
+      "releaseProof": {
+        "commit": "c5e1341caa8e7cddc805fcf7b36ba84686e54ffd",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B02.json",
+        "blob": "b5872531024f2c8c204b7cb85b2f53b019dca461",
+        "runId": "KG-TR-FICHA25-001-B02-V2-01",
+        "outcome": "FINISHED"
+      }
     },
     "B03": {
       "id": "B03",
@@ -3284,12 +3307,12 @@
       "authorizationScope": "AUDIT_TESTS_ISOLATED",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": true,
-      "version": "1",
+      "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B05.json",
-      "authorized": false,
-      "status": "BLOQUEADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "lockKeys": [
         "resource:private:FICHA25-TEST:isolated"
@@ -3327,6 +3350,19 @@
           "humanReceipt": null,
           "checkpoints": [],
           "rejection": null
+        },
+        {
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
         }
       ],
       "invalidation": {
@@ -3341,8 +3377,12 @@
           "scope": "AUDIT_2_5_DIAGNOSTIC"
         }
       },
-      "blockedFrom": "INVALIDADA",
-      "blockReason": "DEPENDENCIA_INVALIDADA"
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_TESTS_ISOLATED"
+      },
+      "runId": "KG-TR-FICHA25-001-B05-V2-01",
+      "reservedAt": "2026-12-30T01:55:20.482Z"
     },
     "B06": {
       "id": "B06",
@@ -33842,7 +33882,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T01:52:33.822Z",
+  "updatedAt": "2026-12-30T01:55:20.482Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -43147,6 +43187,26 @@
     "FICHA25-COVERAGE-B04-RELEASE-V2": {
       "fingerprint": "912582ccd70fde6ae0a4f7470ddd3a1edba71311484219b88f2c8101698e5eb8",
       "revision": 2326
+    },
+    "FICHA25-COVERAGE-B02-RESULT-V2": {
+      "fingerprint": "5683b62e57a8f4db27615bf329d0ba36e2f82ca2b2293c903886316c67acf0b3",
+      "revision": 2327
+    },
+    "FICHA25-COVERAGE-B02-VERIFY-V2": {
+      "fingerprint": "48965f59c7f09ab28248d1fbbe684f3a6642d8a7e15b1436e22ce526e22c85a0",
+      "revision": 2328
+    },
+    "FICHA25-COVERAGE-B02-RELEASE-V2": {
+      "fingerprint": "6b07068aef263921b324e9aefae3822387d4fb34678b4135c8a2e80dd84da96f",
+      "revision": 2329
+    },
+    "FICHA25-COVERAGE-B05-REOPEN-V2": {
+      "fingerprint": "ec93a1604b9f3b9e00f7a170e9e388d5b2104692ef399d18eef5cc4089f7f60c",
+      "revision": 2330
+    },
+    "FICHA25-COVERAGE-B05-RESERVE-V2": {
+      "fingerprint": "5d1afa6d9bd641f788b5dcc681af026b1820473e5698d275327907ee337ee3b8",
+      "revision": 2331
     }
   },
   "planExpansions": [
