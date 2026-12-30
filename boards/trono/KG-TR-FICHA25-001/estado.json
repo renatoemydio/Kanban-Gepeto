@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2405,
+  "revision": 2407,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2413,7 +2413,9 @@
     "FICHA25-E103-C04-TRIGGER-V2",
     "FICHA25-E103-C04-PRIORITIZE-CLOSURE",
     "FICHA25-E103-C04-RESERVE-V2",
-    "FICHA25-E103-RESERVE-C03-I01"
+    "FICHA25-E103-RESERVE-C03-I01",
+    "FICHA25-E103-ATTACH-C04",
+    "FICHA25-E103-ATTACH-C03-I01"
   ],
   "tasks": {
     "A00": {
@@ -3975,7 +3977,7 @@
       "attempts": 1,
       "contractPath": "tarefas/C04.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "SPELL_CATALOG_CHILDREN_MATERIALIZED",
@@ -4047,7 +4049,8 @@
         "blob": "fe45a656eef47ec34a1b01366a12f1ba4b1ae1b2"
       },
       "runId": "KG-TR-FICHA25-001-C04-V2-01",
-      "reservedAt": "2026-12-30T02:47:05.219Z"
+      "reservedAt": "2026-12-30T02:47:05.219Z",
+      "chatRef": "CHAT-FICHA25-C04-V2-01"
     },
     "C05": {
       "id": "C05",
@@ -35339,7 +35342,7 @@
       "attempts": 1,
       "contractPath": "tarefas/C03-I01.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -35367,7 +35370,8 @@
         "scope": "AUDIT_2_5_DIAGNOSTIC"
       },
       "runId": "KG-TR-FICHA25-001-C03-I01-01",
-      "reservedAt": "2026-12-30T02:47:05.219Z"
+      "reservedAt": "2026-12-30T02:47:05.219Z",
+      "chatRef": "CHAT-FICHA25-C03-I01-01"
     },
     "C04-R01": {
       "id": "C04-R01",
@@ -35522,7 +35526,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T02:47:05.219Z",
+  "updatedAt": "2026-12-30T02:48:49.237Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -45143,6 +45147,14 @@
     "FICHA25-E103-RESERVE-C03-I01": {
       "fingerprint": "7530087821c249ede4638e704533a6f44a2ecc02375ba4c16783cfdd75408d6d",
       "revision": 2405
+    },
+    "FICHA25-E103-ATTACH-C04": {
+      "fingerprint": "dfe02f1ab31345527c9e9fbaa9e533d3ded65d1728653f3a0cc05fad1a7818fd",
+      "revision": 2406
+    },
+    "FICHA25-E103-ATTACH-C03-I01": {
+      "fingerprint": "a733e5c69c9290ef1d708c47cd8ae84835b23669aa24aa4250db8499f5b3db37",
+      "revision": 2407
     }
   },
   "planExpansions": [
