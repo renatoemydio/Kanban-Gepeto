@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "scope": "C06 item activation/consumption/storage diagnostics only; no tests until C07",
+  "status": "C05_CONCLUDED_C06_MATERIALIZATION_PENDING",
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "packedKernel": "999f49e6b3ab26009da9712630109a74a7e67611",
+  "priorProofs": [
+    "C02",
+    "C05-R03",
+    "C05-R02",
+    "§46 87 permissions, 990 capacity controls, 15 consumable eligibility and original M025 negative observation"
+  ],
+  "recuts": [
+    {
+      "id": "C06-R01",
+      "contract": "tarefas/C06-R01.json",
+      "scope": "Fonte Faerûn PDF122 e Mestre PDF228, §46: reutilizar contraprova anterior de magia de 1min aceita e triggerConfirmed=false descarregada; não repetir. Confrontar rota de armazenamento, tempo de ação, dano e confirmação, diferenciar anel de contramágica. Identificar código e teste de regressão futuro, sem operação. Escopo explícito: Faervian, M-025.",
+      "noRepeat": true
+    },
+    {
+      "id": "C06-R02",
+      "contract": "tarefas/C06-R02.json",
+      "scope": "Confrontar fonte e magia_itens/consumables/previa para ativação, habilitação, escolha, gasto de carga/inscrição, bloqueio insuficiente, duplicidade/idempotência, estado após falha. Reusar 15 controles de elegibilidade §46 e 87 permissões; diferenciar execução/gasto de teste de elegibilidade. Só lacunas concretas. Escopo explícito: scrollUse, wandUse, consumables.exhausted.",
+      "noRepeat": true
+    },
+    {
+      "id": "C06-R03",
+      "contract": "tarefas/C06-R03.json",
+      "scope": "Confrontar rota cajado, custo por efeito/carga, NC/CD, recuperação diária e recarga permitida, não presumir recarga universal. Reusar §46 e catálogo; distinguir gasto de carga, ação e regras de recuperação de cada item. Identificar caso mínimo de saldo e duplicidade sem executar. Escopo explícito: staffUse, dailyRecharge, multi-charge.",
+      "noRepeat": true
+    },
+    {
+      "id": "C06-R04",
+      "contract": "tarefas/C06-R04.json",
+      "scope": "Reusar 990 testes de capacidade de 9 modelos e descargas com chave repetida. Confrontar rota armazenamento/release, persistência/exportação e término temporal, gatilho e item inválido. Distinguir anéis de contramágica, armazenagem e mecanismos temporários; não repetir círculos/limites provados nem M025 separado. Escopo explícito: storageReleasePersistence, durationExpiration, 9 modelos §46.",
+      "noRepeat": true
+    },
+    {
+      "id": "C06-R05",
+      "contract": "tarefas/C06-R05.json",
+      "scope": "Buscar somente fonte primária legalmente acessível já autorizada (fontes de projeto ou cópia legítima; sem contornar acesso). Reusar §33.4 prova de predicados e previa componente gestual, não inferir descrição normativa a partir de efeito; registrar se fonte indisponível, impacto estritamente limitado. Sem reprodução protegida ou execução. Escopo explícito: sup-10331, Complete Mage p47.",
+      "noRepeat": true
+    }
+  ],
+  "sourceCode": {
+    "magia_itens.py": "2268e42c220335123d2a968e5cce864dbd86e423",
+    "especiais.py": "53d8502eb3b5c5196bbb8379dff8daec8abbaf2d",
+    "consumables.py": "6c2bfec93dd3be722de351cac4a45b227ca0b260",
+    "previa.py": "353b1efbd8139bc8d48ac9acde5cd3cbd12f9db7",
+    "packed_members": {
+      "rest.py": "f185b0babda27bb599697eaccbe1969bcfd783eb",
+      "dominio.py": "f14b6b07cb79aaf2790c07a3ca2590657528757f",
+      "item_usage.py": "236397a0552195cec49a7ede8e87b9891d8c5223",
+      "quick_use.py": "616b7c8a68633735e142e68d45634d77cc0098da"
+    }
+  },
+  "scopeLimits": [
+    "No repeat of §46 controls; each recut tests only identified novel activation/consumption/retirement or scoped lifecycle frontier after gate.",
+    "D1 source only legally available user materials; if absent, expressly bounded; no invented source.",
+    "Do not aggregate separate item contexts or assume daily/weekly recharge universal. No production, sheet or session changes."
+  ],
+  "c05Proof": {
+    "commit": "71a098c8ac1e60d512ec150c62b55c5bd6749e9e",
+    "blob": "5352c2fce0454b9c09ff9108a5b02b89d54686b7"
+  }
+}

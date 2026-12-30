@@ -1,0 +1,53 @@
+{
+  "id": "C06-R03",
+  "title": "Cajados e recarga diária",
+  "description": "Confrontar rota cajado, custo por efeito/carga, NC/CD, recuperação diária e recarga permitida, não presumir recarga universal. Reusar §46 e catálogo; distinguir gasto de carga, ação e regras de recuperação de cada item. Identificar caso mínimo de saldo e duplicidade sem executar. Escopo explícito: staffUse, dailyRecharge, multi-charge.",
+  "criteria": "Fonte/localizador, pin, prova anterior ou lacuna concreta, caso mínimo positivo/negativo quando pertinente; sem novos testes, sem repetição.",
+  "dependsOn": [
+    "C02",
+    "C05"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "MAGIAS",
+    "TALENTOS",
+    "FONTES",
+    "CODIGO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/C06-R03.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "MAGIAS",
+      "TALENTOS",
+      "FONTES",
+      "CODIGO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C06-R03:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/C06-R03.json"
+    ],
+    "restrictions": [
+      "Somente leitura/minuta, nunca editar ficha/sessão/código/regra ou publicar.",
+      "Reusar provas aceitas, não divulgar material privado ou fonte protegida integral, não inferir homologação por registro."
+    ]
+  }
+}
