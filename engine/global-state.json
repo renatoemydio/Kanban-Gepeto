@@ -1,17 +1,19 @@
 {
   "schemaVersion": 1,
-  "revision": 2906,
+  "revision": 2911,
   "maxParallel": 2,
   "leases": {
-    "KG-TR-FICHA25-001-D05-V2-01": {
+    "KG-TR-FICHA25-001-D06-V2-01": {
       "boardId": "KG-TR-FICHA25-001",
-      "taskId": "D05",
-      "runId": "KG-TR-FICHA25-001-D05-V2-01",
-      "lockKeys": [],
-      "mode": "INSTANT",
+      "taskId": "D06",
+      "runId": "KG-TR-FICHA25-001-D06-V2-01",
+      "lockKeys": [
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "mode": "HUMAN",
       "version": "2",
-      "acquiredAt": "2026-12-30T07:59:45.906Z",
-      "expiresAt": "2026-12-30T08:59:45.906Z"
+      "acquiredAt": "2026-12-30T08:03:25.053Z",
+      "expiresAt": "2026-12-30T09:03:25.054Z"
     }
   },
   "runs": {
@@ -2772,7 +2774,13 @@
     "KG-TR-FICHA25-001-D05-V2-01": {
       "boardId": "KG-TR-FICHA25-001",
       "taskId": "D05",
-      "acquiredAt": "2026-12-30T07:59:45.906Z"
+      "acquiredAt": "2026-12-30T07:59:45.906Z",
+      "releasedAt": "2026-12-30T08:03:25.053Z"
+    },
+    "KG-TR-FICHA25-001-D06-V2-01": {
+      "boardId": "KG-TR-FICHA25-001",
+      "taskId": "D06",
+      "acquiredAt": "2026-12-30T08:03:25.053Z"
     }
   },
   "appliedEvents": [
@@ -5681,7 +5689,12 @@
     "FICHA25-D05-GATE-D05-TRIGGER",
     "FICHA25-D05-GATE-D05-PRIO",
     "FICHA25-D05-GATE-RESERVE-D05-V2",
-    "FICHA25-D05-GATE-ATTACH"
+    "FICHA25-D05-GATE-ATTACH",
+    "FICHA25-D06GATE-RESULT-D05",
+    "FICHA25-D06GATE-VERIFY-D05",
+    "FICHA25-D06GATE-RELEASE-D05",
+    "FICHA25-D06GATE-REOPEN-D06-V2",
+    "FICHA25-D06GATE-RESERVE-D06-V2"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -20213,7 +20226,32 @@
       "fingerprint": "c057fda571df82654a2d6ceb1245b4d74ba811e7c3581962424acc34685d10c9",
       "revision": 2906,
       "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-D06GATE-RESULT-D05": {
+      "fingerprint": "b1c90ef4f1ad3376e0843990a941c3ba72639aa056722289a5184de190885d81",
+      "revision": 2907,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-D06GATE-VERIFY-D05": {
+      "fingerprint": "4e7cb99d76ba133c1539f1f004abce2960fd768cc71a49aae4f70286911d46ab",
+      "revision": 2908,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-D06GATE-RELEASE-D05": {
+      "fingerprint": "4df8fb4dc26ef7c2e9e6a8b1049ed61272028fc9568093f12247d8c5975f2e4c",
+      "revision": 2909,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-D06GATE-REOPEN-D06-V2": {
+      "fingerprint": "212c97ecbd28261b502b12adc33dd596e4c1a235c9358ff916270cd041abed36",
+      "revision": 2910,
+      "boardId": "KG-TR-FICHA25-001"
+    },
+    "FICHA25-D06GATE-RESERVE-D06-V2": {
+      "fingerprint": "70d6e4baa6f2c6da3883ce8f6a9ff6f8d0e79dfe0fa68bdd233ff45d0368e702",
+      "revision": 2911,
+      "boardId": "KG-TR-FICHA25-001"
     }
   },
-  "updatedAt": "2026-12-30T08:01:14.433Z"
+  "updatedAt": "2026-12-30T08:03:25.053Z"
 }

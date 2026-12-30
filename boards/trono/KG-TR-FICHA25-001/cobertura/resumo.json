@@ -1,15 +1,16 @@
 {
   "schemaVersion": "coverage-v1",
   "board": "KG-TR-FICHA25-001",
-  "asOf": "2026-12-30T08:01:20.020Z",
-  "boardRevision": 2838,
-  "globalRevision": 2906,
+  "asOf": "2026-12-30T08:03:32.103Z",
+  "boardRevision": 2843,
+  "globalRevision": 2911,
   "cards": {
     "total": 474,
-    "complete": 445,
-    "blocked": 28,
+    "complete": 446,
+    "blocked": 27,
     "planned": 0,
-    "executing": 1
+    "executing": 0,
+    "reserved": 1
   },
   "catalog": {
     "classes": 177,
@@ -102,8 +103,8 @@
       "implementation": "NOT_STARTED"
     },
     "mechanicsAndItems": {
-      "diagnosis": "D00_CONCLUIDA_D01_D04_RECORTES_MATERIALIZADOS",
-      "test": "NOT_PROVEN",
+      "diagnosis": "D00_D01_D02_D03_D04_D05_CONCLUIDAS_DIAGNOSTICO_DELIMITADO",
+      "test": "D06_RESERVADA_ISOLATED",
       "implementation": "NOT_STARTED"
     },
     "release": {
@@ -480,8 +481,14 @@
         "D05-R02",
         "D05-R03"
       ],
-      "next": "D05_PARENT_INDEPENDENT_REVIEW_IN_PROGRESS",
-      "scope": "Three residual integrated diagnostic recuts; no new census, no real accounts or repeat."
+      "next": "D06_ISOLATED_TESTS_RESERVED",
+      "scope": "Three residual integrated diagnostic recuts; no new census, no real accounts or repeat.",
+      "parent": {
+        "status": "CONCLUIDA_DIAGNOSTICO_DELIMITADO",
+        "proof": "94023e388bb750fff96aaf7f1a10ecadd3298c28",
+        "independentReview": true,
+        "sidecar": "cda39de4cfd802075e14c798d71308c1336e2fb7"
+      }
     }
   }
 }
