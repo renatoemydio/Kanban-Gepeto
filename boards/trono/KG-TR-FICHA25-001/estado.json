@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2967,
+  "revision": 2971,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2975,7 +2975,11 @@
     "KG-TR-FICHA25-001-G01-P06-B01-01-ATTACH",
     "KG-TR-FICHA25-001-G01-P06-B01-01-FINISH-0-RESULT",
     "KG-TR-FICHA25-001-G01-P06-B01-01-FINISH-1-VERIFY",
-    "KG-TR-FICHA25-001-G01-P06-B01-01-FINISH-2-RELEASE"
+    "KG-TR-FICHA25-001-G01-P06-B01-01-FINISH-2-RELEASE",
+    "KG-TR-FICHA25-001-G01-P06-A-01-FINISH-0-HUMAN_RESULT",
+    "KG-TR-FICHA25-001-G01-P06-A-01-FINISH-1-RELEASE",
+    "KG-TR-FICHA25-001-G01-P06-A-01-FINISH-2-AUTHORIZE",
+    "KG-TR-FICHA25-001-G01-P06-A-01-FINISH-3-RESERVE_MANUAL"
   ],
   "tasks": {
     "A00": {
@@ -41327,9 +41331,13 @@
       "attempts": 1,
       "contractPath": "tarefas/G01-P06-A.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "fe78184ab68bc286f0e404f49248d9835783f282",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-A.json",
+        "blob": "fe55222d8d769c61d6e1d0cb4aaaa78e78e27ec3"
+      },
       "lockKeys": [
         "resource:private:FICHA25-IMPLEMENTATION:branch",
         "resource:private:FICHA25-TEST:isolated"
@@ -41361,7 +41369,26 @@
         "scope": "FICHA25_IMPLEMENTATION_APPROVED"
       },
       "runId": "KG-TR-FICHA25-001-G01-P06-A-01",
-      "reservedAt": "2026-12-30T14:37:17.283Z"
+      "reservedAt": "2026-12-30T14:37:17.283Z",
+      "verification": {
+        "commit": "fe78184ab68bc286f0e404f49248d9835783f282",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-A.json",
+        "blob": "fe55222d8d769c61d6e1d0cb4aaaa78e78e27ec3"
+      },
+      "humanReceipt": {
+        "receiptId": "P06-A-ISOLATED-PROOF-20261230",
+        "runId": "KG-TR-FICHA25-001-G01-P06-A-01",
+        "version": "1",
+        "blob": "fe55222d8d769c61d6e1d0cb4aaaa78e78e27ec3"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G01-P06-A-01",
+      "releaseProof": {
+        "commit": "fe78184ab68bc286f0e404f49248d9835783f282",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-A.json",
+        "blob": "fe55222d8d769c61d6e1d0cb4aaaa78e78e27ec3",
+        "runId": "KG-TR-FICHA25-001-G01-P06-A-01",
+        "outcome": "FINISHED"
+      }
     },
     "G01-P06-B01": {
       "id": "G01-P06-B01",
@@ -41463,10 +41490,10 @@
       "requiresIndependentReviewer": true,
       "version": "1",
       "priority": 96,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/G01-P06-B02.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -41494,7 +41521,13 @@
           "Sem divulgar codigo privado, material bruto ou links privados.",
           "Sem Work/raciocinio alto sem autorizacao expressa."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G01-P06-B02-01",
+      "reservedAt": "2026-12-30T14:48:12.551Z"
     },
     "G01-P06-B03": {
       "id": "G01-P06-B03",
@@ -41609,7 +41642,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T14:43:26.687Z",
+  "updatedAt": "2026-12-30T14:48:12.551Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -53478,6 +53511,22 @@
     "KG-TR-FICHA25-001-G01-P06-B01-01-FINISH-2-RELEASE": {
       "fingerprint": "ccb20d0ec54790f091be8f613752801ff4450f3766a68a0efa227c4cbdac86d2",
       "revision": 2967
+    },
+    "KG-TR-FICHA25-001-G01-P06-A-01-FINISH-0-HUMAN_RESULT": {
+      "fingerprint": "e1c2d47e43fc79df1c4afb1033fbde5b2c4c4d36f7b22bc7d3e9defaba7501d0",
+      "revision": 2968
+    },
+    "KG-TR-FICHA25-001-G01-P06-A-01-FINISH-1-RELEASE": {
+      "fingerprint": "8c362fa0051431d99adb0d8c23056e33cb17d5270f277b3218abcd6f2d6b1f0e",
+      "revision": 2969
+    },
+    "KG-TR-FICHA25-001-G01-P06-A-01-FINISH-2-AUTHORIZE": {
+      "fingerprint": "4d814be9151420874e3ca4c63ddedc97a744e0670aea56f95b0ebdd9bd8bb3cf",
+      "revision": 2970
+    },
+    "KG-TR-FICHA25-001-G01-P06-A-01-FINISH-3-RESERVE_MANUAL": {
+      "fingerprint": "6e09887fd3d7cd6d9f753c0e6a0fd930a0073456567dbd913286b1bf14aedb1b",
+      "revision": 2971
     }
   },
   "planExpansions": [
