@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "A08-04",
+  "title": "A08 — fechamento e diferencial 2.5",
+  "description": "Validar os 12 entregáveis, registrar verificação diferencial após homologação efetiva da 2.5, sem atrasar entrega diagnóstica atual.",
+  "criteria": "Índice e relatório final, ressalvas e tarefa futura dependente de homologação; comunicar usuário.",
+  "dependsOn": [
+    "A08-03"
+  ],
+  "references": [
+    "KG",
+    "MANDATO",
+    "CONTEXTO",
+    "GOVERNANCA",
+    "SOURCE",
+    "UI"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/A08-04.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "MANDATO",
+      "CONTEXTO",
+      "GOVERNANCA",
+      "SOURCE",
+      "UI"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A08-04:EVIDENCIA",
+      "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A08-04.json"
+    ],
+    "restrictions": [
+      "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+      "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+      "Não testar mutação fora de fixture comprovadamente isolada.",
+      "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+      "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+    ]
+  }
+}

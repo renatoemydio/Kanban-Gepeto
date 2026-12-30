@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "A03-Z",
+  "title": "A03 — cobertura e manifestação de microtarefas",
+  "description": "Conciliar inventário e mapear cada componente/aba; materializar novos cartões específicos por evidência e dependências via EXTEND_PLAN somente sem lease ativa deste quadro.",
+  "criteria": "Inventário exaustivo, matrizes e unidades autônomas; expansão rastreável com A05-Z dependendo dos novos cartões.",
+  "dependsOn": [
+    "A03-01",
+    "A03-02",
+    "A03-03"
+  ],
+  "references": [
+    "KG",
+    "MANDATO",
+    "CONTEXTO",
+    "GOVERNANCA",
+    "SOURCE",
+    "UI"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/A03-Z.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "MANDATO",
+      "CONTEXTO",
+      "GOVERNANCA",
+      "SOURCE",
+      "UI"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A03-Z:EVIDENCIA",
+      "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A03-Z.json"
+    ],
+    "restrictions": [
+      "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+      "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+      "Não testar mutação fora de fixture comprovadamente isolada.",
+      "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+      "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+    ]
+  }
+}

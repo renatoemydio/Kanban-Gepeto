@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "A01-R01",
+  "title": "A01 — recuperar trecho documental 1–99",
+  "description": "Ler blocos 1–99 do snapshot integral fixado; extrair decisões, proposta versus aprovação, restrições, evidências, referências de tópico e fronteira de contexto; sem duplicar o registro.",
+  "criteria": "Cobertura 99/99, índice por ID/hash de bloco, fatos versus interpretação; preservar conflitos para reconciliação.",
+  "dependsOn": [],
+  "references": [
+    "KG",
+    "MANDATO",
+    "CONTEXTO",
+    "GOVERNANCA",
+    "SOURCE",
+    "UI"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 100,
+  "attempts": 0,
+  "contractPath": "tarefas/A01-R01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "MANDATO",
+      "CONTEXTO",
+      "GOVERNANCA",
+      "SOURCE",
+      "UI"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A01-R01:EVIDENCIA",
+      "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A01-R01.json"
+    ],
+    "restrictions": [
+      "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+      "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+      "Não testar mutação fora de fixture comprovadamente isolada.",
+      "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+      "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+    ]
+  }
+}

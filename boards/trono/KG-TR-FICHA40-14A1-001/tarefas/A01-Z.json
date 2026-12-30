@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "A01-Z",
+  "title": "A01 — consolidar decisões e mandato",
+  "description": "Conciliar todos os dez recortes e governança; mapear tópicos aprovados 1–13, entradas 79/80, 14-A–D com mandato posterior; distinguir fontes vigentes.",
+  "criteria": "786/786 blocos cobertos, decisões e fontes rastreáveis; sem atribuir aprovação de propostas não aprovadas.",
+  "dependsOn": [
+    "A01-R01",
+    "A01-R02",
+    "A01-R03",
+    "A01-R04",
+    "A01-R05",
+    "A01-R06",
+    "A01-R07",
+    "A01-R08",
+    "A01-R09",
+    "A01-R10",
+    "A01-GOV"
+  ],
+  "references": [
+    "KG",
+    "MANDATO",
+    "CONTEXTO",
+    "GOVERNANCA",
+    "SOURCE",
+    "UI"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 100,
+  "attempts": 0,
+  "contractPath": "tarefas/A01-Z.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "MANDATO",
+      "CONTEXTO",
+      "GOVERNANCA",
+      "SOURCE",
+      "UI"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A01-Z:EVIDENCIA",
+      "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A01-Z.json"
+    ],
+    "restrictions": [
+      "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+      "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+      "Não testar mutação fora de fixture comprovadamente isolada.",
+      "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+      "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+    ]
+  }
+}
