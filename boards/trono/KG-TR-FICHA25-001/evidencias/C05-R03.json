@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "C05-R03",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-C05-R03-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-C05-R03-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "sourceCode": {
+    "edicao": "a09e3d14806b6791b44edb77d206a0ba233f384a",
+    "perfis": "b09e15c0f9ba1bb12be816ef63a6d4c0b4bcb55b",
+    "previa": "353b1efbd8139bc8d48ac9acde5cd3cbd12f9db7",
+    "packedKernel": "999f49e6b3ab26009da9712630109a74a7e67611",
+    "packedMembers": {
+      "rest": "f185b0babda27bb599697eaccbe1969bcfd783eb",
+      "dominio": "f14b6b07cb79aaf2790c07a3ca2590657528757f",
+      "magicWorkflow": "bcfd92ef90d08ec2dcf268db325cd9e7394fb51c",
+      "quickBatch": "8bdd5e0a1d353a409b02f52c8d6f348ecc568e23"
+    },
+    "coordinatorReadback": true
+  },
+  "audit": {
+    "scope": "Specific lifecycle transitions not covered by prior C04, B06, §43/46; no repeated access matrix.",
+    "findings": [
+      "edicao.spontaneous_use validates known/archive, channel mode, active status, attribute and reserve; metamagic/alternate reserve calls resource_use instead of cast, regular cast path differs; check atomic debit and trace across routes, not presumed absence.",
+      "Preparation replacement uses discarded-slot lock and daily confirmation, archived source discards preparations, death discards active preparations through previa vital/damage path; perfis_magias rejects archived/inactive and gates replacement.",
+      "Coordinator recovered exact packed kernel despite worker inability to retrieve individual rest/dominio file: full_rest requires player-confirmed daily start, live/stable and level, recovers eligible spell slots, clears discarded slot locks, re-adds identified spent preparations if valid; static mechanism located, not absent. Class-specific daily timing and elapsed-interval constraints not demonstrated by generic confirmation; distinguish renewal time/prayer/study per primary rules.",
+      "Packed dominio.apply_command line 258 and quick_batch line 89 call consumables.after_use after operation; worker's missing call in previa was not evidence of absent route. Persistent retirement/charge behavior belongs C06-R02, no duplicate test."
+    ],
+    "minimumChecks": [
+      "uncovered spontaneous alternate/metamágica vs ordinary cast: debit once, trace and no duplicate; exhausted/inactive negative only if not already proven",
+      "confirmed daily recovery of spent and discarded preparation plus unavailable channel and incomplete source; distinguish class-dependent normative timing/manual confirmation",
+      "death/discard/return and reapplication of profile without restoring unauthorized or spent state"
+    ],
+    "coordinatorReview": "Worker terminal accepted with explicit corrections from exact SHA-verified regras.zip members and pinned dist sources, as in B05. No assertion that static route proves end-to-end behavior. Consumable path transferred to C06."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:C05-R03:MINUTA",
+  "noFunctionalPublication": true
+}
