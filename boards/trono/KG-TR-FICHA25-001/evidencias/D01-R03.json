@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "D01-R03",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-D01-R03-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-D01-R03-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "campaignPin": "0039c1a10ab0d2263c26cde537665d64bdd819f6",
+  "contract": "d92ba559554d70ee1e11242503a2fedcedfc90eb",
+  "audit": {
+    "classification": "Integrated ammo consumption and contextual attack coverage gap, not confirmed universal defect.",
+    "source": "Livro Jogador PDF99 (ammo), PDF101 (repeating crossbow), directly checked; Livro Mestre ranged enhancement, normative no cumulative enhancement.",
+    "prior": "Earlier §27–28,32–33.5 attack/weapon controls, D01-R01/R02 preserved; no repeat.",
+    "code": [
+      "dominio.py f14b6b07 lines501–512 profile compatibility, 832–837 max enhancement, 413–422 consume",
+      "equipamentos_combate.py a58bb3e 380–394 explicit use and checks",
+      "previa.py 353b1ef combat_profile disposable",
+      "perfis_combate.py a639da5"
+    ],
+    "finding": "Profile ammunition type/availability and greater enhancement, separate explicit use/consume path exist. Worker ZIP unavailable; coordinator confirmed pinned routes. No integrated per-shot/batch/recarga/recovery/persistence proof from these routes; do not infer all absent.",
+    "future": "Compatible available/invalid depleted ammo, shot vs forecast, range/conditional and recarga boundaries, consume once per actual shot, explicit recovery adjudication, no automatic return of missed ammo; no double consumption, repeat/key/persistence limits.",
+    "coordinatorReview": "Git main CAS commit and blob are distinct; worker verified reserved revision and contract, coordinator verified current attachment and authorization. Direct norm and local code check complete."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:D01-R03:MINUTA",
+  "noFunctionalPublication": true
+}
