@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createGlobalState,globalTransition,globalReady,validate} from '../../../engine/queue.mjs';
-import {policy,inputFromCP2,buildSourcePlan,makeInstance,expand,verifyExtraction,reviewBatches,planCausalComponents} from './generator.mjs';
+import {policy,inputFromCP2,buildSourcePlan,makeInstance,expand,materializePlanAuthorization,verifyExtraction,reviewBatches,planCausalComponents} from './generator.mjs';
 const sha=(s,a='sha256')=>createHash(a).update(s).digest('hex');
-const source=(n,body=i=>'Mensagem '+i+' '+('x'.repeat(650)))=>({sourceRef:'SYN-CP2',indexSha256:sha('index-'+n),messages:Array.from({length:n},(_,i)=>{let text=body(i+1);return {position:i+1,t:'T-'+(i+1),text,sha256:sha(text),contextPositions:i+1===n&&n>2?[1]:[]}})});
-const opts={instanceId:'SYN-V3',sessionRef:'SYN-SESSION',campaignRef:'SYN',sourceRevision:sha('rev','sha1'),sourceAuthorizationRef:'SYN-AUTH',originalRef:'SYN-ORIG'};
+const source=(n,body=i=>'Mensagem '+i+' '+('x'.repeat(650)))=>({sourceRef:'SYN-CP2',sourceSha256:sha('source-'+n),indexSha256:sha('index-'+n),messages:Array.from({length:n},(_,i)=>{let text=body(i+1);return {position:i+1,t:'T-'+(i+1),text,sha256:sha(text),contextPositions:i+1===n&&n>2?[1]:[]}})});
+const opts={instanceId:'SYN-V3',sessionRef:'SES-999999',campaignRef:'SYN',sourceRevision:sha('rev','sha1'),sourceAuthorizationRef:'SYN-AUTH',originalRef:'SYN-ORIG'};
+const planAuth=(p,input)=>materializePlanAuthorization({sourcePlan:p,sourceInput:input,session:'SES-999999',cp2:{index_sha256:input.indexSha256,source_sha256:input.sourceSha256,approved_commit:sha('cp2','sha1')},decisionEvidenceSha256:sha('synthetic decision'),plannerSha256:sha('synthetic planner'),approvedBy:'renatoemydio'});
 const now='2026-12-30T12:00:00Z',expiresAt='2026-12-30T12:20:00Z';
 function boot(){
  let x=makeInstance(opts,{ceiling:16,capacityRef:"SYN-CAP-16"}),b=x.initial.state,g=createGlobalState(16),n=0;
@@ -30,19 +31,20 @@ test('oversized UTF8 messages have byte-exact fragments and central position rem
  const input=source(5,i=>i===3?'🎲'.repeat(25001):'short '+i);
  const p=buildSourcePlan(input),sc=Object.values(p.scopes).find(s=>s.kind==='ANALYSIS'&&s.core.some(r=>r.position===3)),r=sc.core[0],b=Buffer.from(input.messages[2].text);
  assert.equal(sc.core.length,1);assert.ok(r.fragments.length>4);assert.equal(r.fragments.at(-1).end,b.length);assert.ok(r.fragments.every((f,i)=>f.start===(i?r.fragments[i-1].end:0)&&f.end-f.start<=policy.maxCoreBytes&&sha(b.subarray(f.start,f.end))===f.sha256&&Buffer.from(b.subarray(f.start,f.end).toString('utf8')).equals(b.subarray(f.start,f.end))));
- const runner=ready(),p2=expand(runner.x,runner.b,p,input,'SYN-ADOPTION');const ex=Object.values(p2.additions).find(t=>t.id.endsWith('L02-M002')&&t.scope?.core?.includes(3)&&t.scope?.kind==='ANALYSIS');assert.ok(ex.dependsOn.every(id=>p2.additions[id].scope.centralCoverage===false));
+ const runner=ready(),p2=expand(runner.x,runner.b,p,input,'SYN-ADOPTION',planAuth(p,input));const ex=Object.values(p2.additions).find(t=>t.id.endsWith('L02-M002')&&t.scope?.core?.includes(3)&&t.scope?.kind==='ANALYSIS');assert.ok(ex.dependsOn.every(id=>p2.additions[id].scope.centralCoverage===false));
  assert.equal(ex.dependsOn.length,r.fragments.length);
 });
 test('all local read shards eligible, serial protected reconciliation, ref lanes preserve prior receipt',()=>{
- const input=source(400),p=buildSourcePlan(input),r=ready(),result=expand(r.x,r.b,p,input,'SYN-ADOPTION');
+ const input=source(400),p=buildSourcePlan(input),r=ready(),result=expand(r.x,r.b,p,input,'SYN-ADOPTION',planAuth(p,input));
  const local=Object.values(result.additions).filter(t=>/L02-M\d+$/.test(t.id)&&t.scope.kind==='ANALYSIS');
  assert.equal(local.length,40);assert.ok(local.every(t=>JSON.stringify(t.dependsOn)===JSON.stringify(['CP3-MANIFEST'])&&t.executionMode==='INSTANT'));
  assert.ok(result.additions['CP3-B02-L04'].dependsOn.includes('CP3-B01-L12'));
+ assert.equal(result.additions['CP3-B01-L05'].authorizationScope,'CP3_V3_PLAN_AUTHORIZED');assert.equal(result.additions['CP3-B01-L10'].authorizationScope,'CP3_V3_TECHNICAL_VERIFIED_PACKAGE');assert.equal(r.b.tasks['CP3-04'].requiresAcceptance,true);
  assert.ok(Object.values(result.additions).filter(t=>t.mode==='write').every(t=>t.executionMode==='MANUAL'&&t.lockKeys.length>0));
  assert.ok(Object.values(result.additions).filter(t=>t.scope?.kind==='RECONCILIATION'&&/L02-M/.test(t.id)).every(t=>t.dependsOn.includes('CP3-B07-L12')));
  r.apply('EXTEND_PLAN',{additions:result.additions,dependencyUpdates:result.dependencyUpdates,proof:r.evidence('plan'),authorization:{receiptId:'AUTH-PLAN',scope:'PLAN_EXPANSION'}});
  assert.ok(validate(r.b));for(const t of local)r.auth(t.id);assert.equal(globalReady(r.g,r.b,now).filter(id=>local.some(t=>t.id===id)).length,16);assert.equal(r.b.tasks['CP3-04'].triggerSatisfied,false);
- assert.throws(()=>expand(r.x,r.b,p,input,'SYN-ADOPTION'));
+ assert.throws(()=>expand(r.x,r.b,p,input,'SYN-ADOPTION',planAuth(p,input)));
 });
 test('source and approval fails closed',()=>{
  const input=source(9),p=buildSourcePlan(input),r=ready(),bad=structuredClone(input);bad.messages[1].text+='x';

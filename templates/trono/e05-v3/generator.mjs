@@ -11,7 +11,7 @@ const copy=x=>structuredClone(x);
 const unique=a=>new Set(a).size===a.length;
 const list=(a,b)=>Array.from({length:b-a+1},(_,i)=>i+a);
 const utf8=(s)=>Buffer.from(s,'utf8');
-const policy=Object.freeze({model:'E05-CP3-V3-CANDIDATE',maxCorePositions:10,maxCoreBytes:24576,maxContextBytes:12288,maxReviewRecords:25,maxLotPositions:64,maxReferencePositions:64});
+const policy=Object.freeze({model:'E05-CP3-V3',maxCorePositions:10,maxCoreBytes:24576,maxContextBytes:12288,maxReviewRecords:25,maxLotPositions:64,maxReferencePositions:64});
 export {policy};
 // Input must be the CP2-approved private index reconstructed from exact bytes.
 // 'text' is never returned. sha256 is verified, not generated as a substitute for the expected hash.
@@ -35,7 +35,7 @@ export function inputFromCP2({sourceRef,indexBytes,originalBytes,approvedIndexSh
   return {position:m.position,t:m.code,text,sha256:m.message_sha256,contextPositions:contextPositions[m.position]??[]};
  });
  assert(parsed.footer?.[0]===priorEnd&&parsed.footer?.[1]===raw.length,'uncovered suffix');
- return {sourceRef,indexSha256:approvedIndexSha256,messages,settings};
+ return {sourceRef,indexSha256:approvedIndexSha256,sourceSha256:approvedSourceSha256,messages,settings};
 }
 export function buildSourcePlan({sourceRef,indexSha256,messages,settings={}}){
  assert(ref(sourceRef)&&HASH.test(indexSha256)&&Array.isArray(messages)&&messages.length>0,'CP2 identity/index missing');
@@ -78,6 +78,7 @@ export function buildSourcePlan({sourceRef,indexSha256,messages,settings={}}){
  return {model:p.model,indexSha256,policy:p,manifest,scopes,sourceCount:rows.length,analysisLots:lotBatches.length};
 }
 export function makeInstance(options,{ceiling,capacityRef}){
+ const sr=options?.sessionRef;if(/^SES-\d{6}$/.test(sr))assert(Number(sr.slice(4))>=10,"V3 never migrates Session 9 or older");
  assert(Number.isSafeInteger(ceiling)&&ceiling>=1&&ceiling<=24&&ref(capacityRef),'current verified capacity required');
  const initial=v2.generateInstance(catalog,options);
  initial.state.maxParallel=ceiling;validate(initial.state);
@@ -91,9 +92,25 @@ function addFragment(additions,anchor,reviewAnchor,scope,fragment,piece){
  assert(!additions[ex.id]&&!additions[re.id],'fragment collision');additions[ex.id]=ex;additions[re.id]=re;return re.id;
 }
 // Private fresh source plan must be reproduced and matched; the plan still requires live V2 receipts, explicit adoption and EXTEND_PLAN CAS.
-export function expand(instance,state,sourcePlan,sourceInput,adoptionRef){
- assert(instance?.model===policy.model&&ref(adoptionRef),'candidate model needs exact adoption reference');
- assert(instance.initial?.manifest?.boardId===state.boardId,'instance mismatch');
+const canonical=v=>Array.isArray(v)?'['+v.map(canonical).join(',')+']':v!==null&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);
+// The caller must persist the actual user act and verify the source hashes.
+// This constructs the exact Python executor contract, not a human approval.
+export function materializePlanAuthorization({sourcePlan,sourceInput,session,cp2,decisionEvidenceSha256,plannerSha256,approvedBy}){
+ assert(/^SES-\d{6}$/.test(session)&&Number(session.slice(4))>=10,'future session required');
+ assert(approvedBy==='renatoemydio'&&HASH.test(decisionEvidenceSha256)&&HASH.test(plannerSha256),'explicit plan approval proof missing');
+ assert(JSON.stringify(sourcePlan)===JSON.stringify(buildSourcePlan(sourceInput)),'source plan mismatch');
+ assert(cp2?.index_sha256===sourceInput.indexSha256&&HASH.test(cp2?.source_sha256)&&sourceInput.sourceSha256===cp2.source_sha256&&/^[a-f0-9]{40}$/.test(cp2.approved_commit),'CP2 exact binding missing');
+ const kindMap={ANALYSIS:'analysis',RECONCILIATION:'causal_reconciliation',IDENTITY_AUDIT:'identity_audit',REFERENTIAL_CONSOLIDATION:'consolidation'};
+ const plan=sourcePlan.manifest.lots.map(l=>[kindMap[l.kind],l.kind==='ANALYSIS'?l.positions[0]:null,l.kind==='ANALYSIS'?l.positions.at(-1):null]);
+ const review_positions=Object.fromEntries(sourcePlan.manifest.lots.filter(l=>l.kind!=='ANALYSIS').map(l=>[String(l.number),l.positions]));
+ const fields={plan,review_positions,cp2,source_count:sourcePlan.sourceCount,version:policy.model};
+ return {...fields,kind:'cp3-plan-authorization',session,campaign_id:'1f5b0631-cee3-42a1-aa4a-b7fb67453163',approved_by:approvedBy,coordinator:'Gepeto',scope:'DOCUMENTARY_ONLY',effects_authorized:false,final_player_approval_required:true,material_decisions_reserved:true,decision_evidence_sha256:decisionEvidenceSha256,planner_sha256:plannerSha256,plan_sha256:sha(utf8(canonical(fields)))};
+}
+export function expand(instance,state,sourcePlan,sourceInput,adoptionRef,planAuthorization){
+ assert(instance?.model===policy.model&&ref(adoptionRef),'model needs exact adoption reference');
+ assert(planAuthorization&&canonical(planAuthorization)===canonical(materializePlanAuthorization({sourcePlan,sourceInput,session:planAuthorization.session,cp2:planAuthorization.cp2,decisionEvidenceSha256:planAuthorization.decision_evidence_sha256,plannerSha256:planAuthorization.planner_sha256,approvedBy:planAuthorization.approved_by})),'exact plan authorization required');
+ const planRef='historico/'+planAuthorization.session+'/cp3/aceites/plano-v3.json';
+ assert(instance.initial?.manifest?.boardId===state.boardId&&instance.initial.manifest.sessionRef===planAuthorization.session,'instance/session mismatch');
  assert(JSON.stringify(sourcePlan)===JSON.stringify(buildSourcePlan(sourceInput)),'source plan not reproducible');
  const result=v2.planLiveCP3Expansion(catalog,instance.initial.manifest,state,sourcePlan.manifest);
  const a=result.additions;let previous=null;
@@ -117,13 +134,17 @@ export function expand(instance,state,sourcePlan,sourceInput,adoptionRef){
     }
    }
   }
-  // Five protected stages remain exactly as V2 requires. Future canonical consolidation requires a new protocol/executor approval, not this planner.
+  const prep=a[prefix+"L05"],apply=a[prefix+"L10"],review=a[prefix+"L09"],readback=a[prefix+"L12"];
+  prep.authorizationScope="CP3_V3_PLAN_AUTHORIZED";prep.scope={...prep.scope,planRef,planSha256:planAuthorization.plan_sha256,executor:policy.model};prep.description="Preparar via workflow oficial CP3 V3 com plano autorizado, CP2 e recibos tecnicos encadeados. Nenhum efeito. "+prep.description;
+  review.scope={...review.scope,planRef,planSha256:planAuthorization.plan_sha256,executor:policy.model};review.description="Revisar candidato exato, prova independente por grupos de ate 25, reservar decisoes materiais. "+review.description;
+  apply.authorizationScope="CP3_V3_TECHNICAL_VERIFIED_PACKAGE";apply.scope={...apply.scope,planRef,planSha256:planAuthorization.plan_sha256,executor:policy.model};apply.description="Consolidar exclusivamente pelo workflow CP3 V3: plano autorizado, pacote exato, recibo tecnico independente e decisao humana especifica se material. Sem aceite administrativo por lote; nenhum efeito. "+apply.description;
+  readback.scope={...readback.scope,planRef,planSha256:planAuthorization.plan_sha256,executor:policy.model};
   previous=prefix+'L12';
  }
  // Verify the derived DAG and unchanged previous checkpoint dependencies.
  validate({...state,tasks:{...state.tasks,...a,'CP3-04':{...state.tasks['CP3-04'],dependsOn:result.dependencyUpdates['CP3-04']}}});
  result.contracts=Object.fromEntries(Object.entries(a).map(([id,t])=>[id,copy(t)]));
- result.modelEnvelope={model:policy.model,adoptionRef,indexSha256:sourcePlan.indexSha256,sourceRef:sourcePlan.manifest.sourceRef,planSha256:sha(utf8(JSON.stringify(sourcePlan))),initialManifest:result.manifest};
+ result.modelEnvelope={model:policy.model,adoptionRef,indexSha256:sourcePlan.indexSha256,sourceRef:sourcePlan.manifest.sourceRef,planSha256:planAuthorization.plan_sha256,planRef,sourcePlanSha256:sha(utf8(JSON.stringify(sourcePlan))),finalPlayerApprovalRequired:true,initialManifest:result.manifest};
  return result;
 }
 // Local result verification is structural; reviewer, not code, adjudicates truth.
