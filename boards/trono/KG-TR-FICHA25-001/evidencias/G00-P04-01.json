@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "task": "G00-P04-01",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-G00-P04-01-01",
+  "status": "FAVORAVEL_CONDICIONAL_DESENHO",
+  "review": "Independent Instant review confirmed diagnosis, source pin and authorization; global revision checked by coordinator, not independently by reviewer",
+  "designSHA256": "45d3757bb3d14401994b09d9b521f0befa7c75ac3cf781a141895149e7ec9cfd",
+  "privateRef": "PRIVATE_MAPPING:G00-P04-01:DESIGN_AND_REVIEW",
+  "conditions": [
+    "Authenticated opaque scope identity with canonical context",
+    "Explicit campaign scope for write/recovery",
+    "Validate scope before write; revision race needs atomic guard or disclosed limitation",
+    "Persist minimal validated intent under origin-exclusive lock; fail safely",
+    "Clear identical intent only after confirmed result; otherwise retain",
+    "Preserve normal and migration operations"
+  ],
+  "tests": "Synthetic browser/worker/storage, confirmation loss and reload, concurrent tabs, mismatch and storage failures, canonical scope, intentional new copy, migration and exact stored state; targeted rollback",
+  "functionalHomologation": false,
+  "asOf": "2026-12-30T14:00:36.646Z"
+}
