@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "version": "1",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "campaignPin": "0039c1a10ab0d2263c26cde537665d64bdd819f6",
+  "newTests": 0,
+  "noFunctionalPublication": true,
+  "taskId": "D05-R03",
+  "runId": "KG-TR-FICHA25-001-D05-R03-01",
+  "executorChat": "CHAT-FICHA25-D05-R03-01",
+  "contract": "cf69d5b1252183d37220366319a0402ac5518fc3",
+  "audit": {
+    "classification": "Bounded import interruption/reload proof gap; candidate only, not confirmed defect or general persistence failure.",
+    "source": "D05 contract; §§37–39.3 actual 22,723 byte equivalent, six collection controls, authorship/replay/revocation and 11 tables; prior B05/C07 retained.",
+    "code": [
+      "dist/gerador.js f36c4dea pendingImport volatile",
+      "dist/motor-worker.js ba259c68 importCheckpoint",
+      "dist/motor-client.js 9deed5ac",
+      "worker/index.mjs 043d2c41 owner/campaign/revision CAS",
+      "worker/registro.mjs bb5d0545 conditional registry append",
+      "packed browser_bridge.py 025a3e09 (coordinator verified previously)"
+    ],
+    "finding": "Import pending intent IDs remain in memory; same execution can reconcile uncertain PUT by dest/op/hash; reload loses IDs and selecting the same file generates a new destination. Intentional identical independent imports must remain distinct; missing durable retry identity is only a candidate requiring specification and isolated verification. Operational registry vs checkpoint contents separate; no demonstrated requirement to copy registry. No new general claim of loss or isolation breach.",
+    "future": "Synthetic interrupted confirmed import with lost response, reload and explicit recovery of the same intent vs deliberate independent import; exactly once only for the same intent. Distinct compound checkpoint with inventory, balances, resource, effect and history after export/import/reopen; same key different payload conflict and scope guard, avoid repeating prior individual proofs.",
+    "coordinatorReview": "Read actual pinned gerador.js lines 8 and 195–207, motor-worker.js importCheckpoint; verified candidate, narrowed to recovery of the same intent, not deduplication solely by file contents. Worker ZIP inaccessible; coordinator independently verified packed browser_bridge and server CAS/conditional registry earlier; no tests here."
+  },
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:D05-R03:MINUTA"
+}
