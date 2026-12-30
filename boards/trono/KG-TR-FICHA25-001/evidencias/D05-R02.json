@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "version": "1",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "campaignPin": "0039c1a10ab0d2263c26cde537665d64bdd819f6",
+  "newTests": 0,
+  "noFunctionalPublication": true,
+  "taskId": "D05-R02",
+  "runId": "KG-TR-FICHA25-001-D05-R02-01",
+  "executorChat": "CHAT-FICHA25-D05-R02-01",
+  "contract": "6cc246a2c9454a0809646ae69911fd0ad638b2ea",
+  "audit": {
+    "classification": "Bounded compound debit/replay/transaction proof gap, no established new universal defect.",
+    "source": "D05 contract, C07 I07–25 actual scoped controls, B05, D01/D03/D04 retained.",
+    "code": [
+      "quick_batch.py 8bdd5e0a checked/steps/command",
+      "quick_use.py 616b7c8",
+      "inventory_lifecycle.py bf6b984",
+      "consumables.py 6c2bfec",
+      "equipamentos_combate.py a58bb3e",
+      "browser_bridge.py 025a3e0 replay"
+    ],
+    "finding": "Batch validates unique inner IDs, size and timestamps; folds adjacent monotone same target fixed capacity; otherwise ordered operations; intermediate progress yield differs from durable atomicity. Item retirement by explicit eligible policy, independent resources, ordinary drained wand retained. Prior C07 same-key direct adapter proof not HTTP durability; no universal absence.",
+    "future": "Mixed batch valid vs failure with no unauthorized partial durable mutation (according to contract), same-key different content negative vs identical no duplicate, linked effect/cost consistency and independent resource recovery; avoid repeat prior individual debit/recovery/duration controls unless new combined route specifically.",
+    "coordinatorReview": "Terminal worker limited ZIP; coordinator checked packed quick_batch/lifecycle and overlay consumables. Keep only distinct composite coverage; no inference from intermediate results."
+  },
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:D05-R02:MINUTA"
+}

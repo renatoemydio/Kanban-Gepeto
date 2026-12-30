@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "version": "1",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "campaignPin": "0039c1a10ab0d2263c26cde537665d64bdd819f6",
+  "newTests": 0,
+  "noFunctionalPublication": true,
+  "taskId": "D05-R01",
+  "runId": "KG-TR-FICHA25-001-D05-R01-01",
+  "executorChat": "CHAT-FICHA25-D05-R01-01",
+  "contract": "9e29cdab0c0ed0a53e1a650ed84ecbf287957020",
+  "audit": {
+    "classification": "Bounded composite transaction proof gap, not universal loss or required new feature.",
+    "source": "Approved D05 contract and earlier §§33.5,44.1, D04-R02 mass/capacity evidence; rules distinguish physical coins vs declared commercial value and game state.",
+    "code": [
+      "dominio.py f14b6b07 item_move/coin 361–380",
+      "packed ficha35/operacoes.py movimentar_item 327–339",
+      "inventario_bens.py bb2f52c transfer_owner 452–489",
+      "inventario_unidades.py 72e430b",
+      "inventario_carga.py 3b733c3",
+      "inventory_bulk.py a97cef3"
+    ],
+    "finding": "Quantity/split new identity, optional compatible merge, property transfer and physical coin add/set are separate routes; property change excludes coins and requires valid owner; unit/mass validation distinct. No demonstrated composite durable debit/credit+item transfer atomicity from those observations. Separate cross-owner or recipient from movement within same custodian; no requirement invented for trading across accounts.",
+    "future": "Synthetic supported transfer/split/merge preserving units and mass, valid origin/destination and no duplicate, actual coin debit/credit only if supported scope; invalid destination no partial mutation per contract; value estimates not monetary movement.",
+    "coordinatorReview": "Worker static limits retained; exact packed move and source coin/owner paths independently checked; no repeat of 234 load or prior XP proof."
+  },
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:D05-R01:MINUTA"
+}
