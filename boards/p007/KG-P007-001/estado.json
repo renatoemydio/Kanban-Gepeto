@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 52,
+  "revision": 53,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -58,7 +58,8 @@
     "KG-P007-001-A08-R-01-EXTEND_PLAN",
     "KG-P007-001-A08-R-01-AUTHORIZE",
     "KG-P007-001-A08-R-01-RESERVE",
-    "KG-P007-001-A08-R-01-ATTACH"
+    "KG-P007-001-A08-R-01-ATTACH",
+    "KG-P007-001-A04-01-REF-RECTIFICATION-20261230"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -260,6 +261,10 @@
     "KG-P007-001-A08-R-01-ATTACH": {
       "fingerprint": "994a4ca8a4f425b4830c6571381d6364cb76dd22fc02e7b031ba6823339aad92",
       "revision": 52
+    },
+    "KG-P007-001-A04-01-REF-RECTIFICATION-20261230": {
+      "fingerprint": "8affcc6e0288890f2dff4a6d0726828699cf9e6fb83086051d48300a5db51f27",
+      "revision": 53
     }
   },
   "tasks": {
@@ -495,7 +500,7 @@
       "evidence": {
         "commit": "0b27690e65a5521ff80736fafdbbde0c906dbc6d",
         "path": "boards/p007/KG-P007-001/evidencias/A04.json",
-        "blob": "78a073521108c3c0de2d948ddd80bd370d14803"
+        "blob": "78a073521108c3c0cde2d948ddd80bd370d14803"
       },
       "lockKeys": [],
       "trigger": null,
@@ -523,16 +528,40 @@
       "verification": {
         "commit": "0b27690e65a5521ff80736fafdbbde0c906dbc6d",
         "path": "boards/p007/KG-P007-001/evidencias/A04.json",
-        "blob": "78a073521108c3c0de2d948ddd80bd370d14803"
+        "blob": "78a073521108c3c0cde2d948ddd80bd370d14803"
       },
       "releasedRunId": "KG-P007-001-A04-01",
       "releaseProof": {
         "commit": "0b27690e65a5521ff80736fafdbbde0c906dbc6d",
         "path": "boards/p007/KG-P007-001/evidencias/A04.json",
-        "blob": "78a073521108c3c0de2d948ddd80bd370d14803",
+        "blob": "78a073521108c3c0cde2d948ddd80bd370d14803",
         "runId": "KG-P007-001-A04-01",
         "outcome": "FINISHED"
-      }
+      },
+      "referenceCorrections": [
+        {
+          "previous": {
+            "commit": "0b27690e65a5521ff80736fafdbbde0c906dbc6d",
+            "path": "boards/p007/KG-P007-001/evidencias/A04.json",
+            "blob": "78a073521108c3c0de2d948ddd80bd370d14803"
+          },
+          "corrected": {
+            "commit": "0b27690e65a5521ff80736fafdbbde0c906dbc6d",
+            "path": "boards/p007/KG-P007-001/evidencias/A04.json",
+            "blob": "78a073521108c3c0cde2d948ddd80bd370d14803"
+          },
+          "proof": {
+            "commit": "f940d1f2a832448d4d35165f0fa200fc0ca2de03",
+            "path": "boards/p007/KG-P007-001/evidencias/A04-reference-rectification.json",
+            "blob": "0611263564962bfba796e2fba20a03b50738884c"
+          },
+          "authorization": {
+            "receiptId": "AUTH-P007-START-INDEPENDENT-20261230-1608",
+            "scope": "REFERENCE_TYPO_CORRECTION"
+          },
+          "at": "2026-12-30T20:43:36.181Z"
+        }
+      ]
     },
     "A05": {
       "schemaVersion": 1,
@@ -6582,7 +6611,7 @@
       "chatRef": "CHAT-KG-P007-001-A08-R-01"
     }
   },
-  "updatedAt": "2026-12-30T20:36:46.120Z",
+  "updatedAt": "2026-12-30T20:43:36.181Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
