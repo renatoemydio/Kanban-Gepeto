@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "model": "Instant",
   "allowWorkOrCodex": false,
-  "globalMaxParallel": 8,
+  "globalMaxParallel": 16,
   "maxRepeatedFailure": 2,
   "scheduleMode": "PER_ACTIVE_BOARD",
   "recoveryIntervalMinutes": 30,
@@ -34,9 +34,10 @@
   "capacityRamp": {
     "target": 24,
     "increment": 8,
-    "current": 8,
+    "current": 16,
     "stage": "OBSERVING_REAL_COHORT",
     "approvalRef": "AUTH-CAPACITY-RAMP-20261230-1609",
-    "criterion": "Each stage requires complete real simultaneous cohort of N results reconciled; no concurrency-related loss, collisions, duplicated operations, platform rejection or material degradation; then increase by 8. Failed stage hold/diagnose. No forced task dispatch; dependencies, authorization, source and locks still mandatory."
+    "criterion": "Each stage requires complete real simultaneous cohort of N results reconciled; no concurrency-related loss, collisions, duplicated operations, platform rejection or material degradation; then increase by 8. Failed stage hold/diagnose. No forced task dispatch; dependencies, authorization, source and locks still mandatory.",
+    "operationalControls": "No claim of platform ceiling. Track attachment visibility/retries, actual result latency, task rejection and supervisory rate limits. A new 16-run fully concurrent cohort must be observed and all reconciled before 24; if degradation attributed to concurrency, hold or reduce safely after active leases drain. Do not force eligible count."
   }
 }
