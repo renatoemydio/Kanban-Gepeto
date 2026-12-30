@@ -120,7 +120,7 @@ export function expand(instance,state,sourcePlan,sourceInput,adoptionRef,planAut
    const e=a[prefix+'L02-'+s.id],r=a[prefix+'L03-'+s.id],scope=sourcePlan.scopes[s.scopeRef];
    // Independence applies only to provisional local readings; cross-message truth remains unresolved.
    e.dependsOn=['CP3-MANIFEST',...(lot.kind==='ANALYSIS'?[]:[previous])];
-   e.description='Instant. Extração estritamente local e provisória de evidências; fatos, relatos, intenções, hipóteses e lacunas separados. Nunca decidir novidade, identidade canônica, causalidade global ou efeitos. Se faltar contexto, informar a referência e reter decisão. '+e.description;
+   e.description='Instant. Entregue posição, classificação, justificativa e citação literal; o coordenador deriva T/hash/offsets sem contagem manual. Extração estritamente local e provisória de evidências; fatos, relatos, intenções, hipóteses e lacunas separados. Nunca decidir novidade, identidade canônica, causalidade global ou efeitos. Se faltar contexto, informar a referência e reter decisão. '+e.description;
    r.description='Instant. Revisor distinto; revisar em lotes de até '+sourcePlan.policy.maxReviewRecords+' registros, somente divergências materiais, sem repetir extração. '+r.description;
    if(lot.kind!=='ANALYSIS'){
     e.description='Instant. Fase referencial: limitar cada turno a 25 registros; subdividir por grupo causal se necessário, sem perder chaves e sem exigir uma resposta extensa. Somente ledger e provas do estágio precedente; consultar original específico se necessário. Não recontar cobertura central; dúvidas globais permanecem para L04. '+e.description;
@@ -161,6 +161,35 @@ export function verifyExtraction({scope,records,messages}){
  }
  assert(unique(candidateIds),'duplicated candidate id');
  return {positions:records.length,candidates:candidateIds.length,semanticVerified:false,globalCausalityResolved:false};
+}
+// Instance workers supply meaning and literal evidence; code supplies mechanical
+// identity/hash/byte offsets. The raw response is kept; all repairs are logged.
+// No fuzzy match, semantic correction, guessed repeated quotation or effect.
+export function hydrateExtraction({scope,records,messages}){
+ assert(scope?.kind==='ANALYSIS'&&Array.isArray(records),'invalid result');
+ const by=new Map(scope.core.map(r=>[r.position,r])),repairs=[];
+ assert(records.length===by.size&&unique(records.map(r=>r.position)),'missing or repeated position');
+ const normalized=records.map(r=>{
+  const x=copy(r),src=by.get(x.position),original=messages[x.position-1];assert(src&&original&&original.t===src.t&&sha(utf8(original.text))===src.sha256,'unverified source');
+  assert(x.t===undefined||x.t===src.t,'wrong T cannot be repaired');
+  assert(x.sourceSha256===undefined||x.sourceSha256===src.sha256,'wrong source hash cannot be repaired');
+  if(x.t===undefined){x.t=src.t;repairs.push({position:x.position,field:'t',kind:'DERIVED'});}
+  if(x.sourceSha256===undefined){x.sourceSha256=src.sha256;repairs.push({position:x.position,field:'sourceSha256',kind:'DERIVED'});}
+  if(x.disposition==='CANDIDATE'){repairs.push({position:x.position,field:'disposition',from:'CANDIDATE',to:'CANDIDATES'});x.disposition='CANDIDATES';}
+  assert(Array.isArray(x.candidates),'invalid candidates');
+  const raw=utf8(original.text);
+  x.candidates=x.candidates.map(c=>{
+   const q=c.evidence?.quote??c.quote;assert(typeof q==='string'&&q.trim(),'literal quotation required');const b=utf8(q),first=raw.indexOf(b),last=raw.lastIndexOf(b);
+   assert(first>=0,'quote absent in designated source');let start=first;
+   if(first!==last){const n=c.evidence?.start;assert(Number.isSafeInteger(n)&&n>=0&&raw.subarray(n,n+b.length).equals(b),'ambiguous repeated quote needs exact offset');start=n;}
+   const end=start+b.length;
+   if(c.evidence?.start!==start||c.evidence?.end!==end)repairs.push({position:x.position,candidateId:c.id,field:'evidence.offsets',from:[c.evidence?.start??null,c.evidence?.end??null],to:[start,end]});
+   const z={...c,evidence:{start,end,quote:q}};delete z.quote;return z;
+  });
+  return x;
+ });
+ const proof=verifyExtraction({scope,records:normalized,messages});
+ return {records:normalized,repairs,proof,semanticVerified:false};
 }
 export function reviewBatches(ids,limit=policy.maxReviewRecords){
  assert(Array.isArray(ids)&&unique(ids)&&ids.every(ref)&&Number.isInteger(limit)&&limit>0&&limit<=policy.maxReviewRecords,'invalid review batch');

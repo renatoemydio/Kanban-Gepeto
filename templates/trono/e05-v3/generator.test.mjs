@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createGlobalState,globalTransition,globalReady,validate} from '../../../engine/queue.mjs';
-import {policy,inputFromCP2,buildSourcePlan,makeInstance,expand,materializePlanAuthorization,verifyExtraction,reviewBatches,planCausalComponents} from './generator.mjs';
+import {policy,inputFromCP2,buildSourcePlan,makeInstance,expand,materializePlanAuthorization,verifyExtraction,hydrateExtraction,reviewBatches,planCausalComponents} from './generator.mjs';
 const sha=(s,a='sha256')=>createHash(a).update(s).digest('hex');
 const source=(n,body=i=>'Mensagem '+i+' '+('x'.repeat(650)))=>({sourceRef:'SYN-CP2',sourceSha256:sha('source-'+n),indexSha256:sha('index-'+n),messages:Array.from({length:n},(_,i)=>{let text=body(i+1);return {position:i+1,t:'T-'+(i+1),text,sha256:sha(text),contextPositions:i+1===n&&n>2?[1]:[]}})});
 const opts={instanceId:'SYN-V3',sessionRef:'SES-999999',campaignRef:'SYN',sourceRevision:sha('rev','sha1'),sourceAuthorizationRef:'SYN-AUTH',originalRef:'SYN-ORIG'};
@@ -83,4 +83,14 @@ test('related candidates stay sequential if too large; independent components ca
  assert.deepEqual(p.units.map(x=>x.candidateIds.length),[25,25,25,1]);
  assert.deepEqual(p.units.map(x=>x.dependsOn.length),[0,1,1,0]);
  assert.deepEqual(p.unresolved,['missing-reference']);assert.ok(p.units.every(x=>!x.mayFinalize));assert.ok(p.requiresFinalCrossComponentReconciliation);
+});
+
+test('hydrate exact literal offsets, record repairs, reject ambiguity, false hash and effects',()=>{
+ const input=source(2,i=>i===1?'Ação literal única':'repete repete'),s=Object.values(buildSourcePlan(input).scopes)[0];
+ const rows=[{position:1,disposition:'CANDIDATE',reason:'declared',candidates:[{id:'P1',kind:'FACT',quote:'Ação',links:[],effectApplied:false}]},{position:2,disposition:'NO_OCCURRENCE',reason:'metadata',candidates:[]}];
+ const h=hydrateExtraction({scope:s,records:rows,messages:input.messages});assert.equal(h.records[0].candidates[0].evidence.end,Buffer.from('Ação').length);assert.equal(h.proof.positions,2);assert.equal(h.semanticVerified,false);assert.ok(h.repairs.length>0);
+ const bad=structuredClone(rows);bad[0].sourceSha256='0'.repeat(64);assert.throws(()=>hydrateExtraction({scope:s,records:bad,messages:input.messages}));
+ bad[0]=structuredClone(rows[0]);bad[0].candidates[0].quote='absent';assert.throws(()=>hydrateExtraction({scope:s,records:bad,messages:input.messages}));
+ bad[0]=structuredClone(rows[0]);bad[0].candidates[0].effectApplied=true;assert.throws(()=>hydrateExtraction({scope:s,records:bad,messages:input.messages}));
+ bad[0]=structuredClone(rows[0]);bad[1]={position:2,disposition:'CANDIDATES',reason:'ambiguous',candidates:[{id:'P2',kind:'FACT',quote:'repete',links:[],effectApplied:false}]};assert.throws(()=>hydrateExtraction({scope:s,records:bad,messages:input.messages}));
 });
