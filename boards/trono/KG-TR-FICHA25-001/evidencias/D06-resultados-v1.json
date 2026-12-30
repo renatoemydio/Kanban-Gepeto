@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "board": "KG-TR-FICHA25-001",
+  "task": "D06-V2-01",
+  "scope": "Isolated synthetic diagnostic; no live account, real sheet, production mutation, publication or Work. Actual adapter and packed kernel, not HTTP browser site.",
+  "pin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "baseline": {
+    "pin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+    "distExact": 46,
+    "zipHash": "999f49e6b3ab26009da9712630109a74a7e67611",
+    "packedOnlyExact": 44,
+    "overlays": [
+      "consumables.py",
+      "inventory_review.py",
+      "equipagem.py",
+      "magia_itens.py"
+    ],
+    "syntheticOnly": true
+  },
+  "runs": [
+    {
+      "name": "d06-attacks-attempt1.json",
+      "sha256": "31c661e7d6116ec65775b2327284e4e95487fb1c202ad691de614a13c35b9bdf",
+      "checks": 4,
+      "matches": 3,
+      "nonmatches": 1
+    },
+    {
+      "name": "d06-clock-damage-attempt1.json",
+      "sha256": "128d539a4af04e36cbc2ffa282ebc47cf069d68652f7e23845ea2fba5132d9e6",
+      "checks": 5,
+      "matches": 4,
+      "nonmatches": 1
+    },
+    {
+      "name": "d06-integrated-attempt1.json",
+      "sha256": "b5dc2bc9e9a4ec8fc19e6a1efe5dcba9e7443a0ee40edff475bd7e860523e517",
+      "checks": 16,
+      "matches": 16,
+      "nonmatches": 0
+    },
+    {
+      "name": "d06-replay-attempt1.json",
+      "sha256": "574a133985d68c3bfe32ed0c1a2cd9ea74095e64889f10b4d406b9d4c8d4d9d4",
+      "checks": 3,
+      "matches": 3,
+      "nonmatches": 0
+    },
+    {
+      "name": "d06-residual-attempt1.json",
+      "sha256": "4193fb45db6c227ea6710672043855a0d001deecf19b79799559ba651bbed36f",
+      "checks": 8,
+      "matches": 7,
+      "nonmatches": 1
+    }
+  ],
+  "total": 36,
+  "matches": 33,
+  "rawNonmatches": 3,
+  "results": [
+    {
+      "id": "D06-A01 actual declared capability improves both hands",
+      "expected": [
+        1,
+        1
+      ],
+      "observed": [
+        1,
+        1
+      ],
+      "match": true,
+      "scope": "actual named two weapon full consultation path, low level light secondary; default -4/-8 to -2/-2"
+    },
+    {
+      "id": "D06-A02 manual flag without capability cannot improve fixed automatic eligibility",
+      "expected": [
+        -1,
+        -5
+      ],
+      "observed": [
+        1,
+        -5
+      ],
+      "match": false,
+      "scope": "Candidate M010 manual flag is allowed as input; distinguish declared override versus normative eligibility. Actual full different state not prior numeric fixture."
+    },
+    {
+      "id": "D06-A03 consultation does not change held identity",
+      "expected": {
+        "main": "item-00065d6d4fb37035bc50",
+        "off": "item-afa928ed7d9150988dce"
+      },
+      "observed": {
+        "main": "item-00065d6d4fb37035bc50",
+        "off": "item-afa928ed7d9150988dce"
+      },
+      "match": true,
+      "scope": "actual equipped hand identities, consultation pure"
+    },
+    {
+      "id": "D06-A04 same physical exemplar cannot be distinct two weapon partner",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual consultation guard"
+    },
+    {
+      "id": "D06-M10 canonical time actually advances",
+      "expected": {
+        "marco": "inicio",
+        "deslocamento": {
+          "n": 120,
+          "d": 1
+        },
+        "unidade": "segundo"
+      },
+      "observed": {
+        "marco": "inicio",
+        "deslocamento": {
+          "n": 120,
+          "d": 1
+        },
+        "unidade": "segundo"
+      },
+      "match": true,
+      "scope": "packed reducer, synthetic only"
+    },
+    {
+      "id": "D06-M11 elapsed item activity automatic expiry candidate",
+      "expected": true,
+      "observed": false,
+      "match": false,
+      "scope": "Exploratory: actual canonical time crossed explicit item duration but no declared binding of activity to clock; no universal auto-expiry requirement inferred."
+    },
+    {
+      "id": "D06-M12 backwards canonical time is rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual time reducer guard"
+    },
+    {
+      "id": "D06-M13 mixed physical/energy and nonlethal with explicit temp pool",
+      "expected": [
+        9,
+        2,
+        0
+      ],
+      "observed": [
+        9,
+        2,
+        0
+      ],
+      "match": true,
+      "scope": "actual canonical compound route without additional RD or resistance; prior B05 separate divergence preserved"
+    },
+    {
+      "id": "D06-M14 source state remains unchanged",
+      "expected": [
+        12,
+        0,
+        3
+      ],
+      "observed": [
+        12,
+        0,
+        3
+      ],
+      "match": true,
+      "scope": "same pure fixture separate"
+    },
+    {
+      "id": "D06-M01 CON effect on wounded actual HP",
+      "expected": [
+        14,
+        11
+      ],
+      "observed": [
+        14,
+        11
+      ],
+      "match": true,
+      "scope": "level one, not temp HP"
+    },
+    {
+      "id": "D06-M02 CON reversal restores wound",
+      "expected": [
+        12,
+        9
+      ],
+      "observed": [
+        12,
+        9
+      ],
+      "match": true,
+      "scope": "same wound before effect"
+    },
+    {
+      "id": "D06-M03 resolved hit uses 2 temporary then one real HP",
+      "expected": 8,
+      "observed": 8,
+      "match": true,
+      "scope": "compound wound and temporary pool; no raw RD expectation"
+    },
+    {
+      "id": "D06-M04 expiring spent pool does not subtract again",
+      "expected": 8,
+      "observed": 8,
+      "match": true,
+      "scope": "same independent pool"
+    },
+    {
+      "id": "D06-P01 split conservation",
+      "expected": [
+        18,
+        7
+      ],
+      "observed": [
+        18,
+        7
+      ],
+      "match": true,
+      "scope": "actual coin split and destination stored"
+    },
+    {
+      "id": "D06-P02 invalid destination rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "synthetic invalid destination, no cross-account assumptions"
+    },
+    {
+      "id": "D06-P03 original state unchanged",
+      "expected": "7a28f75111e81d6669b99eb1cd776111f446d0ff277cdc9f5557d0be94248b27",
+      "observed": "7a28f75111e81d6669b99eb1cd776111f446d0ff277cdc9f5557d0be94248b27",
+      "match": true,
+      "scope": "caller state immutable after rejected operation"
+    },
+    {
+      "id": "D06-P04 returned coins maintain total",
+      "expected": 25,
+      "observed": 25,
+      "match": true,
+      "scope": "return movement, not forced merge identity"
+    },
+    {
+      "id": "D06-P05 mixed batch balances",
+      "expected": [
+        2,
+        1
+      ],
+      "observed": [
+        2,
+        1
+      ],
+      "match": true,
+      "scope": "actual grouped monotone debit plus independent second resource"
+    },
+    {
+      "id": "D06-P06 later invalid item fails",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual command returns only final state; no DB assertion"
+    },
+    {
+      "id": "D06-P07 no partial caller state after batch failure",
+      "expected": "b16243e976dc348d134c7f001d006c13e3ef707b433d60cfcb2fe253e005d9cb",
+      "observed": "b16243e976dc348d134c7f001d006c13e3ef707b433d60cfcb2fe253e005d9cb",
+      "match": true,
+      "scope": "direct pure adapter; not HTTP commit"
+    },
+    {
+      "id": "D06-P08 duplicate inner ID rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "real quick_batch checked route"
+    },
+    {
+      "id": "D06-P09 compound checkpoint fields",
+      "expected": [
+        17,
+        3,
+        3,
+        10,
+        1
+      ],
+      "observed": [
+        17,
+        3,
+        3,
+        10,
+        1
+      ],
+      "match": true,
+      "scope": "actual snapshot validation, item/resource/coin/wound/activity"
+    },
+    {
+      "id": "D06-P10 compound hash identical",
+      "expected": "ef5e34e6d1c968803abe2efae0cb09b2973bb37fc7603de4f865ddaa324b4193",
+      "observed": "ef5e34e6d1c968803abe2efae0cb09b2973bb37fc7603de4f865ddaa324b4193",
+      "match": true,
+      "scope": "snapshot byte semantics after serialize/reopen, not actual browser/HTTP"
+    },
+    {
+      "id": "D06-P11 changed checkpoint fails hash",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual backup hash check"
+    },
+    {
+      "id": "D06-M05 fatigue stage replacement",
+      "expected": [
+        1,
+        -1
+      ],
+      "observed": [
+        1,
+        -1
+      ],
+      "match": true,
+      "scope": "strength MOD not raw score: no stacked prior fatigue"
+    },
+    {
+      "id": "D06-P16 actual event chain verifies compound state",
+      "expected": "1939612a5277116f2cbea29ba5ed07c2df8d71405c7235961dd4fd172623ba4c",
+      "observed": "1939612a5277116f2cbea29ba5ed07c2df8d71405c7235961dd4fd172623ba4c",
+      "match": true,
+      "scope": "actual packed check_backup replays second command and validates honest restore; not HTTP"
+    },
+    {
+      "id": "D06-P17 changed replay command with recomputed hashes still rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "semantic replay check, not simple outer hash"
+    },
+    {
+      "id": "D06-P18 same op key different content cannot debit again",
+      "expected": 3,
+      "observed": 3,
+      "match": true,
+      "scope": "actual replay route direct state; not server HTTP 409"
+    },
+    {
+      "id": "D06-M06 nonlethal equality one permitted action",
+      "expected": [
+        12,
+        3
+      ],
+      "observed": [
+        12,
+        3
+      ],
+      "match": true,
+      "scope": "actual equality and single command, cannot prove per-round action limits"
+    },
+    {
+      "id": "D06-M07 greater than HP blocks resource action",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual command guard, not merely projection"
+    },
+    {
+      "id": "D06-M08 panic generic non-escape resource control candidate",
+      "expected": false,
+      "observed": true,
+      "match": false,
+      "scope": "Exploratory: generic resource accounting may represent escape; no actual combat action or blanket prohibition assumed. M018 already high projection deficiency; distinguish this separate route."
+    },
+    {
+      "id": "D06-M09 cowering blocks generic resource action",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "independent actual negative control"
+    },
+    {
+      "id": "D06-P12 nested placement preserves references",
+      "expected": [
+        "item-5cf6dc46e7cd8eb60963",
+        "item-49e5818e9465380bda66",
+        1
+      ],
+      "observed": [
+        "item-5cf6dc46e7cd8eb60963",
+        "item-49e5818e9465380bda66",
+        1
+      ],
+      "match": true,
+      "scope": "actual recursive container placement; no overcapacity repeated"
+    },
+    {
+      "id": "D06-P13 cycle rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual invalid topology; structural not game restriction"
+    },
+    {
+      "id": "D06-P14 rejected cycle leaves original hash",
+      "expected": "675e7e7b256eb8f816e677bc44a4897e673c8e790109cf393b329a15e4bdf923",
+      "observed": "675e7e7b256eb8f816e677bc44a4897e673c8e790109cf393b329a15e4bdf923",
+      "match": true,
+      "scope": "actual input atomicity"
+    },
+    {
+      "id": "D06-P15 nested move retains child",
+      "expected": [
+        "item-49e5818e9465380bda66",
+        1
+      ],
+      "observed": [
+        "item-49e5818e9465380bda66",
+        1
+      ],
+      "match": true,
+      "scope": "actual parent relocation, physical item conservation"
+    }
+  ],
+  "nonmatchInterpretation": {
+    "D06-A02": "Actual asymmetric manual flag route; M010 residual, contractual policy needs separation of consultation override vs validated capability. Not new universal defect.",
+    "D06-M08": "Generic resource action while panicked, may be accounting/escape; exploratory, not actual combat resolution or an additional conclusive defect.",
+    "D06-M11": "Canonical time advanced but manual item activity remains active; no declared clock linkage. Bounded exploratory observation, no universal expiry rule."
+  },
+  "fixtureFailureExcluded": "One initial attack fixture used malformed critical string; corrected to threat=19 and critical=2; successful 4-check run replaces invalid fixture. Not product failure.",
+  "visualT2": {
+    "sourceCSSVerified": 7,
+    "actualScreenshots": 0,
+    "actualMeasurements": 0,
+    "attempt": "Chromium wrapper returned exit127 missing executable; official Playwright workspace-only install failed HTTP403. No browser response simulated; prior CI 4 typography cases preserved. No current local visual proof."
+  },
+  "unproven": [
+    "actual browser import intent interrupted/reload",
+    "server HTTP CAS and mixed transaction commit/isolation",
+    "browser screenshots and geometry",
+    "end-to-end critical confirmation and per-shot ammunition",
+    "full conditional rage or expiry source policy",
+    "full functional implementation and homologation"
+  ]
+}
