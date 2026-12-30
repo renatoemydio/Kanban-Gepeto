@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 60,
+  "revision": 63,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -66,7 +66,10 @@
     "KG-P007-001-A08-AUTHORIZE-20261230",
     "KG-P007-001-A08-SATISFY_TRIGGER-20261230",
     "KG-P007-001-A08-HUMAN_RESULT-20261230",
-    "AUTH-P007-A08-DIAGNOSTIC-20261230-1746"
+    "AUTH-P007-A08-DIAGNOSTIC-20261230-1746",
+    "KG-P007-001-B01-AUTHORIZE-AUTH-A08-20261230",
+    "KG-P007-001-B02-AUTHORIZE-AUTH-A08-20261230",
+    "KG-P007-001-B01-RESERVE_MANUAL-AUTH-A08-20261230"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -300,6 +303,18 @@
     "AUTH-P007-A08-DIAGNOSTIC-20261230-1746": {
       "fingerprint": "c35bdb9321cf20b7ba0061c790281fbb87e5748a572ac25f73dc7421aa92c583",
       "revision": 60
+    },
+    "KG-P007-001-B01-AUTHORIZE-AUTH-A08-20261230": {
+      "fingerprint": "78c8328091a1ad778f2b6de3e17b6da69cd8c28c86ab98abac0411a6a589eae9",
+      "revision": 61
+    },
+    "KG-P007-001-B02-AUTHORIZE-AUTH-A08-20261230": {
+      "fingerprint": "dedee700a5fd3f7936d8094ef2704e812fb3d34aff83c8133af179361ac93d34",
+      "revision": 62
+    },
+    "KG-P007-001-B01-RESERVE_MANUAL-AUTH-A08-20261230": {
+      "fingerprint": "52febce212871164f75a640327e1cc6853fd916c56610c0e825af55d9dce8299",
+      "revision": 63
     }
   },
   "tasks": {
@@ -903,10 +918,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B01.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -926,7 +941,13 @@
           "Nenhum dado privado ou vínculo resolvível ao público.",
           "Sem autorização de execução implícita; não alterar estado/global pelo executor."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-A08-DIAGNOSTIC-20261230-1746",
+        "scope": "P007_SCOPE_B01"
+      },
+      "runId": "KG-P007-001-B01-01",
+      "reservedAt": "2026-12-30T20:47:24.914Z"
     },
     "B02": {
       "schemaVersion": 1,
@@ -950,7 +971,7 @@
       "priority": 89,
       "attempts": 0,
       "contractPath": "tarefas/B02.json",
-      "authorized": false,
+      "authorized": true,
       "status": "PLANEJADA",
       "acceptance": null,
       "evidence": null,
@@ -971,6 +992,10 @@
           "Nenhum dado privado ou vínculo resolvível ao público.",
           "Sem autorização de execução implícita; não alterar estado/global pelo executor."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-A08-DIAGNOSTIC-20261230-1746",
+        "scope": "P007_SCOPE_B02"
       }
     },
     "B03": {
@@ -6691,7 +6716,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T20:46:59.711Z",
+  "updatedAt": "2026-12-30T20:47:24.914Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
