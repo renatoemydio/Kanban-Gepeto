@@ -1,0 +1,51 @@
+{
+  "owner": "Gepeto / executor determinístico",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_TESTS_ISOLATED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 97,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-069",
+    "COV-070"
+  ],
+  "id": "COV-071",
+  "title": "Ensaio isolado: perícias, domínios, armas e histórico de escolhas",
+  "description": "No pin verificado, executar rotas diretas de skills_for, skill_names e domain choices; weapon_matches com controles de identidade; class_entry (tendência) e histórico de escolhas, advancement_repertoire se viável. Usar somente fixtures sintéticos; distinguir verificação nominal, aplicação, e ausência de prova integrada. Não repetir COV-067; sem dados reais, escrita de produção, publicação ou homologação.",
+  "criteria": "Fixture/esperado/observado/saída e limites verificáveis. Sem regra ou código de produção alterado, sem dados reais e sem homologação.",
+  "contractPath": "tarefas/COV-071.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-071:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-071.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

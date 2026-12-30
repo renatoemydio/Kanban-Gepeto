@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-069",
+    "COV-070"
+  ],
+  "id": "COV-072",
+  "title": "B03: classificação residual por mecanismo e critérios de encerramento",
+  "description": "Usar COV-062/065/067/070 e índice residual v1, matriz IX do anexo. Delimitar B03 por mecanismos e IDs já indexados; identificar quais grupos possuem comprovação de rota ou lacuna explícita em catálogo/motor, quais exigem prova adicional e registrar exatamente os limites por categoria. Evitar reexaminar 927 posições uma a uma, não gerar mais planejamento de casos já testados; estabelecer mínimo conjunto de provas necessárias para concluir B03 sem confundir diagnóstico com homologação. Entregar mapa finito com fronteiras e evidência verificável. Não gravar/testar.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-072.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-072:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-072.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
