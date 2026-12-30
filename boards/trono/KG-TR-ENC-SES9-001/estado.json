@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 5,
+  "revision": 10,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -13,7 +13,12 @@
     "KG-TR-ENC-SES9-001-CP1-01-01-START-1",
     "KG-TR-ENC-SES9-001-CP1-01-01-START-2",
     "KG-TR-ENC-SES9-001-CP1-01-01-START-3",
-    "KG-TR-ENC-SES9-001-CP1-01-01-ATTACH"
+    "KG-TR-ENC-SES9-001-CP1-01-01-ATTACH",
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-0",
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-1",
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-2",
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-3",
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-4"
   ],
   "tasks": {
     "CP1-01": {
@@ -45,9 +50,13 @@
       "trigger": "SESSION_SOURCE_READY",
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "3e2050a0adcc794aa99d237f3251552f5ec390b0",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP1-01.json",
+        "blob": "c414b5ffbd29cdd0e464677b46311ebd8eb66ce1"
+      },
       "triggerProof": {
         "commit": "2b57baa75de6c4523ed8bd040db7d83b659b1ff7",
         "path": "boards/trono/KG-TR-ENC-SES9-001/provas/source-received.json",
@@ -59,7 +68,20 @@
       },
       "runId": "KG-TR-ENC-SES9-001-CP1-01-01",
       "reservedAt": "2026-12-30T17:21:54.225Z",
-      "chatRef": "CHAT-SES9-CP1-01-01"
+      "chatRef": "CHAT-SES9-CP1-01-01",
+      "verification": {
+        "commit": "3e2050a0adcc794aa99d237f3251552f5ec390b0",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP1-01.json",
+        "blob": "c414b5ffbd29cdd0e464677b46311ebd8eb66ce1"
+      },
+      "releasedRunId": "KG-TR-ENC-SES9-001-CP1-01-01",
+      "releaseProof": {
+        "commit": "3e2050a0adcc794aa99d237f3251552f5ec390b0",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP1-01.json",
+        "blob": "c414b5ffbd29cdd0e464677b46311ebd8eb66ce1",
+        "runId": "KG-TR-ENC-SES9-001-CP1-01-01",
+        "outcome": "FINISHED"
+      }
     },
     "CP1-02": {
       "id": "CP1-02",
@@ -75,10 +97,10 @@
       "requiresAcceptance": false,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP1-02.json",
       "executionMode": "INSTANT",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
       "lockKeys": [],
       "references": [
@@ -92,9 +114,15 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-ENC-20261230T1717Z",
+        "scope": "EXPLICIT_READ_OR_DRAFT"
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP1-02-01",
+      "reservedAt": "2026-12-30T17:27:39.806Z"
     },
     "CP1-03": {
       "id": "CP1-03",
@@ -2863,7 +2891,27 @@
     "KG-TR-ENC-SES9-001-CP1-01-01-ATTACH": {
       "fingerprint": "6e39eebdbe385f8f780ae126201ebf350c70024795750036079e820ce685f161",
       "revision": 5
+    },
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-0": {
+      "fingerprint": "39bd25bec20b5ac8d39f9db20b1205c1c1f61bd89f00e4c5918515107b893fe0",
+      "revision": 6
+    },
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-1": {
+      "fingerprint": "26e5f516501223b2a012032aeaba6259e46416dc41508f9cefe45e23b5ea155d",
+      "revision": 7
+    },
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-2": {
+      "fingerprint": "2e95fac81e3bf68591236995d1afaaef30ca091683bceddc5d214b4f4692ac71",
+      "revision": 8
+    },
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-3": {
+      "fingerprint": "41f5e9d65b9974ec0603fe87e50bd1f957aceb2d49e24c174a89049e317454b3",
+      "revision": 9
+    },
+    "KG-TR-ENC-SES9-001-CP1-01-01-FINISH-4": {
+      "fingerprint": "22694ddba8a9d8f6a0db3f4f31e4689f2affe9c472ed46b8fb28f689c2572229",
+      "revision": 10
     }
   },
-  "updatedAt": "2026-12-30T17:25:27.929Z"
+  "updatedAt": "2026-12-30T17:27:39.806Z"
 }
