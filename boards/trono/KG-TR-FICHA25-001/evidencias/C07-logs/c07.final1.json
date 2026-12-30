@@ -1,0 +1,164 @@
+{
+  "task": "C07-V2-01-final",
+  "scope": "synthetic only; base pin ed835f8cbf32927853a29173dac86c811b9b953c",
+  "results": [
+    {
+      "id": "C07-DM03 source-linked domain preparation accepted",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual route, source-linked synthetic domain selection"
+    },
+    {
+      "id": "C07-DM04 access revalidated after declared domain change",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual cast guard on explicit synthetic changed domain state; not claim UI supports reselection"
+    },
+    {
+      "id": "C07-DM05 failed activation does not spend",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "same immutable original changed fixture"
+    },
+    {
+      "id": "C07-AT01 transient Int does not change permanent slot budget",
+      "expected": {
+        "0": {
+          "general": 4,
+          "specialty": 0
+        },
+        "1": {
+          "general": 4,
+          "specialty": 0
+        },
+        "2": {
+          "general": 3,
+          "specialty": 0
+        },
+        "3": {
+          "general": 1,
+          "specialty": 0
+        }
+      },
+      "observed": {
+        "0": {
+          "general": 4,
+          "specialty": 0
+        },
+        "1": {
+          "general": 4,
+          "specialty": 0
+        },
+        "2": {
+          "general": 3,
+          "specialty": 0
+        },
+        "3": {
+          "general": 1,
+          "specialty": 0
+        }
+      },
+      "match": true,
+      "scope": "actual adjustment and caster_spaces; no new 20-level grid"
+    },
+    {
+      "id": "C07-AT02 explicit override produces expected higher third-circle budget",
+      "expected": 2,
+      "observed": 2,
+      "match": true,
+      "scope": "actual configured profile; score14 to override18 grants bonus third circle"
+    },
+    {
+      "id": "C07-AT03 explicit override preserves effective level/NC",
+      "expected": [
+        5,
+        5
+      ],
+      "observed": [
+        5,
+        5
+      ],
+      "match": true,
+      "scope": "profile does not conflate channels"
+    },
+    {
+      "id": "C07-AT04 same profile sync preserves used reserve",
+      "expected": 0,
+      "observed": 0,
+      "match": true,
+      "scope": "actual sync path, not prior inactive Ranger check"
+    },
+    {
+      "id": "C07-I23 explicit duration starts when actual power used",
+      "expected": {
+        "duration": "1 minuto",
+        "ended": false
+      },
+      "observed": {
+        "duration": "1 minuto",
+        "ended": false
+      },
+      "match": true,
+      "scope": "actual supported item power with duration, distinct from storage release metadata"
+    },
+    {
+      "id": "C07-I24 activation survives export/import",
+      "expected": [
+        {
+          "duration": "1 minuto",
+          "ended": false
+        }
+      ],
+      "observed": [
+        {
+          "duration": "1 minuto",
+          "ended": false
+        }
+      ],
+      "match": true,
+      "scope": "actual roundtrip; not passage of time proof"
+    },
+    {
+      "id": "C07-I25 manual ending actual true",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "explicit end, not automatic expiry"
+    },
+    {
+      "id": "C07-T03 confirmed source-linked turning prerequisite",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "synthetic declared cleric, actual predicate"
+    },
+    {
+      "id": "C07-T04 qualified Rapid Spell offered for long spell",
+      "expected": true,
+      "observed": false,
+      "match": false,
+      "scope": "actual metamagic selection path, source timing implementation not implied by textual label"
+    },
+    {
+      "id": "C07-E03 exceptional fixture retains active linked talent",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual stored exception flag, not pretend award UI accepted"
+    },
+    {
+      "id": "C07-E04 unmet extraordinary prerequisite shown in unavailability warning",
+      "expected": true,
+      "observed": false,
+      "match": false,
+      "scope": "actual statuses skips exception flag; mandated warning separate from loss of effect"
+    }
+  ],
+  "errors": [],
+  "executed": 14,
+  "matches": 12,
+  "divergences": 2
+}

@@ -1,0 +1,274 @@
+{
+  "task": "C07-V2-01",
+  "scope": "only synthetic; base pin ed835f8cbf32927853a29173dac86c811b9b953c; exact selected adapter and ZIP",
+  "results": [
+    {
+      "id": "C07-I01 loaded exemplar unique entry",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "actual model acquisition and load; no repeated capacity grid"
+    },
+    {
+      "id": "C07-I02 roundtrip equivalent exemplar exists",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "actual export/import, namespace remapping allowed"
+    },
+    {
+      "id": "C07-I03 roundtrip preserves exact spell content",
+      "expected": [
+        {
+          "name": "SYN spell",
+          "circle": 2,
+          "casterLevel": 5
+        }
+      ],
+      "observed": [
+        {
+          "casterLevel": 5,
+          "circle": 2,
+          "name": "SYN spell"
+        }
+      ],
+      "match": true,
+      "scope": "actual import and independent state read; IDs may namespace remap"
+    },
+    {
+      "id": "C07-I04 one distinct retained entry",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "roundtrip uniqueness; not repeat capacity tests"
+    },
+    {
+      "id": "C07-I05 successful release once",
+      "expected": 0,
+      "observed": 0,
+      "match": true,
+      "scope": "actual release state; no repeat prior grid"
+    },
+    {
+      "id": "C07-I06 release activity metadata duration",
+      "expected": {
+        "ended": false,
+        "durationRecorded": true
+      },
+      "observed": {
+        "ended": true,
+        "durationRecorded": false
+      },
+      "match": false,
+      "scope": "candidate effect-duration tracking only: synthetic spell row carries no duration; contract gap observation, not standalone defect"
+    },
+    {
+      "id": "C07-I07 confirmed hit release consumes one",
+      "expected": 0,
+      "observed": 0,
+      "match": true,
+      "scope": "actual command on equipped synthetic weapon, confirmation is declaration not proven combat event"
+    },
+    {
+      "id": "C07-I08 original fixture unchanged",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "state isolation control"
+    },
+    {
+      "id": "C07-I09 unconfirmed activation rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "preactivation failure; no decrement on rejected transaction"
+    },
+    {
+      "id": "C07-I10 preactivation balance unchanged",
+      "expected": 2,
+      "observed": 2,
+      "match": true,
+      "scope": "isolated original state"
+    },
+    {
+      "id": "C07-I11 successful activation one debit",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "actual adapter route"
+    },
+    {
+      "id": "C07-I12 identical command ID debit only once",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "same key on successive actual adapter state; reject or idempotent accepted; no HTTP claim"
+    },
+    {
+      "id": "C07-I13 ordinary wand no magic balance",
+      "expected": 0,
+      "observed": 0,
+      "match": true,
+      "scope": "second distinct key"
+    },
+    {
+      "id": "C07-I14 ordinary depleted physical item retained",
+      "expected": false,
+      "observed": false,
+      "match": true,
+      "scope": "not an expendable model"
+    },
+    {
+      "id": "C07-I15 first inscription depleted, second remains",
+      "expected": [
+        0,
+        1
+      ],
+      "observed": [
+        0,
+        1
+      ],
+      "match": true,
+      "scope": "actual multi-inscription activation"
+    },
+    {
+      "id": "C07-I16 not retired prematurely",
+      "expected": false,
+      "observed": false,
+      "match": true,
+      "scope": "subject to model explicit retirement policy"
+    },
+    {
+      "id": "C07-I17 explicit expendable all inscriptions retired",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual retirement when all modeled counters depleted"
+    },
+    {
+      "id": "C07-I18 fixed power rejects arbitrary amount",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual fixed cost, not named catalog staff"
+    },
+    {
+      "id": "C07-I19 fixed cost two",
+      "expected": 3,
+      "observed": 3,
+      "match": true,
+      "scope": "synthetic actual power route"
+    },
+    {
+      "id": "C07-I20 variable cost three",
+      "expected": 0,
+      "observed": 0,
+      "match": true,
+      "scope": "synthetic actual charge route"
+    },
+    {
+      "id": "C07-I21 no balance rejects activation",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual insufficient charge"
+    },
+    {
+      "id": "C07-I22 nonrechargeable never eligible daily",
+      "expected": false,
+      "observed": false,
+      "match": true,
+      "scope": "specific predicate, not full rest roundtrip"
+    },
+    {
+      "id": "C07-S01 bard verbal removal not offered",
+      "expected": false,
+      "observed": false,
+      "match": true,
+      "scope": "actual options using synthetic channel, not class-level eligibility"
+    },
+    {
+      "id": "C07-S02 sorcerer silent offered",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual options"
+    },
+    {
+      "id": "C07-S03 actual plan only verbal removed",
+      "expected": {
+        "verbal": false,
+        "gestural": true,
+        "focus": true
+      },
+      "observed": {
+        "verbal": false,
+        "gestural": true,
+        "focus": true
+      },
+      "match": true,
+      "scope": "actual adapter casting review; M/F grouped by adapter"
+    },
+    {
+      "id": "C07-S04 silent selects level2 reserve",
+      "expected": "resource-b021b7e412ac727712fa",
+      "observed": "resource-b021b7e412ac727712fa",
+      "match": true,
+      "scope": "actual plan"
+    },
+    {
+      "id": "C07-S05 metamagic debit only chosen higher slot",
+      "expected": [
+        2,
+        1,
+        1
+      ],
+      "observed": [
+        2,
+        1,
+        1
+      ],
+      "match": true,
+      "scope": "actual casts; source synthetic declared channels"
+    },
+    {
+      "id": "C07-S06 repeat same key no extra debit",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "same adapter key, not HTTP"
+    },
+    {
+      "id": "C07-S07 Heighten actual space level",
+      "expected": 3,
+      "observed": 3,
+      "match": true,
+      "scope": "variable chosen increase"
+    },
+    {
+      "id": "C07-S08 Heighten actual reserve",
+      "expected": "resource-df3a6f0681485c7aab6a",
+      "observed": "resource-df3a6f0681485c7aab6a",
+      "match": true,
+      "scope": "higher pool"
+    },
+    {
+      "id": "C07-S09 ordinary versus Heighten DC expected delta",
+      "expected": 2,
+      "observed": 2,
+      "match": true,
+      "scope": "resolver not actual save consumer, scoped result"
+    },
+    {
+      "id": "C07-X01 deliberately injected duplicate debit caught",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "independent synthetic mutant state; does not alter pinned source"
+    }
+  ],
+  "errors": [],
+  "executed": 32,
+  "matches": 31,
+  "divergences": 1
+}

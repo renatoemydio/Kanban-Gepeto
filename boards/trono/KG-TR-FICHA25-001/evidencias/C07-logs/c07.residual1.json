@@ -1,0 +1,153 @@
+{
+  "task": "C07-V2-01-residual",
+  "scope": "synthetic only; base pin ed835f8cbf32927853a29173dac86c811b9b953c",
+  "results": [
+    {
+      "id": "C07-ST01 projected multiple class alternatives distinct",
+      "expected": [
+        "clerigo",
+        "mago"
+      ],
+      "observed": [
+        "clerigo",
+        "mago"
+      ],
+      "match": true,
+      "scope": "actual source-specific special route, synthetic source-linked model"
+    },
+    {
+      "id": "C07-ST02 projected NC distinct",
+      "expected": [
+        11,
+        12
+      ],
+      "observed": [
+        11,
+        12
+      ],
+      "match": true,
+      "scope": "actual projected NC floor of staff"
+    },
+    {
+      "id": "C07-ST03 projected CD distinct rule from class context",
+      "expected": [
+        19,
+        19
+      ],
+      "observed": [
+        19,
+        19
+      ],
+      "match": true,
+      "scope": "same Wis/Int fixture; projection not selected consumer"
+    },
+    {
+      "id": "C07-ST04 actual selected class field supported",
+      "expected": false,
+      "observed": true,
+      "match": false,
+      "scope": "schema accepts via lista but not selected class, a selection trace gap for multi-class route"
+    },
+    {
+      "id": "C07-ST05 special summon two-charge debit",
+      "expected": 4,
+      "observed": 4,
+      "match": true,
+      "scope": "actual source-specific activation"
+    },
+    {
+      "id": "C07-ST06 weekly marker actual true",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "same exact source model"
+    },
+    {
+      "id": "C07-ST07 repeated before renewal rejects",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "specific weekly marker gate"
+    },
+    {
+      "id": "C07-ST08 manual cooldown renewal does not refill charges",
+      "expected": 4,
+      "observed": 4,
+      "match": true,
+      "scope": "manual confirmation not elapsed-time proof"
+    },
+    {
+      "id": "C07-ST09 no weekly marker after manual renewal",
+      "expected": false,
+      "observed": false,
+      "match": true,
+      "scope": "actual manual adjudication boundary"
+    },
+    {
+      "id": "C07-P08 unconfirmed profile reapplication cannot restore spent balance",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "actual profile application or rejection; compare original state"
+    },
+    {
+      "id": "C07-P09 actual synthetic death fixture",
+      "expected": "morto",
+      "observed": "morto",
+      "match": true,
+      "scope": "actual vital reducer; no real character"
+    },
+    {
+      "id": "C07-P10 death discards active preparations",
+      "expected": 0,
+      "observed": 0,
+      "match": true,
+      "scope": "actual death hook"
+    },
+    {
+      "id": "C07-P11 deceased rest rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual mortality gate"
+    },
+    {
+      "id": "C07-NC03 source-linked initiative eligible",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual source-linked grant fixture, not acquisition test"
+    },
+    {
+      "id": "C07-NC04 source-linked automatic Augury/unrelated NC",
+      "expected": [
+        10,
+        5
+      ],
+      "observed": [
+        5.0,
+        5.0
+      ],
+      "match": false,
+      "scope": "actual prepared consumer, no manually configured effect; prior configured effect controls NC01/02"
+    },
+    {
+      "id": "C07-T01 ordinary long spell timing retains source duration",
+      "expected": "1 minuto",
+      "observed": "1 minuto",
+      "match": true,
+      "scope": "actual casting plan"
+    },
+    {
+      "id": "C07-T02 Rapid does not auto-appear without active prerequisite",
+      "expected": false,
+      "observed": false,
+      "match": true,
+      "scope": "fixture lacks turning; negative eligibility boundary; not claim of active effect"
+    }
+  ],
+  "errors": [],
+  "executed": 17,
+  "matches": 15,
+  "divergences": 2
+}
