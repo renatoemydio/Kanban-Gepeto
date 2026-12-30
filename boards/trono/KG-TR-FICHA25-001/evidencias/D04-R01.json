@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "version": "1",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "campaignPin": "0039c1a10ab0d2263c26cde537665d64bdd819f6",
+  "newTests": 0,
+  "noFunctionalPublication": true,
+  "taskId": "D04-R01",
+  "runId": "KG-TR-FICHA25-001-D04-R01-01",
+  "executorChat": "CHAT-FICHA25-D04-R01-01",
+  "contract": "b89920a3dd0b3081b807ad5749602e721d8b0b20",
+  "audit": {
+    "classification": "Historical price/weight fixture divergence plus confirmed catalogue source notation mismatch; no proof whole current engine fails.",
+    "source": "Livro Jogador PDF102 printed98 Table7-5, directly checked: staff 2kg and club 1.5kg, cost dash rather than numeric literal. Complete Arcane PDF147 table and PDF151–152 printed147–148 (price and mass on 152), directly checked: belt 11000 PO, 0.5kg, contents carried factor changes when removed.",
+    "prior": "§33.2/§44.1 2173=1990+179+4; three estimate groups and four value blocks known; preserve tests, do not repeat. Historical no weight for belt fixture is not current catalogue absence.",
+    "code": [
+      "acervo/arma/quarterstaff.json c00393c98fd534d5e785e13ebebd10414508381f",
+      "acervo/arma/club.json 436fb38b322a834940f99649efa275f6dc35c0b1",
+      "dominio.py f14b6b07 physicalWeightRequired",
+      "modelos_equipamento.py 907978e",
+      "inventario95.py estimate/marker",
+      "inventario_carga.py 3b733c3",
+      "inventory_review.py 75de26c"
+    ],
+    "finding": "Current catalogue explicitly describes source cost as 0 PO, whereas adopted printed table uses dash. Preserve notation/provenance, distinguish market valuation and declared/estimated positive values; do not infer cost policy from dash alone. Weight positive estimate is approved, not inherently defect; distinguish source weight, explicit zero, absent, and recorded estimate. Dynamic belt record presence not verified; historical fixture omitted official data.",
+    "future": "Belt explicit source data and wear/remove content factor; historical fixture isolated with positive data; dash source price and owner valuation distinct; missing vs zero and estimates with provenance; charge residual valuation not acquisition or transfer.",
+    "coordinatorReview": "Direct sources and exact two catalogue blobs verified. Corrected page boundary and clarified dash semantics and approved positive estimates; avoid treating estimated weight policy as defect. No data real."
+  },
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:D04-R01:MINUTA"
+}
