@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 2,
+  "run": "KG-TR-FICHA25-001-F00-V2-01",
+  "status": "PROPOSED_PLAN_ONLY",
+  "originE03": {
+    "acceptance": "AUTH-FICHA25-E03-ACEITE-20261230-1014",
+    "commit": "41406be277ed85a4d7072169fb91d36b24e81963",
+    "blob": "e78affdbe5011fc34082cd8caea7e340ffeb94c9"
+  },
+  "matrix": {
+    "commit": "908b6ec004d3d90a93662c6e57a5b5c80bee3ee9",
+    "blob": "5f022396bbca6b32a952d980739bbb52e22495b4"
+  },
+  "approvedPolicy": {
+    "commit": "334133534e415b260a9ee64732cc87fe410507cc",
+    "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+    "scope": "All five binding decisions; no autonomous narration or integrated combat simulation. Preserve alternative A §30."
+  },
+  "scope": "16 implementation packages proposed, not 16 mandatory microtasks. Split into minimal Instant tasks by actual implementation/test dependencies when authorized; no code execution or new task authorization yet. Non-additive 30 cause families mapped; no new defect counting.",
+  "packages": [
+    {
+      "id": "F00-P01",
+      "priority": "P0",
+      "causes": [
+        "E-02",
+        "E-06"
+      ],
+      "dependsOn": [],
+      "module": "Identity, distribution, persistence, isolation",
+      "risk": "Wrong source/candidate or cross-account data loss",
+      "expected": "Fix exact candidate source/mechanical r100, label r101, separate private branch, backups, hashes, permissions, synthetic fixtures; no production",
+      "tests": {
+        "positive": "Verify pinned tree and identity, authorized isolated test account",
+        "negative": "Wrong account/campaign/revision rejected"
+      },
+      "acceptance": "100% applicable identity checks; exact provenance and reversibility; no real data",
+      "rollback": "Discard disposable candidate, restore exact verified base and backups; never force-push main"
+    },
+    {
+      "id": "F00-P02",
+      "priority": "P0",
+      "causes": [
+        "B-01",
+        "B-06"
+      ],
+      "dependsOn": [
+        "F00-P01"
+      ],
+      "module": "Entry/history/progression prerequisites",
+      "risk": "Illegal entry or rejection of legitimate historical return",
+      "expected": "Validate eligible class advancement from actual recorded history; exact adopted rules, no rewrite",
+      "tests": {
+        "positive": "Legal entry/return retained",
+        "negative": "Forbidden Hospitalario return rejected"
+      },
+      "acceptance": "B05 historical discrepancy eliminated; controls unchanged",
+      "rollback": "Revert targeted candidate module and reset synthetic fixture"
+    },
+    {
+      "id": "F00-P03",
+      "priority": "P0",
+      "causes": [
+        "B-02",
+        "B-06"
+      ],
+      "dependsOn": [
+        "F00-P02"
+      ],
+      "module": "Casting channels and progression",
+      "risk": "Wrong channel/upgrades/slots",
+      "expected": "Separate own casting, linked progression, permitted choice and existing active paths",
+      "tests": {
+        "positive": "Yathrinshee offers two eligible keys; Ur-Priest own channel; preserve Teurgo",
+        "negative": "Inactive/illegal channel receives no slots"
+      },
+      "acceptance": "Exact B05 and prior casting controls for altered paths; no duplication",
+      "rollback": "Revert candidate projection and restore fixture"
+    },
+    {
+      "id": "F00-P04",
+      "priority": "P0",
+      "causes": [
+        "E-01",
+        "E-02",
+        "E-06"
+      ],
+      "dependsOn": [
+        "F00-P01"
+      ],
+      "module": "Import/retry, state and transactions",
+      "risk": "Duplicate or partial import after unknown commit",
+      "expected": "Durable intention ID before commit, same-intent retry after reload reuses operation/destination, deliberately new copy remains possible",
+      "tests": {
+        "positive": "BROWSER-RELOAD-RETRY-07 with uncertain confirmation, retry once and read back one committed destination",
+        "negative": "New deliberate copy independent; wrong owner rejected; conflict does not partially commit"
+      },
+      "acceptance": "No duplicate of same intent, exact hash/revision, every altered isolation/atomicity control; hosted parity tested at later gate",
+      "rollback": "Restore candidate prior route and synthetic backup; preserve original live state"
+    },
+    {
+      "id": "F00-P05",
+      "priority": "P0",
+      "causes": [
+        "C-01",
+        "B-06"
+      ],
+      "dependsOn": [
+        "F00-P03"
+      ],
+      "module": "Arcane failure calculation",
+      "risk": "Wrong reduction applied to ineligible source/channel",
+      "expected": "Correct adopted Lâmina Arcana reduction with zero floor and exact context",
+      "tests": {
+        "positive": "AF-1/3/9 yield 20/15/0 in documented configuration",
+        "negative": "Noneligible channels unchanged; never negative"
+      },
+      "acceptance": "Three actual discrepancies and negative contexts pass",
+      "rollback": "Revert exact candidate module"
+    },
+    {
+      "id": "F00-P06",
+      "priority": "P1",
+      "causes": [
+        "B-03",
+        "B-04",
+        "B-05",
+        "B-06"
+      ],
+      "dependsOn": [
+        "F00-P02"
+      ],
+      "module": "Skills, languages, proficiency, elective grants",
+      "risk": "Missing grant, incorrect point cost, doubled progression",
+      "expected": "Project domain skills, druid benefits/language, Hospitalario proficiency and Bard elective exchange by exact source",
+      "tests": {
+        "positive": "8 B05 targeted discrepancies: cleric three; druid three; Hospitalario proficiency; Bard choice",
+        "negative": "Ineligible domain/choice not offered; no duplicate grant"
+      },
+      "acceptance": "All 8 bounded tests pass plus applicable positive history and no retroactive rewrite",
+      "rollback": "Restore specific candidate functions and fixture"
+    },
+    {
+      "id": "F00-P07",
+      "priority": "P0",
+      "causes": [
+        "C-02",
+        "C-07"
+      ],
+      "dependsOn": [
+        "F00-P02"
+      ],
+      "module": "Talent acquisition, warnings and effect",
+      "risk": "Contradiction of approved alternative A §30",
+      "expected": "Allow extraordinary acquisition and effects despite unmet prereq, consultable red warning, technical integrity; no required narrative/reason or ordinary choice consumption, no automatic fix",
+      "tests": {
+        "positive": "C07 E02 and E04; grant effect, show warning, preserve ordinary choice",
+        "negative": "Ordinary acquisition invalid rejected; technical invalidity still refused"
+      },
+      "acceptance": "Both divergence cases and negative tests pass; policy exact",
+      "rollback": "Revert targeted code and isolated state"
+    },
+    {
+      "id": "F00-P08",
+      "priority": "P1",
+      "causes": [
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-06",
+        "C-07"
+      ],
+      "dependsOn": [
+        "F00-P03",
+        "F00-P07"
+      ],
+      "module": "Casting event, metamágica, special options, items",
+      "risk": "Duplicate space debit, wrong selections or omitted predicate/effects",
+      "expected": "For explicitly executed spell use record/debit once; exact adopted eligible metamágica, deity/domain, source-specific bonus and class-effective selection; retain 46 textual/44 effect mapping and residual indexes",
+      "tests": {
+        "positive": "S12 actual cast trace, DM02, ST04, NC04, T04 expected behavior",
+        "negative": "Consultation/invalid choice/replay not debit twice; unrelated magic unaffected"
+      },
+      "acceptance": "Five bounded differences corrected and applicable positive/negative controls preserved; no narrative action by sheet",
+      "rollback": "Revert candidate modules and restore synthetic resources"
+    },
+    {
+      "id": "F00-P09",
+      "priority": "P1",
+      "causes": [
+        "B-07",
+        "D-03",
+        "D-04"
+      ],
+      "dependsOn": [
+        "F00-P01"
+      ],
+      "module": "Character damage recording/defenses",
+      "risk": "Damage reduction missing or applied twice",
+      "expected": "On authorized character damage entry distinguish raw vs already resolved; type and temporary HP semantics; no target adjudication",
+      "tests": {
+        "positive": "Raw physical 6→5 and 1→0 with RD 1 in B05 fixture",
+        "negative": "Already resolved not reduced again, mixed types and independent protections preserved"
+      },
+      "acceptance": "Both B05 observations and relevant regression controls pass; no automatic attack-target resolution",
+      "rollback": "Restore prior damage module, state and fixtures"
+    },
+    {
+      "id": "F00-P10",
+      "priority": "P1",
+      "causes": [
+        "D-01",
+        "E-05"
+      ],
+      "dependsOn": [
+        "F00-P01"
+      ],
+      "module": "Dice buttons, profile and weapon penalty mapping",
+      "risk": "Wrong multipliers/penalty or excessive combat simulation",
+      "expected": "Keep buttons for normal and already-confirmed critical damage, nonmultipliable dice separate, no simulation or targeting. M010/N2: connect adopted dual-weapon benefit to eligible profile and apply penalty only; explicit manual contextual override is recorded, not inferred",
+      "tests": {
+        "positive": "Synthetic 1d8+4 normal and 2d8+8 critical ×2, extras once; eligible active dual-hand profile correct penalty",
+        "negative": "Roll has no HP/ammo/effect debit; unsupported target/critical RPC is not defect; invalid/inactive feat does not automatically improve both hands; unrelated damage/critical/size unchanged"
+      },
+      "acceptance": "Correct formulas for adopted multipliers, penalty-only mapping, user-controlled roll, no forced confirmation or automated immunity",
+      "rollback": "Revert narrow dice/profile functions"
+    },
+    {
+      "id": "F00-P11",
+      "priority": "P1",
+      "causes": [
+        "D-02",
+        "E-05"
+      ],
+      "dependsOn": [
+        "F00-P01"
+      ],
+      "module": "Munitions declared by selected lot",
+      "risk": "Wrong lot, duplicate consumption",
+      "expected": "Only actual declared quantity consumes selected compatible lot, including misses; explicit recovery, no consultation or roll debit",
+      "tests": {
+        "positive": "20→17 for declared count 3, readback and same-operation retry once",
+        "negative": "0/no declaration/consultation/roll no debit; insufficient/incompatible lot rejects without mutation"
+      },
+      "acceptance": "One confirmed operation with correct lot and count; no duplicate and no automatic combat engine dependency",
+      "rollback": "Revert candidate inventory operation and isolated state"
+    },
+    {
+      "id": "F00-P12",
+      "priority": "P1",
+      "causes": [
+        "D-05",
+        "D-06",
+        "E-04"
+      ],
+      "dependsOn": [
+        "F00-P01",
+        "F00-P09"
+      ],
+      "module": "Explicit rage and contextual conditions",
+      "risk": "Incorrect status/modifiers, double decrement or rule arbitration inferred",
+      "expected": "Activate Rage explicitly decrements 1 daily use and applies level effects/penalties; explicit ending removes only those and applies fatigue where appropriate; no narrative clock. Known condition constraints display/calculate; adjudicator specifies context and explicitly records exception; no generic resource prohibition inferred",
+      "tests": {
+        "positive": "RAGE-02 addressed: exact expected STR/CON/HP modifiers and daily balance; explicit end and correct fatigue",
+        "negative": "No available use/duplicate does not mutate; counter adjustment alone no activation; no auto termination, independent effect retained; contextual fear does not impose unauthorized automatic outcome"
+      },
+      "acceptance": "Correct activated/ended status, accounting and exceptions without simulator",
+      "rollback": "Revert candidate effects/resource module and fixture"
+    },
+    {
+      "id": "F00-P13",
+      "priority": "P1",
+      "causes": [
+        "D-07",
+        "D-06",
+        "E-04",
+        "C-09"
+      ],
+      "dependsOn": [
+        "F00-P12"
+      ],
+      "module": "Manual end and equipment-linked activities",
+      "risk": "Improper expiration or effect removal",
+      "expected": "Separate equipment linkage, declared duration metadata and explicit narration termination. No automatic expiration on wall/game time; manual end only as directed; correct equipment-bound behavior by existing approved eligibility",
+      "tests": {
+        "positive": "Specific manual end removes target activity, independent sources unaffected",
+        "negative": "Time advance alone does not end, repeated end refused, removal of unrelated item doesn't suppress others"
+      },
+      "acceptance": "ITEM-LINK-02/M11 not standalone defects for no clock expiry; preserve actual manual controls, validate explicit identity",
+      "rollback": "Restore candidate lifecycle functions and isolated state"
+    },
+    {
+      "id": "F00-P14",
+      "priority": "P1",
+      "causes": [
+        "D-08",
+        "C-07"
+      ],
+      "dependsOn": [
+        "F00-P01",
+        "F00-P09",
+        "F00-P13"
+      ],
+      "module": "Inventory, slots, mass, storage, effect support",
+      "risk": "Loss/duplication of identity or mass; unsupported magical effects",
+      "expected": "Preserve item identity/price and unknown-vs-zero mass; topology, physical/magical slot constraints, explicit equipment and use; preserve 3.5 adopted norms",
+      "tests": {
+        "positive": "Move and nested container preserve identity/mass per special factor; eligible device association affects only applicable state",
+        "negative": "Cycles rejected, unknown not zero, item inert in storage, incompatible effect denied"
+      },
+      "acceptance": "Targeted cases linked to D04/D05/E00 existing tests; no unauthorized visual redesign/change of actual inventory",
+      "rollback": "Restore candidate functions and backup"
+    },
+    {
+      "id": "F00-P15",
+      "priority": "P1",
+      "causes": [
+        "E-03"
+      ],
+      "dependsOn": [
+        "F00-P01",
+        "F00-P10",
+        "F00-P11",
+        "F00-P12",
+        "F00-P13",
+        "F00-P14"
+      ],
+      "module": "UI geometry and readability",
+      "risk": "Regression in approved layout or hidden controls",
+      "expected": "Correct measured height drift with responsive accessible layout; preserve existing interface, separately proposed new visual features outside this audit",
+      "tests": {
+        "positive": "Repeat actual six full-app viewport/scale captures under fixed font and compare height/width/margins; target invariant desktop height in approved scope",
+        "negative": "No column overlap, hidden necessary control or document overflow; distinct mobile validation, no false equivalence"
+      },
+      "acceptance": "Required T2 visual metrics and screenshot review; if design conflict discovered escalate specific decision rather than force unsafe layout",
+      "rollback": "Revert CSS/component independently; no data changes"
+    },
+    {
+      "id": "F00-P16",
+      "priority": "P1",
+      "causes": [
+        "B-06",
+        "C-07",
+        "C-08",
+        "E-06"
+      ],
+      "dependsOn": [
+        "F00-P02",
+        "F00-P03",
+        "F00-P04",
+        "F00-P05",
+        "F00-P06",
+        "F00-P07",
+        "F00-P08",
+        "F00-P09",
+        "F00-P10",
+        "F00-P11",
+        "F00-P12",
+        "F00-P13",
+        "F00-P14",
+        "F00-P15"
+      ],
+      "module": "Traceable regression and release readiness",
+      "risk": "Claiming universal coverage based on indexed catalog or incomplete tests",
+      "expected": "Trace each correction to exact source/case, verify modified and adjacent controls, backup/rollback, hosted candidate parity. D1 source remains restricted; do not invent rule, separately report to release gate",
+      "tests": {
+        "positive": "Each implemented package verified against exact pinned candidate, positive and negative tests and rollback",
+        "negative": "Any unresolved material issue, failed regression, absent authorization or source limitations not silently treated as approved"
+      },
+      "acceptance": "All 30 groups mapped, 16 packages verified or explicitly escalated; no material blockers waived, no final homologation solely by index/test count; subsequent F02/J00 separate",
+      "rollback": "Do not promote unverified candidate; preserve originals and evidence"
+    }
+  ],
+  "acceptanceGate": "F01 only genuinely new decisions, F02 separate authorization for private implementation, J00 separate publication. No production changes. D1 missing source remains limited, T1 hosted parity pending, T2 visual test mandatory."
+}
