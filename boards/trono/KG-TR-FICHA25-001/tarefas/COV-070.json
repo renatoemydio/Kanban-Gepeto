@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-067",
+    "COV-068"
+  ],
+  "id": "COV-070",
+  "title": "B04: classificar saldo após testes de elegibilidade",
+  "description": "Ler COV-064/066/067 e B04/XVI/§52. Delimitar saldo de nove unidades de B04 sem repetir Lâmina Arcana e os 27 testes já realizados. Classificar por unidade: evidência documental/teste/mechanismo existente/manual/pendência nominal; associar ID e local de fonte, separar requisitos de ingresso, armas/proficiências, escolhas e multiclasse. Identificar os casos que realmente precisam novos ensaios e os que podem entrar no diagnóstico sem teste integrado adicional. Critério: no máximo cinco trajetos novos prioritários, não declarar B04 encerrado sem cobertura. Sem gravar/testar.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-070.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-070:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-070.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

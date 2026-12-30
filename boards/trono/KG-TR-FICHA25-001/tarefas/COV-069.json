@@ -1,0 +1,51 @@
+{
+  "owner": "Gepeto / executor determinístico",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_TESTS_ISOLATED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 97,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-067",
+    "COV-068"
+  ],
+  "id": "COV-069",
+  "title": "Ensaio isolado: capacidade de classe e condições",
+  "description": "Executar somente funções diretas e, se viável, criação sintética descartável no pin verificado. Cobrir capacidade Fúria por nível, progressão nominal de RD e descrição (não efeito), projeção de fadiga/exaustão, restrições de movimento; controles positivo/negativo, sem dados reais e sem produção. Reportar separadamente ambiente inoperante, descrição, estado, cálculo e efeito. Não considerar rotas não testadas ausentes.",
+  "criteria": "Fixture/esperado/observado/saída e limites verificáveis. Sem regra ou código de produção alterado, sem dados reais e sem homologação.",
+  "contractPath": "tarefas/COV-069.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-069:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-069.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
