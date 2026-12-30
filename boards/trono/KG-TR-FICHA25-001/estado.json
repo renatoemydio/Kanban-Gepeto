@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2553,
+  "revision": 2557,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2561,7 +2561,11 @@
     "FICHA25-E103-RESERVE-C02-V2",
     "FICHA25-E103-RESERVE-C03-R01",
     "FICHA25-E103-ATTACH-CHAT-FICHA25-C02-V2-01",
-    "FICHA25-E103-ATTACH-CHAT-FICHA25-C03-R01-01"
+    "FICHA25-E103-ATTACH-CHAT-FICHA25-C03-R01-01",
+    "FICHA25-E103-C02-RESULT-V2",
+    "FICHA25-E103-C02-VERIFY-V2",
+    "FICHA25-E103-C02-RELEASE-V2",
+    "FICHA25-E103-RESERVE-C03-R02"
   ],
   "tasks": {
     "A00": {
@@ -4008,7 +4012,7 @@
       "attempts": 1,
       "contractPath": "tarefas/C02.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "TALENT_EFFECT_CHILDREN_MATERIALIZED",
@@ -4081,7 +4085,25 @@
       },
       "runId": "KG-TR-FICHA25-001-C02-V2-01",
       "reservedAt": "2026-12-30T04:05:37.043Z",
-      "chatRef": "CHAT-FICHA25-C02-V2-01"
+      "chatRef": "CHAT-FICHA25-C02-V2-01",
+      "evidence": {
+        "commit": "51c2e6c946eb8a4cf708f084dd6aa75c95e7e1f6",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/C02.json",
+        "blob": "dc6508c48dc793cf446c58db949ffbee4becdc64"
+      },
+      "verification": {
+        "commit": "51c2e6c946eb8a4cf708f084dd6aa75c95e7e1f6",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/C02.json",
+        "blob": "dc6508c48dc793cf446c58db949ffbee4becdc64"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-C02-V2-01",
+      "releaseProof": {
+        "commit": "51c2e6c946eb8a4cf708f084dd6aa75c95e7e1f6",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/C02.json",
+        "blob": "dc6508c48dc793cf446c58db949ffbee4becdc64",
+        "runId": "KG-TR-FICHA25-001-C02-V2-01",
+        "outcome": "FINISHED"
+      }
     },
     "C03": {
       "id": "C03",
@@ -36504,10 +36526,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/C03-R02.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -36533,7 +36555,9 @@
       "authorization": {
         "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
         "scope": "AUDIT_2_5_DIAGNOSTIC"
-      }
+      },
+      "runId": "KG-TR-FICHA25-001-C03-R02-01",
+      "reservedAt": "2026-12-30T04:10:30.950Z"
     },
     "C03-R03": {
       "id": "C03-R03",
@@ -36738,7 +36762,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T04:07:54.267Z",
+  "updatedAt": "2026-12-30T04:10:30.950Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -46951,6 +46975,22 @@
     "FICHA25-E103-ATTACH-CHAT-FICHA25-C03-R01-01": {
       "fingerprint": "e619a8b6736d55a482cfcc1bdac06577665c86be345e9441c8b1111e92ab3353",
       "revision": 2553
+    },
+    "FICHA25-E103-C02-RESULT-V2": {
+      "fingerprint": "62d993e93c2c8fe65f9a765498c669c9c39df888b33f830730e2049a49b84dc6",
+      "revision": 2554
+    },
+    "FICHA25-E103-C02-VERIFY-V2": {
+      "fingerprint": "4734aa2f14ebae1f1197cef96683708f3ad502ace5f5980bde6a6ae2e17fb2e5",
+      "revision": 2555
+    },
+    "FICHA25-E103-C02-RELEASE-V2": {
+      "fingerprint": "12461eb97b0b6b8fc80590b8147789fedf98f158feadb96a55f679897622b90c",
+      "revision": 2556
+    },
+    "FICHA25-E103-RESERVE-C03-R02": {
+      "fingerprint": "078c95b7f74df79de714da48a1c8adee433d5acb53476c5429ddf67618a34a14",
+      "revision": 2557
     }
   },
   "planExpansions": [
