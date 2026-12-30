@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "run": "KG-TR-FICHA25-001-E00-V3-01",
+  "pin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "scope": "Actual isolated canonical kernel and adapter, synthetic declared fixtures; no browser, real sheet, source change or product publication. No repeated valid HTTP or D06 tests.",
+  "logs": [
+    {
+      "name": "E00-mechanics-attempt1.json",
+      "sha256": "a9ded0908cd5dfdab3453fca67860cc39e9dfa80ec1c59525bfd4fe7a0417619",
+      "includedIds": [],
+      "excludedFixtureIds": [],
+      "errors": [
+        {
+          "group": "typed-protections",
+          "type": "ContractError",
+          "message": "campo_nao_editavel:poder.efeitos_ids"
+        },
+        {
+          "group": "clock-bound-effect",
+          "type": "ContractError",
+          "message": "campo_nao_editavel:poder.efeitos_ids"
+        },
+        {
+          "group": "canonical-action-budget",
+          "type": "ContractError",
+          "message": "campo_nao_editavel:poder.efeitos_ids"
+        }
+      ]
+    },
+    {
+      "name": "E00-mechanics-attempt2.json",
+      "sha256": "bb53cabb2a5e2c16f3616833a34ce99f16d8551e3e02d21a9dbdac3f96ae2246",
+      "includedIds": [
+        "T01",
+        "T02",
+        "T03",
+        "T04",
+        "T05",
+        "T06",
+        "A01",
+        "A02",
+        "A03"
+      ],
+      "excludedFixtureIds": [],
+      "errors": [
+        {
+          "group": "typed-protections",
+          "type": "ContractError",
+          "message": "regra_argumentos"
+        }
+      ]
+    },
+    {
+      "name": "E00-mechanics-attempt3.json",
+      "sha256": "c3317dd87c15cfc9e3af7a2bf0b34c7dd3ab8ee4653ae402c415b003f8f26eca",
+      "includedIds": [],
+      "excludedFixtureIds": [],
+      "errors": [
+        {
+          "group": "typed-protections",
+          "type": "Falta",
+          "message": "entrada_concessao_ausente:protecao"
+        }
+      ]
+    },
+    {
+      "name": "E00-mechanics-attempt4.json",
+      "sha256": "b964c3cf8f4a6a4b9a2c6baa55505b5693c9d988bee467ad09a8551ae6b68911",
+      "includedIds": [
+        "R01",
+        "R02"
+      ],
+      "excludedFixtureIds": [],
+      "errors": []
+    },
+    {
+      "name": "E00-ammo-inventory-attempt1.json",
+      "sha256": "77afac6fb52ca6fd8610be5175299a10adbb981944eecb897458d94e56c52939",
+      "includedIds": [
+        "L01",
+        "L02",
+        "L03"
+      ],
+      "excludedFixtureIds": [],
+      "errors": [
+        {
+          "group": "ammo-explicit-selection",
+          "type": "ContractError",
+          "message": "Informe um valor não negativo, com até três casas decimais."
+        }
+      ]
+    },
+    {
+      "name": "E00-ammo-inventory-attempt2.json",
+      "sha256": "4d4b0e3f559cef0419098b03365d0f5767a66bddda29f1b112d4047089fd72e9",
+      "includedIds": [
+        "AM02",
+        "AM03"
+      ],
+      "excludedFixtureIds": [
+        "AM01",
+        "AM04"
+      ],
+      "errors": [
+        {
+          "group": "ammo-explicit-selection",
+          "type": "ContractError",
+          "message": "Informe um número inteiro dentro dos limites."
+        }
+      ]
+    },
+    {
+      "name": "E00-ammo-inventory-attempt3.json",
+      "sha256": "fc45f8a64e943e15b7dd593a785a2ad71e5a6c920f667890c5b0360b2a31a03d",
+      "includedIds": [
+        "AM01",
+        "AM04",
+        "AM05",
+        "AM06",
+        "AM07"
+      ],
+      "excludedFixtureIds": [],
+      "errors": []
+    },
+    {
+      "name": "E00-support-attempt1.json",
+      "sha256": "b5033a3c81293b82106ee6c0c93700c8210e7930f739a6bd5e70883b754344ce",
+      "includedIds": [
+        "S01"
+      ],
+      "excludedFixtureIds": [],
+      "errors": [
+        {
+          "group": "support",
+          "type": "ContractError",
+          "message": "Comando indisponível na prévia."
+        }
+      ]
+    },
+    {
+      "name": "E00-support-attempt2.json",
+      "sha256": "2bf8fc6ad8f7cd61942b6822fd53660f6fbd0aa97e5b7e313dff83afd43201e8",
+      "includedIds": [
+        "S02",
+        "S03",
+        "S04",
+        "S05",
+        "S06",
+        "S07",
+        "S08"
+      ],
+      "excludedFixtureIds": [],
+      "errors": []
+    }
+  ],
+  "results": [
+    {
+      "id": "T01 linked native effect initially active",
+      "expected": "aplicavel",
+      "observed": "aplicavel",
+      "match": true,
+      "scope": "explicit canonical duration, not item activity"
+    },
+    {
+      "id": "T02 suppression not termination",
+      "expected": [
+        "suprimido",
+        "ativo"
+      ],
+      "observed": [
+        "suprimido",
+        "ativo"
+      ],
+      "match": true,
+      "scope": "actual suppression separate lifecycle"
+    },
+    {
+      "id": "T03 restored before deadline",
+      "expected": "aplicavel",
+      "observed": "aplicavel",
+      "match": true,
+      "scope": "no reset of duration"
+    },
+    {
+      "id": "T04 exact elapsed expiry",
+      "expected": [
+        "encerrado",
+        "encerrado"
+      ],
+      "observed": [
+        "encerrado",
+        "encerrado"
+      ],
+      "match": true,
+      "scope": "actual clock-bound effect expiration at explicit threshold"
+    },
+    {
+      "id": "T05 independent permanent supressor remains active",
+      "expected": "aplicavel",
+      "observed": "aplicavel",
+      "match": true,
+      "scope": "independent lifecycle unaffected"
+    },
+    {
+      "id": "T06 expiry operation recorded",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "canonical termination proof, no item activity inference"
+    },
+    {
+      "id": "A01 actual standard action consumed",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "actual canonical capability in combat"
+    },
+    {
+      "id": "A02 second same-turn standard action rejected",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "canonical action budget; no fear or fury assumption"
+    },
+    {
+      "id": "A03 standard action available next turn",
+      "expected": 1,
+      "observed": 1,
+      "match": true,
+      "scope": "turn transition resets exactly; same action independent next turn"
+    },
+    {
+      "id": "R01 typed protection effect resolved",
+      "expected": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "observed": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "match": true,
+      "scope": "typed protection from validated synthetic initial effect fixture; not proof of power activation or class-grant mapping"
+    },
+    {
+      "id": "R02 mixed RD max once, resistance max, immunity, vulnerability",
+      "expected": 4,
+      "observed": 4,
+      "match": true,
+      "scope": "expected physical 5-2=3, fire 5-3=2, acid 0, cold floor 2*1.5=3; no B05 repetition"
+    },
+    {
+      "id": "L01 nested factor applies once",
+      "expected": [
+        "3",
+        "2",
+        "6"
+      ],
+      "observed": [
+        "3",
+        "2",
+        "6"
+      ],
+      "match": true,
+      "scope": "nested physical mass with explicit synthetic content factor zero; no repeat cycle or old capacity grid"
+    },
+    {
+      "id": "L02 removal from special inner restores physical load",
+      "expected": [
+        "9",
+        "2",
+        "6"
+      ],
+      "observed": [
+        "9",
+        "2",
+        "6"
+      ],
+      "match": true,
+      "scope": "moving payload to ordinary outer adds actual mass, inner own mass preserved"
+    },
+    {
+      "id": "L03 original nested calculation unchanged",
+      "expected": "3",
+      "observed": "3",
+      "match": true,
+      "scope": "separate original state"
+    },
+    {
+      "id": "AM02 stale old selected lot refused",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "selection stale guard; actual canonical adapter command"
+    },
+    {
+      "id": "AM03 mismatching ammo select refused",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "type compatibility with existing configured weapon"
+    },
+    {
+      "id": "AM01 consultation preserves quantities",
+      "expected": [
+        3,
+        2,
+        2
+      ],
+      "observed": [
+        3,
+        2,
+        2
+      ],
+      "match": true,
+      "scope": "actual separate weapon consultation, not a resolved shot"
+    },
+    {
+      "id": "AM04 only selected lot decremented once",
+      "expected": [
+        3,
+        1,
+        2
+      ],
+      "observed": [
+        3,
+        1,
+        2
+      ],
+      "match": true,
+      "scope": "explicit adjustment command, not automatic per-shot binding"
+    },
+    {
+      "id": "AM05 selected lot depleted and independent lots conserved",
+      "expected": [
+        3,
+        0,
+        2
+      ],
+      "observed": [
+        3,
+        0,
+        2
+      ],
+      "match": true,
+      "scope": "depletion through explicit second adjustment"
+    },
+    {
+      "id": "AM06 exhausted lot cannot decrement",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual nonnegative guard"
+    },
+    {
+      "id": "AM07 rejected/staged operations do not alter original",
+      "expected": [
+        3,
+        2,
+        2
+      ],
+      "observed": [
+        3,
+        2,
+        2
+      ],
+      "match": true,
+      "scope": "input state isolation; no browser or explicit attack event"
+    },
+    {
+      "id": "S01 loose mounted item cannot activate",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual availability guard; not claim all magical supports"
+    },
+    {
+      "id": "S02 physical placement is not automatic activation",
+      "expected": [
+        false,
+        true
+      ],
+      "observed": [
+        false,
+        true
+      ],
+      "match": true,
+      "scope": "support requires explicit activation"
+    },
+    {
+      "id": "S03 explicit direct support accepted",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual mounted flag with direct body holder"
+    },
+    {
+      "id": "S04 supported item can activate",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "actual declared synthetic free power"
+    },
+    {
+      "id": "S05 moving support into baggage revokes support",
+      "expected": [
+        false,
+        false
+      ],
+      "observed": [
+        false,
+        false
+      ],
+      "match": true,
+      "scope": "actual adapter reconciliation; no assumption that previous timed independent effect terminates"
+    },
+    {
+      "id": "S06 new activation denied in baggage",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "guard applies to new use, not universal expiry"
+    },
+    {
+      "id": "S07 returning support does not auto-enable",
+      "expected": false,
+      "observed": false,
+      "match": true,
+      "scope": "explicit support recovery needed"
+    },
+    {
+      "id": "S08 direct support can be reactivated",
+      "expected": true,
+      "observed": true,
+      "match": true,
+      "scope": "bounded explicit state lifecycle"
+    }
+  ],
+  "total": 29,
+  "matches": 29,
+  "rawNonmatches": 0,
+  "excludedFixtureObservations": 2,
+  "classification": "Fixture errors preserved; incorrect expected ammo counts from catalog acquisition default 1, corrected explicit quantity and input precondition; AM02/03 independent from quantity retained. No product divergence inferred from setup errors.",
+  "remaining": [
+    "T2 actual screenshots and measures",
+    "actual browser import/reload same intent",
+    "target hit/threat and critical confirmation and per-shot binding",
+    "class rage actual activation/ending linkage; declared generic power mechanics not class-specific",
+    "manual item activity binding to clock and conditions policy; native explicitly timed effects separately proven"
+  ]
+}
