@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2563,
+  "revision": 2585,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2571,7 +2571,29 @@
     "FICHA25-E103-VERIFY-C03-R01",
     "FICHA25-E103-RELEASE-C03-R01",
     "FICHA25-E103-RESERVE-C03-R03",
-    "FICHA25-E103-ATTACH-C03-R03"
+    "FICHA25-E103-ATTACH-C03-R03",
+    "FICHA25-E103-RESULT-C03-R02",
+    "FICHA25-E103-VERIFY-C03-R02",
+    "FICHA25-E103-RELEASE-C03-R02",
+    "FICHA25-E103-RESULT-C03-R03",
+    "FICHA25-E103-VERIFY-C03-R03",
+    "FICHA25-E103-RELEASE-C03-R03",
+    "FICHA25-E103-C05-EXTEND-11",
+    "FICHA25-E103-AUTH-C05-R01",
+    "FICHA25-E103-AUTH-C05-R02",
+    "FICHA25-E103-AUTH-C05-R03",
+    "FICHA25-E103-AUTH-C05-R04",
+    "FICHA25-E103-AUTH-C05-R05",
+    "FICHA25-E103-AUTH-C05-R06",
+    "FICHA25-E103-AUTH-C05-M01",
+    "FICHA25-E103-AUTH-C05-M02",
+    "FICHA25-E103-AUTH-C05-M03",
+    "FICHA25-E103-AUTH-C05-M04",
+    "FICHA25-E103-AUTH-C05-M05",
+    "FICHA25-E103-REOPEN-C03-V2",
+    "FICHA25-E103-C03-TRIGGER",
+    "FICHA25-E103-C03-PRIO",
+    "FICHA25-E103-RESERVE-C03-V2"
   ],
   "tasks": {
     "A00": {
@@ -4132,16 +4154,16 @@
       "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": true,
-      "version": "1",
-      "priority": 50,
-      "attempts": 0,
+      "version": "2",
+      "priority": 95,
+      "attempts": 1,
       "contractPath": "tarefas/C03.json",
-      "authorized": false,
-      "status": "BLOQUEADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "TALENT_SPECIAL_CHILDREN_MATERIALIZED",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "KG",
@@ -4173,6 +4195,19 @@
           "humanReceipt": null,
           "checkpoints": [],
           "rejection": null
+        },
+        {
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
         }
       ],
       "invalidation": {
@@ -4187,8 +4222,17 @@
           "scope": "AUDIT_2_5_DIAGNOSTIC"
         }
       },
-      "blockedFrom": "INVALIDADA",
-      "blockReason": "DEPENDENCIA_INVALIDADA"
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "triggerProof": {
+        "commit": "59dd0d983828a8c8ae54af88948e6160bfc52586",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/C03-specialized-status.json",
+        "blob": "756b36b68c74e68bf33f5cb31eb50243c455da82"
+      },
+      "runId": "KG-TR-FICHA25-001-C03-V2-01",
+      "reservedAt": "2026-12-30T04:23:15.196Z"
     },
     "C04": {
       "id": "C04",
@@ -36552,9 +36596,13 @@
       "attempts": 1,
       "contractPath": "tarefas/C03-R02.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "70c0e636194668f8ec17e0b79b99d87527a4cc04",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/C03-R02.json",
+        "blob": "004d9d4023d274da91da116f3cea67723dcdc8bf"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -36581,7 +36629,20 @@
       },
       "runId": "KG-TR-FICHA25-001-C03-R02-01",
       "reservedAt": "2026-12-30T04:10:30.950Z",
-      "chatRef": "CHAT-FICHA25-C03-R02-01"
+      "chatRef": "CHAT-FICHA25-C03-R02-01",
+      "verification": {
+        "commit": "70c0e636194668f8ec17e0b79b99d87527a4cc04",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/C03-R02.json",
+        "blob": "004d9d4023d274da91da116f3cea67723dcdc8bf"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-C03-R02-01",
+      "releaseProof": {
+        "commit": "70c0e636194668f8ec17e0b79b99d87527a4cc04",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/C03-R02.json",
+        "blob": "004d9d4023d274da91da116f3cea67723dcdc8bf",
+        "runId": "KG-TR-FICHA25-001-C03-R02-01",
+        "outcome": "FINISHED"
+      }
     },
     "C03-R03": {
       "id": "C03-R03",
@@ -36609,9 +36670,13 @@
       "attempts": 1,
       "contractPath": "tarefas/C03-R03.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "043e2a23e6a885c81d7670131969722c14075fc6",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/C03-R03.json",
+        "blob": "91a57768efe09876fa3205fb9ab5c0b0263d7a77"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -36638,7 +36703,20 @@
       },
       "runId": "KG-TR-FICHA25-001-C03-R03-01",
       "reservedAt": "2026-12-30T04:15:07.171Z",
-      "chatRef": "CHAT-FICHA25-C03-R03-01"
+      "chatRef": "CHAT-FICHA25-C03-R03-01",
+      "verification": {
+        "commit": "043e2a23e6a885c81d7670131969722c14075fc6",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/C03-R03.json",
+        "blob": "91a57768efe09876fa3205fb9ab5c0b0263d7a77"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-C03-R03-01",
+      "releaseProof": {
+        "commit": "043e2a23e6a885c81d7670131969722c14075fc6",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/C03-R03.json",
+        "blob": "91a57768efe09876fa3205fb9ab5c0b0263d7a77",
+        "runId": "KG-TR-FICHA25-001-C03-R03-01",
+        "outcome": "FINISHED"
+      }
     },
     "C02-R05": {
       "id": "C02-R05",
@@ -36787,9 +36865,659 @@
         "runId": "KG-TR-FICHA25-001-C02-R06-01",
         "outcome": "FINISHED"
       }
+    },
+    "C05-R01": {
+      "id": "C05-R01",
+      "title": "M-024: componentes condicionais aos dois Padrões",
+      "description": "Fonte Jogador PDF229; distinguir voz exclusiva bardo de componente geral, rota eligible/components/casting_review de metamagia_basica e registro aninhado. Reusar §43 M024 (predicado positivo indevido Mago) e C04, identificar contraprova de Feiticeiro e canto específico sem repetir 666 controles gerais. Distinguir uso, custo de espaço, falha de conjuração, não reavaliar outros componentes. Escopo explícito: srd:magia:hypnotic-pattern, srd:magia:rainbow-pattern.",
+      "criteria": "Fonte primária/localizador, pin da rota, prova anterior exata ou lacuna identificada, caso positivo/negativo de integração mínimo; sem repetir ensaios aceitos e sem executar nesta minuta.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-R01.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-R01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-R01.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-R02": {
+      "id": "C05-R02",
+      "title": "M-012: falha arcana, armadura e componentes",
+      "description": "Confrontar §32.2, §53, M012 e C01/C03: Lâmina Arcana redução efetiva de falha por nível, armadura/escudo, bardo leve, ausência de gestual e piso zero; metamagia_basica.casting_review, class grant e previa; não repetir B05 nem certificar D1 fonte ausente. Separar proteção da classe, regras de conjuração e benefício do talento; preservar outros canais. Escopo explícito: M-012, D1, Bardo/light, Lâmina Arcana.",
+      "criteria": "Fonte primária/localizador, pin da rota, prova anterior exata ou lacuna identificada, caso positivo/negativo de integração mínimo; sem repetir ensaios aceitos e sem executar nesta minuta.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-R02.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-R02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-R02.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-R03": {
+      "id": "C05-R03",
+      "title": "Preparação e consumo: ciclo de vida",
+      "description": "Confrontar caminhos edicao.spontaneous_use, preparações e descarte/recuperação, perfis_magias e consumidores: origem de acesso, preparação vs conhecida, espaço normal e reserva, gasto idempotente, remoção/substituição, estado após descanso/morte, reabertura. Reusar §32/33/43, C04 e B06. Mapear apenas transição concreta sem prova, positiva/negativa de estado descartável, sem execução. Escopo explícito: preparo, consumo, recuperação, morte, perfis.",
+      "criteria": "Fonte primária/localizador, pin da rota, prova anterior exata ou lacuna identificada, caso positivo/negativo de integração mínimo; sem repetir ensaios aceitos e sem executar nesta minuta.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-R03.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-R03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-R03.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-R04": {
+      "id": "C05-R04",
+      "title": "Espaços, nível efetivo, NC e atributos",
+      "description": "Reusar controles numéricos M003/004 e B06 §§52–53 dos canais, não repetir 1.740 acessos; verificar casting_progression.compute/apply_profile, edicao.caster_spaces, casting_effects: nível efetivo vs NC vs atributo, capacidade/recursos existentes e inativos. Identificar lacunas de conservação após perfil, bônus separados, círculo-limite, controle de ranger inativo sem recriar canal. Não repetir divergências de classe já comprovadas. Escopo explícito: M-003, M-004, M-019, 9 canais B06. Iniciado Selûne: incremento +5 de NC para Augúrio/Adivinhação indicado em Faerûn PDF82, verificação específica da rota sem concluir implementação pelo catálogo.",
+      "criteria": "Fonte primária/localizador, pin da rota, prova anterior exata ou lacuna identificada, caso positivo/negativo de integração mínimo; sem repetir ensaios aceitos e sem executar nesta minuta.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-R04.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-R04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-R04.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-R05": {
+      "id": "C05-R05",
+      "title": "Domínios, especialização e reservas de acesso",
+      "description": "Reusar 1.740 respostas de permissão e fonte C04; distinguir permissão + nível da espécie de espaço/reserva, domínio/classe/seleção, grimório, magias conhecidas e preparação. Mapear edicao.verify_catalog_spell/sync_domains/count_reserves/spontaneous_reserve, magia de escola proibida, substituição de acesso/persistência. Se prova histórica cobre não repetir. Indicar somente lacuna de integração identificada. Escopo explícito: 87 rotas C04/§46, domínios, especialização, reservas, magias conhecidas.",
+      "criteria": "Fonte primária/localizador, pin da rota, prova anterior exata ou lacuna identificada, caso positivo/negativo de integração mínimo; sem repetir ensaios aceitos e sem executar nesta minuta.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-R05.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-R05:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-R05.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-R06": {
+      "id": "C05-R06",
+      "title": "Metamágica aplicada, custo, CD/RM e ações",
+      "description": "Confrontar metamagia_basica.eligible/options/resolve/review_facts/project e aplicação em consumo; reusar 220 combinações e Acelerar Magia 5–9, 6–10, repetição; 666 negativas de vias espontâneas. Distinga custo de espaço, CD diferente apenas se Elevar, nível de conjurador, RM/concentração, ação/tempo e condições, escolhas múltiplas e vínculo de canal. Não repetir M024/M012 recortes dedicados, nem universalizar 30 efeitos. Encaminhar lacunas específicas C07. Escopo explícito: M-019, C03-R03, §33.5, §43.",
+      "criteria": "Fonte primária/localizador, pin da rota, prova anterior exata ou lacuna identificada, caso positivo/negativo de integração mínimo; sem repetir ensaios aceitos e sem executar nesta minuta.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "CLASSES",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-R06.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "CLASSES",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-R06:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-R06.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-M01": {
+      "id": "C05-M01",
+      "title": "Metamágicos suplementares: Arcano 1 (efeitos)",
+      "description": "Classificar efeitos somente destes 7 IDs com fonte primária Arcano, anexo TALENTOS localizador exato, C03-R03 e pin Gerador. O store_feats não associa magicRules automaticamente ao grupo suplementar: determinar regra de espaço/custo e aplicação, condição, uso/ativação/topo, alternativa estática ou adjudicação manual. Não presumir defeito se fonte não requer magicRules. Reusar C01 requisitos e C03 categoria; não repetir controles básicos §33/43, não avaliar efeitos fora destes IDs. Registrar fonte, regra abstrata, caminho ou lacuna delimitada e teste mínimo se automatizável. IDs: sup-5108, sup-5116, sup-5119, sup-5122, sup-5124, sup-5128, sup-5129.",
+      "criteria": "Cada ID com fonte/localizador e classificação específica do mecanismo (custo de espaço vs uso/condição/manual), não contar ausência de regra como defeito sem confronto. Minuta, sem teste/gasto/publicação.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-M01.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-M01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M01.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-M02": {
+      "id": "C05-M02",
+      "title": "Metamágicos suplementares: Arcano 2 (efeitos)",
+      "description": "Classificar efeitos somente destes 7 IDs com fonte primária Arcano, anexo TALENTOS localizador exato, C03-R03 e pin Gerador. O store_feats não associa magicRules automaticamente ao grupo suplementar: determinar regra de espaço/custo e aplicação, condição, uso/ativação/topo, alternativa estática ou adjudicação manual. Não presumir defeito se fonte não requer magicRules. Reusar C01 requisitos e C03 categoria; não repetir controles básicos §33/43, não avaliar efeitos fora destes IDs. Registrar fonte, regra abstrata, caminho ou lacuna delimitada e teste mínimo se automatizável. IDs: sup-5136, sup-5137, sup-5139, sup-5143, sup-5149, sup-5151, sup-5159.",
+      "criteria": "Cada ID com fonte/localizador e classificação específica do mecanismo (custo de espaço vs uso/condição/manual), não contar ausência de regra como defeito sem confronto. Minuta, sem teste/gasto/publicação.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-M02.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-M02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M02.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-M03": {
+      "id": "C05-M03",
+      "title": "Metamágicos suplementares: Arcano 3 (efeitos)",
+      "description": "Classificar efeitos somente destes 7 IDs com fonte primária Arcano, anexo TALENTOS localizador exato, C03-R03 e pin Gerador. O store_feats não associa magicRules automaticamente ao grupo suplementar: determinar regra de espaço/custo e aplicação, condição, uso/ativação/topo, alternativa estática ou adjudicação manual. Não presumir defeito se fonte não requer magicRules. Reusar C01 requisitos e C03 categoria; não repetir controles básicos §33/43, não avaliar efeitos fora destes IDs. Registrar fonte, regra abstrata, caminho ou lacuna delimitada e teste mínimo se automatizável. IDs: sup-5162, sup-5165, sup-5166, sup-5168, sup-5169, sup-5111, sup-5150.",
+      "criteria": "Cada ID com fonte/localizador e classificação específica do mecanismo (custo de espaço vs uso/condição/manual), não contar ausência de regra como defeito sem confronto. Minuta, sem teste/gasto/publicação.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-M03.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-M03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M03.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-M04": {
+      "id": "C05-M04",
+      "title": "Metamágicos suplementares: Divino  (efeitos)",
+      "description": "Classificar efeitos somente destes 4 IDs com fonte primária Divino, anexo TALENTOS localizador exato, C03-R03 e pin Gerador. O store_feats não associa magicRules automaticamente ao grupo suplementar: determinar regra de espaço/custo e aplicação, condição, uso/ativação/topo, alternativa estática ou adjudicação manual. Não presumir defeito se fonte não requer magicRules. Reusar C01 requisitos e C03 categoria; não repetir controles básicos §33/43, não avaliar efeitos fora destes IDs. Registrar fonte, regra abstrata, caminho ou lacuna delimitada e teste mínimo se automatizável. IDs: sup-6254, sup-6255, sup-6278, sup-6279.",
+      "criteria": "Cada ID com fonte/localizador e classificação específica do mecanismo (custo de espaço vs uso/condição/manual), não contar ausência de regra como defeito sem confronto. Minuta, sem teste/gasto/publicação.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-M04.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-M04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M04.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
+    },
+    "C05-M05": {
+      "id": "C05-M05",
+      "title": "Metamágicos suplementares: Jogador II  (efeitos)",
+      "description": "Classificar efeitos somente destes 5 IDs com fonte primária Jogador II, anexo TALENTOS localizador exato, C03-R03 e pin Gerador. O store_feats não associa magicRules automaticamente ao grupo suplementar: determinar regra de espaço/custo e aplicação, condição, uso/ativação/topo, alternativa estática ou adjudicação manual. Não presumir defeito se fonte não requer magicRules. Reusar C01 requisitos e C03 categoria; não repetir controles básicos §33/43, não avaliar efeitos fora destes IDs. Registrar fonte, regra abstrata, caminho ou lacuna delimitada e teste mínimo se automatizável. IDs: sup-10053, sup-10055, sup-10056, sup-10064, sup-10065.",
+      "criteria": "Cada ID com fonte/localizador e classificação específica do mecanismo (custo de espaço vs uso/condição/manual), não contar ausência de regra como defeito sem confronto. Minuta, sem teste/gasto/publicação.",
+      "dependsOn": [
+        "C04",
+        "C01",
+        "C03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "MAGIAS",
+        "TALENTOS",
+        "FONTES",
+        "CODIGO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/C05-M05.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "MAGIAS",
+          "TALENTOS",
+          "FONTES",
+          "CODIGO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:C05-M05:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/C05-M05.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta e revisão; não editar ficha, sessão, código, fonte ou publicação.",
+          "Não repetir provas aceitas, não divulgar fonte protegida ou dados privados, não inferir homologação de rota estática."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
     }
   },
-  "updatedAt": "2026-12-30T04:16:39.992Z",
+  "updatedAt": "2026-12-30T04:23:15.196Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -47042,6 +47770,94 @@
     "FICHA25-E103-ATTACH-C03-R03": {
       "fingerprint": "250eceac2fa43c92e94ca84e280b27e0f8c8a09e00dae558d64b9b83c0793893",
       "revision": 2563
+    },
+    "FICHA25-E103-RESULT-C03-R02": {
+      "fingerprint": "b9e0510dbc38e0a13d47f28d49b9f715fd757efe98a0c0ce9d286ada6080de35",
+      "revision": 2564
+    },
+    "FICHA25-E103-VERIFY-C03-R02": {
+      "fingerprint": "ae15890cff1c79a0f663a1f88474e9c4a672027ef9520576bad198e1c4e2da71",
+      "revision": 2565
+    },
+    "FICHA25-E103-RELEASE-C03-R02": {
+      "fingerprint": "dbbc2d99dcaa763c48eeb9208bd616ef1599c8fa21b901a8dde19bb8a195b878",
+      "revision": 2566
+    },
+    "FICHA25-E103-RESULT-C03-R03": {
+      "fingerprint": "e9ad42459b863d07933059362aa99abf5aa3a248c54ddef49b9a609f813997a4",
+      "revision": 2567
+    },
+    "FICHA25-E103-VERIFY-C03-R03": {
+      "fingerprint": "8263b64810ff7e0c8acb9e1b25d0dbb4e601427d5e382f8549ebfa1d1b6a6f87",
+      "revision": 2568
+    },
+    "FICHA25-E103-RELEASE-C03-R03": {
+      "fingerprint": "6a7ebeaa9008fa80a375f01d55ab93afe156141788b204026a1afaa5967c2d17",
+      "revision": 2569
+    },
+    "FICHA25-E103-C05-EXTEND-11": {
+      "fingerprint": "ecdbe1863e4a7d85ff0e2e8d5e2a3551c0309c007c2c96d6041393b44aaf878a",
+      "revision": 2570
+    },
+    "FICHA25-E103-AUTH-C05-R01": {
+      "fingerprint": "7148710aef364fc2e6c5f921c78c734177d6571f20f0683e62f372a1d6b8384d",
+      "revision": 2571
+    },
+    "FICHA25-E103-AUTH-C05-R02": {
+      "fingerprint": "e27d40cb8faa99d440548832df1011f0a28087f7881ba0cc6a07e663f9759dab",
+      "revision": 2572
+    },
+    "FICHA25-E103-AUTH-C05-R03": {
+      "fingerprint": "041acca0c80decd9eae82d4b68b946db167b435e1b1f303066eb9c5484efbd97",
+      "revision": 2573
+    },
+    "FICHA25-E103-AUTH-C05-R04": {
+      "fingerprint": "e9527399a91451fa9d66378fe4b1088a26f5da90e3e252af5717fbbbbaf6b415",
+      "revision": 2574
+    },
+    "FICHA25-E103-AUTH-C05-R05": {
+      "fingerprint": "e0c5bf34897b77fc4d2c5d8a13cdeb105ce568e8680bed1d2848b279877cc647",
+      "revision": 2575
+    },
+    "FICHA25-E103-AUTH-C05-R06": {
+      "fingerprint": "6419ac49959f5f13db8cd2b7d6aafbfa06e1f6df0523474571591da6f39f0bf6",
+      "revision": 2576
+    },
+    "FICHA25-E103-AUTH-C05-M01": {
+      "fingerprint": "f21c7a77cc59caf32ce39eabd9632157139883c839a418ca4bf50b986637c289",
+      "revision": 2577
+    },
+    "FICHA25-E103-AUTH-C05-M02": {
+      "fingerprint": "0d13bb43a8848abcb2c5f17ebad516f39993428ac5094969e2ad490853aa8bba",
+      "revision": 2578
+    },
+    "FICHA25-E103-AUTH-C05-M03": {
+      "fingerprint": "b3057ac75b16a24b0a8e8a7259b68f3fa5ced40b5dbff0542df4a189c7ea8121",
+      "revision": 2579
+    },
+    "FICHA25-E103-AUTH-C05-M04": {
+      "fingerprint": "0e8f067167d07e72b89faa586232157e4e4ea582de485f2910fc112f98616a83",
+      "revision": 2580
+    },
+    "FICHA25-E103-AUTH-C05-M05": {
+      "fingerprint": "4e78477dd1313e154d7505e4ba2c6b685c47be6df7d6d53ff18eec31248ab451",
+      "revision": 2581
+    },
+    "FICHA25-E103-REOPEN-C03-V2": {
+      "fingerprint": "e9a079e97f43b16640759fb558337f2db70a256cac23dba9c3bb4af44093bba3",
+      "revision": 2582
+    },
+    "FICHA25-E103-C03-TRIGGER": {
+      "fingerprint": "8a99e2a2c5b124efa8a924ee701ec4c18194bbfb3a1dfcb8845ce4bda0f3d603",
+      "revision": 2583
+    },
+    "FICHA25-E103-C03-PRIO": {
+      "fingerprint": "799c7efa4923ba767caf1072ec4c7a33dfa555d9658484b165209def7f612bb0",
+      "revision": 2584
+    },
+    "FICHA25-E103-RESERVE-C03-V2": {
+      "fingerprint": "d315b8ce906bec8bed314c11de03b613ea459f5ef0c0630c49f81c29fef21e2f",
+      "revision": 2585
     }
   },
   "planExpansions": [
@@ -49279,6 +50095,32 @@
         "C03-R03",
         "C02-R05",
         "C02-R06"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-E103-C05-EXTEND-11",
+      "proof": {
+        "commit": "59dd0d983828a8c8ae54af88948e6160bfc52586",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/C05-residual-plan-v1.json",
+        "blob": "917c7192b4b38a65d1c9952d84be9918e12e00f1"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "C05-R01",
+        "C05-R02",
+        "C05-R03",
+        "C05-R04",
+        "C05-R05",
+        "C05-R06",
+        "C05-M01",
+        "C05-M02",
+        "C05-M03",
+        "C05-M04",
+        "C05-M05"
       ],
       "dependencyUpdates": {}
     }
