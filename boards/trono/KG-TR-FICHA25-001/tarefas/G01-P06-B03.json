@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "G01-P06-B03",
+  "title": "P06-B03: interface guiada da troca Bardo",
+  "description": "Implementar UI pequena em candidata apos contrato do motor, preservar layout, escolher origem/destino manualmente e confirmar exclusivamente dentro do avanco; transporte das referencias e limite, nenhuma alteracao ao selecionar/cancelar. Revisao independente.",
+  "criteria": "UI real sintética: opcao vista, opt-out, selecao e confirmacao/cancelamento; sem regressao de magia ordinaria e nenhuma alteracao de ficha real.",
+  "dependsOn": [
+    "G01-P06-B02"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 95,
+  "attempts": 0,
+  "contractPath": "tarefas/G01-P06-B03.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G01-P06-B03:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B03.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Somente estrutura e dados sinteticos e branch privada autorizada; preservar evidencias anteriores.",
+      "Sem divulgar codigo privado, material bruto ou links privados.",
+      "Sem Work/raciocinio alto sem autorizacao expressa."
+    ]
+  }
+}

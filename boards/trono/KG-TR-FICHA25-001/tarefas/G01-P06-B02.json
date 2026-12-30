@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "G01-P06-B02",
+  "title": "P06-B02: implementar troca opcional no motor",
+  "description": "Depois de A e B01, aplicar somente motor/proveniencia/reconstrucao: disponibilizar troca opcional de magia conhecida em tiers proprios, validar origem e destino/elegibilidade, substituir atomicamente sem consumir novas escolhas ou recursos; teste isolado e revisao independente.",
+  "criteria": "B05 disponibilidade mais troca valida, opt-out, erro, repeticao, cancelamento, origem e reconstrucao; sem alterar magias de outras classes.",
+  "dependsOn": [
+    "G01-P06-A",
+    "G01-P06-B01"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "contractPath": "tarefas/G01-P06-B02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G01-P06-B02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B02.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Somente estrutura e dados sinteticos e branch privada autorizada; preservar evidencias anteriores.",
+      "Sem divulgar codigo privado, material bruto ou links privados.",
+      "Sem Work/raciocinio alto sem autorizacao expressa."
+    ]
+  }
+}

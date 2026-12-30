@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "G01-P06-B01",
+  "title": "P06-B01: contrato de troca opcional Bardo",
+  "description": "Leitura Instant focada em planejar escolha facultativa por tier, origem/destino, snapshot, confirmacao e persistencia/reconstrucao; rotas reais do motor e UI, sem escrita/teste. Pin candidato conhecido, revalidar antes de aplicar por possivel patch A concorrente.",
+  "criteria": "Campo e algoritmo exatos, controle de circulo, escolha facultativa, max1, origem e reconstrucao, mapear interface e transporte, casos e rollback.",
+  "dependsOn": [
+    "G01-P06-03"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "contractPath": "tarefas/G01-P06-B01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G01-P06-B01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B01.json"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Somente estrutura e dados sinteticos e branch privada autorizada; preservar evidencias anteriores.",
+      "Sem divulgar codigo privado, material bruto ou links privados.",
+      "Sem Work/raciocinio alto sem autorizacao expressa."
+    ]
+  }
+}

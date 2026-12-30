@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "G01-P06-B04",
+  "title": "P06-B04: prova integrada da substituicao Bardo",
+  "description": "Ensaiar motor/UI/worker e reconstrucao integrados da troca, inclusive persistencia, reabertura, tentativas invalidas, tipos de nivel, retrocesso e rollback; preserve controles validos. Revisao independente.",
+  "criteria": "Oitavo B05 e casos positivos/negativos/reconstrucao comprovados; sem homologacao hospedada indevida.",
+  "dependsOn": [
+    "G01-P06-B03"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 94,
+  "attempts": 0,
+  "contractPath": "tarefas/G01-P06-B04.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G01-P06-B04:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B04.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Somente estrutura e dados sinteticos e branch privada autorizada; preservar evidencias anteriores.",
+      "Sem divulgar codigo privado, material bruto ou links privados.",
+      "Sem Work/raciocinio alto sem autorizacao expressa."
+    ]
+  }
+}

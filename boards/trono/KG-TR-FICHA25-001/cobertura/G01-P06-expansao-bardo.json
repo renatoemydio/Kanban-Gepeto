@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "from": "G01-P06-03",
+  "authorization": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+  "scope": "PLAN_EXPANSION",
+  "parent": "G01-P06-04",
+  "additions": [
+    "G01-P06-A",
+    "G01-P06-B01",
+    "G01-P06-B02",
+    "G01-P06-B03",
+    "G01-P06-B04"
+  ],
+  "dependencyUpdate": {
+    "task": "G01-P06-04",
+    "add": [
+      "G01-P06-A",
+      "G01-P06-B04"
+    ]
+  },
+  "reason": "Bard requires actual plan/validation/persistence/rebuild/UI, not a dummy display flag. Seven other cases localized independently. While A locks candidate, read-only B01 design can use pinned source but must revalidate after A. Original P06-04 consolidates all eight, avoids repeating accepted proofs. No arbitrary expansion; 16 packages unchanged."
+}
