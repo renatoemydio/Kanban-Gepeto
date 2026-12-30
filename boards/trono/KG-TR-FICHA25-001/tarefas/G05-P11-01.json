@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "G05-P11-01",
+  "title": "P11: fonte e rota munição por lote declarado",
+  "description": "Conferir uso declarado de quantidade e lote compatível, idempotência e negativos; não debitar por rolagem/consulta. Somente leitura e minuta, sem teste/escrita.",
+  "criteria": "20→17 com declaração de 3; zero/insuficiente/incompatível e repetição mesma operação.",
+  "dependsOn": [
+    "G01"
+  ],
+  "references": [
+    "F00",
+    "E03",
+    "G01",
+    "G02",
+    "F00-P11",
+    "D01",
+    "E00"
+  ],
+  "owner": "Gepeto / Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/G05-P11-01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G05-P11-01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P11-01.json"
+    ],
+    "restrictions": [
+      "Sem main ou producao, nem fichas reais.",
+      "Sem divulgar codigo privado ou dados brutos.",
+      "Sem Work/raciocinio alto sem autorizacao expressa.",
+      "Sem recensear; usar alvo, controle e fonte existentes."
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "G03-02",
+  "title": "G03: implementação/prova da evolução épica",
+  "description": "Aplicar correções estritamente justificadas por G03-01 em candidata privada e validar avanço 20→21, XP, reconstrução, limites; se mecanismos independentes exigirem subfilhos, registrar prova antes de expandir.",
+  "criteria": "Controles reais positivos e negativos, preservação r100 e custódia, sem evolução real, rollback/revisão independente.",
+  "dependsOn": [
+    "G03-01"
+  ],
+  "references": [
+    "F00",
+    "E03",
+    "G01",
+    "G02",
+    "G03",
+    "C03-R01"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/G03-02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G03-02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G03-02.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Sem main ou producao, nem fichas reais.",
+      "Sem divulgar codigo privado ou dados brutos.",
+      "Sem Work/raciocinio alto sem autorizacao expressa.",
+      "Sem recensear; usar alvo, controle e fonte existentes."
+    ]
+  }
+}

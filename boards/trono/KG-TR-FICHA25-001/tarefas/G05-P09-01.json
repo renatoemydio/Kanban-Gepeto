@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "G05-P09-01",
+  "title": "P09: fonte e rota dano e defesas",
+  "description": "Reproduzir B05 dano físico bruto 6→5 e 1→0 RD1; distinguir bruto/resolvido, tipos, PV temporários. Somente leitura e minuta, sem teste/escrita.",
+  "criteria": "Dois alvos B05, já resolvido não reduz novamente, proteções independentes, nenhuma adjudicação de alvo.",
+  "dependsOn": [
+    "G01"
+  ],
+  "references": [
+    "F00",
+    "E03",
+    "G01",
+    "G02",
+    "F00-P09",
+    "B05",
+    "D02",
+    "E00"
+  ],
+  "owner": "Gepeto / Instant",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/G05-P09-01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G05-P09-01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P09-01.json"
+    ],
+    "restrictions": [
+      "Sem main ou producao, nem fichas reais.",
+      "Sem divulgar codigo privado ou dados brutos.",
+      "Sem Work/raciocinio alto sem autorizacao expressa.",
+      "Sem recensear; usar alvo, controle e fonte existentes."
+    ]
+  }
+}

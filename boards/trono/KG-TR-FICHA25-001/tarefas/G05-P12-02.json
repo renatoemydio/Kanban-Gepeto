@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "G05-P12-02",
+  "title": "P12: patch/prova Fúria e condições contextuais",
+  "description": "Aplicar patch mínimo conforme minuta em candidata privada; teste determinístico e controles negativos; preservar demais mecanismos.",
+  "criteria": "RAGE-02 ajustes de atributos/PV, saldo, ativação e término explícitos; sem relógio nem restrição automática de situação narrativa. Revisor independente e rollback, nunca produção.",
+  "dependsOn": [
+    "G05-P12-01"
+  ],
+  "references": [
+    "F00",
+    "E03",
+    "G01",
+    "G02",
+    "F00-P12",
+    "D03",
+    "E00"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/G05-P12-02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G05-P12-02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P12-02.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Sem main ou producao, nem fichas reais.",
+      "Sem divulgar codigo privado ou dados brutos.",
+      "Sem Work/raciocinio alto sem autorizacao expressa.",
+      "Sem recensear; usar alvo, controle e fonte existentes."
+    ]
+  }
+}
