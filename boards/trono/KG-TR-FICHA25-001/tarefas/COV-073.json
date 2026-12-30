@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-071",
+    "COV-072"
+  ],
+  "id": "COV-073",
+  "title": "B03: resolver 36 exceções de efeito e qualificador",
+  "description": "Usar reconciliacao-estatica-v1.json e indice-residual-v1.json, somente grupos EFEITOS_E_PROGRESSAO_DERIVADA (14) e QUALIFICADORES (22). Reusar recibos de origem e fonte já confrontada, catálogo pinado e funções do motor. Retornar matriz compacta exata 36/36 por ID, fonte/recibo, qual efeito ausente ou qualificador e classificação (representação parcial, estruturalmente ausente, manual/não testável, rota comprovada, ou evidência insuficiente). Agrupar IDs equivalentes com critérios claros; não copiar texto da fonte, não repetir teste ou inventar ausência funcional. Saldo não classificável nominal, não mais plano abstrato. Sem gravar/testar.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-073.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-073:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-073.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
