@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3035,
+  "revision": 3044,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3043,7 +3043,16 @@
     "G02-P03-06-FINISH-2-RELEASE",
     "G02-P03-06-FINISH-3-AUTHORIZE",
     "G02-P03-06-FINISH-4-RESERVE",
-    "KG-TR-FICHA25-001-G02-P03-08-01-ATTACH"
+    "KG-TR-FICHA25-001-G02-P03-08-01-ATTACH",
+    "G02-DESIGNS-CLOSE-0-RESULT",
+    "G02-DESIGNS-CLOSE-1-VERIFY",
+    "G02-DESIGNS-CLOSE-2-RELEASE",
+    "G02-DESIGNS-CLOSE-3-RESULT",
+    "G02-DESIGNS-CLOSE-4-VERIFY",
+    "G02-DESIGNS-CLOSE-5-RELEASE",
+    "G02-DESIGNS-CLOSE-6-EXTEND_PLAN",
+    "G02-DESIGNS-CLOSE-7-AUTHORIZE",
+    "G02-DESIGNS-CLOSE-8-RESERVE_MANUAL"
   ],
   "tasks": {
     "A00": {
@@ -42351,9 +42360,13 @@
       "attempts": 1,
       "contractPath": "tarefas/G02-P03-07.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "57f28d7a6a2737a9e0da1b715b674198b039b85d",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-07.json",
+        "blob": "e03600384f08f4ef074e7c9c6b3805239ab4e170"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -42383,7 +42396,20 @@
       },
       "runId": "KG-TR-FICHA25-001-G02-P03-07-01",
       "reservedAt": "2026-12-30T15:43:19.215Z",
-      "chatRef": "CHAT-FICHA25-G02-P03-07-01"
+      "chatRef": "CHAT-FICHA25-G02-P03-07-01",
+      "verification": {
+        "commit": "57f28d7a6a2737a9e0da1b715b674198b039b85d",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-07.json",
+        "blob": "e03600384f08f4ef074e7c9c6b3805239ab4e170"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G02-P03-07-01",
+      "releaseProof": {
+        "commit": "57f28d7a6a2737a9e0da1b715b674198b039b85d",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-07.json",
+        "blob": "e03600384f08f4ef074e7c9c6b3805239ab4e170",
+        "runId": "KG-TR-FICHA25-001-G02-P03-07-01",
+        "outcome": "FINISHED"
+      }
     },
     "G02-P03-08": {
       "id": "G02-P03-08",
@@ -42412,9 +42438,13 @@
       "attempts": 1,
       "contractPath": "tarefas/G02-P03-08.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "c27181e3f77dba994b4788eef83a86761a0eec8b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-08.json",
+        "blob": "7bd010543e0c36b489f48393093a895b094f871b"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -42444,7 +42474,20 @@
       },
       "runId": "KG-TR-FICHA25-001-G02-P03-08-01",
       "reservedAt": "2026-12-30T15:45:47.335Z",
-      "chatRef": "CHAT-FICHA25-G02-P03-08-01"
+      "chatRef": "CHAT-FICHA25-G02-P03-08-01",
+      "verification": {
+        "commit": "c27181e3f77dba994b4788eef83a86761a0eec8b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-08.json",
+        "blob": "7bd010543e0c36b489f48393093a895b094f871b"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G02-P03-08-01",
+      "releaseProof": {
+        "commit": "c27181e3f77dba994b4788eef83a86761a0eec8b",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-08.json",
+        "blob": "7bd010543e0c36b489f48393093a895b094f871b",
+        "runId": "KG-TR-FICHA25-001-G02-P03-08-01",
+        "outcome": "FINISHED"
+      }
     },
     "G02-P03-09": {
       "id": "G02-P03-09",
@@ -42459,7 +42502,13 @@
         "G02-P03-05",
         "G02-P03-06",
         "G02-P03-07",
-        "G02-P03-08"
+        "G02-P03-08",
+        "G02-P03-L01",
+        "G02-P03-L02",
+        "G02-P03-U01",
+        "G02-P03-U02",
+        "G02-P03-O01",
+        "G02-P03-O02"
       ],
       "references": [
         "F00-P03",
@@ -42617,9 +42666,364 @@
           "Não recensear 1.340 posições, reutilizar diagnóstico e fonte exata."
         ]
       }
+    },
+    "G02-P03-L01": {
+      "id": "G02-P03-L01",
+      "title": "P03-L01: elegibilidade historica da conjuracao",
+      "description": "Motor historico: fonte exige classes antes do primeiro ingresso e, especificamente para Discípulo do Vácuo, terceiro círculo naquela data. Implementar mecanismo seletivo por dados e provenance de entrada, prévia/avanço/reconstrução, sem filtro global para classes sem regra. Capturar identidades e círculo elegível pré-ingresso (não círculos atuais) em avanço confirmado; legado somente evidência histórica válida, sem inferir. Uma escolha por concessão salvo both, preserve Teurgo e Bardo.",
+      "criteria": "Teste de classe adquirida depois e círculo atingido depois vs anterior já elegível, prévia/reconstrução e não duplicação; sem alterar produção.",
+      "dependsOn": [
+        "G02-P03-01",
+        "G02-P03-02",
+        "G02-P03-03",
+        "G02-P03-04",
+        "G02-P03-05",
+        "G02-P03-06",
+        "G02-P03-07",
+        "G02-P03-08"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "G02-contratos-p03-p05"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "contractPath": "tarefas/G02-P03-L01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-L01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-L01.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "No re-audit or blanket rule changes; only source-linked mechanism."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G02-P03-L01-01",
+      "reservedAt": "2026-12-30T15:51:20.197Z"
+    },
+    "G02-P03-L02": {
+      "id": "G02-P03-L02",
+      "title": "P03-L02: seis classes vinculadas e Lamina Arcana",
+      "description": "Configuração exata seis registros: Yathrinshee, Lâmina Arcana, Maestro, Mago Adagas, Devoto Guerra e Discípulo Vácuo; requisitos estruturados específicos da Lâmina 6 grad/2º arcano; preserve atestação, não prometer proficiência integral. Aplicar flags históricos apenas conforme fontes e L01; Yathrinshee ambos, não confundir NC Necromante; Teurgo controle.",
+      "criteria": "B05 Yathrinshee e 23 observações-alvo brutas COV022/067 pertinentes às seis classes (13+10; sobreposição B05 não somada), preservar toda a tabela e IDs exatos; positivos, negativos, escolha/tradição, ausência de canal próprio, histórico/NC/slots; P05 separado. Ensaios reais isolados e revisão independente.",
+      "dependsOn": [
+        "G02-P03-L01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "G02-contratos-p03-p05"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 97,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-L02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-L02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-L02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "No re-audit or blanket rule changes; only source-linked mechanism."
+        ]
+      }
+    },
+    "G02-P03-U01": {
+      "id": "G02-P03-U01",
+      "title": "P03-U01: motor nativo Sacerdote Ur",
+      "description": "Implementar canal próprio ref6213 (nome/ID canônico, table 2–20, slots zero vs indisponível, preparação WIS, NC especial, não alterar outros canais). Reutilizar BASE_CASTERS/BOOK_CASTING/CASTING/caster_class_id/native planning, sync/reservas e reconstrução, sem domínios, sem renunciar automaticamente a canal anterior. Distinguir lista clerical via alias, não concessões de clérigo.",
+      "criteria": "B05 próprio tier2, alvos positivos/negativos, NC mago vs ex-clérigo, zero/ausente, reconstrução com identidade e sem duplicidade; não publicar.",
+      "dependsOn": [
+        "G02-P03-L02"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "G02-contratos-p03-p05"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-U01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-U01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-U01.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "No re-audit or blanket rule changes; only source-linked mechanism."
+        ]
+      }
+    },
+    "G02-P03-U02": {
+      "id": "G02-P03-U02",
+      "title": "P03-U02: lista e uso real do canal Ur",
+      "description": "Integrar lista/classe clerical como alias de canal próprio (motor de validação catálogo e suplemento, UI/worker e seleção de magia), preservar ausência de domínios e outras classes, teste real de preparar/consumir/reabrir.",
+      "criteria": "Nenhuma duplicação de catálogo ou canal real; integração browser/worker/SQLite sintético, seleção válida/inelegível, preserve demais canais.",
+      "dependsOn": [
+        "G02-P03-U01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "G02-contratos-p03-p05"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 95,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-U02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-U02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-U02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "No re-audit or blanket rule changes; only source-linked mechanism."
+        ]
+      }
+    },
+    "G02-P03-O01": {
+      "id": "G02-P03-O01",
+      "title": "P03-O01: Ollam dois caminhos e politica",
+      "description": "Canal condicional Ollam ref5679 conforme regra anterior ao ingresso: linked2/3/4 ou own NC tier−1, ramos exclusivos fixados historicamente. Implementar política de domínios/conversão somente após aprovação específica do usuário; reutilizar infraestrutura Ur sem confundir NC nem acrescentar níveis clérigo.",
+      "criteria": "Três casos COV022, tier1/5 negativos linked, own tier1 sem slots/tier5 NC4, política aprovada, outro caster posterior não muda ramo; reconstrução e não duplicação.",
+      "dependsOn": [
+        "G02-P03-U02"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "G02-contratos-p03-p05"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 94,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-O01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": "OLLAM_POLICY_EXPLICIT",
+      "triggerSatisfied": false,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-O01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-O01.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "No re-audit or blanket rule changes; only source-linked mechanism."
+        ]
+      }
+    },
+    "G02-P03-O02": {
+      "id": "G02-P03-O02",
+      "title": "P03-O02: prova integrada Ollam",
+      "description": "Provar fluxos vinculados e own, escolhas, reabertura/reconstrução e rollback, política registrada e UI/worker real, preserve Ur/Bardo/Teurgo.",
+      "criteria": "Casos positivos/negativos e dois regimes não simultâneos; sem publicação, prova independente.",
+      "dependsOn": [
+        "G02-P03-O01"
+      ],
+      "references": [
+        "F00-P03",
+        "B05",
+        "COV-022",
+        "COV-067",
+        "G02-contratos-p03-p05"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 93,
+      "attempts": 0,
+      "contractPath": "tarefas/G02-P03-O02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G02-P03-O02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G02-P03-O02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "No re-audit or blanket rule changes; only source-linked mechanism."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-30T15:46:36.047Z",
+  "updatedAt": "2026-12-30T15:51:20.197Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -54760,6 +55164,42 @@
     "KG-TR-FICHA25-001-G02-P03-08-01-ATTACH": {
       "fingerprint": "334e9f9fce605aedf347b1faf94ced6f71d71f3e0cde047dc90c01b8ddf1a345",
       "revision": 3035
+    },
+    "G02-DESIGNS-CLOSE-0-RESULT": {
+      "fingerprint": "26e3223c51c8b8d73a23f19f3674d9009b1678b351f5e34eb05af8ff3560fa3e",
+      "revision": 3036
+    },
+    "G02-DESIGNS-CLOSE-1-VERIFY": {
+      "fingerprint": "38d1de55b36955d227fae3bcd8276aa6837765cdf90a9499d5fc0ac401657f7c",
+      "revision": 3037
+    },
+    "G02-DESIGNS-CLOSE-2-RELEASE": {
+      "fingerprint": "e718d881a082ac021f209dc8c46bdca4d1e1c8e102ab5b81c22acf9a10914f15",
+      "revision": 3038
+    },
+    "G02-DESIGNS-CLOSE-3-RESULT": {
+      "fingerprint": "05bfeeebee9d91315eda026ab322f11ab93767dce5317ec791ec52004c1b8d1c",
+      "revision": 3039
+    },
+    "G02-DESIGNS-CLOSE-4-VERIFY": {
+      "fingerprint": "b22bd74705965eeb66db1485e0633f622038f33ee7b63aeb61f519139caaa077",
+      "revision": 3040
+    },
+    "G02-DESIGNS-CLOSE-5-RELEASE": {
+      "fingerprint": "74010ae84d0b3c772393eb9042d45dc7a0945ddac773f1088f49e04a9ecd3a17",
+      "revision": 3041
+    },
+    "G02-DESIGNS-CLOSE-6-EXTEND_PLAN": {
+      "fingerprint": "4556637b4bf8d26c833f5bce3be21abd1c6962a78be1d9124c38f48e5078d299",
+      "revision": 3042
+    },
+    "G02-DESIGNS-CLOSE-7-AUTHORIZE": {
+      "fingerprint": "efbbd8f5f9b456058cf942a781345bf26458e65f81f65fca5b2ca3b4f91e47fe",
+      "revision": 3043
+    },
+    "G02-DESIGNS-CLOSE-8-RESERVE_MANUAL": {
+      "fingerprint": "15b73960d2c031950ff99cc070d633ac7b3637137451a11f6554dc77f9caf9e1",
+      "revision": 3044
     }
   },
   "planExpansions": [
@@ -57184,6 +57624,44 @@
         "G02-P05-02"
       ],
       "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "G02-DESIGNS-CLOSE-6-EXTEND_PLAN",
+      "proof": {
+        "commit": "686b68f6b4235749e7a5906f7122f95dda9926bb",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/G02-P03-expansao-mecanismos.json",
+        "blob": "542591849f57dec4518daaffc3c88e523a0962e5"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "G02-P03-L01",
+        "G02-P03-L02",
+        "G02-P03-U01",
+        "G02-P03-U02",
+        "G02-P03-O01",
+        "G02-P03-O02"
+      ],
+      "dependencyUpdates": {
+        "G02-P03-09": [
+          "G02-P03-01",
+          "G02-P03-02",
+          "G02-P03-03",
+          "G02-P03-04",
+          "G02-P03-05",
+          "G02-P03-06",
+          "G02-P03-07",
+          "G02-P03-08",
+          "G02-P03-L01",
+          "G02-P03-L02",
+          "G02-P03-U01",
+          "G02-P03-U02",
+          "G02-P03-O01",
+          "G02-P03-O02"
+        ]
+      }
     }
   ]
 }
