@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2806,
+  "revision": 2810,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2814,7 +2814,11 @@
     "FICHA25-DPAIR8-RELEASE-D03-R03",
     "FICHA25-DPAIR8-RESULT-D02",
     "FICHA25-DPAIR8-VERIFY-D02",
-    "FICHA25-DPAIR8-RELEASE-D02"
+    "FICHA25-DPAIR8-RELEASE-D02",
+    "FICHA25-D03-GATE-REOPEN-D03-V2",
+    "FICHA25-D03-GATE-D03-TRIGGER",
+    "FICHA25-D03-GATE-D03-PRIO",
+    "FICHA25-D03-GATE-RESERVE-D03-V2"
   ],
   "tasks": {
     "A00": {
@@ -5451,16 +5455,16 @@
       "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": true,
-      "version": "1",
-      "priority": 50,
-      "attempts": 0,
+      "version": "2",
+      "priority": 95,
+      "attempts": 1,
       "contractPath": "tarefas/D03.json",
-      "authorized": false,
-      "status": "BLOQUEADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "CONDITION_CHILDREN_MATERIALIZED",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "KG",
@@ -5491,6 +5495,19 @@
           "humanReceipt": null,
           "checkpoints": [],
           "rejection": null
+        },
+        {
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
         }
       ],
       "invalidation": {
@@ -5505,8 +5522,17 @@
           "scope": "AUDIT_2_5_DIAGNOSTIC"
         }
       },
-      "blockedFrom": "INVALIDADA",
-      "blockReason": "DEPENDENCIA_INVALIDADA"
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "triggerProof": {
+        "commit": "62a5448928cae4cd9b2f11ffc5c730b609694630",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/D03-condition-status.json",
+        "blob": "468bfa004a3e1b2e9769ca63045c80ea4419d4a1"
+      },
+      "runId": "KG-TR-FICHA25-001-D03-V2-01",
+      "reservedAt": "2026-12-30T07:40:56.805Z"
     },
     "D04": {
       "id": "D04",
@@ -39616,7 +39642,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T07:40:18.517Z",
+  "updatedAt": "2026-12-30T07:40:56.805Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -50841,6 +50867,22 @@
     "FICHA25-DPAIR8-RELEASE-D02": {
       "fingerprint": "65efb417f1ca197be107ca2b6d354e1fcf33b5138cb286a004c72ee0fa6f8db1",
       "revision": 2806
+    },
+    "FICHA25-D03-GATE-REOPEN-D03-V2": {
+      "fingerprint": "8897a266b45989e20c00c4ab50f22660cec36e1cdeacf1a2342f39ef84fd80db",
+      "revision": 2807
+    },
+    "FICHA25-D03-GATE-D03-TRIGGER": {
+      "fingerprint": "e0964096d7fff13af78b3792adbbafde58107af2069ff8a7ca5ca253c8eeac4b",
+      "revision": 2808
+    },
+    "FICHA25-D03-GATE-D03-PRIO": {
+      "fingerprint": "b0dbe5ee565f2d328a6a971ff44f52650b6eb21ff1d768e5321f0963683d4ca0",
+      "revision": 2809
+    },
+    "FICHA25-D03-GATE-RESERVE-D03-V2": {
+      "fingerprint": "a1fbe810eb43db516e7bffd04f3f7b7043545fdd86cd71abcbbc966523173327",
+      "revision": 2810
     }
   },
   "planExpansions": [
