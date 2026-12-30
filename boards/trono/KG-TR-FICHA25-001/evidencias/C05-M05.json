@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "C05-M05",
+  "version": "1",
+  "runId": "KG-TR-FICHA25-001-C05-M05-01",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-C05-M05-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "sourceCode": {
+    "metamagia": "ea0011f4f45e1b5e82a2ca2b5b0a6123bce5c4c9",
+    "supplements": "d2f5fc74b5fd97e72c3af0b8b814d88f5bdeb000",
+    "supplementRoutes": "77c7af298d08f5f797daeb82997e7647a5c89eb2",
+    "coordinatorReadback": true
+  },
+  "audit": {
+    "scope": "Five exact PHBII supplement IDs, C01/C03 reused; primary source directly verified",
+    "classification": [
+      [
+        "sup-10053",
+        "fixed +1; fire descriptor, extra damage and penalty conditional on failed save",
+        "PHBII91"
+      ],
+      [
+        "sup-10055",
+        "fixed +2, excludes personal range; adjacent location, trigger or 1h expiry, trap handling",
+        "PHBII91"
+      ],
+      [
+        "sup-10056",
+        "fixed +1, cold descriptor + area, terrain and damage effect",
+        "PHBII91"
+      ],
+      [
+        "sup-10064",
+        "fixed +1, summoning subschool, separate touch spell up to 3rd circle and second resource consumption",
+        "PHBII92"
+      ],
+      [
+        "sup-10065",
+        "fixed +1, held weapon/ammunition touch spell, 1minute expiration, projectile miss dissipates; not launcher",
+        "PHBII92"
+      ]
+    ],
+    "counts": {
+      "fixedSlot": 5
+    },
+    "findings": [
+      "All five require correct slot calculation; combat/terrain/trigger resolution separate. Imbued summoning uniquely involves additional spell consumption; use atomic/idempotent state review, not automatic extra payment without source.",
+      "Worker source-code lookup incomplete; C03 exact route evidence retained. Current authorization confirmed by coordinator via live r2625, M05 run attached after r2619 as expected. No presumed five universal defects."
+    ],
+    "coordinatorReview": "Primary source directly read from authorized user PHBII file, all five match, add exact range exclusions and ammunition/second resource boundaries."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:C05-M05:MINUTA",
+  "noFunctionalPublication": true
+}
