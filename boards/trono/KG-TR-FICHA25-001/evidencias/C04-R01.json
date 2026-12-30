@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "version": "1",
+  "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+  "executorMode": "INSTANT",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "sourcePin": "ed835f8cbf32927853a29173dac86c811b9b953c",
+  "noFunctionalPublication": true,
+  "taskId": "C04-R01",
+  "runId": "KG-TR-FICHA25-001-C04-R01-01",
+  "executorChat": "CHAT-FICHA25-C04-R01-01",
+  "sourceCode": {
+    "metamagicBlob": "ea0011f4f45e1b5e82a2ca2b5b0a6123bce5c4c9",
+    "legendLoreBlob": "20dbb743383f55a7a6287aa1c3a73641d5ca897d",
+    "expansionBlob": "327d2a15daef5006f709139f33a461a641189e29",
+    "coordinatorReadback": true
+  },
+  "audit": {
+    "total": 2,
+    "individual": [
+      {
+        "id": "srd:magia:legend-lore",
+        "source": "Livro do Jogador, cadastro 213; conditional casting times primary source inspected by worker",
+        "castingTimeField": "Veja o texto",
+        "expected": "variable/conditional with all source cases",
+        "observed": "unknown from static classifier; prior historical test consistent",
+        "classification": "NC_CONDITIONAL_EXECUTION_TIME_NOT_STRUCTURED",
+        "impact": "conservative eligibility excludes short/round; retain conditional execution and durations distinct"
+      },
+      {
+        "id": "livro:magia:sup-8016",
+        "source": "Livro do Jogador para Faerûn PDF113, field not printed per primary source inspection",
+        "castingTimeField": "Não indicado no verbete",
+        "expected": "undefined explicitly in adopted entry; default standard action tentative interpretation, not verified for this spell",
+        "observed": "unknown from static classifier",
+        "classification": "LD_OR_DN_SPECIFIC_SOURCE_OMISSION_NOT_PROVEN_DEFECT",
+        "impact": "no silent assignment as short; preserve source gap and potential decision, not universal malfunction"
+      }
+    ],
+    "coordinatorCorrection": "Worker could not recover actual function, but coordinator read time_class at verified pin: it normalizes castingTime, short/round regex, long for recognized time units; falls through to unknown. Both exact catalogue values verified. The rule that most spells are standard actions is not proof for this particular omitted field; preserve qualified hypothesis or later authorized source/decision. No new test, no all-spells inference."
+  },
+  "newTests": 0,
+  "privateRef": "PRIVATE_MAPPING:KG-TR-FICHA25-001:C04-R01:MINUTA"
+}
