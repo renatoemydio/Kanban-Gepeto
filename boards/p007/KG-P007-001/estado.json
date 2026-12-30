@@ -1,15 +1,32 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 1,
-  "status": "PAUSADO",
+  "revision": 4,
+  "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
   "maxParallel": 8,
   "coordinatorLease": null,
   "scheduleRef": null,
-  "appliedEvents": [],
-  "eventReceipts": {},
+  "appliedEvents": [
+    "P007-A01-START-20261230-0",
+    "P007-A01-START-20261230-1",
+    "P007-A01-START-20261230-2"
+  ],
+  "eventReceipts": {
+    "P007-A01-START-20261230-0": {
+      "fingerprint": "5bdc8a4ab97728dab3583757d23e07ed770dea163c5e1dfa8525066120a28a12",
+      "revision": 2
+    },
+    "P007-A01-START-20261230-1": {
+      "fingerprint": "d0a033c5c2f51ffd0c75ba8ffcd336a9aaa972889f588d242bda82e57c85deff",
+      "revision": 3
+    },
+    "P007-A01-START-20261230-2": {
+      "fingerprint": "8e46677392fd017e33c5340fb2e7cdb36ae927b14e9c4ccb17b753f1a16233d4",
+      "revision": 4
+    }
+  },
   "tasks": {
     "A01": {
       "schemaVersion": 1,
@@ -31,13 +48,13 @@
       "priority": 100,
       "attempts": 0,
       "contractPath": "tarefas/A01.json",
-      "authorized": false,
+      "authorized": true,
       "status": "PLANEJADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
       "trigger": "P007_TRIGGER_A01",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "PRIVATE_MAPPING:KG-P007-001:A01:CONTRACT"
@@ -50,6 +67,15 @@
           "Nenhum dado privado ou vínculo resolvível ao público.",
           "Sem autorização de execução implícita; não alterar estado/global pelo executor."
         ]
+      },
+      "triggerProof": {
+        "commit": "3e276975a458dd1a8bdc8f1a01c9b95f29c53557",
+        "path": "boards/p007/KG-P007-001/provas/source-and-mandate.json",
+        "blob": "37ff5aaa5b8082d499d5b5b210739b3393c0eae5"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-START-INDEPENDENT-20261230-1608",
+        "scope": "P007_SCOPE_A01"
       }
     },
     "A02": {
@@ -6038,5 +6064,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T19:17:43.167Z"
+  "updatedAt": "2026-12-30T19:17:45.559Z"
 }
