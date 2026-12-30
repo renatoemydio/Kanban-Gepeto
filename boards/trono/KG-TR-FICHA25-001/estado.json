@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2885,
+  "revision": 2888,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2893,7 +2893,10 @@
     "KG-TR-FICHA25-001-E03-V2-01-ATTACH",
     "KG-TR-FICHA25-001-E03-V2-01-RESULT",
     "KG-TR-FICHA25-001-E03-V2-01-VERIFY",
-    "KG-TR-FICHA25-001-E03-V2-01-RELEASE"
+    "KG-TR-FICHA25-001-E03-V2-01-RELEASE",
+    "AUTH-FICHA25-E03-ACEITE-20261230-1014-E03-ACCEPT",
+    "AUTH-FICHA25-E03-ACEITE-20261230-1014-F00-REOPEN",
+    "AUTH-FICHA25-E03-ACEITE-20261230-1014-F00-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -6562,7 +6565,7 @@
       "attempts": 1,
       "contractPath": "tarefas/E03.json",
       "authorized": true,
-      "status": "AGUARDANDO_ACEITE",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
@@ -6649,6 +6652,11 @@
         "blob": "e78affdbe5011fc34082cd8caea7e340ffeb94c9",
         "runId": "KG-TR-FICHA25-001-E03-V2-01",
         "outcome": "FINISHED"
+      },
+      "approval": {
+        "receiptId": "AUTH-FICHA25-E03-ACEITE-20261230-1014",
+        "version": "2",
+        "blob": "e78affdbe5011fc34082cd8caea7e340ffeb94c9"
       }
     },
     "F00": {
@@ -6671,12 +6679,12 @@
       "authorizationScope": "AUDIT_2_5_PLAN",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": true,
-      "version": "1",
+      "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/F00.json",
-      "authorized": false,
-      "status": "BLOQUEADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -6711,6 +6719,19 @@
           "humanReceipt": null,
           "checkpoints": [],
           "rejection": null
+        },
+        {
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
         }
       ],
       "invalidation": {
@@ -6725,8 +6746,12 @@
           "scope": "AUDIT_2_5_DIAGNOSTIC"
         }
       },
-      "blockedFrom": "INVALIDADA",
-      "blockReason": "DEPENDENCIA_INVALIDADA"
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-E03-ACEITE-20261230-1014",
+        "scope": "AUDIT_2_5_PLAN"
+      },
+      "runId": "KG-TR-FICHA25-001-F00-V2-01",
+      "reservedAt": "2026-12-30T13:14:50.449Z"
     },
     "F01": {
       "id": "F01",
@@ -40310,7 +40335,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T12:55:19.763Z",
+  "updatedAt": "2026-12-30T13:14:50.449Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -51851,6 +51876,18 @@
     "KG-TR-FICHA25-001-E03-V2-01-RELEASE": {
       "fingerprint": "b047a95f19367674ea35795b72b20856e342ef758004e0bab72cf70f63bb8820",
       "revision": 2885
+    },
+    "AUTH-FICHA25-E03-ACEITE-20261230-1014-E03-ACCEPT": {
+      "fingerprint": "add44fd40dceebee52c8ba008816ce37e72bc09fe36e17d5004636d595f4671e",
+      "revision": 2886
+    },
+    "AUTH-FICHA25-E03-ACEITE-20261230-1014-F00-REOPEN": {
+      "fingerprint": "d62e4dfc9b92299926345c5bf7d4a20befc5d4032a6d145ecdb87531e6f09a37",
+      "revision": 2887
+    },
+    "AUTH-FICHA25-E03-ACEITE-20261230-1014-F00-RESERVE": {
+      "fingerprint": "fa3c085335f2e1c724d543b4fa560c63d37eaf0f8c165b4e05e52bd51e96113a",
+      "revision": 2888
     }
   },
   "planExpansions": [
