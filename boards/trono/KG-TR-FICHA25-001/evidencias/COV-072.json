@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "COV-072",
+  "runId": "KG-TR-FICHA25-001-COV-072-01",
+  "version": "1",
+  "executorMode": "INSTANT",
+  "executorChat": "CHAT-FICHA25-COV-072-01",
+  "executorTerminal": true,
+  "executorWrite": false,
+  "coordinatorValidation": {
+    "authorizationAndLiveReservationVerified": true,
+    "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+    "privateReference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:COV-072:MINUTA",
+    "noFunctionalProof": true,
+    "sourcePinVerified": true,
+    "deterministicStaticJoinVerified": true
+  },
+  "audit": {
+    "scope": "B03_MECHANISM_DIAGNOSIS_AND_STRUCTURAL_JOIN",
+    "mechanisms": 8,
+    "priorTests": [
+      "COV-062",
+      "COV-065",
+      "COV-067",
+      "COV-070",
+      "COV-071"
+    ],
+    "positionJoin": {
+      "total": 1340,
+      "unique": 1340,
+      "classes": 171,
+      "genericFallback": 927,
+      "dedicatedOrCommonDescriptions": 413,
+      "notRuntime": true
+    },
+    "residualJoin": {
+      "total": 656,
+      "CASTING_CONFIG_ABSENT": 334,
+      "castingClasses": 49,
+      "FEATURE_LEVEL_EMPTY": 154,
+      "featureClasses": 25,
+      "otherJoinedRequiringSemanticReview": 168,
+      "sidecar": "cobertura/reconciliacao-estatica-v1.json",
+      "blob": "10e4fda5695fe8c5da9ba773255f82f678bf580a"
+    },
+    "coordinatorCorrection": "Independent deterministic join confirms 334 source-indexed casting/manifestation omission IDs across 49 classes lack the relevant casting field, and all 154 later-level omission groups across 25 classes join to empty catalogue feature levels. Does not prove every omitted element or runtime absence; the remaining 168 require semantic/route review. All indexed positions rejoined one-to-one, 927 generic fallbacks and 413 description entries. No new index count or source omissions. Preserve B04 and integrated B05 gate.",
+    "limitations": "Not full B03 closure. No broad inference from catalogue or route alone, no repeated tests, no implementation or homologation.",
+    "newlyIndexed": 0
+  },
+  "noFunctionalPublication": true
+}
