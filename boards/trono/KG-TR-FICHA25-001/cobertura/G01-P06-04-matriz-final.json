@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "task": "G01-P06-04",
+  "scope": "eight B05 observations P06 in isolated candidate; P02 historical return closed separately; four remaining B05 observations assigned P03 (two casting) and P09 (two reduction)",
+  "candidateRef": "PRIVATE_MAPPING:FICHA25:CANDIDATE_P06_FINAL",
+  "b05Source": {
+    "commit": "4c664f01359eb11e6ca87eb7a226a4b0fe8cb496",
+    "path": "boards/trono/KG-TR-FICHA25-001/evidencias/B05-resultados-v2.json",
+    "blob": "bbdd56951513f1ee0080d2ee1d412f2314e22f1d"
+  },
+  "b05OriginalDivergences": 13,
+  "p06TargetCases": 8,
+  "p06Matched": 8,
+  "p02SeparateCases": 1,
+  "otherPackageCases": 4,
+  "caseMap": [
+    {
+      "case": "Druid earned Nature total (1 rank, Int 10, class +2)",
+      "baselineMatched": false,
+      "expected": 3,
+      "baselineObserved": 1,
+      "candidateProof": {
+        "task": "G01-P06-A",
+        "test": "P06-D-NATURE",
+        "expected": 3,
+        "observed": 3,
+        "match": true
+      }
+    },
+    {
+      "case": "Druid earned Survival total (1 rank, Wis14, class +2)",
+      "baselineMatched": false,
+      "expected": 5,
+      "baselineObserved": 3,
+      "candidateProof": {
+        "task": "G01-P06-A",
+        "test": "P06-D-SURVIVAL",
+        "expected": 5,
+        "observed": 5,
+        "match": true
+      }
+    },
+    {
+      "case": "Druid automatic language after guided level-one grant",
+      "baselineMatched": false,
+      "expected": true,
+      "baselineObserved": false,
+      "candidateProof": {
+        "task": "G01-P06-A",
+        "test": "P06-D-INITIAL-LANGUAGE",
+        "expected": true,
+        "observed": true,
+        "match": true
+      }
+    },
+    {
+      "case": "Actual cleric level-two plan enables domain Survival",
+      "baselineMatched": false,
+      "expected": true,
+      "baselineObserved": false,
+      "candidateProof": {
+        "task": "G01-P06-A",
+        "test": "P06-C-SURVIVAL-CLASS",
+        "expected": true,
+        "observed": true,
+        "match": true
+      }
+    },
+    {
+      "case": "Actual cleric level-two plan enables domain Bluff",
+      "baselineMatched": false,
+      "expected": true,
+      "baselineObserved": false,
+      "candidateProof": {
+        "task": "G01-P06-A",
+        "test": "P06-C-BLUFF-CLASS",
+        "expected": true,
+        "observed": true,
+        "match": true
+      }
+    },
+    {
+      "case": "Actual cleric level-two plan applies domain Survival cost",
+      "baselineMatched": false,
+      "expected": 1,
+      "baselineObserved": 2,
+      "candidateProof": {
+        "task": "G01-P06-A",
+        "test": "P06-C-SURVIVAL-COST",
+        "expected": 1,
+        "observed": 1,
+        "match": true
+      }
+    },
+    {
+      "case": "Hospitalario acquired martial/simple weapon class grant on projected state",
+      "baselineMatched": false,
+      "expected": true,
+      "baselineObserved": false,
+      "candidateProof": {
+        "task": "G01-P06-A",
+        "test": "P06-H-SIMPLE-MARTIAL",
+        "expected": [
+          "arma_simples",
+          "arma_marcial"
+        ],
+        "observed": [
+          "arma_simples",
+          "arma_marcial"
+        ],
+        "match": true
+      }
+    },
+    {
+      "case": "Bard fifth level guided plan exposes distinct optional exchange",
+      "baselineMatched": false,
+      "expected": true,
+      "baselineObserved": false,
+      "candidateProof": {
+        "task": "G01-P06-B04",
+        "test": "B04-UI-ONLY-ELIGIBLE-TIERS",
+        "expected": [
+          5,
+          8
+        ],
+        "observed": [
+          5,
+          8
+        ],
+        "match": true
+      }
+    }
+  ],
+  "receipts": {
+    "G01-P06-A": {
+      "commit": "fe78184ab68bc286f0e404f49248d9835783f282",
+      "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-A.json",
+      "blob": "fe55222d8d769c61d6e1d0cb4aaaa78e78e27ec3"
+    },
+    "G01-P06-B02": {
+      "commit": "1bbd24aaa5247ac2e5f21ac0c347975fdc5441a7",
+      "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B02.json",
+      "blob": "24929256e714f9ef9155362b03f9bc1d5df006cf"
+    },
+    "G01-P06-B03": {
+      "commit": "7c6447cf000f1d457ee4339d36ee5138ea574a32",
+      "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B03.json",
+      "blob": "d8055f16a807aa49b849773fbdc3e30550ceb887"
+    },
+    "G01-P06-B04": {
+      "commit": "6361b029b3d5fe3428f1b144107d3b4d8011092f",
+      "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B04.json",
+      "blob": "cd07c4ec30da727c6240754208dcae3302117a31"
+    },
+    "G01-P02-03": {
+      "commit": "76780fbf92ffbc9233c01d1723761b904fc6856d",
+      "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P02-03.json",
+      "blob": "d00f553a8ea3e62d8fbea0e9690e935f1dc4ae36"
+    }
+  },
+  "regression": {
+    "p06A": 39,
+    "p02Adjacent": 14,
+    "matched": 53,
+    "errors": 0,
+    "repeatOnIntegratedCandidateNotNewCoverage": true,
+    "logHashes": [
+      {
+        "count": 20,
+        "sha256": "d9b14177794d4de86c6cc1ca95b4eff3c2732be78c0e1dae6bf6c1b03ec73228"
+      },
+      {
+        "count": 11,
+        "sha256": "7d37020295d3e20b9cedc3fcee352d225f9dadf431a009433d0eca84dfd616ae"
+      },
+      {
+        "count": 3,
+        "sha256": "ce5f719097373feaa5218184aafb168c2a24b22c00f28ce5861d16f6a30af372"
+      },
+      {
+        "count": 3,
+        "sha256": "53e2a0cfceba4711326d2c19762627d5a6f3019778ed2268200cb4b6ec52503e"
+      },
+      {
+        "count": 2,
+        "sha256": "e6647f06cf122bda360439e404712d0a89afca796d9aba77ef17ffccbcbd2682"
+      },
+      {
+        "count": 8,
+        "sha256": "4d08ad300467d2434b6c7f135d855397cd569542c38822b2b5a911dcec2a8609"
+      },
+      {
+        "count": 6,
+        "sha256": "064a8249f4dfc28481c606178aea70f1ac620278ca68531cf33078ab39790ca2"
+      }
+    ]
+  },
+  "allElevenPriorChildrenCompleteReleased": true,
+  "testedCandidateChangedFilesSinceP04": 8,
+  "allEightExactCandidateBytesVerified": true,
+  "originalMainUnchanged": true,
+  "proofSHA256": "d9666e836fd140b8090b932c29c6a9161b03be33ec50c90b34c902d1c66ce92b",
+  "functionalHomologation": false,
+  "productionChanged": false,
+  "publicationAuthorized": false
+}
