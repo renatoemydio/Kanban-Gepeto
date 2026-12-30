@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-063",
+    "COV-064"
+  ],
+  "id": "COV-065",
+  "title": "B03: fixtures finitos de conjuração por mecanismo",
+  "description": "Ler COV-022, COV-062, índice-residual-v1.json e fonte primária dos casos ref-6071, ref-6078, ref-6091, ref-6213, ref-8168, ref-8177 e ref-8182, no recorte já indexado. Não reindexar. Identificar a rota concreta de cada modalidade: própria, avanço seletivo, divina, manifestação, escolha alternativa e progressão dupla; corrigir IDs pelo catálogo canônico. No código pinado, localizar função/arquivo da rota e especificar no máximo 8 fixtures sintéticos mínimos, entradas exactas, nível, saída esperada, controle positivo/negativo, e se cada rota pode ser chamada diretamente. Priorizar lacunas distintas em relação aos 25 testes COV-022. Entregar plano executável de teste; não alegar que rodou, não escrever nem homologar.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-065.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-065:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-065.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

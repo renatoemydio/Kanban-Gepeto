@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-063",
+    "COV-064"
+  ],
+  "id": "COV-066",
+  "title": "B04: fixtures finitos de elegibilidade e escolhas persistentes",
+  "description": "Ler COV-011, COV-064 e B04. Verificar no catálogo e etapas reais do motor pinado as rotas de elegibilidade de Lâmina Arcana (conhecimentos, graduações e demais requisitos aplicáveis), perda/retorno de requisitos e escolha persistente condicionada. Corrigir IDs pelo catálogo; reutilizar controles de COV-011 e não repetir reindexação. Entregar no máximo 6 fixtures sintéticos mínimos com entradas, saída esperada, função/arquivo real, condição negativa/positiva e limites; diferenciar rota ausente de teste ainda não realizado. Não escrever, testar, alterar ficha nem homologar.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-066.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-066:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-066.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
