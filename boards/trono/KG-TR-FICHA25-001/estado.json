@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2814,
+  "revision": 2820,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2822,7 +2822,13 @@
     "FICHA25-D03-GATE-ATTACH",
     "FICHA25-D03-V2-RESULT-D03",
     "FICHA25-D03-V2-VERIFY-D03",
-    "FICHA25-D03-V2-RELEASE-D03"
+    "FICHA25-D03-V2-RELEASE-D03",
+    "FICHA25-D05-EXTEND-3",
+    "FICHA25-D05-AUTH-D05-R01",
+    "FICHA25-D05-AUTH-D05-R02",
+    "FICHA25-D05-AUTH-D05-R03",
+    "FICHA25-D05-RESERVE-D05-R01",
+    "FICHA25-D05-RESERVE-D05-R02"
   ],
   "tasks": {
     "A00": {
@@ -39663,9 +39669,178 @@
         "runId": "KG-TR-FICHA25-001-D04-R03-01",
         "outcome": "FINISHED"
       }
+    },
+    "D05-R01": {
+      "id": "D05-R01",
+      "title": "Tesouro e transferência física: conservação",
+      "description": "§33.5, §44.1, D04-R02: distinguir valor declarado/estimado, moedas e transferência de itens/portadores com identidade única; confrontar dominio coin, inventory_bulk, inventario_unidades, inventario_carga e movimentos/quantidades. Caso residual composto antes/depois para saldo e massa, cisão/reunião e destino inválido; não repetir limites 234, provas de XP nem alterar inventário real.",
+      "criteria": "Fonte/localizador, pin do código, prova anterior ou lacuna concreta e caso mínimo positivo/negativo futuro; sem repetição, sem novos testes.",
+      "dependsOn": [
+        "D03",
+        "D04"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO",
+        "FONTES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 95,
+      "attempts": 1,
+      "contractPath": "tarefas/D05-R01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D05-R01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D05-R01.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta, sem teste, alteração de ficha/sessão/código/regra ou publicação.",
+          "Preservar provas aceitas e fonte protegida, não inferir ausência de implementação por falta de demonstração."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-D05-R01-01",
+      "reservedAt": "2026-12-30T07:45:59.134Z"
+    },
+    "D05-R02": {
+      "id": "D05-R02",
+      "title": "Consumíveis e recursos: transação composta e replay",
+      "description": "C07 I07–I25, B05 e D01/D03: reutilizar débito idempotente, gasto rejeitado, wand esgotada e duração explícita; confrontar quick_use, quick_batch, consumables, inventory_lifecycle, equipamentos_combate e comandos reais. Delimitar somente combinação diferente de consumo/recurso/estado, lote/rejeição e preservação de saldos; distinguir cálculo e adjudicação, sem novo teste nesta fase.",
+      "criteria": "Fonte/localizador, pin do código, prova anterior ou lacuna concreta e caso mínimo positivo/negativo futuro; sem repetição, sem novos testes.",
+      "dependsOn": [
+        "D03",
+        "D04"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO",
+        "FONTES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 94,
+      "attempts": 1,
+      "contractPath": "tarefas/D05-R02.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D05-R02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D05-R02.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta, sem teste, alteração de ficha/sessão/código/regra ou publicação.",
+          "Preservar provas aceitas e fonte protegida, não inferir ausência de implementação por falta de demonstração."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "runId": "KG-TR-FICHA25-001-D05-R02-01",
+      "reservedAt": "2026-12-30T07:45:59.134Z"
+    },
+    "D05-R03": {
+      "id": "D05-R03",
+      "title": "Persistência e isolamento: exportação, reabertura e concorrência",
+      "description": "§§37,39.3 e B05/C07: preservar teste XP 22.723 bytes, seis testes coleção, simulações autoria/replay/revogação e 11 tabelas; não repetir. Confrontar browser_bridge, worker/index.mjs, histórico, revisão e chave idempotente, export/import com saldos e efeitos independentes, isolamento sintético de coleções/contas e reabertura. Identificar somente lacuna composta real, teste mínimo futuro positivo/negativo e limite técnico, sem acessar contas reais.",
+      "criteria": "Fonte/localizador, pin do código, prova anterior ou lacuna concreta e caso mínimo positivo/negativo futuro; sem repetição, sem novos testes.",
+      "dependsOn": [
+        "D03",
+        "D04"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CODIGO",
+        "ENSAIO",
+        "FONTES"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 93,
+      "attempts": 0,
+      "contractPath": "tarefas/D05-R03.json",
+      "authorized": true,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO",
+          "FONTES"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:D05-R03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/D05-R03.json"
+        ],
+        "restrictions": [
+          "Somente leitura/minuta, sem teste, alteração de ficha/sessão/código/regra ou publicação.",
+          "Preservar provas aceitas e fonte protegida, não inferir ausência de implementação por falta de demonstração."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      }
     }
   },
-  "updatedAt": "2026-12-30T07:44:44.407Z",
+  "updatedAt": "2026-12-30T07:45:59.134Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -50922,6 +51097,30 @@
     "FICHA25-D03-V2-RELEASE-D03": {
       "fingerprint": "56683023a9fc501f5a6fc472144bdf72b33a018f4ca9bfcac5a5b8fd77b48e11",
       "revision": 2814
+    },
+    "FICHA25-D05-EXTEND-3": {
+      "fingerprint": "d6b4a635319bc8a749d223c86d524a3f9ac3973b85199ede6e61718d68bcf041",
+      "revision": 2815
+    },
+    "FICHA25-D05-AUTH-D05-R01": {
+      "fingerprint": "b860b3f3efa2355407839dabc1e1310ae3f33761809e10f0c6fc0bbef1d2952a",
+      "revision": 2816
+    },
+    "FICHA25-D05-AUTH-D05-R02": {
+      "fingerprint": "abbff69d76f5414aabf3bf680ff9c6dd3d0d36974c8d9b84c7e658481e5c67d6",
+      "revision": 2817
+    },
+    "FICHA25-D05-AUTH-D05-R03": {
+      "fingerprint": "c94363a5011113e225c860c742bc604f4a23d361bc6f88274dd7e5c717969736",
+      "revision": 2818
+    },
+    "FICHA25-D05-RESERVE-D05-R01": {
+      "fingerprint": "f8b9d865cf707316b203ead644fc5be8500885561c63c850e413bd68016af123",
+      "revision": 2819
+    },
+    "FICHA25-D05-RESERVE-D05-R02": {
+      "fingerprint": "71f9a75d1600c6342dec1d6d2b78492e1385c51f473f7ff7a4211786ed65d4e5",
+      "revision": 2820
     }
   },
   "planExpansions": [
@@ -53232,6 +53431,24 @@
         "D04-R01",
         "D04-R02",
         "D04-R03"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-D05-EXTEND-3",
+      "proof": {
+        "commit": "cc7038bf805ed0c06ade88b072e03963598136de",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/D05-residual-plan-v1.json",
+        "blob": "5cc0a6e0f45f3998d7b4e8de49f293a7c9b34fd8"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-COVERAGE-20261229",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "D05-R01",
+        "D05-R02",
+        "D05-R03"
       ],
       "dependencyUpdates": {}
     }
