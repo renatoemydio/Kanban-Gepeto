@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 55,
+  "revision": 58,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -63,7 +63,10 @@
     "AUTH-SES9-CP2-ACEITE-20261230-1515-0",
     "AUTH-SES9-CP2-ACEITE-20261230-1515-1",
     "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-RESERVE",
-    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-ATTACH"
+    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-ATTACH",
+    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-FINISH-0",
+    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-FINISH-1",
+    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-FINISH-2"
   ],
   "tasks": {
     "CP1-01": {
@@ -624,16 +627,33 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "23e5ad7af49af82e522eec3b6bd2a1ab171908d6",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP3-MANIFEST.json",
+        "blob": "87d60f3bffa08612c4485f438344ebb95468c234"
+      },
       "authorization": {
         "receiptId": "AUTH-SES9-CP2-ACEITE-20261230-1515",
         "scope": "EXPLICIT_READ_OR_DRAFT"
       },
       "runId": "KG-TR-ENC-SES9-001-CP3-MANIFEST-01",
       "reservedAt": "2026-12-30T18:17:13.939Z",
-      "chatRef": "CHAT-SES9-CP3-MANIFEST-01"
+      "chatRef": "CHAT-SES9-CP3-MANIFEST-01",
+      "verification": {
+        "commit": "23e5ad7af49af82e522eec3b6bd2a1ab171908d6",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP3-MANIFEST.json",
+        "blob": "87d60f3bffa08612c4485f438344ebb95468c234"
+      },
+      "releasedRunId": "KG-TR-ENC-SES9-001-CP3-MANIFEST-01",
+      "releaseProof": {
+        "commit": "23e5ad7af49af82e522eec3b6bd2a1ab171908d6",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP3-MANIFEST.json",
+        "blob": "87d60f3bffa08612c4485f438344ebb95468c234",
+        "runId": "KG-TR-ENC-SES9-001-CP3-MANIFEST-01",
+        "outcome": "FINISHED"
+      }
     },
     "CP3-04": {
       "id": "CP3-04",
@@ -3352,7 +3372,19 @@
     "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-ATTACH": {
       "fingerprint": "50b32ce28b241d5e51dcfd8d081db115c1d2fcfeda151a24342ef85d35031900",
       "revision": 55
+    },
+    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-FINISH-0": {
+      "fingerprint": "21b12c58051532d68d15dae29b21c843b482c7102f900968efc183d6c089a3f0",
+      "revision": 56
+    },
+    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-FINISH-1": {
+      "fingerprint": "75402978b160add87096d88d79d9c2f92de084e34ec7c2a5964ccd60fc2f8505",
+      "revision": 57
+    },
+    "KG-TR-ENC-SES9-001-CP3-MANIFEST-01-FINISH-2": {
+      "fingerprint": "1ea9642e379d2d9421c48c46936a15d08a17600da1046238cac4b4a3065e4acf",
+      "revision": 58
     }
   },
-  "updatedAt": "2026-12-30T18:18:58.742Z"
+  "updatedAt": "2026-12-30T18:23:53.682Z"
 }
