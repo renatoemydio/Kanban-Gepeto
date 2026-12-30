@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 159,
+  "revision": 160,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -165,7 +165,8 @@
     "KG-TR-ENC-SES9-001-CP3-B02-L05-01-RESERVE_MANUAL",
     "KG-TR-ENC-SES9-001-CP3-B02-L05-01-HUMAN_RESULT",
     "KG-TR-ENC-SES9-001-CP3-B02-L05-01-RELEASE",
-    "KG-TR-ENC-SES9-001-CP3-B02-L09-01-AUTHORIZE"
+    "KG-TR-ENC-SES9-001-CP3-B02-L09-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP3-B02-L09-01-RESERVE"
   ],
   "tasks": {
     "CP1-01": {
@@ -5047,7 +5048,7 @@
       "requiresAcceptance": false,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP3-B02-L09.json",
       "executionMode": "INSTANT",
       "authorized": true,
@@ -5094,13 +5095,15 @@
         "lotAcceptanceBasis": null
       },
       "requiresIndependentReviewer": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "authorization": {
         "receiptId": "AUTH-SES9-CP3-PREPARACAO-5-20261230-1750",
         "scope": "EXPLICIT_READ_OR_DRAFT"
-      }
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP3-B02-L09-01",
+      "reservedAt": "2026-12-30T22:53:18.787Z"
     },
     "CP3-B02-L10": {
       "id": "CP3-B02-L10",
@@ -9220,9 +9223,13 @@
     "KG-TR-ENC-SES9-001-CP3-B02-L09-01-AUTHORIZE": {
       "fingerprint": "f539bf02f3b7960936654dbf85ff2ae09fa533ab560ce21e1941fe942d1ff7f3",
       "revision": 159
+    },
+    "KG-TR-ENC-SES9-001-CP3-B02-L09-01-RESERVE": {
+      "fingerprint": "93e4f1483e0ff5f891751f32c0f67ec4a5237a5c4dd434dfa917110b6c88cd31",
+      "revision": 160
     }
   },
-  "updatedAt": "2026-12-30T22:52:39.327Z",
+  "updatedAt": "2026-12-30T22:53:18.787Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
