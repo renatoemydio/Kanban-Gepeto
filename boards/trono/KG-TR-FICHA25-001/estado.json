@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3044,
+  "revision": 3045,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3052,7 +3052,8 @@
     "G02-DESIGNS-CLOSE-5-RELEASE",
     "G02-DESIGNS-CLOSE-6-EXTEND_PLAN",
     "G02-DESIGNS-CLOSE-7-AUTHORIZE",
-    "G02-DESIGNS-CLOSE-8-RESERVE_MANUAL"
+    "G02-DESIGNS-CLOSE-8-RESERVE_MANUAL",
+    "AUTH-FICHA25-OLLAM-POLICY-20261230-1253-TRIGGER"
   ],
   "tasks": {
     "A00": {
@@ -42942,7 +42943,7 @@
         "resource:private:FICHA25-TEST:isolated"
       ],
       "trigger": "OLLAM_POLICY_EXPLICIT",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "KG",
@@ -42963,6 +42964,11 @@
           "Sem Work/raciocinio alto sem autorizacao expressa.",
           "No re-audit or blanket rule changes; only source-linked mechanism."
         ]
+      },
+      "triggerProof": {
+        "commit": "618c7bab3d4058c88d5a74e79fb51ae629de77c6",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/G02-P03-Ollam-politica-aprovada.json",
+        "blob": "e93170fb0f6873a898116f0e5c86149e621c9a14"
       }
     },
     "G02-P03-O02": {
@@ -43023,7 +43029,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T15:51:20.197Z",
+  "updatedAt": "2026-12-30T15:53:41.130Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -55200,6 +55206,10 @@
     "G02-DESIGNS-CLOSE-8-RESERVE_MANUAL": {
       "fingerprint": "15b73960d2c031950ff99cc070d633ac7b3637137451a11f6554dc77f9caf9e1",
       "revision": 3044
+    },
+    "AUTH-FICHA25-OLLAM-POLICY-20261230-1253-TRIGGER": {
+      "fingerprint": "6d14d99cde0aa2249acff21523980ff5b645ef01cfdfb63c478596b2245f956d",
+      "revision": 3045
     }
   },
   "planExpansions": [
