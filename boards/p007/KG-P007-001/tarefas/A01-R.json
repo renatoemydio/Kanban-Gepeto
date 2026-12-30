@@ -1,0 +1,39 @@
+{
+  "id": "A01-R",
+  "title": "Revisão independente do preflight A01",
+  "description": "Verificar exclusivamente identidade/mandato e prova privada da A01; parecer independente antes do gate, sem qualquer ação operacional.",
+  "criteria": "Evidência privada relida, autoridade e corte verificados, limites preservados; não aprovar implementação nem alterar dados.",
+  "dependsOn": [],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:A01:CONTRACT"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_A01",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 100,
+  "attempts": 0,
+  "contractPath": "tarefas/A01-R.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:A01:PREFLIGHT"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:A01-R:EVIDENCIA",
+      "boards/p007/KG-P007-001/evidencias/A01-R.json"
+    ],
+    "restrictions": [
+      "Apenas diagnóstico/parecer; sem material privado no repo público; nenhuma alteração ao sistema, site ou campanhas."
+    ]
+  }
+}
