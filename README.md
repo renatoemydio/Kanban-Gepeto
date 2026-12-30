@@ -27,3 +27,5 @@ Dois perfis especializados preservam a base V7.2 v1: `templates/trono/preparacao
 O modelo de abertura e retomada fica em `templates/trono/abertura-retomada/`: dez tipos, modos NOVA/RETOMADA, nenhuma sessão instanciada. Dossiê lógico recuperável por referências ao GitHub. A política de memória e retenção de todos os modelos fica em `config/retencao.json` e `protocolos/MEMORIA-E-RETENCAO.md`.
 
 Validação integrada: `node --test engine/queue.test.mjs engine/e05-integration.test.mjs templates/trono/e05/generator.test.mjs templates/trono/preparacao-v72/generator.test.mjs templates/trono/abertura-retomada/generator.test.mjs templates/trono/preparacao-campanha/generator.test.mjs templates/trono/preparacao-pre-sessao/generator.test.mjs`.
+
+Modelo E05/CP3 v3 homologado isoladamente em 30/12/2026: templates/trono/e05-v3/README.md. Instancias novas a partir de SES-000010, V2 preservado nas sessoes anteriores. Autorizacao de plano, verificacao tecnica por lote e aceite humano final; nenhum efeito.
