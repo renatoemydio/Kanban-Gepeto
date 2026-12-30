@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "task": "G05-P12-02",
+  "runId": "KG-TR-FICHA25-001-G05-P12-02-01",
+  "version": "1",
+  "status": "FAVORAVEL_P12_ISOLADO_COM_RESSALVAS",
+  "package": "P12",
+  "candidateRef": "PRIVATE_MAPPING:FICHA25:P12_FINAL",
+  "sourceChanges": {
+    "files": 2,
+    "insertions": 79,
+    "deletions": 7,
+    "privateBranchVerified": true,
+    "originalMainUnchanged": true
+  },
+  "observations": {
+    "motorChecks": 40,
+    "motorMatches": 40,
+    "chromeChecks": 6,
+    "chromeMatches": 6,
+    "levels": [
+      1,
+      11,
+      17,
+      20
+    ],
+    "singleDebit": true,
+    "reloadExact": true,
+    "conditionPreserved": true,
+    "priorBrowserFailuresPreserved": true,
+    "rollbackBytesVerified": 2,
+    "candidateBlobsVerified": 2
+  },
+  "proofSHA256": "0aee69b195f909f8f5be3b3f922cedc30f57ed9d54b7950fc4b56f4927c756fd",
+  "testSHA256": "d2fa8ac83660d81cb8f170d0bdaa4aacba0d3cbac5ac9eb0668c84e46c0c894f",
+  "browserSHA256": "465e329916802fc5590b98ab17813731fec2fb3aa543413f96fb2c5a4d997e24",
+  "rollbackSHA256": "88ead8a7dfa84fbe751f28bb73969fb8c7fed52af058f5d850d98f05858a26f4",
+  "reviewSHA256": "d62b7be6265275284bd6a6d7231be01120e087eacc801145286dc83230a8166b",
+  "independentReviewerDistinct": true,
+  "workerTerminal": true,
+  "residualRisks": [
+    {
+      "id": "R01",
+      "risk": "Global consistency marker and state",
+      "disposition": "explicit H02/I candidate data and integrity test"
+    },
+    {
+      "id": "R02",
+      "risk": "Generic edit pathways",
+      "disposition": "P14/H02/I cross-path review"
+    },
+    {
+      "id": "R03",
+      "risk": "Level or class change during active effect",
+      "disposition": "P13/H01 targeted regression and adjudication"
+    },
+    {
+      "id": "R04",
+      "risk": "Boundary levels 10,14,16,19 not individually tested",
+      "disposition": "H01 targeted matrix"
+    },
+    {
+      "id": "R05",
+      "risk": "Negative/fatal PV on rage end",
+      "disposition": "P13/H01 explicit extreme-case proof"
+    },
+    {
+      "id": "R06",
+      "risk": "Integrated regression not executed",
+      "disposition": "H/I mandatory gates"
+    },
+    {
+      "id": "R07",
+      "risk": "Rollback not read by worker",
+      "disposition": "coordinator independently compared 2/2 originals byte for byte"
+    },
+    {
+      "id": "R08",
+      "risk": "Remote not accessible to worker",
+      "disposition": "coordinator verified exact private branch, 2/2 blobs, unchanged main"
+    }
+  ],
+  "limits": [
+    "Favorable independent static review, no proved functional divergence; coverage risks must be carried into mandatory regression/adversarial gates, not treated as resolved.",
+    "Isolated synthetic only, no publication or functional homologation."
+  ],
+  "productionChanged": false,
+  "functionalHomologation": false,
+  "publicationAuthorized": false,
+  "asOf": "2026-12-30T20:00:32.459Z"
+}
