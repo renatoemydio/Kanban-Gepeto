@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2685,
+  "revision": 2689,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2693,7 +2693,11 @@
     "FICHA25-E106-ATTACH-C06-R05",
     "FICHA25-E106-RESULT-C06-R05",
     "FICHA25-E106-VERIFY-C06-R05",
-    "FICHA25-E106-RELEASE-C06-R05"
+    "FICHA25-E106-RELEASE-C06-R05",
+    "FICHA25-E106-REOPEN-C06-V2",
+    "FICHA25-E106-C06-TRIGGER",
+    "FICHA25-E106-C06-PRIO",
+    "FICHA25-E106-RESERVE-C06-V2"
   ],
   "tasks": {
     "A00": {
@@ -4618,16 +4622,16 @@
       "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": true,
-      "version": "1",
-      "priority": 50,
-      "attempts": 0,
+      "version": "2",
+      "priority": 95,
+      "attempts": 1,
       "contractPath": "tarefas/C06.json",
-      "authorized": false,
-      "status": "BLOQUEADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "MAGIC_ITEM_CHILDREN_MATERIALIZED",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "KG",
@@ -4660,6 +4664,19 @@
           "humanReceipt": null,
           "checkpoints": [],
           "rejection": null
+        },
+        {
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
         }
       ],
       "invalidation": {
@@ -4674,8 +4691,17 @@
           "scope": "AUDIT_2_5_DIAGNOSTIC"
         }
       },
-      "blockedFrom": "INVALIDADA",
-      "blockReason": "DEPENDENCIA_INVALIDADA"
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-DIAGNOSTIC-20261228",
+        "scope": "AUDIT_2_5_DIAGNOSTIC"
+      },
+      "triggerProof": {
+        "commit": "2d19925177e2e5403e96fbe7251ded37d80f5f66",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/C06-item-interactions-status.json",
+        "blob": "7184bc3a4834b984fe71a2dbb22a58ea9ca1556b"
+      },
+      "runId": "KG-TR-FICHA25-001-C06-V2-01",
+      "reservedAt": "2026-12-30T06:05:20.360Z"
     },
     "C07": {
       "id": "C07",
@@ -38282,7 +38308,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T06:04:35.356Z",
+  "updatedAt": "2026-12-30T06:05:20.360Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -49023,6 +49049,22 @@
     "FICHA25-E106-RELEASE-C06-R05": {
       "fingerprint": "3f9827fbfe787d7ba76d1d6e8d2766fd061b49c9b1893ef6d60f9c775265beea",
       "revision": 2685
+    },
+    "FICHA25-E106-REOPEN-C06-V2": {
+      "fingerprint": "bdffc56087a545a9ece6109a6f1a3dadff7a72eb51491e4ea2dc805f3c15113f",
+      "revision": 2686
+    },
+    "FICHA25-E106-C06-TRIGGER": {
+      "fingerprint": "31330c70bca2d083bafc47be0792b4d14d55d38d032ee4b535bf1b431557bc2d",
+      "revision": 2687
+    },
+    "FICHA25-E106-C06-PRIO": {
+      "fingerprint": "55d6fb1ac805b502173922704fde4535d7219188597e837aa824dfcd7c6dd073",
+      "revision": 2688
+    },
+    "FICHA25-E106-RESERVE-C06-V2": {
+      "fingerprint": "16971c9831cb9b5cd6938f7e71c78966dd65a33c0523f7357111ccb2d63b117a",
+      "revision": 2689
     }
   },
   "planExpansions": [
