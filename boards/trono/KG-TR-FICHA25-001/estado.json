@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3085,
+  "revision": 3093,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3093,7 +3093,15 @@
     "KG-TR-FICHA25-001-G02-P05-02-01-FINISH-2-REOPEN",
     "KG-TR-FICHA25-001-G02-P05-02-01-FINISH-3-SATISFY_TRIGGER",
     "KG-TR-FICHA25-001-G02-P05-02-01-FINISH-4-RESERVE",
-    "KG-TR-FICHA25-001-G02-V2-01-ATTACH"
+    "KG-TR-FICHA25-001-G02-V2-01-ATTACH",
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-0-RESULT",
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-1-VERIFY",
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-2-RELEASE",
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-3-EXTEND_PLAN",
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-4-AUTHORIZE",
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-5-RESERVE",
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-6-AUTHORIZE",
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-7-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -7464,7 +7472,7 @@
       "attempts": 1,
       "contractPath": "tarefas/G02.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "PATCH_G02_CHILDREN_MATERIALIZED",
@@ -7540,7 +7548,25 @@
       },
       "runId": "KG-TR-FICHA25-001-G02-V2-01",
       "reservedAt": "2026-12-30T16:49:13.472Z",
-      "chatRef": "CHAT-FICHA25-G02-V2-01"
+      "chatRef": "CHAT-FICHA25-G02-V2-01",
+      "evidence": {
+        "commit": "2fd97a844c40b3e1e681e240f6ee04f37b1e4f59",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02.json",
+        "blob": "cafe926502a8baedc04e90193ec6252364728880"
+      },
+      "verification": {
+        "commit": "2fd97a844c40b3e1e681e240f6ee04f37b1e4f59",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02.json",
+        "blob": "cafe926502a8baedc04e90193ec6252364728880"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G02-V2-01",
+      "releaseProof": {
+        "commit": "2fd97a844c40b3e1e681e240f6ee04f37b1e4f59",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G02.json",
+        "blob": "cafe926502a8baedc04e90193ec6252364728880",
+        "runId": "KG-TR-FICHA25-001-G02-V2-01",
+        "outcome": "FINISHED"
+      }
     },
     "G03": {
       "id": "G03",
@@ -43340,9 +43366,753 @@
         "runId": "KG-TR-FICHA25-001-G02-P03-O02-01",
         "outcome": "FINISHED"
       }
+    },
+    "G03-01": {
+      "id": "G03-01",
+      "title": "G03: diagnóstico delimitado de progressão épica",
+      "description": "Reconciliar ordem aprovada 20→21, XP integral, escolha humana, níveis de classe e limites curtos; localizar motor real e kernel empacotado sem escrever/executar.",
+      "criteria": "Minuta fonte/rota exata, sintomas reais, critérios XP e progressão épica multiclasse e classe curta.",
+      "dependsOn": [
+        "G02"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "G03",
+        "C03-R01",
+        "B05",
+        "E01"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/G03-01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G03-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G03-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G03-01-01",
+      "reservedAt": "2026-12-30T16:52:37.716Z"
+    },
+    "G03-02": {
+      "id": "G03-02",
+      "title": "G03: implementação/prova da evolução épica",
+      "description": "Aplicar correções estritamente justificadas por G03-01 em candidata privada e validar avanço 20→21, XP, reconstrução, limites; se mecanismos independentes exigirem subfilhos, registrar prova antes de expandir.",
+      "criteria": "Controles reais positivos e negativos, preservação r100 e custódia, sem evolução real, rollback/revisão independente.",
+      "dependsOn": [
+        "G03-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "G03",
+        "C03-R01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G03-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G03-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G03-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P09-01": {
+      "id": "G05-P09-01",
+      "title": "P09: fonte e rota dano e defesas",
+      "description": "Reproduzir B05 dano físico bruto 6→5 e 1→0 RD1; distinguir bruto/resolvido, tipos, PV temporários. Somente leitura e minuta, sem teste/escrita.",
+      "criteria": "Dois alvos B05, já resolvido não reduz novamente, proteções independentes, nenhuma adjudicação de alvo.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P09",
+        "B05",
+        "D02",
+        "E00"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/G05-P09-01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P09-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P09-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G05-P09-01-01",
+      "reservedAt": "2026-12-30T16:52:37.716Z"
+    },
+    "G05-P09-02": {
+      "id": "G05-P09-02",
+      "title": "P09: patch/prova dano e defesas",
+      "description": "Aplicar patch mínimo conforme minuta em candidata privada; teste determinístico e controles negativos; preservar demais mecanismos.",
+      "criteria": "Dois alvos B05, já resolvido não reduz novamente, proteções independentes, nenhuma adjudicação de alvo. Revisor independente e rollback, nunca produção.",
+      "dependsOn": [
+        "G05-P09-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P09",
+        "B05",
+        "D02",
+        "E00"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P09-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P09-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P09-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P10-01": {
+      "id": "G05-P10-01",
+      "title": "P10: fonte e rota dano/crítico e duas armas",
+      "description": "Preservar rolagem de dano normal/crítico confirmado, extras não multiplicados; conectar penalidade somente a perfil elegível, ativo e explícito. Sem simulação ou adjudicação. Somente leitura e minuta, sem teste/escrita.",
+      "criteria": "Minuta separando botões, fórmulas e penalidade; controle sem débito, sem inferência de crítico/alvo.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P10",
+        "D01",
+        "E00"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P10-01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P10-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P10-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P10-02": {
+      "id": "G05-P10-02",
+      "title": "P10: prova/correcao dos botoes de dano e critico",
+      "description": "Aplicar somente eventual reparo de rolagem normal e critico ja confirmado, extras nao multiplicados, sem debito ou adjudicacao; se ja compatível, comprovar sem patch. Penalidade de duas armas exclusivamente P10-03.",
+      "criteria": "Formula normal/critico e extras, rolagem nao altera HP, municao ou efeitos, sem resolucao de alvo. Revisor e rollback quando houver diff; nao implementar penalidade aqui.",
+      "dependsOn": [
+        "G05-P10-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P10",
+        "D01",
+        "E00"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P10-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P10-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P10-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P10-03": {
+      "id": "G05-P10-03",
+      "title": "P10: penalidade de duas armas e controle integrado",
+      "description": "Segregar ajuste de penalidade elegível e perfil de duas armas da fórmula dos botões; teste integrado e negativo independente.",
+      "criteria": "M010/N2 perfil ativo/inelegível, penalidades somente, críticos e dano sem alteração de HP/munição; preserve fórmulas e exceções explícitas.",
+      "dependsOn": [
+        "G05-P10-02"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P10",
+        "D01",
+        "E00"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P10-03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P10-03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P10-03.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P11-01": {
+      "id": "G05-P11-01",
+      "title": "P11: fonte e rota munição por lote declarado",
+      "description": "Conferir uso declarado de quantidade e lote compatível, idempotência e negativos; não debitar por rolagem/consulta. Somente leitura e minuta, sem teste/escrita.",
+      "criteria": "20→17 com declaração de 3; zero/insuficiente/incompatível e repetição mesma operação.",
+      "dependsOn": [
+        "G01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P11",
+        "D01",
+        "E00"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P11-01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P11-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P11-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P11-02": {
+      "id": "G05-P11-02",
+      "title": "P11: patch/prova munição por lote declarado",
+      "description": "Aplicar patch mínimo conforme minuta em candidata privada; teste determinístico e controles negativos; preservar demais mecanismos.",
+      "criteria": "20→17 com declaração de 3; zero/insuficiente/incompatível e repetição mesma operação. Revisor independente e rollback, nunca produção.",
+      "dependsOn": [
+        "G05-P11-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P11",
+        "D01",
+        "E00"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P11-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P11-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P11-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P12-01": {
+      "id": "G05-P12-01",
+      "title": "P12: fonte e rota Fúria e condições contextuais",
+      "description": "Verificar Fúria explícita com baixa de um uso diário e aplicação de efeitos por nível, encerramento manual e fadiga, exceções decididas pelo Mestre. Somente leitura e minuta, sem teste/escrita.",
+      "criteria": "RAGE-02 ajustes de atributos/PV, saldo, ativação e término explícitos; sem relógio nem restrição automática de situação narrativa.",
+      "dependsOn": [
+        "G05-P09-02"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P12",
+        "D03",
+        "E00"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P12-01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P12-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P12-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P12-02": {
+      "id": "G05-P12-02",
+      "title": "P12: patch/prova Fúria e condições contextuais",
+      "description": "Aplicar patch mínimo conforme minuta em candidata privada; teste determinístico e controles negativos; preservar demais mecanismos.",
+      "criteria": "RAGE-02 ajustes de atributos/PV, saldo, ativação e término explícitos; sem relógio nem restrição automática de situação narrativa. Revisor independente e rollback, nunca produção.",
+      "dependsOn": [
+        "G05-P12-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P12",
+        "D03",
+        "E00"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P12-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P12-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P12-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P13-01": {
+      "id": "G05-P13-01",
+      "title": "P13: fonte e rota encerramento manual e vínculos",
+      "description": "Distinguir atividade ligada a equipamento de duração e término narrativo manual; remover só efeito indicado. Somente leitura e minuta, sem teste/escrita.",
+      "criteria": "Término explícito e identidade; avanço do tempo não encerra, repetição/itens não relacionados preservados.",
+      "dependsOn": [
+        "G05-P12-02"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P13",
+        "D03",
+        "E00"
+      ],
+      "owner": "Gepeto / Instant",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P13-01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P13-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P13-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G05-P13-02": {
+      "id": "G05-P13-02",
+      "title": "P13: patch/prova encerramento manual e vínculos",
+      "description": "Aplicar patch mínimo conforme minuta em candidata privada; teste determinístico e controles negativos; preservar demais mecanismos.",
+      "criteria": "Término explícito e identidade; avanço do tempo não encerra, repetição/itens não relacionados preservados. Revisor independente e rollback, nunca produção.",
+      "dependsOn": [
+        "G05-P13-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G01",
+        "G02",
+        "F00-P13",
+        "D03",
+        "E00"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G05-P13-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G05-P13-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G05-P13-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-30T16:50:22.103Z",
+  "updatedAt": "2026-12-30T16:52:37.716Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -55683,6 +56453,38 @@
     "KG-TR-FICHA25-001-G02-V2-01-ATTACH": {
       "fingerprint": "cca34f493a79a8b90ac5abf2c73492cc0cb88be14bb18fedf421a45cecf7ee35",
       "revision": 3085
+    },
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-0-RESULT": {
+      "fingerprint": "84758eaf771268efc6ad68b55f960830015f034176e97be481696fc939f48dbd",
+      "revision": 3086
+    },
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-1-VERIFY": {
+      "fingerprint": "15fca9467a9b528a2947275054c0bcdc695bb2ee83ba6e589ca8c80d5ca93cbb",
+      "revision": 3087
+    },
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-2-RELEASE": {
+      "fingerprint": "4293fe80061e54636e797c87d4aeb9a94e9051863a79cece00c4b626a28925c3",
+      "revision": 3088
+    },
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-3-EXTEND_PLAN": {
+      "fingerprint": "841da8d4436931ca07600675f63848ae6e26382956a4c86d3750cc12aeb0594b",
+      "revision": 3089
+    },
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-4-AUTHORIZE": {
+      "fingerprint": "eb7935f106e076f0dcf88e873f7643f6b14655d255e027e755669809f8cd40f5",
+      "revision": 3090
+    },
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-5-RESERVE": {
+      "fingerprint": "7c856c0db40be82f3b5d0e2218afe7d0d000ccf52f3255141365b63d7b742b9d",
+      "revision": 3091
+    },
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-6-AUTHORIZE": {
+      "fingerprint": "38e423abf0283779a9799bb92db4a5c5d7fdf9b0f81e7839f2b640005adc9286",
+      "revision": 3092
+    },
+    "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-7-RESERVE": {
+      "fingerprint": "d35b8c7be698216561a245fe71cad424d5803306a5f436d3410d4fa2c8ac4905",
+      "revision": 3093
     }
   },
   "planExpansions": [
@@ -58145,6 +58947,34 @@
           "G02-P03-O02"
         ]
       }
+    },
+    {
+      "eventKey": "KG-TR-FICHA25-001-G02-V2-01-FINISH-AND-EXTEND-3-EXTEND_PLAN",
+      "proof": {
+        "commit": "0e951806948d66fcb24e83c53f8374562336206c",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/G03-G05-contratos.json",
+        "blob": "ed7df70f2d5a2a0b35c2a7db30aa31d74d8d3afa"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "G03-01",
+        "G03-02",
+        "G05-P09-01",
+        "G05-P09-02",
+        "G05-P10-01",
+        "G05-P10-02",
+        "G05-P10-03",
+        "G05-P11-01",
+        "G05-P11-02",
+        "G05-P12-01",
+        "G05-P12-02",
+        "G05-P13-01",
+        "G05-P13-02"
+      ],
+      "dependencyUpdates": {}
     }
   ]
 }
