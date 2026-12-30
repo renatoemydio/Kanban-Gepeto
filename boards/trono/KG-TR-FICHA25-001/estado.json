@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3161,
+  "revision": 3163,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3168,7 +3168,9 @@
     "KG-TR-FICHA25-001-G04-P07-02-01-FINISH-1-RELEASE",
     "KG-TR-FICHA25-001-G04-P07-02-01-FINISH-2-AUTHORIZE",
     "KG-TR-FICHA25-001-G04-P07-02-01-FINISH-3-RESERVE",
-    "KG-TR-FICHA25-001-G04-P08-01-01-ATTACH"
+    "KG-TR-FICHA25-001-G04-P08-01-01-ATTACH",
+    "KG-TR-FICHA25-001-G05-P12-02-01-AUTH",
+    "KG-TR-FICHA25-001-G05-P12-02-01-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -44327,10 +44329,10 @@
       "requiresIndependentReviewer": true,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/G05-P12-02.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -44358,7 +44360,13 @@
           "Sem Work/raciocinio alto sem autorizacao expressa.",
           "Sem recensear; usar alvo, controle e fonte existentes."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G05-P12-02-01",
+      "reservedAt": "2026-12-30T19:10:25.886Z"
     },
     "G05-P13-01": {
       "id": "G05-P13-01",
@@ -44770,7 +44778,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T19:06:50.265Z",
+  "updatedAt": "2026-12-30T19:10:25.886Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -57411,6 +57419,14 @@
     "KG-TR-FICHA25-001-G04-P08-01-01-ATTACH": {
       "fingerprint": "97c6d3fb2bc991ccaa3dbc86673fb0cdee4d642259b43ed9efd52594b7da3c3b",
       "revision": 3160
+    },
+    "KG-TR-FICHA25-001-G05-P12-02-01-AUTH": {
+      "fingerprint": "7d80036e9eb7850cc4a5cf76ebf6ebadf295378df392885a92d70c4ac28f6ea4",
+      "revision": 3162
+    },
+    "KG-TR-FICHA25-001-G05-P12-02-01-RESERVE": {
+      "fingerprint": "fe2654a7f520563d009fcb74cc8d3090a59d9c08505f24820ab58a548c816bb4",
+      "revision": 3163
     }
   },
   "planExpansions": [

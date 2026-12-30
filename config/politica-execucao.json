@@ -30,5 +30,13 @@
   "autoDeleteArtifacts": false,
   "capacityPolicy": "DISPATCH_ALL_READY_WITHIN_CAP_AND_LOCKS",
   "capacityApprovalRef": "AUTH-CAPACITY-20261230-1605",
-  "capacityPilotPrevious": 2
+  "capacityPilotPrevious": 2,
+  "capacityRamp": {
+    "target": 24,
+    "increment": 8,
+    "current": 8,
+    "stage": "OBSERVING_REAL_COHORT",
+    "approvalRef": "AUTH-CAPACITY-RAMP-20261230-1609",
+    "criterion": "Each stage requires complete real simultaneous cohort of N results reconciled; no concurrency-related loss, collisions, duplicated operations, platform rejection or material degradation; then increase by 8. Failed stage hold/diagnose. No forced task dispatch; dependencies, authorization, source and locks still mandatory."
+  }
 }
