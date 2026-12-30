@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 86,
+  "revision": 88,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -92,7 +92,9 @@
     "KG-P007-001-B05-01-ATTACH",
     "KG-P007-001-B05-01-RESULT",
     "KG-P007-001-B05-01-VERIFY",
-    "KG-P007-001-B05-01-RELEASE"
+    "KG-P007-001-B05-01-RELEASE",
+    "KG-P007-001-B14-01-AUTHORIZE",
+    "KG-P007-001-B14-01-RESERVE_MANUAL"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -430,6 +432,14 @@
     "KG-P007-001-B05-01-RELEASE": {
       "fingerprint": "06136d1802bc6f9a95b6a0f51cc91ba82d3855698b0764f30b71adce06abd965",
       "revision": 86
+    },
+    "KG-P007-001-B14-01-AUTHORIZE": {
+      "fingerprint": "7400f8a5587dfb9bb38bb70dc93c0c7d12019170485b0b968916169b63844122",
+      "revision": 87
+    },
+    "KG-P007-001-B14-01-RESERVE_MANUAL": {
+      "fingerprint": "c73438b69267519b925211ecc6f5ea2c313ffa3eda9666ec1140491393da81a6",
+      "revision": 88
     }
   },
   "tasks": {
@@ -1751,10 +1761,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 89,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B14.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -1774,7 +1784,13 @@
           "Nenhum dado privado ou vínculo resolvível ao público.",
           "Sem autorização de execução implícita; não alterar estado/global pelo executor."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-A08-DIAGNOSTIC-20261230-1746",
+        "scope": "P007_SCOPE_B14"
+      },
+      "runId": "KG-P007-001-B14-01",
+      "reservedAt": "2026-12-30T23:46:44.083Z"
     },
     "B15": {
       "schemaVersion": 1,
@@ -6951,7 +6967,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T23:44:45.505Z",
+  "updatedAt": "2026-12-30T23:46:44.083Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
