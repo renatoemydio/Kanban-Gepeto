@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-065",
+    "COV-066"
+  ],
+  "id": "COV-068",
+  "title": "B02: especificar contraprova de mecanismos de classe básica",
+  "description": "Reusar COV-063, recortes XVIII-A–E e 25 posições já indexadas. Localizar funções reais no código pinado/classes_basicas.py/ habilidades_classe.py para Fúria, progressão, RD, armadilhas, esquiva, resistência e fadiga. Priorizar apenas 4–6 cenários de maior cobertura, pré-condições e saída esperada com controles positivos/negativos; não reindexar nem recontar famílias. Se rota não acessível, identificar limite e usar recortes disponíveis. Não escrever/testar/homologar.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-068.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-068:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-068.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

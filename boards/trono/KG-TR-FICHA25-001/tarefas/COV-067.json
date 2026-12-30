@@ -1,0 +1,51 @@
+{
+  "owner": "Gepeto / executor determinístico",
+  "mode": "read",
+  "executionMode": "MANUAL",
+  "authorizationScope": "AUDIT_TESTS_ISOLATED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 97,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-065",
+    "COV-066"
+  ],
+  "id": "COV-067",
+  "title": "Ensaio isolado: elegibilidade e modalidades de conjuração",
+  "description": "Executar apenas API direta no pin verificado ed835f8cbf32927853a29173dac86c811b9b953c com fixtures sintéticos COV-065/066. Teste limiar de Lâmina Arcana e avanço nos níveis selecionados, avanço seletivo divino, arcano/divino e duplo, controles configurados; distinguir configuração original de controle sintético in-memory, não simular implementação de canal próprio, manifestação ou alternativa. Não executar produção, UI, dados reais, ou homologar. Evidência esperada/observada, hashes e limites.",
+  "criteria": "Fixture/esperado/observado/saída e limites verificáveis. Sem regra ou código de produção alterado, sem dados reais e sem homologação.",
+  "contractPath": "tarefas/COV-067.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-067:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-067.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
