@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 64,
+  "revision": 65,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -71,7 +71,8 @@
     "KG-TR-FICHA40-14A1-001-A01-R10-01-VERIFY",
     "KG-TR-FICHA40-14A1-001-A01-R10-01-RELEASE",
     "KG-TR-FICHA40-14A1-001-A01-GOV-01-AUTH",
-    "KG-TR-FICHA40-14A1-001-A01-GOV-01-RESERVE"
+    "KG-TR-FICHA40-14A1-001-A01-GOV-01-RESERVE",
+    "KG-TR-FICHA40-14A1-001-A01-GOV-01-ATTACH"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -325,6 +326,10 @@
     "KG-TR-FICHA40-14A1-001-A01-GOV-01-RESERVE": {
       "fingerprint": "f2f63d2a56f288d4738515e1c7802d2a74d1520672c0f26976d42f8c41ec9f8f",
       "revision": 64
+    },
+    "KG-TR-FICHA40-14A1-001-A01-GOV-01-ATTACH": {
+      "fingerprint": "181c87ace9285765f2706fb1b20020b208baa037ad601eb0c8bd0e37e095c883",
+      "revision": 65
     }
   },
   "tasks": {
@@ -1134,7 +1139,7 @@
       "attempts": 1,
       "contractPath": "tarefas/A01-GOV.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -1166,7 +1171,8 @@
         "scope": "FICHA40_14A1_DIAGNOSTICO"
       },
       "runId": "KG-TR-FICHA40-14A1-001-A01-GOV-01",
-      "reservedAt": "2026-12-30T20:08:25.302Z"
+      "reservedAt": "2026-12-30T20:08:25.302Z",
+      "chatRef": "CHAT-KG-TR-FICHA40-14A1-001-A01-GOV-01"
     },
     "A01-Z": {
       "schemaVersion": 1,
@@ -2375,5 +2381,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T20:08:25.302Z"
+  "updatedAt": "2026-12-30T20:11:25.818Z"
 }
