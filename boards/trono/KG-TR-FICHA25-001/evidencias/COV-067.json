@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "COV-067",
+  "runId": "KG-TR-FICHA25-001-COV-067-01",
+  "version": "1",
+  "executorMode": "MANUAL",
+  "executorTerminal": true,
+  "coordinatorValidation": {
+    "authorizationAndLiveReservationVerified": true,
+    "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+    "authorizationScope": "AUDIT_TESTS_ISOLATED",
+    "privateReference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:COV-067:MINUTA",
+    "sourcePinVerified": true,
+    "sourceBlobsVerified": 6,
+    "productionUnchanged": true
+  },
+  "audit": {
+    "scope": "ISOLATED_DIRECT_ROUTE_SYNTHETIC",
+    "eligibility": {
+      "total": 10,
+      "matched": 6,
+      "mismatched": 4,
+      "checks": [
+        {
+          "case": "BBA threshold rejects 3 despite aggregate attestation",
+          "expected": false,
+          "observed": false,
+          "match": true,
+          "scope": "control"
+        },
+        {
+          "case": "unattested aggregate confirmation rejected",
+          "expected": false,
+          "observed": false,
+          "match": true,
+          "scope": "control"
+        },
+        {
+          "case": "6 ranks and >=2nd circle plus aggregate attestation accepted",
+          "expected": true,
+          "observed": true,
+          "match": true,
+          "scope": "control"
+        },
+        {
+          "case": "5 ranks independently rejected despite aggregate attestation",
+          "expected": false,
+          "observed": true,
+          "match": false,
+          "scope": "target"
+        },
+        {
+          "case": "1st circle independently rejected despite aggregate attestation",
+          "expected": false,
+          "observed": true,
+          "match": false,
+          "scope": "target"
+        },
+        {
+          "case": "direct structured skill comparator rejects five ranks",
+          "expected": false,
+          "observed": false,
+          "match": true,
+          "scope": "control"
+        },
+        {
+          "case": "entry-only route bypass for current-level class (scope observation)",
+          "expected": false,
+          "observed": false,
+          "match": true,
+          "scope": "scope_observation_not_runtime_retention"
+        },
+        {
+          "case": "arcane advancement choices at level 1",
+          "expected": true,
+          "observed": false,
+          "match": false,
+          "scope": "target"
+        },
+        {
+          "case": "arcane advancement choices at level 2",
+          "expected": false,
+          "observed": false,
+          "match": true,
+          "scope": "target"
+        },
+        {
+          "case": "arcane advancement choices at level 3",
+          "expected": true,
+          "observed": false,
+          "match": false,
+          "scope": "target"
+        }
+      ],
+      "limitations": "Direct route with synthetic skill/channel data and BBA fixture; aggregate attestation intentionally accepted, not a false historical claim. No actual proficiencies or special-event validator claimed. No full retention/recovery/persistence or production data test."
+    },
+    "casting": {
+      "total": 17,
+      "matched": 11,
+      "mismatched": 6,
+      "checks": [
+        {
+          "case": "ref-6078 original catalog level 2",
+          "expected": true,
+          "observed": false,
+          "match": false,
+          "scope": "target_original"
+        },
+        {
+          "case": "ref-6078 original catalog level 3",
+          "expected": false,
+          "observed": false,
+          "match": true,
+          "scope": "target_original"
+        },
+        {
+          "case": "ref-6078 original catalog level 10",
+          "expected": true,
+          "observed": false,
+          "match": false,
+          "scope": "target_original"
+        },
+        {
+          "case": "ref-6091 original catalog level 2",
+          "expected": true,
+          "observed": false,
+          "match": false,
+          "scope": "target_original"
+        },
+        {
+          "case": "ref-6091 original catalog level 3",
+          "expected": false,
+          "observed": false,
+          "match": true,
+          "scope": "target_original"
+        },
+        {
+          "case": "ref-6091 original catalog level 5",
+          "expected": true,
+          "observed": false,
+          "match": false,
+          "scope": "target_original"
+        },
+        {
+          "case": "ref-8182 original catalog level 2",
+          "expected": true,
+          "observed": false,
+          "match": false,
+          "scope": "target_original"
+        },
+        {
+          "case": "ref-8182 original catalog level 4",
+          "expected": false,
+          "observed": false,
+          "match": true,
+          "scope": "target_original"
+        },
+        {
+          "case": "ref-8182 original catalog level 9",
+          "expected": true,
+          "observed": false,
+          "match": false,
+          "scope": "target_original"
+        },
+        {
+          "case": "synthetic config divine options",
+          "expected": [
+            [
+              "clerigo"
+            ]
+          ],
+          "observed": [
+            [
+              "clerigo"
+            ]
+          ],
+          "match": true,
+          "scope": "control_overlay"
+        },
+        {
+          "case": "synthetic config rejects arcane",
+          "expected": true,
+          "observed": true,
+          "match": true,
+          "scope": "control_overlay"
+        },
+        {
+          "case": "synthetic selective has one choice",
+          "expected": [
+            [
+              "clerigo",
+              "mago"
+            ]
+          ],
+          "observed": [
+            [
+              "clerigo",
+              "mago"
+            ]
+          ],
+          "match": true,
+          "scope": "control_overlay"
+        },
+        {
+          "case": "synthetic alternative chooses exactly one",
+          "expected": [
+            {
+              "class": "mago",
+              "mode": "progression"
+            }
+          ],
+          "observed": [
+            {
+              "class": "mago",
+              "mode": "progression"
+            }
+          ],
+          "match": true,
+          "scope": "control_overlay"
+        },
+        {
+          "case": "original positive dual keys",
+          "expected": [
+            "arcana",
+            "divina"
+          ],
+          "observed": [
+            "arcana",
+            "divina"
+          ],
+          "match": true,
+          "scope": "control_original"
+        },
+        {
+          "case": "original positive dual grant",
+          "expected": [
+            {
+              "class": "mago",
+              "mode": "progression"
+            },
+            {
+              "class": "clerigo",
+              "mode": "progression"
+            }
+          ],
+          "observed": [
+            {
+              "class": "mago",
+              "mode": "progression"
+            },
+            {
+              "class": "clerigo",
+              "mode": "progression"
+            }
+          ],
+          "match": true,
+          "scope": "control_original"
+        },
+        {
+          "case": "original positive dual rejects wrong tradition",
+          "expected": true,
+          "observed": true,
+          "match": true,
+          "scope": "control_original"
+        },
+        {
+          "case": "original positive dual rejects missing divine",
+          "expected": true,
+          "observed": true,
+          "match": true,
+          "scope": "control_original"
+        }
+      ],
+      "limitations": "Direct casting_steps/checked_casting only; no own-channel, manifestation, alternative choice, persistence or integration test. Synthetic overlay controls are not changes to catalogue."
+    },
+    "hashes": [
+      "6f3823a14d96bcd061230566ea21e54c45463f90595188a539966367bcef9512",
+      "e77091a0c7c5d9a6fb4a1cc3efa05e5667284ad6c89a0526246cf06079748156",
+      "56c5fddd6bdda1ec6bfe7b80fe84b20b5125d74e1910210f1b6772028ffef70a",
+      "04b13e0d0c5f87ac4414d2f0703578d7ec918734f355c47e7be786da505de974"
+    ],
+    "total": 27,
+    "matched": 17,
+    "mismatched": 10,
+    "newlyIndexed": 0,
+    "limitations": "Synthetic API direct only; 4+6 target divergences, positive and synthetic overlay controls distinguished. Not full engine or production, not retention/recovery/own/manifestation/alternative choice or UI tests; no homologation."
+  },
+  "noFunctionalPublication": true
+}
