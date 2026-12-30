@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3169,
+  "revision": 3182,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3175,7 +3175,20 @@
     "KG-TR-FICHA25-001-G04-P08-01-01-VERIFY",
     "KG-TR-FICHA25-001-G04-P08-01-01-RELEASE",
     "KG-TR-FICHA25-001-G05-P12-02-01-HUMAN_RESULT",
-    "KG-TR-FICHA25-001-G05-P12-02-01-RELEASE"
+    "KG-TR-FICHA25-001-G05-P12-02-01-RELEASE",
+    "KG-TR-FICHA25-001-P08-EXPAND-V1",
+    "KG-TR-FICHA25-001-G04-P08-S12-01-01-AUTH",
+    "KG-TR-FICHA25-001-G04-P08-S12-01-01-RESERVE",
+    "KG-TR-FICHA25-001-G04-P08-DM02-01-01-AUTH",
+    "KG-TR-FICHA25-001-G04-P08-DM02-01-01-RESERVE",
+    "KG-TR-FICHA25-001-G04-P08-ST04-01-01-AUTH",
+    "KG-TR-FICHA25-001-G04-P08-ST04-01-01-RESERVE",
+    "KG-TR-FICHA25-001-G04-P08-NC04-01-01-AUTH",
+    "KG-TR-FICHA25-001-G04-P08-NC04-01-01-RESERVE",
+    "KG-TR-FICHA25-001-G04-P08-T04-01-01-AUTH",
+    "KG-TR-FICHA25-001-G04-P08-T04-01-01-RESERVE",
+    "KG-TR-FICHA25-001-G05-P13-01-01-AUTH",
+    "KG-TR-FICHA25-001-G05-P13-01-01-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -44421,10 +44434,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/G05-P13-01.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -44448,7 +44461,13 @@
           "Sem Work/raciocinio alto sem autorizacao expressa.",
           "Sem recensear; usar alvo, controle e fonte existentes."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G05-P13-01-01",
+      "reservedAt": "2026-12-30T20:02:58.306Z"
     },
     "G05-P13-02": {
       "id": "G05-P13-02",
@@ -44768,7 +44787,12 @@
       "description": "Aplicar mecanismo(s) justificado(s) e testes reais; se distintos expandir só com prova, preserve lock e candidato.",
       "criteria": "Cinco alvos e negativos, reexecução sem duplo débito, consulta sem efeitos, regras e outros grupos intactos; revisão independente e rollback.",
       "dependsOn": [
-        "G04-P08-01"
+        "G04-P08-01",
+        "G04-P08-S12-02",
+        "G04-P08-DM02-02",
+        "G04-P08-ST04-02",
+        "G04-P08-NC04-02",
+        "G04-P08-T04-02"
       ],
       "references": [
         "F00",
@@ -44821,9 +44845,620 @@
           "Sem recensear; usar alvo, controle e fonte existentes."
         ]
       }
+    },
+    "G04-P08-S12-01": {
+      "id": "G04-P08-S12-01",
+      "title": "P08 S12 fonte e microcontrato",
+      "description": "Recover canonical cast execution schema, reserve validation, replay/idempotence; map exact minimal route, no extra debit.",
+      "criteria": "Exact adopted source or explicit blocker, current pinned code path, expected/observed, one positive and negative verification plan; no writing or tests.",
+      "dependsOn": [
+        "G04-P08-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/G04-P08-S12-01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-S12-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-S12-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G04-P08-S12-01-01",
+      "reservedAt": "2026-12-30T20:02:58.306Z"
+    },
+    "G04-P08-DM02-01": {
+      "id": "G04-P08-DM02-01",
+      "title": "P08 DM02 fonte e microcontrato",
+      "description": "Recover adopted deity/domain relation and exception/adjudication policy; exact source and choice validator/call sites; do not invent rule.",
+      "criteria": "Exact adopted source or explicit blocker, current pinned code path, expected/observed, one positive and negative verification plan; no writing or tests.",
+      "dependsOn": [
+        "G04-P08-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/G04-P08-DM02-01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-DM02-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-DM02-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G04-P08-DM02-01-01",
+      "reservedAt": "2026-12-30T20:02:58.306Z"
+    },
+    "G04-P08-ST04-01": {
+      "id": "G04-P08-ST04-01",
+      "title": "P08 ST04 fonte e microcontrato",
+      "description": "Recover complete selected class staff consumer and form/scope source; exact schema, validation, trace and debit.",
+      "criteria": "Exact adopted source or explicit blocker, current pinned code path, expected/observed, one positive and negative verification plan; no writing or tests.",
+      "dependsOn": [
+        "G04-P08-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/G04-P08-ST04-01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-ST04-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-ST04-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G04-P08-ST04-01-01",
+      "reservedAt": "2026-12-30T20:02:58.306Z"
+    },
+    "G04-P08-NC04-01": {
+      "id": "G04-P08-NC04-01",
+      "title": "P08 NC04 fonte e microcontrato",
+      "description": "Recover exact adopted Iniciado de Selune source, identifiers and scoped caster-level consumer; no general boost or inferred domain.",
+      "criteria": "Exact adopted source or explicit blocker, current pinned code path, expected/observed, one positive and negative verification plan; no writing or tests.",
+      "dependsOn": [
+        "G04-P08-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/G04-P08-NC04-01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-NC04-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-NC04-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G04-P08-NC04-01-01",
+      "reservedAt": "2026-12-30T20:02:58.306Z"
+    },
+    "G04-P08-T04-01": {
+      "id": "G04-P08-T04-01",
+      "title": "P08 T04 fonte e microcontrato",
+      "description": "Recover exact adopted Rapid Spell source, catalogue id, cost, eligibility, temporal transformation, acquisition and execution routes; distinguish Swift.",
+      "criteria": "Exact adopted source or explicit blocker, current pinned code path, expected/observed, one positive and negative verification plan; no writing or tests.",
+      "dependsOn": [
+        "G04-P08-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/G04-P08-T04-01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-T04-01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-T04-01.json"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G04-P08-T04-01-01",
+      "reservedAt": "2026-12-30T20:02:58.306Z"
+    },
+    "G04-P08-S12-02": {
+      "id": "G04-P08-S12-02",
+      "title": "P08 S12 patch de mecanismo e prova",
+      "description": "Implement only the delta justified by the exact S12 microcontract, with isolated positive/negative tests, rebase to current candidate pin and independent review. Preserve other P08/P12 mechanisms and rollback.",
+      "criteria": "Prove target and negative controls without duplicate debit, unrelated effects or unapproved normative assumptions; private branch only.",
+      "dependsOn": [
+        "G04-P08-S12-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G04-P08-S12-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-S12-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-S12-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G04-P08-DM02-02": {
+      "id": "G04-P08-DM02-02",
+      "title": "P08 DM02 patch de mecanismo e prova",
+      "description": "Implement only the delta justified by the exact DM02 microcontract, with isolated positive/negative tests, rebase to current candidate pin and independent review. Preserve other P08/P12 mechanisms and rollback.",
+      "criteria": "Prove target and negative controls without duplicate debit, unrelated effects or unapproved normative assumptions; private branch only.",
+      "dependsOn": [
+        "G04-P08-DM02-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G04-P08-DM02-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-DM02-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-DM02-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G04-P08-ST04-02": {
+      "id": "G04-P08-ST04-02",
+      "title": "P08 ST04 patch de mecanismo e prova",
+      "description": "Implement only the delta justified by the exact ST04 microcontract, with isolated positive/negative tests, rebase to current candidate pin and independent review. Preserve other P08/P12 mechanisms and rollback.",
+      "criteria": "Prove target and negative controls without duplicate debit, unrelated effects or unapproved normative assumptions; private branch only.",
+      "dependsOn": [
+        "G04-P08-ST04-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G04-P08-ST04-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-ST04-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-ST04-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G04-P08-NC04-02": {
+      "id": "G04-P08-NC04-02",
+      "title": "P08 NC04 patch de mecanismo e prova",
+      "description": "Implement only the delta justified by the exact NC04 microcontract, with isolated positive/negative tests, rebase to current candidate pin and independent review. Preserve other P08/P12 mechanisms and rollback.",
+      "criteria": "Prove target and negative controls without duplicate debit, unrelated effects or unapproved normative assumptions; private branch only.",
+      "dependsOn": [
+        "G04-P08-NC04-01"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G04-P08-NC04-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-NC04-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-NC04-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
+    },
+    "G04-P08-T04-02": {
+      "id": "G04-P08-T04-02",
+      "title": "P08 T04 patch de mecanismo e prova",
+      "description": "Implement only the delta justified by the exact T04 microcontract, with isolated positive/negative tests, rebase to current candidate pin and independent review. Preserve other P08/P12 mechanisms and rollback.",
+      "criteria": "Prove target and negative controls without duplicate debit, unrelated effects or unapproved normative assumptions; private branch only.",
+      "dependsOn": [
+        "G04-P08-T04-01",
+        "G04-P08-S12-02"
+      ],
+      "references": [
+        "F00",
+        "E03",
+        "G02",
+        "G03",
+        "G04",
+        "F00-P08",
+        "E00",
+        "F01"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G04-P08-T04-02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "TALENTOS",
+          "MAGIAS",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G04-P08-T04-02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-T04-02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Sem main ou producao, nem fichas reais.",
+          "Sem divulgar codigo privado ou dados brutos.",
+          "Sem Work/raciocinio alto sem autorizacao expressa.",
+          "Sem recensear; usar alvo, controle e fonte existentes."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-30T20:01:43.831Z",
+  "updatedAt": "2026-12-30T20:02:58.306Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -57492,6 +58127,58 @@
     "KG-TR-FICHA25-001-G05-P12-02-01-RELEASE": {
       "fingerprint": "fad955ff611226ce4c00800075f968f6eb322e18468a90d9111c1687334430d7",
       "revision": 3168
+    },
+    "KG-TR-FICHA25-001-P08-EXPAND-V1": {
+      "fingerprint": "acf36cdd104419613a8d5456f9d3704c9e04c94cd2f407a7656eef528c398a05",
+      "revision": 3170
+    },
+    "KG-TR-FICHA25-001-G04-P08-S12-01-01-AUTH": {
+      "fingerprint": "25465417a1524055f1bff8f0a796c316991fee6a39f1aa0b2233db4f592726d2",
+      "revision": 3171
+    },
+    "KG-TR-FICHA25-001-G04-P08-S12-01-01-RESERVE": {
+      "fingerprint": "e78f9ca55caf1f83ecbd0d9a924c7996a9260d0925d978739beb50e155fef3ac",
+      "revision": 3172
+    },
+    "KG-TR-FICHA25-001-G04-P08-DM02-01-01-AUTH": {
+      "fingerprint": "2dd6040be2d142cc1369a8ed1acb64e9a9a8d664998185e233ecf35abfcfd9b4",
+      "revision": 3173
+    },
+    "KG-TR-FICHA25-001-G04-P08-DM02-01-01-RESERVE": {
+      "fingerprint": "4ac979561642b23a6d70bfe8084ca07c387d8507fa6c23644eb2942cacea7ad8",
+      "revision": 3174
+    },
+    "KG-TR-FICHA25-001-G04-P08-ST04-01-01-AUTH": {
+      "fingerprint": "5a399a8da74d1a3f3e0d09400dcd033c68e0f3ae4f6f3252b6429c73abcaf632",
+      "revision": 3175
+    },
+    "KG-TR-FICHA25-001-G04-P08-ST04-01-01-RESERVE": {
+      "fingerprint": "b87ace707673823b2ad91a5e437cf7273c0b4aaf9fd2634984f035eed5e1e269",
+      "revision": 3176
+    },
+    "KG-TR-FICHA25-001-G04-P08-NC04-01-01-AUTH": {
+      "fingerprint": "9f422544cc904456353e1d1e4ca91662844595cd33907e2e47ba19e732d3e231",
+      "revision": 3177
+    },
+    "KG-TR-FICHA25-001-G04-P08-NC04-01-01-RESERVE": {
+      "fingerprint": "e2418518ad3969aaf58b769ecf69d5b210ade19044f9f1fba33e6b370eb0715f",
+      "revision": 3178
+    },
+    "KG-TR-FICHA25-001-G04-P08-T04-01-01-AUTH": {
+      "fingerprint": "bf07c017f4a784847e85ca9b0b22f811d016baeffe91142a0a17a34f9583db9d",
+      "revision": 3179
+    },
+    "KG-TR-FICHA25-001-G04-P08-T04-01-01-RESERVE": {
+      "fingerprint": "581f73e71c7f84388655db114ee20b412f4654c283c172e3b10f9b91676cc840",
+      "revision": 3180
+    },
+    "KG-TR-FICHA25-001-G05-P13-01-01-AUTH": {
+      "fingerprint": "86f3c62387df6f4945ace2f8aeb71e5da7d87698c09e0dd951b607020278655b",
+      "revision": 3181
+    },
+    "KG-TR-FICHA25-001-G05-P13-01-01-RESERVE": {
+      "fingerprint": "1a45e6c981c5191f6153bc67d9ab4496b82e41cb2c4fc6ef6d954600d8aacf2d",
+      "revision": 3182
     }
   },
   "planExpansions": [
@@ -60001,6 +60688,40 @@
         "G04-P08-02"
       ],
       "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "KG-TR-FICHA25-001-P08-EXPAND-V1",
+      "proof": {
+        "commit": "771a3f3725c49b0d9da21e66a3d42b24cb67c1a1",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/G04-P08-microcontratos-v1.json",
+        "blob": "ebee886c78ee9f06da133fc401e7371dd31bda6a"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "G04-P08-S12-01",
+        "G04-P08-DM02-01",
+        "G04-P08-ST04-01",
+        "G04-P08-NC04-01",
+        "G04-P08-T04-01",
+        "G04-P08-S12-02",
+        "G04-P08-DM02-02",
+        "G04-P08-ST04-02",
+        "G04-P08-NC04-02",
+        "G04-P08-T04-02"
+      ],
+      "dependencyUpdates": {
+        "G04-P08-02": [
+          "G04-P08-01",
+          "G04-P08-S12-02",
+          "G04-P08-DM02-02",
+          "G04-P08-ST04-02",
+          "G04-P08-NC04-02",
+          "G04-P08-T04-02"
+        ]
+      }
     }
   ]
 }
