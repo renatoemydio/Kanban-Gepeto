@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2955,
+  "revision": 2963,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2963,7 +2963,15 @@
     "KG-TR-FICHA25-001-G01-P06-03-01-ATTACH",
     "KG-TR-FICHA25-001-G01-P06-02-01-FINISH-0-RESULT",
     "KG-TR-FICHA25-001-G01-P06-02-01-FINISH-1-VERIFY",
-    "KG-TR-FICHA25-001-G01-P06-02-01-FINISH-2-RELEASE"
+    "KG-TR-FICHA25-001-G01-P06-02-01-FINISH-2-RELEASE",
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-0-RESULT",
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-1-VERIFY",
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-2-RELEASE",
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-3-EXTEND_PLAN",
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-4-AUTHORIZE",
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-5-RESERVE",
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-6-AUTHORIZE",
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-7-RESERVE_MANUAL"
   ],
   "tasks": {
     "A00": {
@@ -41177,9 +41185,13 @@
       "attempts": 1,
       "contractPath": "tarefas/G01-P06-03.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "87b476f0479776fca0c9c2d28783b05dacf1a3a2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-03.json",
+        "blob": "0cd598e86d33dd7e8707cfb8aad1c3ce7b72cce2"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -41208,7 +41220,20 @@
       },
       "runId": "KG-TR-FICHA25-001-G01-P06-03-01",
       "reservedAt": "2026-12-30T14:31:46.077Z",
-      "chatRef": "CHAT-FICHA25-G01-P06-03-01"
+      "chatRef": "CHAT-FICHA25-G01-P06-03-01",
+      "verification": {
+        "commit": "87b476f0479776fca0c9c2d28783b05dacf1a3a2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-03.json",
+        "blob": "0cd598e86d33dd7e8707cfb8aad1c3ce7b72cce2"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G01-P06-03-01",
+      "releaseProof": {
+        "commit": "87b476f0479776fca0c9c2d28783b05dacf1a3a2",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-03.json",
+        "blob": "0cd598e86d33dd7e8707cfb8aad1c3ce7b72cce2",
+        "runId": "KG-TR-FICHA25-001-G01-P06-03-01",
+        "outcome": "FINISHED"
+      }
     },
     "G01-P06-04": {
       "id": "G01-P06-04",
@@ -41218,7 +41243,9 @@
       "dependsOn": [
         "G01-P06-01",
         "G01-P06-02",
-        "G01-P06-03"
+        "G01-P06-03",
+        "G01-P06-A",
+        "G01-P06-B04"
       ],
       "references": [
         "KG",
@@ -41267,9 +41294,300 @@
           "Sem Work/raciocinio alto sem autorizacao expressa."
         ]
       }
+    },
+    "G01-P06-A": {
+      "id": "G01-P06-A",
+      "title": "P06-A: implementar sete casos (clerigo, druida, Hospitalario)",
+      "description": "Aplicar tres minutas reconciliadas: 3 controles de dominio, 3 de Druida, 1 proficiencia Hospitalario; patch pequeno em candidata privada, testes positivos/negativos, primeira aquisicao, multiclasse, reconstrucao e idempotencia. Bardo isolado nos filhos B. Revisao independente.",
+      "criteria": "7 casos B05 satisfeitos e controles de nao duplicacao/ausencia de concessao sem elegibilidade; pin, diff e rollback verificados.",
+      "dependsOn": [
+        "G01-P06-01",
+        "G01-P06-02",
+        "G01-P06-03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 97,
+      "attempts": 1,
+      "contractPath": "tarefas/G01-P06-A.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P06-A:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-A.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente estrutura e dados sinteticos e branch privada autorizada; preservar evidencias anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G01-P06-A-01",
+      "reservedAt": "2026-12-30T14:37:17.283Z"
+    },
+    "G01-P06-B01": {
+      "id": "G01-P06-B01",
+      "title": "P06-B01: contrato de troca opcional Bardo",
+      "description": "Leitura Instant focada em planejar escolha facultativa por tier, origem/destino, snapshot, confirmacao e persistencia/reconstrucao; rotas reais do motor e UI, sem escrita/teste. Pin candidato conhecido, revalidar antes de aplicar por possivel patch A concorrente.",
+      "criteria": "Campo e algoritmo exatos, controle de circulo, escolha facultativa, max1, origem e reconstrucao, mapear interface e transporte, casos e rollback.",
+      "dependsOn": [
+        "G01-P06-03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "contractPath": "tarefas/G01-P06-B01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P06-B01:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B01.json"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente estrutura e dados sinteticos e branch privada autorizada; preservar evidencias anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G01-P06-B01-01",
+      "reservedAt": "2026-12-30T14:37:17.283Z"
+    },
+    "G01-P06-B02": {
+      "id": "G01-P06-B02",
+      "title": "P06-B02: implementar troca opcional no motor",
+      "description": "Depois de A e B01, aplicar somente motor/proveniencia/reconstrucao: disponibilizar troca opcional de magia conhecida em tiers proprios, validar origem e destino/elegibilidade, substituir atomicamente sem consumir novas escolhas ou recursos; teste isolado e revisao independente.",
+      "criteria": "B05 disponibilidade mais troca valida, opt-out, erro, repeticao, cancelamento, origem e reconstrucao; sem alterar magias de outras classes.",
+      "dependsOn": [
+        "G01-P06-A",
+        "G01-P06-B01"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 96,
+      "attempts": 0,
+      "contractPath": "tarefas/G01-P06-B02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P06-B02:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B02.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente estrutura e dados sinteticos e branch privada autorizada; preservar evidencias anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
+    },
+    "G01-P06-B03": {
+      "id": "G01-P06-B03",
+      "title": "P06-B03: interface guiada da troca Bardo",
+      "description": "Implementar UI pequena em candidata apos contrato do motor, preservar layout, escolher origem/destino manualmente e confirmar exclusivamente dentro do avanco; transporte das referencias e limite, nenhuma alteracao ao selecionar/cancelar. Revisao independente.",
+      "criteria": "UI real sintética: opcao vista, opt-out, selecao e confirmacao/cancelamento; sem regressao de magia ordinaria e nenhuma alteracao de ficha real.",
+      "dependsOn": [
+        "G01-P06-B02"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 95,
+      "attempts": 0,
+      "contractPath": "tarefas/G01-P06-B03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P06-B03:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B03.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente estrutura e dados sinteticos e branch privada autorizada; preservar evidencias anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
+    },
+    "G01-P06-B04": {
+      "id": "G01-P06-B04",
+      "title": "P06-B04: prova integrada da substituicao Bardo",
+      "description": "Ensaiar motor/UI/worker e reconstrucao integrados da troca, inclusive persistencia, reabertura, tentativas invalidas, tipos de nivel, retrocesso e rollback; preserve controles validos. Revisao independente.",
+      "criteria": "Oitavo B05 e casos positivos/negativos/reconstrucao comprovados; sem homologacao hospedada indevida.",
+      "dependsOn": [
+        "G01-P06-B03"
+      ],
+      "references": [
+        "KG",
+        "DOC",
+        "CLASSES",
+        "CODIGO",
+        "ENSAIO"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 94,
+      "attempts": 0,
+      "contractPath": "tarefas/G01-P06-B04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch",
+        "resource:private:FICHA25-TEST:isolated"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CLASSES",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:G01-P06-B04:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P06-B04.json",
+          "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+        ],
+        "restrictions": [
+          "Nenhuma alteracao de main ou producao, nem fichas reais.",
+          "Somente estrutura e dados sinteticos e branch privada autorizada; preservar evidencias anteriores.",
+          "Sem divulgar codigo privado, material bruto ou links privados.",
+          "Sem Work/raciocinio alto sem autorizacao expressa."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-30T14:36:03.450Z",
+  "updatedAt": "2026-12-30T14:37:17.283Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -53090,6 +53408,38 @@
     "KG-TR-FICHA25-001-G01-P06-02-01-FINISH-2-RELEASE": {
       "fingerprint": "ec3c35738ee4b075a42f6663128fa92df146ed56844899fa7453bbba23c4b2ae",
       "revision": 2955
+    },
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-0-RESULT": {
+      "fingerprint": "f59801a92f99b5c9c7ee2a17991a59584c133b931a65c81492cbf5a28973bd03",
+      "revision": 2956
+    },
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-1-VERIFY": {
+      "fingerprint": "16fb5fa6e5a4adf4d1803207e31903a1d327236592be5fa6c83e23b2f62edd34",
+      "revision": 2957
+    },
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-2-RELEASE": {
+      "fingerprint": "7bf6b0e73310c6dfad6e343360e96087dffe9128f48aa35b07f5cb5f28a547ea",
+      "revision": 2958
+    },
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-3-EXTEND_PLAN": {
+      "fingerprint": "6a68bd21f57e34e0aec3f9b73d4730738d08dc8d6e2e385e8a367f79cfc624f0",
+      "revision": 2959
+    },
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-4-AUTHORIZE": {
+      "fingerprint": "a0c0528c50fe2d2c2ff137964f9592098f91b17efb97ac5a9bf605a4deabd200",
+      "revision": 2960
+    },
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-5-RESERVE": {
+      "fingerprint": "8cac529dac4e342a9d41a59248aee454488918c1cb073a119d26c2930f85b263",
+      "revision": 2961
+    },
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-6-AUTHORIZE": {
+      "fingerprint": "a058cc7c34ec3faca7b4d44d9af32af9030e4fe91033397fb571a14d67360ee1",
+      "revision": 2962
+    },
+    "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-7-RESERVE_MANUAL": {
+      "fingerprint": "ce78ea4bfff7eebd08e91d153b907666ec2a570baa13ebecbf0fc855d72c0dfb",
+      "revision": 2963
     }
   },
   "planExpansions": [
@@ -55460,6 +55810,34 @@
         "G01-P06-04"
       ],
       "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "KG-TR-FICHA25-001-G01-P06-03-01-FINISH-3-EXTEND_PLAN",
+      "proof": {
+        "commit": "87b476f0479776fca0c9c2d28783b05dacf1a3a2",
+        "path": "boards/trono/KG-TR-FICHA25-001/cobertura/G01-P06-expansao-bardo.json",
+        "blob": "426e70f8b3c08d69d252153b6a10f3637e46ce95"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "G01-P06-A",
+        "G01-P06-B01",
+        "G01-P06-B02",
+        "G01-P06-B03",
+        "G01-P06-B04"
+      ],
+      "dependencyUpdates": {
+        "G01-P06-04": [
+          "G01-P06-01",
+          "G01-P06-02",
+          "G01-P06-03",
+          "G01-P06-A",
+          "G01-P06-B04"
+        ]
+      }
     }
   ]
 }
