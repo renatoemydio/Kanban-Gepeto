@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "G00-P04-01",
+  "title": "P04: minuta de correcao para retomada idempotente",
+  "description": "Com GitHub privado e base validada, examinar rota cliente/worker/persistencia pinada e propor diff pequeno para persistir identidade minima da intencao por conta/campanha/digest antes da gravação; nunca persistir conteudo bruto, descartar/retomar explicitamente, tratar arquivo ausente/digest ou escopo divergente sem criar nova operacao silenciosa. Nova copia deliberada continua possivel. Sem escrever/testar neste chat.",
+  "criteria": "Minuta por simbolo/caminho e precondicao de commit; preservar validacao existente, durabilidade e recuperacao, definir ensaios reproduziveis positivos, negativos, casos de confirmacao perdida, reload, outra conta/campanha, outra copia deliberada; rollback.",
+  "dependsOn": [
+    "G00-P01"
+  ],
+  "references": [
+    "KG",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 99,
+  "attempts": 0,
+  "contractPath": "tarefas/G00-P04-01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G00-P04-01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G00-P04-01.json"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores sem repetir por rotina.",
+      "Sem divulgar codigo privado, dados brutos ou links privados no registro publico.",
+      "Sem Work/raciocinio alto sem autorizacao expressa."
+    ]
+  }
+}

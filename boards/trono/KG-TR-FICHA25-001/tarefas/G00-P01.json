@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "G00-P01",
+  "title": "P01: confirmar preflight de integridade/isolamento",
+  "description": "Revisar apenas prova de branch, backup isolado e 150 arquivos de origem conferidos, identidade/campanha/autorizacao e controles ja existentes E00; definir restauracao por arquivo e base, sem reexecutar ensaios validos. Se erro material, indicar caso exato e fixture necessaria.",
+  "criteria": "Parecer independente sobre isolamento, base, backup e limites; controle errado deve ser rejeitado nas rotas modificadas, nao alegar homologacao.",
+  "dependsOn": [
+    "G00"
+  ],
+  "references": [
+    "KG",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 100,
+  "attempts": 0,
+  "contractPath": "tarefas/G00-P01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G00-P01:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G00-P01.json"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores sem repetir por rotina.",
+      "Sem divulgar codigo privado, dados brutos ou links privados no registro publico.",
+      "Sem Work/raciocinio alto sem autorizacao expressa."
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "G00-P04-02",
+  "title": "P04: aplicar e provar patch isolado",
+  "description": "Aplicar exclusivamente minuta aprovada P04-01 na branch privada no pin/HEAD revalidado, backup, patch minimo, teste com Chrome/worker/SQLite sintetico, confirmar repeticao da mesma intencao, nova copia deliberada, arquivo ausente/digest diferente e isolamento; conservar resultados negativos, nao publicar.",
+  "criteria": "Diff e commit privado relidos, antes/depois reproduzivel, testes positivos/negativos e regressao adjacente, prova de nao duplicacao e rollback; revisar independentemente; nada real.",
+  "dependsOn": [
+    "G00-P04-01"
+  ],
+  "references": [
+    "KG",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "contractPath": "tarefas/G00-P04-02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G00-P04-02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G00-P04-02.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores sem repetir por rotina.",
+      "Sem divulgar codigo privado, dados brutos ou links privados no registro publico.",
+      "Sem Work/raciocinio alto sem autorizacao expressa."
+    ]
+  }
+}

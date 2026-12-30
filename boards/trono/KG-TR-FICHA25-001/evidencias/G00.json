@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "task": "G00",
+  "version": "2",
+  "runId": "KG-TR-FICHA25-001-G00-V2-01",
+  "authorization": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+  "verdict": "FAVORAVEL_ARQUITETURA_COM_RESSALVAS",
+  "plan": {
+    "commit": "fd603d212fa37802b1e23ea7ce233e2ba042a226",
+    "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949"
+  },
+  "branchProof": {
+    "commit": "e7ae3b2a4d90c861a772c9bdda7afa2058ac507f",
+    "blob": "d74b9f8711f0cf5929757d12014402f451a9eceb"
+  },
+  "map": {
+    "packages": 16,
+    "files": 66,
+    "declaredSymbolAnchors": 133,
+    "sha256": "aca579855cbf6ce1f69702dfb167af9575c8df121a9480237b000bb972d66c6d",
+    "verifiedByCoordinator": true,
+    "reviewerIndependentMapRead": false,
+    "reviewerVerifiedP04Route": true,
+    "privateRef": "PRIVATE_MAPPING:G00:MAP-V2"
+  },
+  "backup": {
+    "filesExact": 150,
+    "archiveCRLFNormalized": 120,
+    "sha256": "8154cfd242bf28b8bee3cd306f3804a3f8331da3a48514b0da274485821417c2",
+    "privateRef": "PRIVATE_MAPPING:G00:BACKUP"
+  },
+  "review": {
+    "performed": true,
+    "scope": "ARCHITECTURE_ONLY",
+    "stateLocalVerified": true,
+    "globalCoordinatorVerified": true,
+    "reviewerGlobalIndependent": false,
+    "reason": "Limited independent map/global access; direct P04 route and approved decisions verified",
+    "privateRef": "PRIVATE_MAPPING:G00:REVIEW"
+  },
+  "conditions": [
+    "P01 and P04 first, before dependent corrections",
+    "Each scoped patch must verify actual bodies, callers, fixtures, positive/negative and adjacent regressions; declarations are not functional proof",
+    "Prioritize exact-file locks and serialize shared modules",
+    "P04 absent or incompatible source/digest/scope must not silently create a new operation; distinct intentional new copy",
+    "Preserve D1, T1, T2 and five prior policies; no real sheets, no publication, no Work authorization"
+  ],
+  "functionalHomologation": false,
+  "asOf": "2026-12-30T13:34:18.302Z"
+}
