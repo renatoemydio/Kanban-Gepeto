@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "G01-P02-03",
+  "title": "P02: aplicar e provar correcao de historico",
+  "description": "Conciliar P02-01/02, validar normativa e diff, aplicar patch minimo no candidato privado e ensaiar entrada/retorno legal e bloqueio de retorno proibido sem alterar fichas reais. Revisao independente.",
+  "criteria": "Provas antes/depois, regressao de reconstrucao e historico, commit readback e rollback.",
+  "dependsOn": [
+    "G01-P02-01",
+    "G01-P02-02"
+  ],
+  "references": [
+    "KG",
+    "DOC",
+    "CLASSES",
+    "CODIGO",
+    "ENSAIO"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 97,
+  "attempts": 0,
+  "contractPath": "tarefas/G01-P02-03.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CLASSES",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G01-P02-03:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G01-P02-03.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Nenhuma alteracao de main ou producao, nem fichas reais.",
+      "Somente casos sinteticos e branch privada autorizada; preservar provas anteriores.",
+      "Sem divulgar codigo privado, material bruto ou links privados.",
+      "Sem Work/raciocinio alto sem autorizacao expressa."
+    ]
+  }
+}
