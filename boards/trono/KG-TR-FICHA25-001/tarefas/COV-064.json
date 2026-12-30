@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-061",
+    "COV-062"
+  ],
+  "id": "COV-064",
+  "title": "Materializar saldo B04 de especializações/ingresso/multiclasse",
+  "description": "Avançar B04: ler B00 v1.2, B00-CJ v1.1, B00-CV v1.1, critérios B04, matriz XVI e §52 central e recortes válidos do anexo. Reusar COV-004/011/022, identificar exclusivamente pendências residuais em especialização de armas/proficiências, requisitos de ingresso/retorno e escolhas/multiclasse; por família indicar IDs, fontes, o que já foi comprovado e o que exige ensaio isolado, agrupando apenas mecanismos iguais. Não repetir auditoria de posições indexadas. Entregar uma lista de trabalho finita e recortes prioritários, sem escrita/testes ou homologação.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-064.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-064:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-064.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}

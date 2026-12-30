@@ -1,0 +1,49 @@
+{
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUDIT_2_5_DIAGNOSTIC",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "references": [
+    "KG",
+    "CLASSES",
+    "COVERAGE"
+  ],
+  "dependsOn": [
+    "COV-061",
+    "COV-062"
+  ],
+  "id": "COV-063",
+  "title": "Materializar saldo B02 das descrições específicas/comuns",
+  "description": "Avançar B02: ler recibos B00 v1.2, B00-CJ v1.1 e B00-CV v1.1 (reparo de M01 já confirmado, não repetir), matriz XV e recortes canônicos do anexo CLASSES, resumo agora indexado e critérios B02. Produzir APENAS inventário residual concreto das 413 ocorrências originais de XV: quais já têm evidência de descrição/rota, quais faltam (ID/posição e recorte, sem reproduzir fonte), distinguir sete classificações quando provadas e débitos por mecanismo. Se o universo não couber, dividir por família ou mecanismo com contagem e fronteira exatas, não supor conclusão nem repetir auditoria. Sem escrita/testes.",
+  "criteria": "Cada chave com locus de fonte primária, comparação nominal, descrição suficiente/parcial/omissão; sem inferir ausência de efeito, sem copiar texto protegido e sem gravar.",
+  "contractPath": "tarefas/COV-063.json",
+  "scope": {
+    "read": [
+      "KG",
+      "CLASSES",
+      "COVERAGE",
+      "CODIGO",
+      "FONTES"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:boards/trono/KG-TR-FICHA25-001:COV-063:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/COV-063.json"
+    ],
+    "restrictions": [
+      "Provas anteriores preservadas, sem reauditar por contagem. Somente escopo explícito; manter classificações documentais separadas da aplicação funcional.",
+      "Sem expor texto protegido, dados de ficha ou referência privada. Sem alteração de ficha/sessão, código de produção ou publicação. Executor retorna minuta; coordenador valida e escreve recibo."
+    ]
+  }
+}
