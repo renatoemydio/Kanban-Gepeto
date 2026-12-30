@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "record": "AUTH-FICHA25-POLICY-ANTECIPADA-20261230",
+  "date": "2026-12-30",
+  "status": "APPROVED_WITH_CORRECTIONS_RAGE_CLARIFICATION_PENDING",
+  "decisionScope": "Design and responsibilities only; not E03 acceptance, F01 completion, implementation, publication, real sheet alteration or additional automation.",
+  "reference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:USER-POLICY-20261230-1004",
+  "directives": [
+    {
+      "id": "TIME-NARRATION",
+      "status": "APPROVED_CORRECTED",
+      "rule": "Duration, passage of game time and decision to end an effect belong to narration and the adjudicator, never autonomous operation by the sheet. Preserve declared effect/duration data if needed; no automatic expiry or scheduling by wall clock or game clock. End or adjust only on explicit user/Mestre instruction; no inferred elapsed rounds, effects or conditions.",
+      "acceptance": "Advancing time outside the sheet and ordinary dice actions do not silently terminate effects; explicit authorized ending preserves unrelated effects."
+    },
+    {
+      "id": "DAMAGE-CRITICAL-DICE",
+      "status": "APPROVED_CORRECTED",
+      "rule": "Sheet offers dice calculation only. Normal damage button rolls displayed normal damage; critical button assumes that the user/Mestre has already adjudicated a confirmed critical, and rolls critical damage according to multiplier and nonmultipliable components. Do not infer threat, target AC/immunity, actual hit, resolve target HP, or require an integrated combat sequence. Keep current damage function. No mandatory bulk attack simulator; any batch or usability improvement is optional separate work.",
+      "acceptance": "Normal and critical controls roll correct dice and modifiers; no autonomous target adjudication, confirmation roll, extra state change or resource debit merely from clicking a dice button."
+    },
+    {
+      "id": "AMMO-DECLARED",
+      "status": "APPROVED",
+      "rule": "Maintain ammo by selected lot, only debit actual shots declared/confirmed by user/Mestre (hit or miss). A declared number of shots can be debited together; no debit from consultations or dice rolls alone. No duplicate debit for same confirmed action; no unintended inventory change. Recovery only after explicit confirmation.",
+      "acceptance": "Declared count 0 or view causes no debit; explicit count lowers the chosen compatible lot once; separate lots and capacity preserved."
+    },
+    {
+      "id": "ARBITRATION",
+      "status": "APPROVED",
+      "rule": "Apply known mechanical restrictions and calculations; keep exceptions of circumstance or unknown context in the authority of Mestre/player, explicitly confirmed and registered when relevant. No automatic narrative adjudication or permanent alteration from contextual exception. Preserve existing approved extraordinary acquisition alternative A.",
+      "acceptance": "Eligible calculations, restriction display and explicit exceptional override are separate; ordinary invalid action not silently treated as eligible. Preserve §30."
+    },
+    {
+      "id": "RAGE-LIFECYCLE",
+      "status": "CLARIFICATION_PENDING",
+      "proposed": "Class daily uses counter is distinct from an effect. Explicit Activate Rage deducts one use only and applies relevant modifiers by level; explicit End Rage removes only rage effects and applies fatigue where rules require, without automatic determination of end time. Mere accounting adjustment does not activate the ability. Await specific clarification.",
+      "acceptance": "Await human confirmation; do not assume automatic expiry or implementation authorization."
+    }
+  ],
+  "technicalCorrections": [
+    "Import retry durable identity across reload and distinct deliberate new copy",
+    "Stable visual dimensions with accessibility, no new narrative logic"
+  ],
+  "priorEvidenceDisposition": "E00/ E01 / E02 / E03 evidence retained. Revise planned acceptance for attack/critical/munition from integrated combat resolver to lightweight declared actions/dice and inventory accounting; do not expand scope or treat earlier unsupported attack RPC as functional defect by itself.",
+  "gates": "E03 and F01/F02/J00 still governed by own explicit acceptance. No code or production change."
+}
