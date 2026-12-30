@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "boardId": "KG-TR-FICHA25-001",
+  "taskId": "COV-071",
+  "runId": "KG-TR-FICHA25-001-COV-071-01",
+  "version": "1",
+  "executorMode": "MANUAL",
+  "executorTerminal": true,
+  "coordinatorValidation": {
+    "authorizationAndLiveReservationVerified": true,
+    "authorizationReceipt": "AUTH-FICHA25-COVERAGE-20261229",
+    "authorizationScope": "AUDIT_TESTS_ISOLATED",
+    "privateReference": "PRIVATE_MAPPING:KG-TR-FICHA25-001:COV-071:MINUTA",
+    "sourcePinVerified": true,
+    "productionUnchanged": true
+  },
+  "audit": {
+    "scope": "B04_DIRECT_SKILLS_DOMAINS_WEAPON_IDENTITY_ENTRY_HISTORY_REPERTOIRE",
+    "total": 21,
+    "matched": 18,
+    "mismatched": 3,
+    "checks": [
+      {
+        "case": "Mago all knowledge includes arcano",
+        "expected": true,
+        "observed": true,
+        "match": true,
+        "scope": "skill"
+      },
+      {
+        "case": "Mago all knowledge includes natureza",
+        "expected": true,
+        "observed": true,
+        "match": true,
+        "scope": "skill"
+      },
+      {
+        "case": "Cleric arcane knowledge base class",
+        "expected": true,
+        "observed": true,
+        "match": true,
+        "scope": "control"
+      },
+      {
+        "case": "Cleric nature knowledge without matching domain not base class",
+        "expected": false,
+        "observed": false,
+        "match": true,
+        "scope": "control"
+      },
+      {
+        "case": "Travel domain Survival should be class skill",
+        "expected": true,
+        "observed": false,
+        "match": false,
+        "scope": "domain"
+      },
+      {
+        "case": "Trickery domain Bluff should be class skill",
+        "expected": true,
+        "observed": false,
+        "match": false,
+        "scope": "domain"
+      },
+      {
+        "case": "Travel domain class skill should have cost 1",
+        "expected": 1,
+        "observed": 2,
+        "match": false,
+        "scope": "domain"
+      },
+      {
+        "case": "Multiclass class-skill prior class preserves higher cap with crossclass cost",
+        "expected": [
+          7,
+          2
+        ],
+        "observed": [
+          7,
+          2
+        ],
+        "match": true,
+        "scope": "multiclass_control"
+      },
+      {
+        "case": "identity matcher longbow",
+        "expected": true,
+        "observed": true,
+        "match": true,
+        "scope": "weapon_direct"
+      },
+      {
+        "case": "identity matcher Arco longo",
+        "expected": true,
+        "observed": true,
+        "match": true,
+        "scope": "weapon_direct"
+      },
+      {
+        "case": "identity matcher Arco curto",
+        "expected": false,
+        "observed": false,
+        "match": true,
+        "scope": "weapon_direct"
+      },
+      {
+        "case": "identity matcher espada longa",
+        "expected": false,
+        "observed": false,
+        "match": true,
+        "scope": "weapon_direct"
+      },
+      {
+        "case": "nonweapon cannot match even same label",
+        "expected": false,
+        "observed": false,
+        "match": true,
+        "scope": "weapon_control"
+      },
+      {
+        "case": "alignment entry barbaro Leal Bom",
+        "expected": false,
+        "observed": false,
+        "match": true,
+        "scope": "entry_direct"
+      },
+      {
+        "case": "alignment entry monge Caótico Bom",
+        "expected": false,
+        "observed": false,
+        "match": true,
+        "scope": "entry_direct"
+      },
+      {
+        "case": "alignment entry paladino Leal Bom",
+        "expected": true,
+        "observed": true,
+        "match": true,
+        "scope": "entry_direct"
+      },
+      {
+        "case": "alignment entry paladino Neutro Bom",
+        "expected": false,
+        "observed": false,
+        "match": true,
+        "scope": "entry_direct"
+      },
+      {
+        "case": "alignment entry druida Neutro Bom",
+        "expected": true,
+        "observed": true,
+        "match": true,
+        "scope": "entry_direct"
+      },
+      {
+        "case": "first favored enemy excluded from new choices",
+        "expected": false,
+        "observed": false,
+        "match": true,
+        "scope": "choice_direct"
+      },
+      {
+        "case": "first favored enemy remains valid for increase",
+        "expected": true,
+        "observed": true,
+        "match": true,
+        "scope": "choice_direct"
+      },
+      {
+        "case": "active vs archived repertoire projection",
+        "expected": [
+          "Sintética A"
+        ],
+        "observed": [
+          "Sintética A"
+        ],
+        "match": true,
+        "scope": "repertoire_projection_not_replacement"
+      }
+    ],
+    "hashes": [
+      "7563d4766d64f320ec96a18cde9f0ee175219ef3f93dac5cee6c74f84fbc6caa",
+      "3fc59313e6371683324bad1634339653bc152582e52819fc0d025dc85163bfd4"
+    ],
+    "newlyIndexed": 0,
+    "limitations": "Direct functions entered with synthetic values. Domain class-skill route, not full UI; weapon identity not proficiencies in combat. Entry not loss/recovery. Choice history not persistence across export/import. Repertoire projection not normative substitution. No production, character data or publication. Three divergences reproduce the same domain class-skill route gap; not three unrelated defects. Domain extraSkills is present in pinned catalogue."
+  },
+  "noFunctionalPublication": true
+}
