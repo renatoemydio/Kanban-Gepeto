@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 2843,
+  "revision": 2845,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -2851,7 +2851,9 @@
     "FICHA25-D06GATE-VERIFY-D05",
     "FICHA25-D06GATE-RELEASE-D05",
     "FICHA25-D06GATE-REOPEN-D06-V2",
-    "FICHA25-D06GATE-RESERVE-D06-V2"
+    "FICHA25-D06GATE-RESERVE-D06-V2",
+    "FICHA25-D06-V2-RECONCILE-BLOCKED",
+    "FICHA25-D06-V2-RELEASE-BLOCKED"
   ],
   "tasks": {
     "A00": {
@@ -5851,7 +5853,7 @@
       "attempts": 1,
       "contractPath": "tarefas/D06.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
       "lockKeys": [
         "resource:private:FICHA25-TEST:isolated"
@@ -5922,7 +5924,24 @@
         "scope": "AUDIT_TESTS_ISOLATED"
       },
       "runId": "KG-TR-FICHA25-001-D06-V2-01",
-      "reservedAt": "2026-12-30T08:03:25.053Z"
+      "reservedAt": "2026-12-30T08:03:25.053Z",
+      "blockedFrom": "ABORTADA",
+      "blockReason": "EXECUCAO_RECONCILIADA_SEM_EFEITO",
+      "reconciliation": {
+        "commit": "2dd5d6580313dbcb94d44ae532f94186856f6eaa",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/D06-attempt-v2-blocked.json",
+        "blob": "0e1d9232344d7de53880a96c37d98e0cce077423",
+        "runId": "KG-TR-FICHA25-001-D06-V2-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-D06-V2-01",
+      "releaseProof": {
+        "commit": "2dd5d6580313dbcb94d44ae532f94186856f6eaa",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/D06-attempt-v2-blocked.json",
+        "blob": "0e1d9232344d7de53880a96c37d98e0cce077423",
+        "runId": "KG-TR-FICHA25-001-D06-V2-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      }
     },
     "D07": {
       "id": "D07",
@@ -39977,7 +39996,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T08:03:25.053Z",
+  "updatedAt": "2026-12-30T08:15:50.853Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -51350,6 +51369,14 @@
     "FICHA25-D06GATE-RESERVE-D06-V2": {
       "fingerprint": "70d6e4baa6f2c6da3883ce8f6a9ff6f8d0e79dfe0fa68bdd233ff45d0368e702",
       "revision": 2843
+    },
+    "FICHA25-D06-V2-RECONCILE-BLOCKED": {
+      "fingerprint": "ea45c261f83b44b4daa33243f44a8e0d34cf1f3e7553ff18ecab7224446a71bf",
+      "revision": 2844
+    },
+    "FICHA25-D06-V2-RELEASE-BLOCKED": {
+      "fingerprint": "c07b2e3aefe088c2a5ce9bf734403728c484e081c65eb0cf43e69d3c8198ef32",
+      "revision": 2845
     }
   },
   "planExpansions": [

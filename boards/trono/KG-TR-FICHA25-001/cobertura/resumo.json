@@ -1,16 +1,15 @@
 {
   "schemaVersion": "coverage-v1",
   "board": "KG-TR-FICHA25-001",
-  "asOf": "2026-12-30T08:03:32.103Z",
-  "boardRevision": 2843,
-  "globalRevision": 2911,
+  "asOf": "2026-12-30T08:15:59.671Z",
+  "boardRevision": 2845,
+  "globalRevision": 2913,
   "cards": {
     "total": 474,
     "complete": 446,
-    "blocked": 27,
+    "blocked": 28,
     "planned": 0,
-    "executing": 0,
-    "reserved": 1
+    "executing": 0
   },
   "catalog": {
     "classes": 177,
@@ -104,7 +103,7 @@
     },
     "mechanicsAndItems": {
       "diagnosis": "D00_D01_D02_D03_D04_D05_CONCLUIDAS_DIAGNOSTICO_DELIMITADO",
-      "test": "D06_RESERVADA_ISOLATED",
+      "test": "D06_BLOCKED_FORMAL_REVIEW_REJECTED_VISUAL_ENVIRONMENT",
       "implementation": "NOT_STARTED"
     },
     "release": {
@@ -481,7 +480,7 @@
         "D05-R02",
         "D05-R03"
       ],
-      "next": "D06_ISOLATED_TESTS_RESERVED",
+      "next": "D06_BLOCKED_VISUAL_PROOF",
       "scope": "Three residual integrated diagnostic recuts; no new census, no real accounts or repeat.",
       "parent": {
         "status": "CONCLUIDA_DIAGNOSTICO_DELIMITADO",
@@ -489,6 +488,22 @@
         "independentReview": true,
         "sidecar": "cda39de4cfd802075e14c798d71308c1336e2fb7"
       }
+    },
+    "integrated": {
+      "status": "BLOCKED_FORMAL_REVIEW",
+      "checks": 36,
+      "matches": 33,
+      "rawNonmatches": 3,
+      "rawBlob": "d7a2836ed7198575d6b580222b0989ef1345816b",
+      "logsCommit": "2673b6bd7887eb6f47f847b97346ecb37321ad24",
+      "manifest": "7226511ff26620be45e42fe92be414d2b5750079",
+      "blockedProof": "0e1d9232344d7de53880a96c37d98e0cce077423",
+      "visual": {
+        "executed": 0,
+        "blocked": "Chromium binary absent, official install HTTP403, cloud browser file protocol denied"
+      },
+      "nonmatchesNotIndependentDefects": true,
+      "limits": "No actual browser/HTTP or functional homologation; do not release D07/E00 without proof or approved contract repair."
     }
   }
 }
