@@ -1,14 +1,19 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 0,
-  "status": "PAUSADO",
+  "revision": 4,
+  "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
   "maxParallel": 2,
   "coordinatorLease": null,
   "scheduleRef": null,
-  "appliedEvents": [],
+  "appliedEvents": [
+    "KG-TR-ENC-SES9-001-CP1-01-01-START-0",
+    "KG-TR-ENC-SES9-001-CP1-01-01-START-1",
+    "KG-TR-ENC-SES9-001-CP1-01-01-START-2",
+    "KG-TR-ENC-SES9-001-CP1-01-01-START-3"
+  ],
   "tasks": {
     "CP1-01": {
       "id": "CP1-01",
@@ -22,10 +27,10 @@
       "requiresAcceptance": false,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP1-01.json",
       "executionMode": "INSTANT",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
       "lockKeys": [],
       "references": [
@@ -37,11 +42,22 @@
         "resume"
       ],
       "trigger": "SESSION_SOURCE_READY",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "triggerProof": {
+        "commit": "2b57baa75de6c4523ed8bd040db7d83b659b1ff7",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/provas/source-received.json",
+        "blob": "bcb080396e8cd7c5d0863efcb074b643046eba60"
+      },
+      "authorization": {
+        "receiptId": "AUTH-SES9-ENC-20261230T1717Z",
+        "scope": "EXPLICIT_READ_OR_DRAFT"
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP1-01-01",
+      "reservedAt": "2026-12-30T17:21:54.225Z"
     },
     "CP1-02": {
       "id": "CP1-02",
@@ -2825,5 +2841,23 @@
   },
   "templateId": "KG-TR-ENC-E05",
   "templateVersion": "2",
-  "eventReceipts": {}
+  "eventReceipts": {
+    "KG-TR-ENC-SES9-001-CP1-01-01-START-0": {
+      "fingerprint": "73a49b2c1d0436b39fa15dba16942233e07a8f7bb944b025ef8ea4ca3a1e1087",
+      "revision": 1
+    },
+    "KG-TR-ENC-SES9-001-CP1-01-01-START-1": {
+      "fingerprint": "6def013f5bc81f1f1da00b71f22377d57517506d03e90fdf1b83431be2c8bfe7",
+      "revision": 2
+    },
+    "KG-TR-ENC-SES9-001-CP1-01-01-START-2": {
+      "fingerprint": "79a12738eaa167a38bba1e0c1024671be5af0e9cad07f5de6ab8f660141fb387",
+      "revision": 3
+    },
+    "KG-TR-ENC-SES9-001-CP1-01-01-START-3": {
+      "fingerprint": "6be017148621dced1b4ae9daf8fbe9eea49652b9fbd5581bb53215baf7461b25",
+      "revision": 4
+    }
+  },
+  "updatedAt": "2026-12-30T17:21:54.225Z"
 }
