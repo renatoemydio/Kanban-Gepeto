@@ -39,3 +39,6 @@ A revisão semântica em Instant é comprovada pela coordenação com recibo pri
 - Verificar grafo e reducer real com capacidade homologada, sem antecipar L04 ou L05. Repetir usando a fonte CP2 aprovada somente em leitura, sem escrita no histórico. Medir tempos e qualidade em piloto de ponta a ponta com chats Instant antes de adoção. No executor novo, ensaiar falhas de versão/base/receipt, conflito de identidade, execução interrompida e autorização divergente; impedir publicação ou efeitos.
 - Indicadores permanentes: central revisada/N, candidatos/pendências/causas, recortes e microtarefas concluídos, componentes abertos, lotes técnicos, tempo de resposta e espera do coordenador, tempo total, retries, amostras de divergências e aprovação final.
 - Dados privados somente nos destinos autorizados; repositório Kanban público contém modelo e provas opacas. Nenhuma conversão de contexto em cobertura central, nenhuma deduplicação de fatos distintos sem prova, nenhuma mudança silenciosa de modelo em execução.
+
+## Vinculação ao modelo
+[README e evidências](README.md). O executor e suas provas são versionados no repositório da campanha. V2 preservado; primeira execução real V3 medida e supervisionada.
