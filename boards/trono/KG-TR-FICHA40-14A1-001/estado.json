@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 68,
+  "revision": 70,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -75,7 +75,9 @@
     "KG-TR-FICHA40-14A1-001-A01-GOV-01-ATTACH",
     "KG-TR-FICHA40-14A1-001-A01-GOV-01-RESULT",
     "KG-TR-FICHA40-14A1-001-A01-GOV-01-VERIFY",
-    "KG-TR-FICHA40-14A1-001-A01-GOV-01-RELEASE"
+    "KG-TR-FICHA40-14A1-001-A01-GOV-01-RELEASE",
+    "KG-TR-FICHA40-14A1-001-A01-Z-01-AUTHORIZE",
+    "KG-TR-FICHA40-14A1-001-A01-Z-01-RESERVE"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -345,6 +347,14 @@
     "KG-TR-FICHA40-14A1-001-A01-GOV-01-RELEASE": {
       "fingerprint": "fdef263704a44da45a44622223e7462b1b2d46d17167e370111bd4ee318ded4f",
       "revision": 68
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-01-AUTHORIZE": {
+      "fingerprint": "4553377ab82bb4d78bd81b4e286f730aad540a229600a6ba7e85f9c766902339",
+      "revision": 69
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-01-RESERVE": {
+      "fingerprint": "69c57eb4fe97310a17cf35f9f8b3ecde9147d7e19a2497d11658a8f7087d7ec3",
+      "revision": 70
     }
   },
   "tasks": {
@@ -1241,10 +1251,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 100,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/A01-Z.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -1270,7 +1280,13 @@
           "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
           "Sem Work automático; respeitar premissas, locks, autorização e CAS."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "scope": "FICHA40_14A1_DIAGNOSTICO"
+      },
+      "runId": "KG-TR-FICHA40-14A1-001-A01-Z-01",
+      "reservedAt": "2026-12-30T20:18:31.479Z"
     },
     "A02-01": {
       "schemaVersion": 1,
@@ -2413,5 +2429,5 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T20:18:00.531Z"
+  "updatedAt": "2026-12-30T20:18:31.479Z"
 }
