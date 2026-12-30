@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "G04-P08-NC04-02",
+  "title": "P08 NC04 patch de mecanismo e prova",
+  "description": "Implement only the delta justified by the exact NC04 microcontract, with isolated positive/negative tests, rebase to current candidate pin and independent review. Preserve other P08/P12 mechanisms and rollback.",
+  "criteria": "Prove target and negative controls without duplicate debit, unrelated effects or unapproved normative assumptions; private branch only.",
+  "dependsOn": [
+    "G04-P08-NC04-01"
+  ],
+  "references": [
+    "F00",
+    "E03",
+    "G02",
+    "G03",
+    "G04",
+    "F00-P08",
+    "E00",
+    "F01"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/G04-P08-NC04-02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch",
+    "resource:private:FICHA25-TEST:isolated"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "TALENTOS",
+      "MAGIAS",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:G04-P08-NC04-02:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-NC04-02.json",
+      "PRIVATE_MAPPING:KG-TR-FICHA25-001:BRANCH_CANDIDATA"
+    ],
+    "restrictions": [
+      "Sem main ou producao, nem fichas reais.",
+      "Sem divulgar codigo privado ou dados brutos.",
+      "Sem Work/raciocinio alto sem autorizacao expressa.",
+      "Sem recensear; usar alvo, controle e fonte existentes."
+    ]
+  }
+}
