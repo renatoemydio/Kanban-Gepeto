@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 81,
+  "revision": 82,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -87,7 +87,8 @@
     "KG-P007-001-B04-01-RESULT",
     "KG-P007-001-B04-01-VERIFY",
     "KG-P007-001-B04-01-RELEASE",
-    "KG-P007-001-B05-01-AUTHORIZE"
+    "KG-P007-001-B05-01-AUTHORIZE",
+    "KG-P007-001-B05-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -405,6 +406,10 @@
     "KG-P007-001-B05-01-AUTHORIZE": {
       "fingerprint": "bbf4446060b9b7e6724eb86b103e9c034302e8c8eadb7e4127699dc8b6e39219",
       "revision": 81
+    },
+    "KG-P007-001-B05-01-RESERVE": {
+      "fingerprint": "90aeaa944b3fb29d8cb557027ca3151b32f531a6197df424d2cdea6b8fb12466",
+      "revision": 82
     }
   },
   "tasks": {
@@ -1294,10 +1299,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 89,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/B05.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -1319,7 +1324,9 @@
       "authorization": {
         "receiptId": "AUTH-P007-A08-DIAGNOSTIC-20261230-1746",
         "scope": "P007_SCOPE_B05"
-      }
+      },
+      "runId": "KG-P007-001-B05-01",
+      "reservedAt": "2026-12-30T23:19:49.839Z"
     },
     "B06": {
       "schemaVersion": 1,
@@ -6906,7 +6913,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T22:52:39.327Z",
+  "updatedAt": "2026-12-30T23:19:49.839Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
