@@ -222,3 +222,19 @@ test('adversarial: extensão recusa injeção, ciclos, escopo inválido, perda d
  ];
  for(const input of bad){const before=structuredClone(x);assert.throws(()=>step(x,'EXTEND_PLAN',null,input));assert.deepEqual(x,before)}
 });
+test('retificacao de um digito omitido em referencia historica liberada sem alterar dependentes',()=>{
+ let x=state(createGlobalState(2),managed('fixref',[task('A'),task('B',['A'])]));
+ x=start(x,'A','R1');x=step(x,'ATTACH_CHAT','A',{runId:'R1',chatRef:'CHAT-synthetic'});
+ const old={commit:'synthetic-commit',path:'evidencias/A.json',blob:'0123456789abcdef0123456789abcdef0123456'};
+ const actual={...old,blob:'0123456789abcdef0123456789abcdef01234567'};
+ x=step(x,'RESULT','A',{runId:'R1',evidence:old});x=step(x,'VERIFY','A',{runId:'R1',verification:old,verified:true});
+ x=step(x,'RELEASE','A',{runId:'R1',proof:{...old,runId:'R1',outcome:'FINISHED'}});
+ x=step(x,'RESERVE','B',{runId:'R2',expiresAt});
+ const before=structuredClone(x),fix={runId:'R1',oldBlob:old.blob,correctedEvidence:actual,proof:proof('ref-fix'),authorization:{receiptId:'test-typo',scope:'REFERENCE_TYPO_CORRECTION'},verified:true};
+ assert.throws(()=>step(x,'CORRECT_EVIDENCE_REFERENCE','A',{...fix,correctedEvidence:{...actual,path:'other'}}));
+ assert.throws(()=>step(x,'CORRECT_EVIDENCE_REFERENCE','A',{...fix,verified:false}));
+ assert.throws(()=>step(x,'CORRECT_EVIDENCE_REFERENCE','A',{...fix,correctedEvidence:{...actual,blob:'f'.repeat(40)}}));
+ x=step(x,'CORRECT_EVIDENCE_REFERENCE','A',fix);
+ assert.equal(x.board.tasks.A.status,'CONCLUIDA');assert.deepEqual(x.board.tasks.A.evidence,actual);assert.deepEqual(x.board.tasks.A.verification,actual);assert.equal(x.board.tasks.A.releaseProof.blob,actual.blob);
+ assert.deepEqual(x.board.tasks.A.referenceCorrections[0].previous,old);assert.deepEqual(x.board.tasks.B,before.board.tasks.B);assert.deepEqual(x.global.leases,before.global.leases);
+});

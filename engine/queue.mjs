@@ -140,6 +140,15 @@ function reduceBoard(state,e,managed=false){
       if(managed&&t.runId&&t.releasedRunId!==t.runId)fail('release required');
       archive(t);clearAttempt(t);t.status='PLANEJADA';t.version=e.version;t.authorized=true;t.authorization=e.authorization;
       if(t.trigger){t.triggerSatisfied=false;delete t.triggerProof}break;
+
+    // Correct one omitted hexadecimal digit in a verified historical blob reference; never alter evidence bytes, scope, decision or run.
+    case 'CORRECT_EVIDENCE_REFERENCE': {
+      if(!managed||!t||t.status!=='CONCLUIDA'||t.requiresAcceptance||t.approval||!t.runId||t.releasedRunId!==t.runId||e.runId!==t.runId||!sameEvidence(t.evidence,t.verification)||!sameEvidence(t.evidence,t.releaseProof)||!evidence(e.proof)||!nonempty(e.authorization?.receiptId)||e.authorization.scope!=='REFERENCE_TYPO_CORRECTION'||e.verified!==true)fail('verified released reference correction required');
+      const old=t.evidence, next=e.correctedEvidence;
+      if(!evidence(next)||old.commit!==next.commit||old.path!==next.path||old.blob!==e.oldBlob||!(/^[a-f0-9]{39}$/.test(old.blob))||!(/^[a-f0-9]{40}$/.test(next.blob))||!Array.from(next.blob).some((_,i)=>next.blob.slice(0,i)+next.blob.slice(i+1)===old.blob))fail('not a single-digit omitted blob reference');
+      t.referenceCorrections=[...(t.referenceCorrections||[]),{previous:clone(old),corrected:clone(next),proof:clone(e.proof),authorization:clone(e.authorization),at:e.now}];
+      t.evidence=clone(next);t.verification=clone(next);t.releaseProof={...t.releaseProof,blob:next.blob};break;
+    }
     case 'INVALIDATE': {
       if(s.status==='ARQUIVADO'||!t||!nonempty(e.version)||e.version!==t.version||!nonempty(e.newVersion)||e.newVersion===t.version||!evidence(e.proof)||!nonempty(e.authorization?.receiptId)||(t.evidence&&e.blob!==t.evidence.blob))fail('material invalidation proof required');
       const ids=affected(s,t.id);if(ids.some(id=>occupied(s.tasks[id])||(managed&&s.tasks[id].runId&&s.tasks[id].releasedRunId!==s.tasks[id].runId)))fail('active attempts must reconcile and release');
