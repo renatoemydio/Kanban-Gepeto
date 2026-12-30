@@ -1,24 +1,32 @@
-# E05 CP3 v3 — candidato reutilizável
+# E05 CP3 v3 — modelo reutilizável homologado em ensaio isolado
 
-[Protocolo proposto](PROTOCOLO-CP3-V3.md). Gerador e verificadores em generator.mjs; usa V2 como formato do estado e escritor. O envelope v3 é versionado e uma nova instância exige referência de adoção e capacidade vigente. Não migra instâncias vivas, não ativa nenhuma sessão. O contrato de versão precisa ser publicado no repositório de campanha após homologação.
+V3 mantém o formato do estado V2, mas usa autorização de plano e recibos técnicos próprios. Nenhuma migração de instância em andamento; válido somente a partir da sessão 10, com CP2 aceito e plano exato aprovado. Todos os trabalhadores analíticos: Instant.
 
-## Testes e medidas
-- 11 testes do novo planejador: 1, 143, 200, 400, 1.000 posições, fragmentos UTF-8, identidade e citações CP2, DAG/EXTEND_PLAN real, capacidade, grupos causais, rejeições. Não certificam semântica nem duração real dos chats.
-- Ensaio somente leitura com CP2 real aprovado da sessão 9: 143/143 posições, 15 recortes, 3 macrolotes de análise versus 5 observados, maior mensagem 7.879 bytes. 15 passos protegidos de análise em vez de 25; não significa 40% de tempo total. Nenhuma escrita na campanha e nenhum chat disparado.
-- Referências sintéticas com mensagens médias de ~660 bytes, 10 posições por recorte e 64 por lote:
+## Evidências e escala
 
-| Posições | Recortes análise | Macrolotes análise | Ondas de extração 16/24 | Recortes referenciais |
+- 62 testes Node do conjunto de modelos/reducer, 12 específicos V3; todos passam.
+- 14 testes Python do executor réguas V2/V3, incluindo cadeia sintética de cinco lotes: 2 de análise e 3 referenciais, selo técnico em cada lote, bloqueio de aceite final ausente, proteção contra repetição. [CI oficial](https://github.com/renatoemydio/O-Trono-das-Cinco-Chamas/actions/runs/52851662107), candidato executor 40a94745da2256c9da286687cf5fd099046107bb.
+- Piloto real (dados inteiramente sintéticos): 2 chats Instant simultâneos, 10 posições cada, 20/20 extraídas, 20/20 citações e hashes verificadas, 20 ajustes mecânicos CANDIDATE→CANDIDATES preservados no registro de normalização, revisor Instant distinto 20/20 semanticamente conformes, uma cadeia de 2 PO e zero efeitos.
+- Ensaio somente leitura CP2 real: 143/143, 15 recortes, 3 macrolotes de análise (versus 5 observados); sem escrita.
+- Volume de referência para mensagens pequenas:
+
+| Posições | Recortes analíticos | Macrolotes analíticos | Fases referenciais | Ondas teóricas de extração (16 vagas) |
 |---:|---:|---:|---:|---:|
-| 143 | 15 | 3 | 1/1 | 9 |
-| 200 | 20 | 4 | 2/1 | 12 |
-| 400 | 40 | 7 | 3/2 | 21 |
-| 1000 | 100 | 17 | 7/5 | 48 |
+| 143 | 15 | 3 | 3 | 1 |
+| 200 | 20 | 4 | 3 | 2 |
+| 400 | 40 | 7 | 3 | 3 |
+| 1000 | 100 | 17 | 3 | 7 |
 
-Ondas teóricas sem latência/retry/outros projetos, não previsão de prazo; 24 é um teto futuro condicionado, não uma capacidade comprovada. Revisões independentes começam assim que a extração correspondente termina. As três fases referenciais usam ledger, separadamente da cobertura original. O tamanho de mensagem/candidato pode aumentar o número de tarefas.
+Ondas não são previsão de prazo. O teto é a capacidade verificada no estado vivo, não uma franquia garantida. Mensagens extensas, relações causais e revisões podem exigir subdivisão. A execução real em volume de 200/400 não foi cronometrada ponta a ponta.
 
-## Uso do candidato (não é runtime de campanha)
-- inputFromCP2: obter original e índice da revisão aprovada, conferir SHA/offsets/T; validation oficial do registro T continua obrigatória.
-- buildSourcePlan: recortes centrais/contexto, fronteiras de fragmentos e manifesto. Não retorna texto. Preparar os anexos em destino privado a partir dos offsets.
-- makeInstance: nova instância, teto lido do estado autorizado. expand: reproduzir manifesto contra fonte, conferir gates V2, gerar contratos e dependências; nenhum efeito. Aplicação real só após homologação, ato de adoção e evento EXTEND_PLAN CAS.
-- verifyExtraction, reviewBatches, planCausalComponents: validação estrutural de resultados, subdivisão e proposta de componentes; a coordenação deve materializar/registrar os recibos reais, e auditor distingue semântica de integridade.
-- O escritor V2 ainda exige o fluxo de aceites existente. A mudança normativa/execução futura da seção 4 está explicitamente separada e não foi homologada. Nenhuma alteração de main ou versão vigente.
+## Contrato de utilização
+
+1. inputFromCP2 e buildSourcePlan: validar bytes, recortes, contexto e fontes.
+2. materializePlanAuthorization: criar a estrutura exata do ato humano depois de comprovar a autorização; decisão privada registrada por hash. Nunca simular aprovação.
+3. makeInstance e expand: nova instância, fonte, ato de adoção, plano exato, EXTEND_PLAN/CAS. Local reads paralelos apenas quando todas premissas estiverem presentes.
+4. hydrateExtraction: atribuir mecanicamente T/hash/offsets; reparar apenas enum conhecido e offsets comprovados por citação literal única. Manter a resposta bruta e os reparos; recusar trecho ausente, ocorrência repetida indistinta, hash/T divergente ou efeito.
+5. reviewBatches e planCausalComponents: grupos de até 25, revisores realmente distintos, vínculo causal sem invenção.
+6. L05/L09/L10/L12: preparação, revisão independente, selo técnico e readback, pelo executor CP3 V3, serial por identidade/candidato. Só decisões materiais exigem autorização específica.
+7. CP3-04: aceite final humano obrigatório e verificador do aceite antes de CP4. Efeitos/ficha/mundo não integram CP3.
+
+A homologação é técnica em fixture isolada e semântica em piloto Instant sintético. O primeiro encerramento real V3 deve ser supervisionado e medido. A sessão 9 permanece V2.
