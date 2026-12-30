@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "run": "KG-TR-FICHA25-001-E00-V4-01",
+  "boardRevision": 2865,
+  "globalRevision": 2933,
+  "scope": "Actual synthetic isolated browser, client/worker/SQLite preview and pinned mechanical kernel; no real account, production deployment, D1 parity or full functional homologation.",
+  "prior": {
+    "validPreserved": 46,
+    "http": 17,
+    "mechanical": 29,
+    "independentlyReviewed": true
+  },
+  "visual": {
+    "component": {
+      "captures": 6,
+      "receipt": "E00-v4-visual-component.json",
+      "archiveSha256": "23e0273f4cb17fcfd9573cacccc346ee95d9b84a8637d93dc30ababda38c6c21"
+    },
+    "fullApp": {
+      "captures": 6,
+      "viewports": [
+        1440,
+        1024,
+        390
+      ],
+      "scales": [
+        1,
+        1.2
+      ],
+      "browser": "Chrome/139.0.7258.139",
+      "widthInvariantDesktop": true,
+      "heightDeltas1440": [
+        18.1875,
+        18.1875,
+        18.1875,
+        18.1875,
+        18.1875,
+        18.1875
+      ],
+      "heightDeltas1024": [
+        18.1875,
+        18.1875,
+        18.1875,
+        18.75,
+        18.75,
+        18.75
+      ],
+      "resistanceInsets": [
+        12,
+        12
+      ],
+      "noLabelValueOverlapDesktop": true,
+      "noHorizontalDocumentOverflow": true,
+      "mobileSummary": [
+        353,
+        82
+      ],
+      "mobileRailHidden": true,
+      "disposition": "CONFIRMED_DESKTOP_HEIGHT_DIVERGENCE; mobile rail non-applicable, not certified",
+      "archiveSha256": "dec1edc5c364ee7ae2708cd6ffcb3ddddfde666b40d143d39ff1ce5413b04ca4",
+      "archiveBytes": 814892,
+      "limitations": "actual full app interface and fonts, synthetic configured fixture, certain unrelated content/media omitted; typography CSS variables adjusted in test, no actual preferences mutation; not provider hosted parity"
+    }
+  },
+  "import": {
+    "numberedChecks": 6,
+    "compatible": [
+      "BROWSER-IMPORT-01",
+      "BROWSER-RELOAD-02",
+      "BROWSER-ACK-LOSS-03",
+      "BROWSER-RETRY-04"
+    ],
+    "divergent": [
+      "BROWSER-RELOAD-RETRY-07"
+    ],
+    "corroborating": [
+      "BROWSER-RELOAD-RETRY-08"
+    ],
+    "observations": [
+      "actual file input persisted exact state hash and revision 1",
+      "full sheet reload retained identity and revision",
+      "TCP connection loss auto retried identical operation/destination and stored one operation, first harness timed out because it expected manual retry; actual readback two separate deliberate imports",
+      "injected 503 after actual commit + recovery read failure; intact catalog retry same file retained same destination and op",
+      "same-file retry after full catalog reload after unknown commit created separate destination and operation, both revision 1 and exact state hash; duplicate candidate when intention is retry, independent repeated imports also legitimate"
+    ],
+    "archiveSha256": "61df837bfa195c93de97ae34a5743b3c70e149eecf9ea4d57798292198747f76",
+    "archiveBytes": 11734,
+    "limitations": "synthetic fault injection, actual worker response and UI, no proof of D1 or hosted behavior; visual extraction TypeError in attempt 2 was harness-only corrected in full UI attempt 3"
+  },
+  "mechanics": {
+    "numberedTests": 9,
+    "compatible": 7,
+    "rawNonmatches": 2,
+    "candidates": [
+      {
+        "id": "RAGE-02",
+        "expected": [
+          4,
+          4,
+          16
+        ],
+        "observed": [
+          2,
+          2,
+          14
+        ],
+        "consequence": "Actual barbarian rage resource decremented and exhausted, but no automatic STR/CON/HP activation from this accounting command. Separate activation/termination/fatigue not proven."
+      },
+      {
+        "id": "ITEM-LINK-02",
+        "expected": true,
+        "observed": false,
+        "consequence": "Explicit equipment-linked item activity remained not ended after canonical clock crossed 61 seconds. linkedDuration is equipment link, not documented automatic expiry; manual targeted termination and repeat guard pass."
+      }
+    ],
+    "criticalMath": "base repetitions plus extras once pass; missing base repetition rejected",
+    "registryProbes": {
+      "count": 4,
+      "matching": 4,
+      "positiveControl": 200,
+      "attackCategory": 400,
+      "criticalCategory": 400,
+      "readback": {
+        "revision": 1,
+        "quantity": 3,
+        "hashExact": true,
+        "clarification": "Initial numeric fallback was independently corrected with canonical getter on exact stored checkpoint."
+      },
+      "limitation": "Actual registry supports attribute, skill, save and initiative only. Attack or critical confirmation category rejected; no actual full shot event, target immunity or ammo-on-shot route demonstrated. Existing manual lot controls preserved. Do not pretend actual integrated critical/confirmation/immunity or per-shot behavior was tested; route absence within audited surface becomes implementation/policy backlog, not proof of universal absence."
+    },
+    "archiveSha256": "253591525682cdf7b6d553f2586074ec72d2bc98e312b3418a7059ddbbd5cdd0",
+    "archiveBytes": 7470
+  },
+  "conclusion": "Diagnostic residuals tested in authorized isolated environment, documented real divergences and unsupported paths. Independent reviewer must determine if E00 diagnostic can close with implementation backlog; no F02 release without accepted E00, no J00 approval, no production."
+}
