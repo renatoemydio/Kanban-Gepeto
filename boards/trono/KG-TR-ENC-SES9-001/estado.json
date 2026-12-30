@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 164,
+  "revision": 166,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -170,7 +170,9 @@
     "KG-TR-ENC-SES9-001-CP3-B02-L09-01-ATTACH",
     "KG-TR-ENC-SES9-001-CP3-B02-L09-01-RESULT",
     "KG-TR-ENC-SES9-001-CP3-B02-L09-01-VERIFY",
-    "KG-TR-ENC-SES9-001-CP3-B02-L09-01-RELEASE"
+    "KG-TR-ENC-SES9-001-CP3-B02-L09-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP3-B02-L10-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP3-B02-L10-01-RESERVE_MANUAL"
   ],
   "tasks": {
     "CP1-01": {
@@ -5141,10 +5143,10 @@
       "requiresAcceptance": false,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP3-B02-L10.json",
       "executionMode": "MANUAL",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "EXACT_ACCEPTED_PACKAGE",
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
@@ -5190,9 +5192,15 @@
         "sourceRef": "SES9-CP2-PUBLIC-PROTECTED-APPROVED"
       },
       "requiresIndependentReviewer": false,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-CP3-L02-V2-20261230-2009",
+        "scope": "EXACT_ACCEPTED_PACKAGE"
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP3-B02-L10-01",
+      "reservedAt": "2026-12-30T23:10:45.455Z"
     },
     "CP3-B02-L12": {
       "id": "CP3-B02-L12",
@@ -9265,9 +9273,17 @@
     "KG-TR-ENC-SES9-001-CP3-B02-L09-01-RELEASE": {
       "fingerprint": "0289c66d0b46de5094732b45bd801f4771d1c77a022b09c59361bc16fce77423",
       "revision": 164
+    },
+    "KG-TR-ENC-SES9-001-CP3-B02-L10-01-AUTHORIZE": {
+      "fingerprint": "e80edc773c2fbcb046abc2cf0812c3bc6c82d773a33fbfdf2759f60b11818883",
+      "revision": 165
+    },
+    "KG-TR-ENC-SES9-001-CP3-B02-L10-01-RESERVE_MANUAL": {
+      "fingerprint": "bf32259edfbd450438eeabafb4e36eeda87758c32bb900f54da31db9236c3c90",
+      "revision": 166
     }
   },
-  "updatedAt": "2026-12-30T23:04:38.744Z",
+  "updatedAt": "2026-12-30T23:10:45.455Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
