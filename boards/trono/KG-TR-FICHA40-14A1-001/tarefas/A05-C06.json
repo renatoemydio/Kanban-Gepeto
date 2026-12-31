@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "A05-C06",
+  "title": "A05 — Magias: grimórios, canais e perfis",
+  "description": "Editor de grimório, listas/canais, capacidade/reservas e perfis de preparo. Pergunta de auditoria: O vínculo entre acesso, grimório, saldo e perfil é claro? Guardar/aplicar perfil expõe o impacto sem confusão?",
+  "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar grimórios/canais e perfil; alterações somente em fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+  "dependsOn": [
+    "A03-Z",
+    "A04-03"
+  ],
+  "references": [
+    "KG",
+    "MANDATO",
+    "CONTEXTO",
+    "GOVERNANCA",
+    "SOURCE",
+    "UI"
+  ],
+  "owner": "Gepeto / auditor Instant",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/A05-C06.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "MANDATO",
+      "CONTEXTO",
+      "GOVERNANCA",
+      "SOURCE",
+      "UI"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C06:EVIDENCIA",
+      "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C06.json"
+    ],
+    "restrictions": [
+      "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+      "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+      "Não testar mutação fora de fixture comprovadamente isolada.",
+      "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+      "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+    ]
+  }
+}
