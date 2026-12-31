@@ -1,18 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 4186,
+  "revision": 4192,
   "maxParallel": 16,
   "leases": {
-    "KG-TR-ENC-SES9-001-CP5-01-DIRECT-01": {
-      "boardId": "KG-TR-ENC-SES9-001",
-      "taskId": "CP5-01",
-      "runId": "KG-TR-ENC-SES9-001-CP5-01-DIRECT-01",
-      "lockKeys": [],
-      "mode": "DIRECT_COORDINATOR",
-      "version": "2",
-      "acquiredAt": "2026-12-31T02:39:39.976Z",
-      "expiresAt": "2026-12-31T03:39:39.995Z"
-    },
     "KG-TR-FICHA25-001-G04-P08-DM02-02-MANUAL-01": {
       "boardId": "KG-TR-FICHA25-001",
       "taskId": "G04-P08-DM02-02",
@@ -25,6 +15,16 @@
       "version": "1",
       "acquiredAt": "2026-12-31T02:41:57.651Z",
       "expiresAt": "2026-12-31T03:41:57.782Z"
+    },
+    "KG-TR-ENC-SES9-001-CP5-02-DIRECT-01": {
+      "boardId": "KG-TR-ENC-SES9-001",
+      "taskId": "CP5-02",
+      "runId": "KG-TR-ENC-SES9-001-CP5-02-DIRECT-01",
+      "lockKeys": [],
+      "mode": "DIRECT_COORDINATOR",
+      "version": "2",
+      "acquiredAt": "2026-12-31T02:42:53.147Z",
+      "expiresAt": "2026-12-31T03:42:53.251Z"
     }
   },
   "runs": {
@@ -4117,12 +4117,18 @@
     "KG-TR-ENC-SES9-001-CP5-01-DIRECT-01": {
       "boardId": "KG-TR-ENC-SES9-001",
       "taskId": "CP5-01",
-      "acquiredAt": "2026-12-31T02:39:39.976Z"
+      "acquiredAt": "2026-12-31T02:39:39.976Z",
+      "releasedAt": "2026-12-31T02:42:53.147Z"
     },
     "KG-TR-FICHA25-001-G04-P08-DM02-02-MANUAL-01": {
       "boardId": "KG-TR-FICHA25-001",
       "taskId": "G04-P08-DM02-02",
       "acquiredAt": "2026-12-31T02:41:57.651Z"
+    },
+    "KG-TR-ENC-SES9-001-CP5-02-DIRECT-01": {
+      "boardId": "KG-TR-ENC-SES9-001",
+      "taskId": "CP5-02",
+      "acquiredAt": "2026-12-31T02:42:53.147Z"
     }
   },
   "appliedEvents": [
@@ -8309,7 +8315,13 @@
     "KG-TR-FICHA25-001-G04-P08-ST04-02-MANUAL-01-HUMAN_RESULT",
     "KG-TR-FICHA25-001-G04-P08-ST04-02-MANUAL-01-RELEASE",
     "KG-TR-FICHA25-001-G04-P08-DM02-02-MANUAL-01-AUTHORIZE",
-    "KG-TR-FICHA25-001-G04-P08-DM02-02-MANUAL-01-RESERVE_MANUAL"
+    "KG-TR-FICHA25-001-G04-P08-DM02-02-MANUAL-01-RESERVE_MANUAL",
+    "KG-TR-ENC-SES9-001-CP5-01-DIRECT-01-RESULT",
+    "KG-TR-ENC-SES9-001-CP5-01-DIRECT-01-VERIFY",
+    "KG-TR-ENC-SES9-001-CP5-01-DIRECT-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP5-02-DIRECT-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP5-02-DIRECT-01-RESERVE_DIRECT",
+    "KG-TR-ENC-SES9-001-CP5-02-DIRECT-01-START_DIRECT"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -29231,7 +29243,37 @@
       "fingerprint": "e475204915837a29538a1d227824ec743f678afdbd87b83a205f64f362221417",
       "revision": 4186,
       "boardId": "KG-TR-FICHA25-001"
+    },
+    "KG-TR-ENC-SES9-001-CP5-01-DIRECT-01-RESULT": {
+      "fingerprint": "b68d281a038f433a3b3e43d878132ec8d3fd9f2c58e13c6bb92bc7ba228afa06",
+      "revision": 4187,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP5-01-DIRECT-01-VERIFY": {
+      "fingerprint": "728136218c365ea3e981cadeff6c1895038e60eae4d59bebfe23abdff0e4aebb",
+      "revision": 4188,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP5-01-DIRECT-01-RELEASE": {
+      "fingerprint": "829d445e5f5a4db8fe69f6e12ac3fb0b5af8c05b639f22eb82ad89b243c076e6",
+      "revision": 4189,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP5-02-DIRECT-01-AUTHORIZE": {
+      "fingerprint": "7d682b9c61f35521c096bdcce29ddff7cea3805b5474e9e8752c159e897f9199",
+      "revision": 4190,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP5-02-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "3f5e1193fc15bdab32bddd0e16b9aa2f7eed45af8b4c1965329c00242bbf4cf2",
+      "revision": 4191,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP5-02-DIRECT-01-START_DIRECT": {
+      "fingerprint": "cba11d8ae28f5627e47a258bce2d60ce9754f712b705112a7b155f94697d33c6",
+      "revision": 4192,
+      "boardId": "KG-TR-ENC-SES9-001"
     }
   },
-  "updatedAt": "2026-12-31T02:41:57.651Z"
+  "updatedAt": "2026-12-31T02:42:53.147Z"
 }
