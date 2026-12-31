@@ -1,6 +1,7 @@
 // Pure reducers. Persist both board and registry in a single conditional commit
 // before dispatching. Neither a reducer call nor a lease alone proves persistence.
 import {createHash} from 'node:crypto';
+import {validateScope,updateScope,endStatus,scopeNeedsBaseline} from './scope.mjs';
 const fail=m=>{throw new Error(m)};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const own=(o,k)=>Object.hasOwn(o||{},k);
@@ -42,12 +43,13 @@ export function validate(state){
     stack.add(id);for(const d of tasks[id].dependsOn)visit(d);stack.delete(id);seen.add(id);
   }
   for(const id of ids){if(tasks[id].id!==id||!Array.isArray(tasks[id].dependsOn)||!(tasks[id].lockKeys||[]).every(nonempty))fail('invalid task '+id);visit(id)}
+  validateScope(state);
   return true;
 }
 const collision=(a,b)=>a.some(k=>b.includes(k));
 const localCollision=(s,t)=>Object.values(s.tasks).some(o=>o.id!==t.id&&occupied(o)&&collision(o.lockKeys||[],t.lockKeys||[]));
 export function ready(s,now,globalFilter=()=>true,allEligible=false,manual=false){
-  validate(s);if(s.status!=='ATIVO'||s.activationBlocked===true)return [];
+  validate(s);if(s.status!=='ATIVO'||s.activationBlocked===true||scopeNeedsBaseline(s))return [];
   const slots=s.maxParallel-Object.values(s.tasks).filter(occupied).length;if(slots<=0)return [];
   return Object.values(s.tasks).filter(t=>waiting.has(t.status)&&t.authorized===true&&(!t.notBefore||Date.parse(t.notBefore)<=Date.parse(now))&&(!t.trigger||t.triggerSatisfied===true)&&t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.globalLockRequired||!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))&&!localCollision(s,t)&&globalFilter(t)&&(manual?(human(t)&&(t.lockKeys||[]).length>0&&nonempty(t.authorization?.receiptId)):!human(t))).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id)).slice(0,allEligible?Infinity:slots).map(t=>t.id);
 }
@@ -66,7 +68,7 @@ function neverStarted(t){
   return waiting.has(t.status)&&t.authorized===false&&(t.attempts===undefined||t.attempts===0)&&!(t.history||[]).length&&!(t.checkpoints||[]).length&&['runId','chatRef','reservedAt','verification','approval','reconciliation','releaseProof','releasedRunId','humanReceipt','rejection','blockedFrom','blockReason','authorization','triggerProof','invalidation'].every(k=>t[k]===undefined||t[k]===null)&&(t.evidence===undefined||t.evidence===null)&&(t.acceptance===undefined||t.acceptance===null);
 }
 function extendPlan(s,e){
-  if(!['PAUSADO','ATIVO'].includes(s.status)||!evidence(e.proof)||!nonempty(e.authorization?.receiptId)||e.authorization.scope!=='PLAN_EXPANSION'||!plainMap(e.additions)||!plainMap(e.dependencyUpdates)||!Object.keys(e.additions).length)fail('plan expansion proof, scope and additions required');
+  if(!['PAUSADO','ATIVO','AGUARDANDO_HOMOLOGACAO'].includes(s.status)||!evidence(e.proof)||!nonempty(e.authorization?.receiptId)||e.authorization.scope!=='PLAN_EXPANSION'||!plainMap(e.additions)||!plainMap(e.dependencyUpdates)||!Object.keys(e.additions).length)fail('plan expansion proof, scope and additions required');
   if(Object.values(s.tasks).some(t=>occupied(t)||(t.runId&&t.releasedRunId!==t.runId)))fail('active or unreleased attempts block plan expansion');
   const ids=new Set(Object.keys(e.additions)),oldIds=new Set(Object.keys(s.tasks));
   for(const id of ids){
@@ -79,6 +81,7 @@ function extendPlan(s,e){
     s.tasks[id].dependsOn=[...deps];
   }
   validate(s);
+  if(s.status==='AGUARDANDO_HOMOLOGACAO')s.status='PAUSADO';
   s.planExpansions=[...(s.planExpansions||[]),{eventKey:e.idempotencyKey,proof:e.proof,authorization:e.authorization,additions:[...ids],dependencyUpdates:e.dependencyUpdates}];
 }
 function reduceBoard(state,e,managed=false){
@@ -95,7 +98,9 @@ function reduceBoard(state,e,managed=false){
       s.executorPolicy={mode:'DIRECT_COORDINATOR',authorization:e.authorization,proof:e.proof,at:e.now};break;
     case 'EXTEND_PLAN':
       if(!managed)fail('global coordinator required');extendPlan(s,e);break;
-    case 'ACTIVATE':if(s.activationBlocked===true)fail('activation blocked: source revision not materialized');if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='ATIVO';break;
+    case 'REGISTER_SCOPE': case 'AMEND_SCOPE': case 'RECORD_SCOPE_DELIVERY': case 'ACCEPT_SCOPE_REQUIREMENT': case 'ACCEPT_SCOPE_EXCEPTION': case 'ACCEPT_SCOPE_FINAL':
+      if(!managed)fail('global coordinator required for scope gate');updateScope(s,e);break;
+    case 'ACTIVATE':if(scopeNeedsBaseline(s))fail('scope baseline required before activation');if(s.status==='AGUARDANDO_HOMOLOGACAO')fail('scope acceptance pending');if(s.activationBlocked===true)fail('activation blocked: source revision not materialized');if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='ATIVO';break;
     case 'PAUSE':if(['CONCLUIDO','ARQUIVADO'].includes(s.status))fail('closed board');s.status='PAUSADO';break;
     case 'PRIORITIZE':
       if(!t||!waiting.has(t.status)||!Number.isSafeInteger(e.priority))fail('invalid priority');t.priority=e.priority;break;
@@ -178,7 +183,7 @@ function reduceBoard(state,e,managed=false){
     }
     default:fail('unknown event');
   }
-  remember(s,e);if(s.status!=='ARQUIVADO'&&Object.values(s.tasks).every(a=>terminal.has(a.status)))s.status='CONCLUIDO';
+  remember(s,e);endStatus(s);
   validate(s);return s;
 }
 export function transition(state,event){return reduceBoard(state,event)}
@@ -209,7 +214,7 @@ export function globalTransition(registry,board,event){
   const g=clone(registry),b=clone(board),t=event.taskId&&own(b.tasks,event.taskId)?b.tasks[event.taskId]:null;
   const l=leaseFor(g,b,t),when=Date.parse(event.now);
   let next;
-  if(event.type==='EXTEND_PLAN'&&Object.values(g.leases).some(lease=>lease.boardId===b.boardId))fail('active or unreleased attempts block plan expansion');
+  if(['REGISTER_SCOPE','AMEND_SCOPE','ACCEPT_SCOPE_FINAL','EXTEND_PLAN'].includes(event.type)&&Object.values(g.leases).some(lease=>lease.boardId===b.boardId))fail('active or unreleased attempts block plan expansion');
   if(['RESERVE','RESERVE_DIRECT','RESERVE_INTERNAL','RESERVE_MANUAL'].includes(event.type)){
     if(!t||!globalEligible(g,b,event.now,event.type==='RESERVE_MANUAL').includes(t.id)||own(g.runs,event.runId)||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=when)fail('global reservation unavailable');
     next=reduceBoard(b,event,true);
@@ -221,7 +226,7 @@ export function globalTransition(registry,board,event){
     const aborted=t.status==='BLOQUEADA'&&t.blockedFrom==='ABORTADA'&&sameEvidence(t.reconciliation,event.proof)&&event.proof.outcome==='STOPPED_NO_EFFECT';
     if(!finished&&!aborted)fail('unreconciled release');
     t.releasedRunId=l.runId;t.releaseProof=event.proof;delete g.leases[l.runId];g.runs[l.runId].releasedAt=event.now;
-    remember(b,event);next=b;
+    remember(b,event);endStatus(b);next=b;
   }else if(event.type==='RENEW'){
     if(!l||event.runId!==l.runId||!occupied(t)||!proofFor(t,event.proof)||event.proof.outcome!=='SAME_RUN_CONFIRMED'||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=Math.max(when,Date.parse(l.expiresAt)))fail('renewal reconciliation required');
     l.expiresAt=event.expiresAt;l.renewalProof=event.proof;remember(b,event);next=b;

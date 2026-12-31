@@ -1,0 +1,33 @@
+name: Verificar escopo homologado
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'boards/**'
+      - 'engine/scope.mjs'
+      - 'engine/queue.mjs'
+      - 'engine/check-scope.mjs'
+      - 'engine/scope.test.mjs'
+      - '.github/workflows/scope-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - run: node --test engine/scope.test.mjs
+      - name: Validate new scope and immutable ancestry
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
+            git cat-file -e "$BASE^{commit}" || git fetch --no-tags origin "$BASE"
+            node engine/check-scope.mjs --base "$BASE"
+          else
+            node engine/check-scope.mjs
+          fi

@@ -31,3 +31,6 @@ Por privacidade, os recibos, referências de evidência, IDs de chat e snapshots
 ## Homologação
 
 `node --test engine/queue.test.mjs` usa somente especificações sintéticas construídas a cada teste. Independe de o piloto real encontrar-se concluído. A simulação de CAS comprova rejeição de revisão obsoleta e invariantes do redutor; não é prova de que o adaptador GitHub já realize commit condicional atômico.
+
+## Gate de escopo SG-1
+A conclusão técnica dos cartões não é homologação. Antes de ativar uma nova instância operacional, registrar o escopo aprovado e revisão independente da completude; antes de encerrar, reconciliar requisito por requisito e o alvo efetivo da entrega. Consulte [protocolo do gate de escopo](../protocolos/ESCOPO-HOMOLOGACAO.md), a API engine/scope.mjs e o checker engine/check-scope.mjs. A métrica de cobertura aprovada não é o número de cartões, e exceções aceitas permanecem no denominador. Os estados fechados legados preservam o histórico, sem certificação retroativa.

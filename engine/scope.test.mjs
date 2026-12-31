@@ -1,0 +1,131 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {globalTransition,createGlobalState,globalReady} from './queue.mjs';
+import {scopeDigest,scopeStatus} from './scope.mjs';
+import {checkScopeBoard} from './check-scope.mjs';
+const now='2026-12-31T12:00:00Z', expiresAt='2026-12-31T13:00:00Z';
+const proof=id=>({commit:'commit-'+id,path:'proof/'+id,blob:'blob-'+id,sha256:createHash('sha256').update(id).digest('hex')});
+const task=id=>({id,dependsOn:[],lockKeys:[],authorized:true,status:'PLANEJADA',version:'1'});
+const board=(id='new-board',guard=true)=>({schemaVersion:1,boardId:id,projectId:'project-1',revision:0,status:'PAUSADO',globalLockRequired:true,maxParallel:2, ...(guard?{scopeGuardRequired:true}:{}),tasks:{A:task('A')},appliedEvents:[],eventReceipts:{}});
+const x=(id,guard)=>({global:createGlobalState(2),board:board(id,guard)});
+let n=0;
+const step=(x,type,rest={})=>globalTransition(x.global,x.board,{type,now,expectedRevision:x.board.revision,expectedGlobalRevision:x.global.revision,idempotencyKey:'event-'+(++n),...rest});
+const reviewBaseline=b=>{b.completenessReview=null;b.completenessReview={reviewerRef:'baseline-reviewer',identityProof:proof('reviewer-identity'),proof:proof('independent-baseline-review'),mandate:b.mandate,verdict:'COMPLETE',inventoryCount:Object.keys(b.requirements).length,baselineDraftDigest:scopeDigest(b)};return b};
+const baseline=b=>reviewBaseline({schemaVersion:1,boardId:b.boardId,projectId:'project-1',deliveryVersion:'v47',version:'1',mandate:proof('source'),preparerRef:'baseline-author',preparerIdentityProof:proof('author-identity'),requirements:{V001:{version:'1',kind:'VISUAL',source:proof('original'),criteria:{layout:{kind:'SCREENSHOT',source:proof('layout')},controls:{kind:'CONTROL',source:proof('controls')}},tasks:{A:'1'}}}});
+const binding=b=>({boardId:b.boardId,projectId:b.projectId,deliveryVersion:b.deliveryVersion,baselineDigest:scopeDigest(b)});
+const auth=(b,scope,extra={})=>({...binding(b),scope,receiptId:'human-'+scope,proof:proof('human-'+scope),...extra});
+const register=(x,b=baseline(x.board))=>step(x,'REGISTER_SCOPE',{baseline:b,approval:auth(b,'APPROVED_SCOPE')});
+const done=x=>{
+ x=step(x,'ACTIVATE');x=step(x,'RESERVE',{taskId:'A',runId:'run1',expiresAt});x=step(x,'ATTACH_CHAT',{taskId:'A',runId:'run1',chatRef:'CHAT-syn'});
+ x=step(x,'RESULT',{taskId:'A',runId:'run1',evidence:proof('A')});x=step(x,'VERIFY',{taskId:'A',runId:'run1',verification:proof('A'),verified:true});
+ return step(x,'RELEASE',{taskId:'A',runId:'run1',proof:{...proof('A'),runId:'run1',outcome:'FINISHED'}});
+};
+const delivery=(b,target=proof('published-v47'))=>{
+  const d={...binding(b),requirementId:'V001',requirementVersion:'1',target,producerRef:'producer-01',producerIdentityProof:proof('producer-identity'),tasks:{A:proof('A')},criteria:{layout:{kind:'SCREENSHOT',proof:proof('screen'),target},controls:{kind:'CONTROL',proof:proof('clicks'),target}},review:null};
+  d.review={...binding(b),requirementId:'V001',requirementVersion:'1',target,reviewerRef:'reviewer-02',identityProof:proof('reviewer-identity'),proof:proof('review'),verdict:'PASS',deliveryDigest:scopeDigest(d)};
+  return d;
+};
+const accept=(x,d)=>step(x,'ACCEPT_SCOPE_REQUIREMENT',{requirementId:'V001',approval:auth(x.board.scopeGuard.baseline,'SCOPE_REQUIREMENT_ACCEPTANCE',{requirementId:'V001',requirementVersion:'1',deliveryDigest:scopeDigest(d)})});
+const final=(x,p=proof('published-v47'))=>step(x,'ACCEPT_SCOPE_FINAL',{approval:auth(x.board.scopeGuard.baseline,'SCOPE_FINAL_ACCEPTANCE',{target:p,settlementDigest:scopeStatus(x.board).settlementDigest})});
+test('new board cannot activate absent approved scope, legacy verifier does not bless a historical close',()=>{
+ const b=x();
+ assert.throws(()=>step(b,'ACTIVATE'),/scope baseline/);
+ assert.deepEqual(globalReady(b.global,{...b.board,status:'ATIVO'},now),[]);
+ assert.throws(()=>checkScopeBoard(board('new-board',false)),/new board/);
+ let h=board('KG-TR-FICHA25-001',false);h.status='CONCLUIDO';assert.equal(checkScopeBoard(h).mode,'UNVERIFIED_LEGACY');assert.equal(scopeStatus(h).readyToClose,false);
+});
+test('100% cards, even with verified evidence, do not close visual requirement prematurely',()=>{
+ const y=done(register(x()));
+ assert.equal(y.board.tasks.A.status,'CONCLUIDA');
+ assert.equal(y.board.status,'AGUARDANDO_HOMOLOGACAO');assert.deepEqual(scopeStatus(y.board).open,['V001']);
+ assert.throws(()=>final(y),/unfinished requirements/);
+ assert.throws(()=>step(y,'ARCHIVE'),/closed/);
+});
+test('visual baseline needs two distinct kinds, exact original scope approval',()=>{
+ const y=x(),b=baseline(y.board);delete b.requirements.V001.criteria.controls;
+ assert.throws(()=>register(y,b),/screenshot and controls/);
+ const good=baseline(y.board);
+ assert.throws(()=>step(y,'REGISTER_SCOPE',{baseline:good,approval:auth({...good,deliveryVersion:'v46'},'APPROVED_SCOPE')}),/approval must bind/);
+});
+test('delivery needs both actual screenshot and control, target identity and independent reviewer',()=>{
+ const y=done(register(x())), b=y.board.scopeGuard.baseline, d=delivery(b), bad=structuredClone(d);
+ delete bad.criteria.controls;
+ assert.throws(()=>step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:bad}),/criterion/);
+ let t=structuredClone(d);t.review.reviewerRef=t.producerRef;assert.throws(()=>step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:t}),/independent/);
+ t=structuredClone(d);t.criteria.layout.target=proof('old-release');assert.throws(()=>step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:t}),/criterion/);
+ t=structuredClone(d);t.criteria.controls.proof=t.criteria.layout.proof;t.review.deliveryDigest=scopeDigest({...t,review:null});assert.throws(()=>step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:t}),/criterion/);
+ t=structuredClone(d);t.tasks.A=proof('another-card');assert.throws(()=>step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:t}),/criterion/);
+ let z=step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:d});
+ assert.equal(z.board.status,'AGUARDANDO_HOMOLOGACAO');assert.throws(()=>final(z),/unfinished/);
+ z=accept(z,d);assert.equal(z.board.status,'AGUARDANDO_HOMOLOGACAO');assert.throws(()=>final(z,proof('other-release')),/mixed target/);
+ z=final(z);assert.equal(z.board.status,'CONCLUIDO');assert.equal(scopeStatus(z.board).delivered,1);assert.equal(scopeStatus(z.board).exceptions,0);
+ z=step(z,'ARCHIVE');assert.equal(z.board.status,'ARQUIVADO');
+});
+test('no cancellation or exception masquerades as delivered; explicit versioned user waiver and final required',()=>{
+ let y=done(register(x()));const b=y.board.scopeGuard.baseline;
+ const proper=auth(b,'SCOPE_EXCEPTION',{requirementId:'V001',requirementVersion:'1',disposition:'DEFERRED',rationale:proof('reason')});
+ assert.throws(()=>step(y,'ACCEPT_SCOPE_EXCEPTION',{requirementId:'V001',approval:{...proper,requirementVersion:'2'}}),/versioned/);
+ y=step(y,'ACCEPT_SCOPE_EXCEPTION',{requirementId:'V001',approval:proper});assert.equal(scopeStatus(y.board).exceptions,1);assert.equal(scopeStatus(y.board).delivered,0);assert.equal(y.board.status,'AGUARDANDO_HOMOLOGACAO');
+ y=final(y);assert.equal(y.board.status,'CONCLUIDO');assert.equal(scopeStatus(y.board).delivered,0);
+});
+test('no deletion, silent remapping, version-preserving scope drift or unbound amendment',()=>{
+ const y=register(x()),old=y.board.scopeGuard.baseline,oldD=scopeDigest(old);
+ const amend=(b,extra={})=>step(y,'AMEND_SCOPE',{baseline:b,previousDigest:oldD,reason:proof('reason'),approval:auth(b,'APPROVED_SCOPE',{previousDigest:oldD}),...extra});
+ let next=structuredClone(old);next.version='2';next.requirements={...next.requirements,SECOND:structuredClone(next.requirements.V001)};delete next.requirements.V001;reviewBaseline(next);
+ assert.throws(()=>amend(next),/cannot be deleted/);
+ next=structuredClone(old);next.version='2';delete next.requirements.V001.criteria.layout;next.requirements.V001.kind='FUNCTIONAL';reviewBaseline(next);
+ assert.throws(()=>amend(next),/individual versioned/);
+ next.requirements.V001.version='2';reviewBaseline(next);assert.throws(()=>amend(next),/individual versioned/);
+ const c=auth(old,'SCOPE_REQUIREMENT_CHANGE',{requirementId:'V001',previousVersion:'1',newVersion:'2',previousRequirementDigest:scopeDigest(old.requirements.V001),newRequirementDigest:scopeDigest(next.requirements.V001),newBaselineDigest:scopeDigest(next),rationale:proof('reason2')});
+ const z=amend(next,{changeApprovals:{V001:c}});
+ assert.equal(z.board.scopeGuard.history[0].previous.digest,oldD);assert.equal(z.board.scopeGuard.baseline.requirements.V001.version,'2');checkScopeBoard(z.board,{previous:y.board});
+ const changed=structuredClone(z.board);delete changed.scopeGuard;changed.scopeGuardRequired=false;assert.throws(()=>checkScopeBoard(changed,{previous:z.board}),/new board|guard removed/);
+});
+test('active legacy can finish actual attempts, but new closure requires baseline',()=>{
+ let y=done(x('KG-TR-ENC-SES9-001',false));
+ assert.equal(y.board.status,'AGUARDANDO_HOMOLOGACAO');
+ assert.equal(scopeStatus(y.board).mode,'UNVERIFIED_LEGACY');
+ assert.throws(()=>checkScopeBoard({...y.board,status:'CONCLUIDO'}),/new closure/);
+ y=register(y);assert.equal(y.board.status,'AGUARDANDO_HOMOLOGACAO');assert.deepEqual(scopeStatus(y.board).open,['V001']);
+});
+test('regressão F25: 547/547 legado não certifica V-001 nem gera falsa homologação',()=>{
+ const b=board('KG-TR-FICHA25-001',false);
+ b.tasks=Object.fromEntries(Array.from({length:547},(_,i)=>['T'+i,{...task('T'+i),status:'CONCLUIDA'}]));
+ b.status='CONCLUIDO';b.revision=3393;
+ const before=structuredClone(b),status=checkScopeBoard(b);
+ assert.equal(Object.values(b.tasks).filter(t=>t.status==='CONCLUIDA').length,547);
+ assert.equal(status.mode,'UNVERIFIED_LEGACY');assert.equal(status.readyToClose,false);
+ assert.deepEqual(b,before);
+});
+test('CP11 legado: tentativa existente continua e liberação não consome/duplica lease; fechamento exige escopo',()=>{
+ let y=x('KG-TR-ENC-SES9-001',false);
+ y.board.tasks={'CP11.B-04':task('CP11.B-04'),'CP11.B-05':{...task('CP11.B-05'),dependsOn:['CP11.B-04']}};
+ y=step(y,'ACTIVATE');y=step(y,'RESERVE',{taskId:'CP11.B-04',runId:'cp11-existing',expiresAt});y=step(y,'ATTACH_CHAT',{taskId:'CP11.B-04',runId:'cp11-existing',chatRef:'CHAT-existing'});
+ assert.deepEqual(globalReady(y.global,y.board,now),[]);
+ const old=structuredClone(y);
+ assert.throws(()=>register(y),/active or unreleased/);assert.deepEqual(y,old);
+ y=step(y,'RESULT',{taskId:'CP11.B-04',runId:'cp11-existing',evidence:proof('B04')});y=step(y,'VERIFY',{taskId:'CP11.B-04',runId:'cp11-existing',verification:proof('B04'),verified:true});
+ assert.equal(y.board.status,'ATIVO');assert.deepEqual(globalReady(y.global,y.board,now),[]);
+ y=step(y,'RELEASE',{taskId:'CP11.B-04',runId:'cp11-existing',proof:{...proof('B04'),runId:'cp11-existing',outcome:'FINISHED'}});
+ assert.deepEqual(globalReady(y.global,y.board,now),['CP11.B-05']);
+ assert.equal(Object.keys(y.global.leases).length,0);
+ y=step(y,'RESERVE',{taskId:'CP11.B-05',runId:'cp11-next',expiresAt});y=step(y,'ATTACH_CHAT',{taskId:'CP11.B-05',runId:'cp11-next',chatRef:'CHAT-next'});
+ y=step(y,'RESULT',{taskId:'CP11.B-05',runId:'cp11-next',evidence:proof('B05')});y=step(y,'VERIFY',{taskId:'CP11.B-05',runId:'cp11-next',verification:proof('B05'),verified:true});
+ y=step(y,'RELEASE',{taskId:'CP11.B-05',runId:'cp11-next',proof:{...proof('B05'),runId:'cp11-next',outcome:'FINISHED'}});
+ assert.equal(y.board.status,'AGUARDANDO_HOMOLOGACAO');assert.equal(scopeStatus(y.board).readyToClose,false);
+});
+test('source baseline completeness cannot claim same preparer or unavailable identity',()=>{
+ const y=x(),b=baseline(y.board);b.completenessReview.reviewerRef=b.preparerRef;
+ assert.throws(()=>register(y,b),/independent baseline/);
+ const q=baseline(y.board);delete q.completenessReview.identityProof;
+ assert.throws(()=>register(y,q),/verified identities/);
+ assert.throws(()=>step(x('KG-NEW-001',false),'ACTIVATE'),/scope baseline/);
+});
+test('approved requirement missing after 100% cards can expand without losing historical tasks',()=>{
+ let y=done(register(x()));
+ const extra={...task('B'),authorized:false};
+ y=step(y,'EXTEND_PLAN',{additions:{B:extra},dependencyUpdates:{},proof:proof('plan'),authorization:{receiptId:'human-expansion',scope:'PLAN_EXPANSION'}});
+ assert.equal(y.board.status,'PAUSADO');assert.equal(y.board.tasks.A.status,'CONCLUIDA');assert.equal(y.board.tasks.B.status,'PLANEJADA');
+ assert.deepEqual(scopeStatus(y.board).open,['V001']);
+});

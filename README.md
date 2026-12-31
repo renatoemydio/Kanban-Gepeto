@@ -29,3 +29,6 @@ O modelo de abertura e retomada fica em `templates/trono/abertura-retomada/`: de
 Validação integrada: `node --test engine/queue.test.mjs engine/e05-integration.test.mjs templates/trono/e05/generator.test.mjs templates/trono/preparacao-v72/generator.test.mjs templates/trono/abertura-retomada/generator.test.mjs templates/trono/preparacao-campanha/generator.test.mjs templates/trono/preparacao-pre-sessao/generator.test.mjs`.
 
 Modelo E05/CP3 v3 homologado isoladamente em 30/12/2026: templates/trono/e05-v3/README.md. Instancias novas a partir de SES-000010, V2 preservado nas sessoes anteriores. Autorizacao de plano, verificacao tecnica por lote e aceite humano final; nenhum efeito.
+
+## Gate obrigatório de escopo para novos quadros
+[SG-1 — escopo e homologação](protocolos/ESCOPO-HOMOLOGACAO.md). O progresso dos cartões e a homologação de requisitos aprovados são indicadores distintos. Novas instâncias não despacham sem escopo aprovado e revisão independente da completude; o fechamento exige evidência e aceite por requisito e da entrega efetiva, ou exceção explícita e visível. O checker local e a CI conferem a integridade do ledger; não substituem autenticação dos recibos.
