@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 495,
+  "revision": 500,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -501,7 +501,12 @@
     "KG-TR-ENC-SES9-001-CP6-06-DIRECT-01-ACCEPT",
     "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-AUTHORIZE",
     "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-RESERVE_DIRECT",
-    "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-START_DIRECT"
+    "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-START_DIRECT",
+    "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-RESULT",
+    "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-VERIFY",
+    "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP7-02-MANUAL-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP7-02-MANUAL-01-RESERVE_MANUAL"
   ],
   "tasks": {
     "CP1-01": {
@@ -2326,16 +2331,38 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "7b96472b422b2ec314740a0beef1d448b480f49d",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP7-01.json",
+        "blob": "db7fc0712010a4b01267b6a7c78ca5acac362610"
+      },
       "authorization": {
         "receiptId": "AUTH-SES9-CP6-ACEITE-20261231-0321",
         "scope": "EXPLICIT_READ_OR_DRAFT"
       },
       "runId": "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01",
       "reservedAt": "2026-12-31T06:22:12.574Z",
-      "actualExecutor": "DIRECT_COORDINATOR"
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "verification": {
+        "commit": "7b96472b422b2ec314740a0beef1d448b480f49d",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP7-01.json",
+        "blob": "db7fc0712010a4b01267b6a7c78ca5acac362610"
+      },
+      "independentProof": {
+        "commit": "7b96472b422b2ec314740a0beef1d448b480f49d",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP7-01.json",
+        "blob": "db7fc0712010a4b01267b6a7c78ca5acac362610"
+      },
+      "releasedRunId": "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01",
+      "releaseProof": {
+        "commit": "7b96472b422b2ec314740a0beef1d448b480f49d",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP7-01.json",
+        "blob": "db7fc0712010a4b01267b6a7c78ca5acac362610",
+        "runId": "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01",
+        "outcome": "FINISHED"
+      }
     },
     "CP7-02": {
       "id": "CP7-02",
@@ -2351,10 +2378,10 @@
       "requiresAcceptance": false,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP7-02.json",
       "executionMode": "MANUAL",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "EXPLICIT_READ_OR_DRAFT",
       "lockKeys": [
         "drive:trono-das-cinco-chamas:official-backup"
@@ -2370,9 +2397,15 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-CP6-ACEITE-20261231-0321",
+        "scope": "EXPLICIT_READ_OR_DRAFT"
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP7-02-MANUAL-01",
+      "reservedAt": "2026-12-31T06:26:59.969Z"
     },
     "CP7-03": {
       "id": "CP7-03",
@@ -12455,9 +12488,29 @@
     "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-START_DIRECT": {
       "fingerprint": "cbc1974b67de74e9c9b2f2d853a5820ee7222a35b310840e9402ffac03bd7dec",
       "revision": 495
+    },
+    "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-RESULT": {
+      "fingerprint": "63d1c346f5c2c16cecf1c07ef43d9847cb94d9a6cdf7513bfbf76d371da58983",
+      "revision": 496
+    },
+    "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-VERIFY": {
+      "fingerprint": "a2d7f2ef3d3bd7f1d28390df1bbc120a249566fc190d4e3dbe00ea2a00f2204c",
+      "revision": 497
+    },
+    "KG-TR-ENC-SES9-001-CP7-01-DIRECT-01-RELEASE": {
+      "fingerprint": "c9be06c3a04856fadb7024b773edb32932afdd08c74e17dd888432f826410a24",
+      "revision": 498
+    },
+    "KG-TR-ENC-SES9-001-CP7-02-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "b309aed0ed3dc0e2cb16d368eb91b9ea9dbba894780fc569740c83a97530771c",
+      "revision": 499
+    },
+    "KG-TR-ENC-SES9-001-CP7-02-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "c12a831759e6427f599fbdab0323babb0d5cdc2139d4158f59d1c008eeb1d97d",
+      "revision": 500
     }
   },
-  "updatedAt": "2026-12-31T06:22:12.574Z",
+  "updatedAt": "2026-12-31T06:26:59.969Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
