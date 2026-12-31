@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 749,
+  "revision": 755,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -755,7 +755,13 @@
     "KG-TR-ENC-SES9-001-CP11.D-06-DIRECT-01-RELEASE",
     "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-AUTHORIZE",
     "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-RESERVE_DIRECT",
-    "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-START_DIRECT"
+    "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-START_DIRECT",
+    "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-RESULT",
+    "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-VERIFY",
+    "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-RELEASE",
+    "SES9-CP11-FINAL-MARKER-EXPAND",
+    "KG-TR-ENC-SES9-001-CP11.D-08-MANUAL-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP11.D-08-MANUAL-01-RESERVE_MANUAL"
   ],
   "tasks": {
     "CP1-01": {
@@ -5520,16 +5526,38 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "66cd4deb6b835b57ab5a9113cce709b681f46bc7",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP11.D-07.json",
+        "blob": "f1be4e98e0f33645570c16c75f14722d2b2cfe57"
+      },
       "authorization": {
         "receiptId": "AUTH-SES9-CP11-20261231-0745",
         "scope": "EXPLICIT_READ_OR_DRAFT"
       },
       "runId": "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01",
       "reservedAt": "2026-12-31T11:34:41.397Z",
-      "actualExecutor": "DIRECT_COORDINATOR"
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "verification": {
+        "commit": "66cd4deb6b835b57ab5a9113cce709b681f46bc7",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP11.D-07.json",
+        "blob": "f1be4e98e0f33645570c16c75f14722d2b2cfe57"
+      },
+      "independentProof": {
+        "commit": "66cd4deb6b835b57ab5a9113cce709b681f46bc7",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP11.D-07.json",
+        "blob": "f1be4e98e0f33645570c16c75f14722d2b2cfe57"
+      },
+      "releasedRunId": "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01",
+      "releaseProof": {
+        "commit": "66cd4deb6b835b57ab5a9113cce709b681f46bc7",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP11.D-07.json",
+        "blob": "f1be4e98e0f33645570c16c75f14722d2b2cfe57",
+        "runId": "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01",
+        "outcome": "FINISHED"
+      }
     },
     "FICHA-01": {
       "id": "FICHA-01",
@@ -12069,6 +12097,49 @@
         "runId": "KG-TR-ENC-SES9-001-CP3-B05-L12-DIRECT-INTEGRATION-01",
         "outcome": "FINISHED"
       }
+    },
+    "CP11.D-08": {
+      "id": "CP11.D-08",
+      "typeRef": "CP11.D-08",
+      "title": "Materializar marco final CP11",
+      "description": "Persistir e reler via V2 exclusivamente o marco documental final CP11, SESSAO e indice Historico, preservando prefixos, corte e limites auditados em D07. Nenhuma ficha, XP, nova acao, segredo ou abertura. Reserva canonica obrigatoria.",
+      "criteria": "Recibo V2, commit e readback integral dos alvos finais, marco historico consistente, sem alterar ficha ou XP.",
+      "owner": "Controle",
+      "mode": "write",
+      "dependsOn": [
+        "CP11.D-07"
+      ],
+      "requiresAcceptance": false,
+      "version": "2",
+      "priority": 50,
+      "attempts": 1,
+      "contractPath": "tarefas/CP11.D-08.json",
+      "executionMode": "MANUAL",
+      "authorized": true,
+      "authorizationScope": "EXPLICIT_WRITE",
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "references": [
+        "contract",
+        "cp11",
+        "protocol",
+        "common",
+        "publication",
+        "resume"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "requiresIndependentReviewer": false,
+      "status": "RESERVADA",
+      "evidence": null,
+      "acceptance": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-CP11-20261231-0745",
+        "scope": "EXPLICIT_WRITE"
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP11.D-08-MANUAL-01",
+      "reservedAt": "2026-12-31T11:38:34.916Z"
     }
   },
   "templateId": "KG-TR-ENC-E05",
@@ -15061,9 +15132,33 @@
     "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-START_DIRECT": {
       "fingerprint": "1f70d1cdcf431b3702792c63d580d19f0293156166f9010f89b9805d16a646d2",
       "revision": 749
+    },
+    "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-RESULT": {
+      "fingerprint": "dd76dd73f915cb195af26e1281a65bfa4678a145cd8b1ac92f588cb200672ce7",
+      "revision": 750
+    },
+    "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-VERIFY": {
+      "fingerprint": "a963ae7b12525999f308f78d88bec28367ed082cc94e5e0c67edd8cb5d64fb14",
+      "revision": 751
+    },
+    "KG-TR-ENC-SES9-001-CP11.D-07-DIRECT-01-RELEASE": {
+      "fingerprint": "d3929c504307c003130e2a5992e2f9c13069f00044f113a764c75390d9886bc6",
+      "revision": 752
+    },
+    "SES9-CP11-FINAL-MARKER-EXPAND": {
+      "fingerprint": "290cb98cfdf9ab21afe9c43518cad1946b729b1f055c7a46e3dbe21278f0837d",
+      "revision": 753
+    },
+    "KG-TR-ENC-SES9-001-CP11.D-08-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "788ca84cc79cf65fc2a5be8810f55858bc55c03736ef73b65c769fee0df32a7f",
+      "revision": 754
+    },
+    "KG-TR-ENC-SES9-001-CP11.D-08-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "11c49577a21b07639a9ed378a26a152bed1cc53bd792299ef50ec8f0267151ab",
+      "revision": 755
     }
   },
-  "updatedAt": "2026-12-31T11:34:41.397Z",
+  "updatedAt": "2026-12-31T11:38:34.916Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
@@ -15143,6 +15238,22 @@
           "CP3-B05-L12"
         ]
       }
+    },
+    {
+      "eventKey": "SES9-CP11-FINAL-MARKER-EXPAND",
+      "proof": {
+        "commit": "66cd4deb6b835b57ab5a9113cce709b681f46bc7",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP11.D-07.json",
+        "blob": "f1be4e98e0f33645570c16c75f14722d2b2cfe57"
+      },
+      "authorization": {
+        "receiptId": "AUTH-SES9-CP11-20261231-0745",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "CP11.D-08"
+      ],
+      "dependencyUpdates": {}
     }
   ],
   "executorPolicy": {
