@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 3771,
+  "revision": 3782,
   "maxParallel": 16,
   "leases": {
     "KG-TR-FICHA25-001-G04-P08-DM02-01-01": {
@@ -50,15 +50,18 @@
       "acquiredAt": "2026-12-30T23:52:50.367Z",
       "expiresAt": "2026-12-31T01:52:50.547Z"
     },
-    "KG-TR-ENC-SES9-001-CP3-B03-L12-DIRECT-INTEGRATION-01": {
+    "KG-TR-ENC-SES9-001-CP3-B04-L05-MANUAL-01": {
       "boardId": "KG-TR-ENC-SES9-001",
-      "taskId": "CP3-B03-L12",
-      "runId": "KG-TR-ENC-SES9-001-CP3-B03-L12-DIRECT-INTEGRATION-01",
-      "lockKeys": [],
-      "mode": "DIRECT_COORDINATOR",
+      "taskId": "CP3-B04-L05",
+      "runId": "KG-TR-ENC-SES9-001-CP3-B04-L05-MANUAL-01",
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+        "workflow:renatoemydio/o-trono-das-cinco-chamas:cp3"
+      ],
+      "mode": "HUMAN",
       "version": "2",
-      "acquiredAt": "2026-12-31T01:27:58.746Z",
-      "expiresAt": "2026-12-31T02:27:58.826Z"
+      "acquiredAt": "2026-12-31T01:29:51.043Z",
+      "expiresAt": "2026-12-31T02:29:51.229Z"
     }
   },
   "runs": {
@@ -3698,7 +3701,8 @@
     "KG-TR-ENC-SES9-001-CP3-B03-L12-DIRECT-INTEGRATION-01": {
       "boardId": "KG-TR-ENC-SES9-001",
       "taskId": "CP3-B03-L12",
-      "acquiredAt": "2026-12-31T01:27:58.746Z"
+      "acquiredAt": "2026-12-31T01:27:58.746Z",
+      "releasedAt": "2026-12-31T01:29:51.043Z"
     },
     "KG-TR-ENC-SES9-001-CP3-B04-L02-M001-DIRECT-INTEGRATION-01": {
       "boardId": "KG-TR-ENC-SES9-001",
@@ -3723,6 +3727,17 @@
       "taskId": "CP3-B04-L03-M002",
       "acquiredAt": "2026-12-31T01:29:07.384Z",
       "releasedAt": "2026-12-31T01:29:07.384Z"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01": {
+      "boardId": "KG-TR-ENC-SES9-001",
+      "taskId": "CP3-B04-L04",
+      "acquiredAt": "2026-12-31T01:29:51.043Z",
+      "releasedAt": "2026-12-31T01:29:51.043Z"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L05-MANUAL-01": {
+      "boardId": "KG-TR-ENC-SES9-001",
+      "taskId": "CP3-B04-L05",
+      "acquiredAt": "2026-12-31T01:29:51.043Z"
     }
   },
   "appliedEvents": [
@@ -7494,7 +7509,18 @@
     "KG-TR-ENC-SES9-001-CP3-B04-L03-M002-DIRECT-INTEGRATION-01-START_DIRECT",
     "KG-TR-ENC-SES9-001-CP3-B04-L03-M002-DIRECT-INTEGRATION-01-RESULT",
     "KG-TR-ENC-SES9-001-CP3-B04-L03-M002-DIRECT-INTEGRATION-01-VERIFY",
-    "KG-TR-ENC-SES9-001-CP3-B04-L03-M002-DIRECT-INTEGRATION-01-RELEASE"
+    "KG-TR-ENC-SES9-001-CP3-B04-L03-M002-DIRECT-INTEGRATION-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP3-B03-L12-DIRECT-INTEGRATION-01-RESULT",
+    "KG-TR-ENC-SES9-001-CP3-B03-L12-DIRECT-INTEGRATION-01-VERIFY",
+    "KG-TR-ENC-SES9-001-CP3-B03-L12-DIRECT-INTEGRATION-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-RESERVE_DIRECT",
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-START_DIRECT",
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-RESULT",
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-VERIFY",
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP3-B04-L05-MANUAL-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP3-B04-L05-MANUAL-01-RESERVE_MANUAL"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -26341,7 +26367,62 @@
       "fingerprint": "c76af2d2cfb97e3ba2d27ce53d25561a088222f426f1d263f1986e782f5a6f1b",
       "revision": 3771,
       "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B03-L12-DIRECT-INTEGRATION-01-RESULT": {
+      "fingerprint": "4f8e9c752e4ca29eba81d37bc578f96649c770a07689c1ac8c25b1854c8664cf",
+      "revision": 3772,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B03-L12-DIRECT-INTEGRATION-01-VERIFY": {
+      "fingerprint": "de7b30cb2e4b374fd5b5f8696d682d48345a481e6b90d3b2add7d0dd11459599",
+      "revision": 3773,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B03-L12-DIRECT-INTEGRATION-01-RELEASE": {
+      "fingerprint": "225ab4d65672405c27ab9b0d5068db662625b7cc3b877f61c2aa1d0d93ab7e28",
+      "revision": 3774,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-AUTHORIZE": {
+      "fingerprint": "30447aff3fd22ef1a1cb2dbbb13708d801404f74478743fb4955a0a60d3514b7",
+      "revision": 3775,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-RESERVE_DIRECT": {
+      "fingerprint": "b838482d90325d6ba58c60ce28b0b5673089d5e50479d45e1db78aaf1a4c6a42",
+      "revision": 3776,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-START_DIRECT": {
+      "fingerprint": "e3d135a29ae39821a037d6f389933a183a7ab583e08250a86d78f34ed9b830ab",
+      "revision": 3777,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-RESULT": {
+      "fingerprint": "8b57293875c5dcc19a5095e505ddce3fb6437e8ec31f1bb6d9bd560102ca9bb2",
+      "revision": 3778,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-VERIFY": {
+      "fingerprint": "6518061470ce2442bc5cf766ac194a245dffd85bb08433bac89987d339eba0de",
+      "revision": 3779,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L04-DIRECT-INTEGRATION-01-RELEASE": {
+      "fingerprint": "b7312c9997cab2b515c207e6394730d5888ded765f5d14d8ba917e9dc4d2d378",
+      "revision": 3780,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L05-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "39527d3afc4772e0e5b48008bea1e263d632b25e210c82f9d7f5204cc614163f",
+      "revision": 3781,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L05-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "a5779bf164f7aaa48fe6dc483deb0a44e1d23e2b473ced30fe8b403e0664087e",
+      "revision": 3782,
+      "boardId": "KG-TR-ENC-SES9-001"
     }
   },
-  "updatedAt": "2026-12-31T01:29:07.384Z"
+  "updatedAt": "2026-12-31T01:29:51.043Z"
 }
