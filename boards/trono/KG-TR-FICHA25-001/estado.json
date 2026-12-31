@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3325,
+  "revision": 3341,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3331,7 +3331,23 @@
     "KG-TR-FICHA25-001-H04-V2-MANUAL-01-RELEASE",
     "KG-TR-FICHA25-001-I00-V2-DIRECT-01-REOPEN",
     "KG-TR-FICHA25-001-I00-V2-DIRECT-01-RESERVE_DIRECT",
-    "KG-TR-FICHA25-001-I00-V2-DIRECT-01-START_DIRECT"
+    "KG-TR-FICHA25-001-I00-V2-DIRECT-01-START_DIRECT",
+    "KG-TR-FICHA25-001-I00-V2-DIRECT-01-RESULT",
+    "KG-TR-FICHA25-001-I00-V2-DIRECT-01-VERIFY",
+    "KG-TR-FICHA25-001-I00-V2-DIRECT-01-RELEASE",
+    "FICHA25-I00-EXPANSION-20261231",
+    "KG-TR-FICHA25-001-I00-A-DIRECT-01-AUTHORIZE",
+    "KG-TR-FICHA25-001-I00-A-DIRECT-01-RESERVE_DIRECT",
+    "KG-TR-FICHA25-001-I00-A-DIRECT-01-START_DIRECT",
+    "KG-TR-FICHA25-001-I00-B-DIRECT-01-AUTHORIZE",
+    "KG-TR-FICHA25-001-I00-B-DIRECT-01-RESERVE_DIRECT",
+    "KG-TR-FICHA25-001-I00-B-DIRECT-01-START_DIRECT",
+    "KG-TR-FICHA25-001-I00-C-DIRECT-01-AUTHORIZE",
+    "KG-TR-FICHA25-001-I00-C-DIRECT-01-RESERVE_DIRECT",
+    "KG-TR-FICHA25-001-I00-C-DIRECT-01-START_DIRECT",
+    "KG-TR-FICHA25-001-I00-D-DIRECT-01-AUTHORIZE",
+    "KG-TR-FICHA25-001-I00-D-DIRECT-01-RESERVE_DIRECT",
+    "KG-TR-FICHA25-001-I00-D-DIRECT-01-START_DIRECT"
   ],
   "tasks": {
     "A00": {
@@ -9065,7 +9081,7 @@
       "attempts": 1,
       "contractPath": "tarefas/I00.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": null,
@@ -9136,7 +9152,30 @@
       },
       "runId": "KG-TR-FICHA25-001-I00-V2-DIRECT-01",
       "reservedAt": "2026-12-31T04:37:46.674Z",
-      "actualExecutor": "DIRECT_COORDINATOR"
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "evidence": {
+        "commit": "748d809784a25c41674fef1a3e9dc5a466ef16d5",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I00.json",
+        "blob": "e035f19e26e3851846bcd58e1478e901fd8435b9"
+      },
+      "verification": {
+        "commit": "748d809784a25c41674fef1a3e9dc5a466ef16d5",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I00.json",
+        "blob": "e035f19e26e3851846bcd58e1478e901fd8435b9"
+      },
+      "independentProof": {
+        "commit": "748d809784a25c41674fef1a3e9dc5a466ef16d5",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I00.json",
+        "blob": "e035f19e26e3851846bcd58e1478e901fd8435b9"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-I00-V2-DIRECT-01",
+      "releaseProof": {
+        "commit": "748d809784a25c41674fef1a3e9dc5a466ef16d5",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I00.json",
+        "blob": "e035f19e26e3851846bcd58e1478e901fd8435b9",
+        "runId": "KG-TR-FICHA25-001-I00-V2-DIRECT-01",
+        "outcome": "FINISHED"
+      }
     },
     "I01": {
       "id": "I01",
@@ -47003,9 +47042,290 @@
         "version": "1",
         "blob": "53b9a53c17f253de84ed1b0195f6baa06171a01f"
       }
+    },
+    "I00-A": {
+      "id": "I00-A",
+      "title": "Adversarial: progressão, classes e talentos",
+      "description": "Confrontar P02/P03/P05/P06/P07 com decisões explícitas, implementação final e provas existentes; identificar discrepância material, cada evidência/limite e saldo. Sem recenso, sem alteração ou repetir testes.",
+      "criteria": "Parecer independente por família e grupo; separar regra adotada, manual e não comprovada; nenhum falso aceite.",
+      "dependsOn": [
+        "I00"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "H00",
+        "H04",
+        "I00"
+      ],
+      "owner": "Gepeto / auxiliar documental independente",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_ADVERSARIAL",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 1,
+      "contractPath": "tarefas/I00-A.json",
+      "authorized": true,
+      "status": "EM_EXECUCAO",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:I00-A:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/I00-A.json"
+        ],
+        "restrictions": [
+          "Somente leitura e produção de parecer documental privado. Nenhum teste novo, alteração de ficha ou publicação.",
+          "Não contornar teste indisponível, nem reexecutar ou repetir prova anterior.",
+          "Não divulgar fonte protegida integral, links privados, credenciais ou dados brutos."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_ADVERSARIAL"
+      },
+      "runId": "KG-TR-FICHA25-001-I00-A-DIRECT-01",
+      "reservedAt": "2026-12-31T04:39:46.018Z",
+      "actualExecutor": "DIRECT_COORDINATOR"
+    },
+    "I00-B": {
+      "id": "I00-B",
+      "title": "Adversarial: conjuração, combate e condições",
+      "description": "Confrontar P08–P13 com regras aprovadas, testes e integração final: reservas, efeitos, duração, Fúria, crítico, condição e uso. Revisão documental de provas existentes, sem novos ensaios.",
+      "criteria": "Matriz causal por requisito, limites e achados concretos, sem inferir cobertura global.",
+      "dependsOn": [
+        "I00"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "H00",
+        "H04",
+        "I00"
+      ],
+      "owner": "Gepeto / auxiliar documental independente",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_ADVERSARIAL",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 1,
+      "contractPath": "tarefas/I00-B.json",
+      "authorized": true,
+      "status": "EM_EXECUCAO",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:I00-B:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/I00-B.json"
+        ],
+        "restrictions": [
+          "Somente leitura e produção de parecer documental privado. Nenhum teste novo, alteração de ficha ou publicação.",
+          "Não contornar teste indisponível, nem reexecutar ou repetir prova anterior.",
+          "Não divulgar fonte protegida integral, links privados, credenciais ou dados brutos."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_ADVERSARIAL"
+      },
+      "runId": "KG-TR-FICHA25-001-I00-B-DIRECT-01",
+      "reservedAt": "2026-12-31T04:39:46.018Z",
+      "actualExecutor": "DIRECT_COORDINATOR"
+    },
+    "I00-C": {
+      "id": "I00-C",
+      "title": "Adversarial: persistência e continuidade",
+      "description": "Conferir documentalmente P01/P04/P16, importações, migração, readback, histórico e limites de backup. Não reexecutar bateria ou consultar dados reais.",
+      "criteria": "Distinguir prova sintética efetiva, informação ausente e paridade hospedada; preservar H02-C não executado.",
+      "dependsOn": [
+        "I00"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "H00",
+        "H04",
+        "I00"
+      ],
+      "owner": "Gepeto / auxiliar documental independente",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_ADVERSARIAL",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 1,
+      "contractPath": "tarefas/I00-C.json",
+      "authorized": true,
+      "status": "EM_EXECUCAO",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:I00-C:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/I00-C.json"
+        ],
+        "restrictions": [
+          "Somente leitura e produção de parecer documental privado. Nenhum teste novo, alteração de ficha ou publicação.",
+          "Não contornar teste indisponível, nem reexecutar ou repetir prova anterior.",
+          "Não divulgar fonte protegida integral, links privados, credenciais ou dados brutos."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_ADVERSARIAL"
+      },
+      "runId": "KG-TR-FICHA25-001-I00-C-DIRECT-01",
+      "reservedAt": "2026-12-31T04:39:46.018Z",
+      "actualExecutor": "DIRECT_COORDINATOR"
+    },
+    "I00-D": {
+      "id": "I00-D",
+      "title": "Adversarial: inventário e interface",
+      "description": "Confrontar P14/P15, tipologia e compatibilidade, fontes e evidências anteriores; separar visão, aviso, interação e efeito. Somente revisão documental.",
+      "criteria": "Provas rastreáveis e ressalvas sem afirmar testes de escopo ainda não executados.",
+      "dependsOn": [
+        "I00"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "H00",
+        "H04",
+        "I00"
+      ],
+      "owner": "Gepeto / auxiliar documental independente",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_ADVERSARIAL",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 1,
+      "contractPath": "tarefas/I00-D.json",
+      "authorized": true,
+      "status": "EM_EXECUCAO",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:I00-D:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/I00-D.json"
+        ],
+        "restrictions": [
+          "Somente leitura e produção de parecer documental privado. Nenhum teste novo, alteração de ficha ou publicação.",
+          "Não contornar teste indisponível, nem reexecutar ou repetir prova anterior.",
+          "Não divulgar fonte protegida integral, links privados, credenciais ou dados brutos."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_ADVERSARIAL"
+      },
+      "runId": "KG-TR-FICHA25-001-I00-D-DIRECT-01",
+      "reservedAt": "2026-12-31T04:39:46.018Z",
+      "actualExecutor": "DIRECT_COORDINATOR"
+    },
+    "I00-GATE": {
+      "id": "I00-GATE",
+      "title": "Porta de conclusão adversarial modular",
+      "description": "Consolidar exatamente os quatro pareceres independentes, confrontar suas dependências, diferenças e critérios. I01 aguarda este gate por autorização expressa do coordenador.",
+      "criteria": "4/4 pareceres liberados, matriz/limites, achados e saldo; não confundir com homologação.",
+      "dependsOn": [
+        "I00-A",
+        "I00-B",
+        "I00-C",
+        "I00-D"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "H00",
+        "H04",
+        "I00"
+      ],
+      "owner": "Gepeto / auxiliar documental independente",
+      "mode": "draft",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA25_ADVERSARIAL",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 50,
+      "attempts": 0,
+      "contractPath": "tarefas/I00-GATE.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:I00-GATE:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/I00-GATE.json"
+        ],
+        "restrictions": [
+          "Somente leitura e produção de parecer documental privado. Nenhum teste novo, alteração de ficha ou publicação.",
+          "Não contornar teste indisponível, nem reexecutar ou repetir prova anterior.",
+          "Não divulgar fonte protegida integral, links privados, credenciais ou dados brutos."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-31T04:37:46.674Z",
+  "updatedAt": "2026-12-31T04:39:46.018Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -60298,6 +60618,70 @@
     "KG-TR-FICHA25-001-I00-V2-DIRECT-01-START_DIRECT": {
       "fingerprint": "99dec57dd8b2b913495c7f489a1c1b3f73469b5e50242c135c5fad44bd88bfff",
       "revision": 3325
+    },
+    "KG-TR-FICHA25-001-I00-V2-DIRECT-01-RESULT": {
+      "fingerprint": "94fe27c0f2fe1f5d83de76fa2399096200e5eb8e147f1550eed4320a8d72c134",
+      "revision": 3326
+    },
+    "KG-TR-FICHA25-001-I00-V2-DIRECT-01-VERIFY": {
+      "fingerprint": "da7dcb30d3035cec734bf31b4c5fa2736d3d369c861a9bba2635cd5254ad5ec0",
+      "revision": 3327
+    },
+    "KG-TR-FICHA25-001-I00-V2-DIRECT-01-RELEASE": {
+      "fingerprint": "3da41b10f0d71ddcb83eefd1d1443adb5fd36f649208a70dfbf25734bb88984c",
+      "revision": 3328
+    },
+    "FICHA25-I00-EXPANSION-20261231": {
+      "fingerprint": "d444e637ce282aec93fb52c3b60b6f0bea4da1a056ec4e9ffc52568d8c7b08a9",
+      "revision": 3329
+    },
+    "KG-TR-FICHA25-001-I00-A-DIRECT-01-AUTHORIZE": {
+      "fingerprint": "f422ea457c068714360f66a4cb74833b26ca3d65db4011a7799a936a515e4636",
+      "revision": 3330
+    },
+    "KG-TR-FICHA25-001-I00-A-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "f0dbde6a5ff549c8703c312407b817d4ca97b614e27f55485748ce05a3001471",
+      "revision": 3331
+    },
+    "KG-TR-FICHA25-001-I00-A-DIRECT-01-START_DIRECT": {
+      "fingerprint": "14018abf6e6800e32645369052788430702d606afcd88693e9a83a75846fc058",
+      "revision": 3332
+    },
+    "KG-TR-FICHA25-001-I00-B-DIRECT-01-AUTHORIZE": {
+      "fingerprint": "981f47a10a08312eb25196774f4a70e34669ae839e298f91e552b1cce823c146",
+      "revision": 3333
+    },
+    "KG-TR-FICHA25-001-I00-B-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "af7f375731203b064182fdd36892dc52993c5e7a0b601dca83e48269aabad838",
+      "revision": 3334
+    },
+    "KG-TR-FICHA25-001-I00-B-DIRECT-01-START_DIRECT": {
+      "fingerprint": "5a5360b7675462a2d1e95018e6279a54bd88c8f04cc50b5c03d1ade3215da1bc",
+      "revision": 3335
+    },
+    "KG-TR-FICHA25-001-I00-C-DIRECT-01-AUTHORIZE": {
+      "fingerprint": "87482ce0597375675e749bbc83fa8192698c5d671b41be3b06ec82894ab1e203",
+      "revision": 3336
+    },
+    "KG-TR-FICHA25-001-I00-C-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "70d6b7ee728d4254b3c5acd85ef327c9db33755229cbfe7146523fed16fed8f0",
+      "revision": 3337
+    },
+    "KG-TR-FICHA25-001-I00-C-DIRECT-01-START_DIRECT": {
+      "fingerprint": "23e6bbe35c69da014ee30e7b175f7f55dc285aec356fff21eee2e7e047e42b31",
+      "revision": 3338
+    },
+    "KG-TR-FICHA25-001-I00-D-DIRECT-01-AUTHORIZE": {
+      "fingerprint": "6768aef57b191d18ad7d9625daee496166290676d51d514821b38209a767d536",
+      "revision": 3339
+    },
+    "KG-TR-FICHA25-001-I00-D-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "2ab9bd435090c9aa756752dfdf05caf870a5c474f8bf66b8c021643dff6faf9e",
+      "revision": 3340
+    },
+    "KG-TR-FICHA25-001-I00-D-DIRECT-01-START_DIRECT": {
+      "fingerprint": "4e5384a823f84a095c24f945c22762e6b5df41177cbcae09173c3d440e86a836",
+      "revision": 3341
     }
   },
   "planExpansions": [
@@ -62862,6 +63246,26 @@
         "G06-P15-A",
         "G06-P15-B",
         "G06-P16-HANDOFF"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-I00-EXPANSION-20261231",
+      "proof": {
+        "commit": "748d809784a25c41674fef1a3e9dc5a466ef16d5",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I00.json",
+        "blob": "e035f19e26e3851846bcd58e1478e901fd8435b9"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "I00-A",
+        "I00-B",
+        "I00-C",
+        "I00-D",
+        "I00-GATE"
       ],
       "dependencyUpdates": {}
     }
