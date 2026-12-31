@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 125,
+  "revision": 131,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -132,7 +132,13 @@
     "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-RESULT",
     "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-VERIFY",
     "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-RELEASE",
-    "FICHA40-A05-EXPANSION-20261230"
+    "FICHA40-A05-EXPANSION-20261230",
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-AUTHORIZE",
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-RESERVE_DIRECT",
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-START_DIRECT",
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-RESULT",
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-VERIFY",
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-RELEASE"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -630,6 +636,30 @@
     "FICHA40-A05-EXPANSION-20261230": {
       "fingerprint": "35d34d28e38ad6c3b80c836c9f76ffcfbde90a591818afc43e38aebdda878bb2",
       "revision": 125
+    },
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-AUTHORIZE": {
+      "fingerprint": "8c60ce6dce128c547d059edb77a122d1a7d50af08bd39734db4940f2ee8c10d5",
+      "revision": 126
+    },
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-RESERVE_DIRECT": {
+      "fingerprint": "4bd98cba8bb9cb41dbef4d1d86e3b376db704d23e6fe6bca1bab643b44424ed4",
+      "revision": 127
+    },
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-START_DIRECT": {
+      "fingerprint": "2c9590e3a7ba7de1e393c318371a1bebe2c2abd2feb6ba97cbf71944700d1fc3",
+      "revision": 128
+    },
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-RESULT": {
+      "fingerprint": "7303b004c89b7764e96808977957d944e53eddf0188eadbd17ebfa6f9320dc86",
+      "revision": 129
+    },
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-VERIFY": {
+      "fingerprint": "eb684cda65312e7fba1780957cd45e63f2e20b9cf68a6f9a1fd36eaf256fd208",
+      "revision": 130
+    },
+    "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01-RELEASE": {
+      "fingerprint": "3b90febb4448142640cc99490a5a7f1069c6caecff02ad53c9fd18b839b3a44d",
+      "revision": 131
     }
   },
   "tasks": {
@@ -2310,12 +2340,16 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/A04-03.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "deb9f038da55652fd7e9fb9e403ed63ca98c3360",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A04-03.json",
+        "blob": "dbbaba12a8c845ef6576fc850a9462602fea50be"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -2339,6 +2373,26 @@
           "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
           "Sem Work automático; respeitar premissas, locks, autorização e CAS."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "scope": "FICHA40_14A1_DIAGNOSTICO"
+      },
+      "runId": "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01",
+      "reservedAt": "2026-12-31T02:00:50.766Z",
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "verification": {
+        "commit": "deb9f038da55652fd7e9fb9e403ed63ca98c3360",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A04-03.json",
+        "blob": "dbbaba12a8c845ef6576fc850a9462602fea50be"
+      },
+      "releasedRunId": "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01",
+      "releaseProof": {
+        "commit": "deb9f038da55652fd7e9fb9e403ed63ca98c3360",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A04-03.json",
+        "blob": "dbbaba12a8c845ef6576fc850a9462602fea50be",
+        "runId": "KG-TR-FICHA40-14A1-001-A04-03-DIRECT-INTEGRATION-01",
+        "outcome": "FINISHED"
       }
     },
     "A05-Z": {
@@ -4052,7 +4106,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T01:53:30.569Z",
+  "updatedAt": "2026-12-31T02:00:50.766Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {
