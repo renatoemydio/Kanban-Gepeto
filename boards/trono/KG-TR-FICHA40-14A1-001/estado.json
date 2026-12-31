@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 74,
+  "revision": 82,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -81,7 +81,15 @@
     "KG-TR-FICHA40-14A1-001-A01-Z-01-ATTACH",
     "KG-TR-FICHA40-14A1-001-A01-Z-01-RENEW-20261230T2350Z",
     "DIRECT-20261230-KG-TR-FICHA40-14A1-001",
-    "HYBRID-20261230-KG-TR-FICHA40-14A1-001"
+    "HYBRID-20261230-KG-TR-FICHA40-14A1-001",
+    "KG-TR-FICHA40-14A1-001-A01-Z-01-RECONCILE_ABORT",
+    "KG-TR-FICHA40-14A1-001-A01-Z-01-RELEASE",
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-REOPEN",
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-RESERVE_DIRECT",
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-START_DIRECT",
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-RESULT",
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-VERIFY",
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-RELEASE"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -375,6 +383,38 @@
     "HYBRID-20261230-KG-TR-FICHA40-14A1-001": {
       "fingerprint": "a88232d7268318fb370d4f421bbed055a6439c89175fc5ac1ad221018fcd5ec9",
       "revision": 74
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-01-RECONCILE_ABORT": {
+      "fingerprint": "7aea7dbf0012d7403344b7e117486c2b92ee825084dd3c5a079a42a110736f75",
+      "revision": 75
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-01-RELEASE": {
+      "fingerprint": "1a0a01dbc315b8064e646b843d47eeeaea1ccf12c31a92a64f141e54568c7281",
+      "revision": 76
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-REOPEN": {
+      "fingerprint": "5a4792306278fbabf0aa9c3c15fb346502b6951b4beb6ef9549dc5f695959444",
+      "revision": 77
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-RESERVE_DIRECT": {
+      "fingerprint": "d3d3fd77c0559da2ce418d13624354a6f1ba0dc0a748b0d02c4bbda3328ff474",
+      "revision": 78
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-START_DIRECT": {
+      "fingerprint": "c920a50955565f125a3c7f43d15bfb25a7321378570e56d0da2ad9d5b8c25298",
+      "revision": 79
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-RESULT": {
+      "fingerprint": "cd59232ec8e3bca6038c593d203c14c01f7610ca777d5a5ba55d777ffeecb415",
+      "revision": 80
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-VERIFY": {
+      "fingerprint": "6d6ffc94d647c7a0eb3f65c1f51b18410f1d71630a528a39f53347fc9ad1508c",
+      "revision": 81
+    },
+    "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02-RELEASE": {
+      "fingerprint": "815b87d93b8ab5891e39b914936ce6c3686d66f4d1d684cb6041d6d31e2ac617",
+      "revision": 82
     }
   },
   "tasks": {
@@ -1269,14 +1309,13 @@
       "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": false,
-      "version": "1",
+      "version": "2",
       "priority": 100,
-      "attempts": 1,
+      "attempts": 2,
       "contractPath": "tarefas/A01-Z.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -1305,9 +1344,62 @@
         "receiptId": "AUTH-FICHA40-14A1-20261230",
         "scope": "FICHA40_14A1_DIAGNOSTICO"
       },
-      "runId": "KG-TR-FICHA40-14A1-001-A01-Z-01",
-      "reservedAt": "2026-12-30T20:18:31.479Z",
-      "chatRef": "CHAT-KG-TR-FICHA40-14A1-001-A01-Z-01"
+      "history": [
+        {
+          "actualExecutor": null,
+          "auxRef": null,
+          "independentProof": null,
+          "version": "1",
+          "runId": "KG-TR-FICHA40-14A1-001-A01-Z-01",
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": {
+            "commit": "8317217d12e24e214de31fb77c7fc60ee7f4b2a7",
+            "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A01-Z-LEGACY-STOPPED.json",
+            "blob": "7247ef1bd1ed3c7aaf43f360c12996f20870df26",
+            "runId": "KG-TR-FICHA40-14A1-001-A01-Z-01",
+            "outcome": "STOPPED_NO_EFFECT"
+          },
+          "releaseProof": {
+            "commit": "8317217d12e24e214de31fb77c7fc60ee7f4b2a7",
+            "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A01-Z-LEGACY-STOPPED.json",
+            "blob": "7247ef1bd1ed3c7aaf43f360c12996f20870df26",
+            "runId": "KG-TR-FICHA40-14A1-001-A01-Z-01",
+            "outcome": "STOPPED_NO_EFFECT"
+          },
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
+        }
+      ],
+      "runId": "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02",
+      "reservedAt": "2026-12-31T01:36:14.500Z",
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "evidence": {
+        "commit": "8317217d12e24e214de31fb77c7fc60ee7f4b2a7",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A01-Z.json",
+        "blob": "5d1672968af3d094af4fdd5d76a786172b019d1d"
+      },
+      "verification": {
+        "commit": "8317217d12e24e214de31fb77c7fc60ee7f4b2a7",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A01-Z.json",
+        "blob": "5d1672968af3d094af4fdd5d76a786172b019d1d"
+      },
+      "independentProof": {
+        "commit": "8317217d12e24e214de31fb77c7fc60ee7f4b2a7",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A01-Z.json",
+        "blob": "5d1672968af3d094af4fdd5d76a786172b019d1d"
+      },
+      "releasedRunId": "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02",
+      "releaseProof": {
+        "commit": "8317217d12e24e214de31fb77c7fc60ee7f4b2a7",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A01-Z.json",
+        "blob": "5d1672968af3d094af4fdd5d76a786172b019d1d",
+        "runId": "KG-TR-FICHA40-14A1-001-A01-Z-DIRECT-02",
+        "outcome": "FINISHED"
+      }
     },
     "A02-01": {
       "schemaVersion": 1,
@@ -2450,7 +2542,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T01:10:45.604Z",
+  "updatedAt": "2026-12-31T01:36:14.500Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {
