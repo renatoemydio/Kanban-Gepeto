@@ -121,3 +121,22 @@ export function endStatus(s){
   if(scopeEnforced(s))s.status=scopeStatus(s).readyToClose?'CONCLUIDO':'AGUARDANDO_HOMOLOGACAO';
   else s.status='CONCLUIDO';
 }
+
+// Shared transition and staged-state preflight; no I/O, exact prior state.
+export function assertScopeAncestry(previous,s){
+  if(previous&&previous.boardId!==s.boardId)throw Error('board identity changed '+s.boardId);
+  if(previous?.scopeGuard&&s.scopeGuard&&scopeDigest(s.scopeGuard.history.slice(0,previous.scopeGuard.history.length))!==scopeDigest(previous.scopeGuard.history))throw Error('scope history rewritten '+s.boardId);
+  if(previous?.scopeGuardRequired&&(!s.scopeGuardRequired||previous.scopeGuard&&!s.scopeGuard))throw Error('scope guard removed '+s.boardId);
+  if(previous?.scopeGuard&&s.scopeGuard&&previous.scopeGuard.digest!==s.scopeGuard.digest){
+    const old=previous.scopeGuard;
+    const chain=s.scopeGuard.history.slice(old.history.length);
+    if(!chain.length||chain[0].previous.digest!==old.digest||scopeDigest(chain[0].previous.baseline)!==old.digest||Object.keys(old.baseline.requirements).some(id=>!Object.hasOwn(s.scopeGuard.baseline.requirements,id)))throw Error('scope baseline history lost '+s.boardId);
+    // Reducer binds each amendment; compare persisted audit chain as defense in depth.
+    const revisions=[...chain.map(h=>h.previous),s.scopeGuard];
+    for(let i=0;i<chain.length;i++){
+      const a=revisions[i],b=revisions[i+1],h=chain[i];
+      if(scopeDigest(a.baseline)!==a.digest||scopeDigest(b.baseline)!==b.digest||b.baseline.projectId!==a.baseline.projectId||b.baseline.boardId!==a.baseline.boardId||b.baseline.deliveryVersion!==a.baseline.deliveryVersion||h.authorization?.previousDigest!==a.digest||h.authorization?.baselineDigest!==b.digest||h.authorization?.scope!=='APPROVED_SCOPE'||!h.authorization?.receiptId)throw Error('invalid scope amendment chain '+s.boardId);
+      for(const [id,r] of Object.entries(a.baseline.requirements)){const n=b.baseline.requirements[id],c=h.changeApprovals?.[id];if(!n)throw Error('requirement removed '+id);if(scopeDigest(r)!==scopeDigest(n)&&(!c||c.previousRequirementDigest!==scopeDigest(r)||c.newRequirementDigest!==scopeDigest(n)||c.previousVersion!==r.version||c.newVersion!==n.version||c.newBaselineDigest!==b.digest||c.scope!=='SCOPE_REQUIREMENT_CHANGE'||!c.receiptId))throw Error('requirement amendment proof absent '+id)}
+    }
+  }
+}

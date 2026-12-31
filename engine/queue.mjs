@@ -1,7 +1,7 @@
 // Pure reducers. Persist both board and registry in a single conditional commit
 // before dispatching. Neither a reducer call nor a lease alone proves persistence.
 import {createHash} from 'node:crypto';
-import {validateScope,updateScope,endStatus,scopeNeedsBaseline,scopeTaskCovered} from './scope.mjs';
+import {validateScope,updateScope,endStatus,scopeNeedsBaseline,scopeTaskCovered,assertScopeAncestry} from './scope.mjs';
 const fail=m=>{throw new Error(m)};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const own=(o,k)=>Object.hasOwn(o||{},k);
@@ -247,5 +247,5 @@ export function globalTransition(registry,board,event){
     next=reduceBoard(b,event,true);
   }
   remember(g,event);g.eventReceipts[event.idempotencyKey].boardId=board.boardId;
-  validateGlobal(g);validate(next);return {global:g,board:next,replayed:false};
+  validateGlobal(g);validate(next);assertScopeAncestry(board,next);return {global:g,board:next,replayed:false};
 }

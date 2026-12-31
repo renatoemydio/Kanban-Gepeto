@@ -1,0 +1,10 @@
+#!/bin/sh
+# Versioned, read-only gate on actual staged index, not working-tree JSON.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+# Refuse mixed unstaged edits to the checking code/hook itself.
+git diff --quiet -- engine/scope.mjs engine/queue.mjs engine/check-scope.mjs .githooks || {
+  echo 'Scope gate: stage/reconcile checker and hooks before committing' >&2
+  exit 1
+}
+node engine/check-scope.mjs --index --base HEAD

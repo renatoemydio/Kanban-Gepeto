@@ -8,6 +8,8 @@ on:
       - 'engine/queue.mjs'
       - 'engine/check-scope.mjs'
       - 'engine/scope.test.mjs'
+      - 'engine/scope-preflight.test.mjs'
+      - '.githooks/**'
       - '.github/workflows/scope-gate.yml'
   workflow_dispatch:
 permissions:
@@ -20,14 +22,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2
-      - run: node --test engine/scope.test.mjs
+      - run: node --test engine/scope.test.mjs engine/scope-preflight.test.mjs
       - name: Validate new scope and immutable ancestry
         env:
           BASE: ${{ github.event.before }}
         run: |
           if [ -n "$BASE" ] && [ "$BASE" != "0000000000000000000000000000000000000000" ]; then
             git cat-file -e "$BASE^{commit}" || git fetch --no-tags origin "$BASE"
-            node engine/check-scope.mjs --base "$BASE"
+            node engine/check-scope.mjs --tree HEAD --base "$BASE"
           else
-            node engine/check-scope.mjs
+            node engine/check-scope.mjs --tree HEAD
           fi

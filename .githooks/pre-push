@@ -1,0 +1,25 @@
+#!/bin/sh
+# Verify proposed commit tree against remote old commit, not current files.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+while read local_ref local_sha remote_ref remote_sha; do
+  [ "$remote_ref" = refs/heads/main ] || continue
+  [ "$local_sha" != 0000000000000000000000000000000000000000 ] || {
+    echo 'Scope gate: deleting main forbidden' >&2
+    exit 1
+  }
+  git diff --quiet "$local_sha" -- engine/scope.mjs engine/queue.mjs engine/check-scope.mjs .githooks || {
+    echo 'Scope gate: validator and hooks must match proposed commit' >&2
+    exit 1
+  }
+  if [ "$remote_sha" != 0000000000000000000000000000000000000000 ]; then
+    git cat-file -e "$remote_sha^{commit}"
+    git merge-base --is-ancestor "$remote_sha" "$local_sha" || {
+      echo 'Scope gate: non-fast-forward; reconcile current remote head' >&2
+      exit 1
+    }
+    node engine/check-scope.mjs --tree "$local_sha" --base "$remote_sha"
+  else
+    node engine/check-scope.mjs --tree "$local_sha"
+  fi
+done
