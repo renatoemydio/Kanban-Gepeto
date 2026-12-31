@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3363,
+  "revision": 3369,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3369,7 +3369,13 @@
     "KG-TR-FICHA25-001-I01-V2-DIRECT-01-REOPEN",
     "KG-TR-FICHA25-001-I01-V2-DIRECT-01-SATISFY_TRIGGER",
     "KG-TR-FICHA25-001-I01-V2-DIRECT-01-RESERVE_DIRECT",
-    "KG-TR-FICHA25-001-I01-V2-DIRECT-01-START_DIRECT"
+    "KG-TR-FICHA25-001-I01-V2-DIRECT-01-START_DIRECT",
+    "KG-TR-FICHA25-001-I01-V2-DIRECT-01-RESULT",
+    "KG-TR-FICHA25-001-I01-V2-DIRECT-01-VERIFY",
+    "KG-TR-FICHA25-001-I01-V2-DIRECT-01-RELEASE",
+    "FICHA25-I02-PV-EXPANSION-20261231",
+    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-AUTHORIZE",
+    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-RESERVE_MANUAL"
   ],
   "tasks": {
     "A00": {
@@ -9224,7 +9230,7 @@
       "attempts": 1,
       "contractPath": "tarefas/I01.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "ADVERSARIAL_MODULE_CHILDREN_VERIFIED",
@@ -9300,7 +9306,30 @@
       },
       "runId": "KG-TR-FICHA25-001-I01-V2-DIRECT-01",
       "reservedAt": "2026-12-31T04:45:00.598Z",
-      "actualExecutor": "DIRECT_COORDINATOR"
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "evidence": {
+        "commit": "b3072afc7fcbb949e3c55a64f18ee25fb7866e3e",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I01.json",
+        "blob": "92ea1cc2e13381296598c70f029b6e31b928dac4"
+      },
+      "verification": {
+        "commit": "b3072afc7fcbb949e3c55a64f18ee25fb7866e3e",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I01.json",
+        "blob": "92ea1cc2e13381296598c70f029b6e31b928dac4"
+      },
+      "independentProof": {
+        "commit": "b3072afc7fcbb949e3c55a64f18ee25fb7866e3e",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I01.json",
+        "blob": "92ea1cc2e13381296598c70f029b6e31b928dac4"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-I01-V2-DIRECT-01",
+      "releaseProof": {
+        "commit": "b3072afc7fcbb949e3c55a64f18ee25fb7866e3e",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I01.json",
+        "blob": "92ea1cc2e13381296598c70f029b6e31b928dac4",
+        "runId": "KG-TR-FICHA25-001-I01-V2-DIRECT-01",
+        "outcome": "FINISHED"
+      }
     },
     "I02": {
       "id": "I02",
@@ -47488,9 +47517,66 @@
         "runId": "KG-TR-FICHA25-001-I00-GATE-DIRECT-01",
         "outcome": "FINISHED"
       }
+    },
+    "I02-PV-FOCAL": {
+      "id": "I02-PV-FOCAL",
+      "title": "Diagnóstico focal do cálculo de PV após correção inicial de classe",
+      "description": "Confrontar registro derivado de PV máximos, retorno oficial, projeção e reconstrução na correção inicial de classe. Determinar se divergência histórica permanece funcionalmente relevante; implementar apenas correção mínima se desvio atual demonstrado ou contrato explícito descumprido.",
+      "criteria": "Provas de 12→10→8 em personagem fictício, coerência de PV/ferimentos/XP/causas, histórico e importado/manual preservados; determinar fronteira de representação derivada versus evento canônico. Não patchar por hipótese, não suprimir divergência na comparação. Revisão independente e regressões afetadas.",
+      "dependsOn": [
+        "I01"
+      ],
+      "references": [
+        "F00-P02",
+        "F00-P16",
+        "I00-GATE",
+        "I01"
+      ],
+      "owner": "Gepeto + auxiliar isolado",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_ADVERSARIAL",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/I02-PV-FOCAL.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25:I02:PV-FOCAL"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:I02-PV-FOCAL:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/I02-PV-FOCAL.json"
+        ],
+        "restrictions": [
+          "Somente personagem fictício, ambiente isolado e candidata privada. Sem ficha real, site, produção ou main.",
+          "Não repetir tarefa bloqueada H02-C, não testar segurança, recursos ou lote inventário; nenhuma expansão por hipótese.",
+          "Somente correção mecânica focal sob autoridade existente, integração privada pelo coordenador após revisão."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_ADVERSARIAL"
+      },
+      "runId": "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01",
+      "reservedAt": "2026-12-31T04:50:34.332Z"
     }
   },
-  "updatedAt": "2026-12-31T04:45:00.598Z",
+  "updatedAt": "2026-12-31T04:50:34.332Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -60935,6 +61021,30 @@
     "KG-TR-FICHA25-001-I01-V2-DIRECT-01-START_DIRECT": {
       "fingerprint": "0b7e21df5fa6598b29a79382dd1a3b278584ffb3adfbdc06a872a22e5c107530",
       "revision": 3363
+    },
+    "KG-TR-FICHA25-001-I01-V2-DIRECT-01-RESULT": {
+      "fingerprint": "424f0b348182ec1a35227a43f8adc7e63ab300aa7f2820531b6c0a77a31f99f3",
+      "revision": 3364
+    },
+    "KG-TR-FICHA25-001-I01-V2-DIRECT-01-VERIFY": {
+      "fingerprint": "51667523ab9c59c515d251839313cdd79987e1f08deb86298d0684a33b6c0f5b",
+      "revision": 3365
+    },
+    "KG-TR-FICHA25-001-I01-V2-DIRECT-01-RELEASE": {
+      "fingerprint": "cb244b80e85813aa9d1739f4ff4af8b55c9a35b9ba6238fbcbd7a1adc024fa58",
+      "revision": 3366
+    },
+    "FICHA25-I02-PV-EXPANSION-20261231": {
+      "fingerprint": "693e09a0560a42624b74c69763b75266647b91795c2137bfc838525690037211",
+      "revision": 3367
+    },
+    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "c9b4952883d981a12d010aa468c766d5e03e6d3fe08c69b72b96e55817c86d8f",
+      "revision": 3368
+    },
+    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "44365d53277b59122e88a944816ba1892cbd40bf1a68aceb975b54656ceab3fe",
+      "revision": 3369
     }
   },
   "planExpansions": [
@@ -63519,6 +63629,22 @@
         "I00-C",
         "I00-D",
         "I00-GATE"
+      ],
+      "dependencyUpdates": {}
+    },
+    {
+      "eventKey": "FICHA25-I02-PV-EXPANSION-20261231",
+      "proof": {
+        "commit": "b3072afc7fcbb949e3c55a64f18ee25fb7866e3e",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I01.json",
+        "blob": "92ea1cc2e13381296598c70f029b6e31b928dac4"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "I02-PV-FOCAL"
       ],
       "dependencyUpdates": {}
     }
