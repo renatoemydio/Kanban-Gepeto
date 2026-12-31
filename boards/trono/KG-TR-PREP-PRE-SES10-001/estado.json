@@ -4,15 +4,52 @@
   "templateId": "KG-TR-PREP-PRE-SESSAO",
   "profileMode": "LOCALIZADA",
   "scopeRef": "PRE-SES10-LOCALIZADA",
-  "revision": 0,
-  "status": "PAUSADO",
+  "revision": 7,
+  "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
   "maxParallel": 24,
   "coordinatorLease": null,
   "scheduleRef": null,
-  "appliedEvents": [],
-  "eventReceipts": {},
+  "appliedEvents": [
+    "KG-TR-PREP-PRE-SES10-001-BOARD-REGISTER_SCOPE-01",
+    "KG-TR-PREP-PRE-SES10-001-BOARD-SET_HYBRID_EXECUTOR-01",
+    "KG-TR-PREP-PRE-SES10-001-BOARD-ACTIVATE-01",
+    "KG-TR-PREP-PRE-SES10-001-S00-AUTHORIZE-01",
+    "KG-TR-PREP-PRE-SES10-001-S00-SATISFY_TRIGGER-01",
+    "KG-TR-PREP-PRE-SES10-001-S00-RESERVE_INTERNAL-01",
+    "KG-TR-PREP-PRE-SES10-001-S00-START_INTERNAL-01"
+  ],
+  "eventReceipts": {
+    "KG-TR-PREP-PRE-SES10-001-BOARD-REGISTER_SCOPE-01": {
+      "fingerprint": "f03083769d7ef9c495b37ec36b61f44862d1bd83cbf978698db44775aebce560",
+      "revision": 1
+    },
+    "KG-TR-PREP-PRE-SES10-001-BOARD-SET_HYBRID_EXECUTOR-01": {
+      "fingerprint": "edaec3ad694ef3fcb0d1166ce5df40e5b6ed59445008b3d03d3fa3513a326c41",
+      "revision": 2
+    },
+    "KG-TR-PREP-PRE-SES10-001-BOARD-ACTIVATE-01": {
+      "fingerprint": "40a42e8a64dc9f3bcb23781aaa1d2022e63660ba4cace3c0bcc8f0316e094978",
+      "revision": 3
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-AUTHORIZE-01": {
+      "fingerprint": "18bc0ac8fc8acc77dfbb75960cfcf0bfb4e3b099dc0af9941683efd9041b6a96",
+      "revision": 4
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-SATISFY_TRIGGER-01": {
+      "fingerprint": "b39d35f3cb70b16bc149b0154fec31ada190592df5962d4aa035087417f63d66",
+      "revision": 5
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-RESERVE_INTERNAL-01": {
+      "fingerprint": "f1a0bd0103cb650fefe7c0d6d4ee51ffb6f60c1c3d42039f7d48f33632d31ac3",
+      "revision": 6
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-START_INTERNAL-01": {
+      "fingerprint": "e2c3370103f24ed0e0f6d239ec56bd3636e460ebbbd7d2ec1314732be82ba573",
+      "revision": 7
+    }
+  },
   "tasks": {
     "S00": {
       "id": "S00",
@@ -26,10 +63,10 @@
       "requiresAcceptance": false,
       "version": "1",
       "priority": 70,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/S00.json",
       "executionMode": "INSTANT",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "PRE_SESSION_READ_ONLY",
       "lockKeys": [],
       "references": [
@@ -42,7 +79,7 @@
         "protocolo"
       ],
       "trigger": "PRE_SESSION_CP11_AND_SOURCE_VERIFIED",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "phase": "ANCORA",
         "profile": "KG-TR-PREP-PRE-SESSAO",
@@ -58,10 +95,24 @@
         "requiredCP11Count": 28,
         "strictCutAuthority": "AUTH-SES10-PRESESSION-20261231-0929"
       },
-      "status": "PLANEJADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
-      "requiresIndependentReviewer": true
+      "requiresIndependentReviewer": true,
+      "authorization": {
+        "receiptId": "AUTH-SES10-PRESESSION-20261231-0929",
+        "scope": "PRE_SESSION_READ_ONLY"
+      },
+      "triggerProof": {
+        "commit": "a146dc635d307191e7d5e2a82548c2bc53739b09",
+        "path": "boards/trono/KG-TR-PREP-PRE-SES10-001/evidencias/SG1-CUT-VERIFIED.json",
+        "blob": "0e71e92459a2ec631c3e84a86cb7b97b912cddfe",
+        "sha256": "30e5c53a4761345846c8120c31fc7e19832afb8464c65751f2b54e89e866d013"
+      },
+      "runId": "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01",
+      "reservedAt": "2026-12-31T12:42:57.599Z",
+      "actualExecutor": "INTERNAL_AUXILIARY",
+      "auxRef": "AUX-CP8-REVIEW-PRESESSION"
     },
     "S01": {
       "id": "S01",
@@ -613,5 +664,817 @@
   },
   "projectId": "trono",
   "deliveryVersion": "PRE-SES10-MODEL-V2-SG1",
-  "scopeGuardRequired": true
+  "scopeGuardRequired": true,
+  "scopeGuard": {
+    "baseline": {
+      "schemaVersion": 1,
+      "boardId": "KG-TR-PREP-PRE-SES10-001",
+      "projectId": "trono",
+      "deliveryVersion": "PRE-SES10-MODEL-V2-SG1",
+      "version": "1",
+      "mandate": {
+        "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+        "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+        "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+        "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+      },
+      "preparerRef": "AUX-SCOPE-GUARD-PRESESSION",
+      "preparerIdentityProof": {
+        "commit": "a146dc635d307191e7d5e2a82548c2bc53739b09",
+        "path": "boards/trono/KG-TR-PREP-PRE-SES10-001/evidencias/SG1-PREPARER-IDENTITY.json",
+        "blob": "513fdf9974e0a36ba9a97852d80df1041023d30b",
+        "sha256": "1bbcbf06e5d9e6539f34fbd6d719e56a46f17f922f81f713912cf71a9e663f60"
+      },
+      "requirements": {
+        "PRE-01": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Autoridade, identidade e distinção de pré-sessão; sem emissão/abertura",
+          "source": {
+            "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+            "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+            "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+            "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+          },
+          "criteria": {
+            "owner-mandate-and-limits": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+                "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+                "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+              }
+            },
+            "identity-target-readback": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            }
+          },
+          "tasks": {
+            "S00": "1"
+          }
+        },
+        "PRE-02": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Precondição de encerramento documental/CP11 anterior conforme mandato do ciclo; só aceitar parcial quando autorização expressa e fonte sustentarem limite, sem transformar ressalva em efeito Nesta instância SES10, Renato condicionou início à conclusão integral CP11: 28/28 liberados, recibo efetivo e readback independente obrigatórios; parcial não autoriza início.",
+          "source": {
+            "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+            "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+            "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+            "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+          },
+          "criteria": {
+            "cp11-release-census": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            },
+            "conditional-start-authority": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+                "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+                "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+              }
+            }
+          },
+          "tasks": {
+            "S00": "1",
+            "S01": "1"
+          }
+        },
+        "PRE-03": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Corte e precedência documental: CP9/10/11, deltas e versões reais; preservar causa, último ato resolvido e limite temporal",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+            "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+            "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+          },
+          "criteria": {
+            "cut-pinned-source": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            },
+            "reconciled-precedence": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            }
+          },
+          "tasks": {
+            "S01": "1"
+          }
+        },
+        "PRE-04": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Lugar e posições alcançadas; separar observação, testemunho, relação espacial e hipótese; sem extrapolar posição ou metragem",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Preparacao-Continuada-Inteligencia-Dramatica-V7.2.md",
+            "blob": "8f14ab91b17f4ad30a7366977b4dfd84a4df8b7e",
+            "sha256": "3e1422a229c2a9596414a6e3dde1a6c2c6e134880eacf97697c4354cc592f564"
+          },
+          "criteria": {
+            "located-source": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            },
+            "geometry-evidence-or-pending": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Preparacao-de-Aventuras-V7.2.md",
+                "blob": "d53f2e06be7b5f18d2b1d543d23d127c128c56f4",
+                "sha256": "e810e34a0c60a0f23d830c54ad4ca64be0dfa5a8f24f1c3ea34bc092a384df9f"
+              }
+            }
+          },
+          "tasks": {
+            "S02": "1",
+            "S07": "1"
+          }
+        },
+        "PRE-05": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Agência e continuidade: distinguir intenção, tentativa, fato, ação já declarada e nova escolha; preservar conhecimento situado e sigilo",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "governanca/direcao/DELIBERACAO-CONDUCAO-ADAPTATIVA-2026-12-06.md",
+            "blob": "44ac3d81521fc693f02ae9382c8d32ba46de0ae4",
+            "sha256": "d453a54e653070a817713ca6fad4ad408e857e89188aa604f0a8d03824640f48"
+          },
+          "criteria": {
+            "last-action-or-no-action": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            },
+            "agency-boundary": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "governanca/direcao/DELIBERACAO-CONDUCAO-ADAPTATIVA-2026-12-06.md",
+                "blob": "44ac3d81521fc693f02ae9382c8d32ba46de0ae4",
+                "sha256": "d453a54e653070a817713ca6fad4ad408e857e89188aa604f0a8d03824640f48"
+              }
+            }
+          },
+          "tasks": {
+            "S03": "1"
+          }
+        },
+        "PRE-06": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Recorte mecânico documental indispensável; causa/recurso/efeito/pendência com proveniência e autoridade",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+            "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+            "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+          },
+          "criteria": {
+            "mechanical-reconcile": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            },
+            "pending-versus-applied-readback": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            }
+          },
+          "tasks": {
+            "S04": "1"
+          }
+        },
+        "PRE-07": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Não aplicar XP/efeitos/saldo/ficha; confirmar documental versus real sem repetir consolidação; reter apenas acto dependente",
+          "source": {
+            "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+            "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+            "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+            "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+          },
+          "criteria": {
+            "no-write-and-pending-proof": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            },
+            "separate-closing-policy": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            }
+          },
+          "tasks": {
+            "S04": "1",
+            "S05": "1"
+          }
+        },
+        "PRE-08": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Contraprova independente da atribuição, fonte, efeito e necessidade; resolver contradição por fonte ou marcar limite",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Protocolo-Inteligencia-Dramatica-V7.2.md",
+            "blob": "022a095864d8e03b8c7a30c1421abac8761e92ce",
+            "sha256": "ed598c7119f1f0e62ab2258562691a2435f5e3fb9293325131612dda45708f14"
+          },
+          "criteria": {
+            "adversarial-reconciliation": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Protocolo-Inteligencia-Dramatica-V7.2.md",
+                "blob": "022a095864d8e03b8c7a30c1421abac8761e92ce",
+                "sha256": "ed598c7119f1f0e62ab2258562691a2435f5e3fb9293325131612dda45708f14"
+              }
+            },
+            "exact-evidence-readback": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            }
+          },
+          "tasks": {
+            "S05": "1"
+          }
+        },
+        "PRE-09": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Ficha viva somente indispensável com mandato de leitura, lock e identidade; prova de reuso/não-necessidade verificada não equivale ficha atual",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+            "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+            "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+          },
+          "criteria": {
+            "need-or-valid-reuse": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            },
+            "ficha-read-or-no-read-proof": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            }
+          },
+          "tasks": {
+            "S05": "1",
+            "S06": "1"
+          }
+        },
+        "PRE-10": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Geometria/alcance/trajecto relevantes, distinguir estimativa e fato; não gerar mapa ou ilustração ornamental",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Preparacao-de-Aventuras-V7.2.md",
+            "blob": "d53f2e06be7b5f18d2b1d543d23d127c128c56f4",
+            "sha256": "e810e34a0c60a0f23d830c54ad4ca64be0dfa5a8f24f1c3ea34bc092a384df9f"
+          },
+          "criteria": {
+            "spatial-sufficiency": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Preparacao-de-Aventuras-V7.2.md",
+                "blob": "d53f2e06be7b5f18d2b1d543d23d127c128c56f4",
+                "sha256": "e810e34a0c60a0f23d830c54ad4ca64be0dfa5a8f24f1c3ea34bc092a384df9f"
+              }
+            },
+            "no-inferred-measurement": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            }
+          },
+          "tasks": {
+            "S07": "1"
+          }
+        },
+        "PRE-11": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Contraprova de suficiência espacial e mecânica, estado e alternativas condicionadas, sem arbitragem",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Preparacao-Continuada-Inteligencia-Dramatica-V7.2.md",
+            "blob": "8f14ab91b17f4ad30a7366977b4dfd84a4df8b7e",
+            "sha256": "3e1422a229c2a9596414a6e3dde1a6c2c6e134880eacf97697c4354cc592f564"
+          },
+          "criteria": {
+            "independent-sufficiency": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Preparacao-Continuada-Inteligencia-Dramatica-V7.2.md",
+                "blob": "8f14ab91b17f4ad30a7366977b4dfd84a4df8b7e",
+                "sha256": "3e1422a229c2a9596414a6e3dde1a6c2c6e134880eacf97697c4354cc592f564"
+              }
+            },
+            "limits-and-conditions": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            }
+          },
+          "tasks": {
+            "S08": "1"
+          }
+        },
+        "PRE-12": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Oportunidades/horizonte localizado: fonte e condição de acesso, sem confundir oportunidade com fato, participação, estoque ou primária nova",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Preparacao-Continuada-Inteligencia-Dramatica-V7.2.md",
+            "blob": "8f14ab91b17f4ad30a7366977b4dfd84a4df8b7e",
+            "sha256": "3e1422a229c2a9596414a6e3dde1a6c2c6e134880eacf97697c4354cc592f564"
+          },
+          "criteria": {
+            "localized-opportunity-census": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Preparacao-Continuada-Inteligencia-Dramatica-V7.2.md",
+                "blob": "8f14ab91b17f4ad30a7366977b4dfd84a4df8b7e",
+                "sha256": "3e1422a229c2a9596414a6e3dde1a6c2c6e134880eacf97697c4354cc592f564"
+              }
+            },
+            "reuse-and-uncertainty": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            }
+          },
+          "tasks": {
+            "S09": "1"
+          }
+        },
+        "PRE-13": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "P1–P4 proporcionais: produto válido reutilizado ou não aplicável com prova; não repetir artefatos concluídos, não contar lacuna como suficiência",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+            "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+            "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+          },
+          "criteria": {
+            "p1-p4-coverage-by-obligation": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            },
+            "all-reuse-or-nonapplicability-readback": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "preparacao/CICLO-PRE-SESSAO-000009.md",
+                "blob": "88055ee36e9a13ea7d845edc5f05afc317b4b818",
+                "sha256": "35aef0e6d35e4a69690261333ea654c3ef736d1df97e374f0cb9277accb02772"
+              }
+            }
+          },
+          "tasks": {
+            "S10": "1"
+          }
+        },
+        "PRE-14": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Somente recorte localizado; toda expansão exige necessidade/prova, requisitos novos individualmente registrados, poda verificável e dependências preservadas",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "preparacao/producao/README.md",
+            "blob": "478c7aa6babe05dce392e6f7e0d933c07482b159",
+            "sha256": "79bfb49ba01aa696b77c993207230e75fce6ce92f88995596058be5152eddc22"
+          },
+          "criteria": {
+            "expansion-or-no-expansion-proof": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "preparacao/producao/README.md",
+                "blob": "478c7aa6babe05dce392e6f7e0d933c07482b159",
+                "sha256": "79bfb49ba01aa696b77c993207230e75fce6ce92f88995596058be5152eddc22"
+              }
+            },
+            "no-unmapped-work-readback": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            }
+          },
+          "tasks": {
+            "S10": "1",
+            "S11": "1"
+          }
+        },
+        "PRE-15": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "P5 independente: confrontar inventário completo com fonte, versão, critério e prova, verificar reuso/limites antes de integrar",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "governanca/atos/homologacao-tecnica-preparacao-2026-12-07.md",
+            "blob": "5838fd39896efc1204224cd87ab6d57e9790f0ac",
+            "sha256": "52e1d09d52a285be0d1d76268ee0c0bf04ff0900b99e5b1b1ec59e54bb08689c"
+          },
+          "criteria": {
+            "distinct-independent-review": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "governanca/atos/homologacao-tecnica-preparacao-2026-12-07.md",
+                "blob": "5838fd39896efc1204224cd87ab6d57e9790f0ac",
+                "sha256": "52e1d09d52a285be0d1d76268ee0c0bf04ff0900b99e5b1b1ec59e54bb08689c"
+              }
+            },
+            "reconcile-all-coverage": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            }
+          },
+          "tasks": {
+            "S11": "1"
+          }
+        },
+        "PRE-16": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Integração produto P5 e donos autorizados: escrita somente quando necessária e autorizada; no-op material demonstrado com releitura, sem publicar por obrigação vazia",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "preparacao/MODELO-CICLO.md",
+            "blob": "65cc2a7fcee555f98b9c8962f851f92f37efab4b",
+            "sha256": "73b0cfbda74c9bba6438339be3ece64a1c9eeb5abe9ce83871c3ba8ae65d902c"
+          },
+          "criteria": {
+            "exact-product-or-proven-noop": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "preparacao/MODELO-CICLO.md",
+                "blob": "65cc2a7fcee555f98b9c8962f851f92f37efab4b",
+                "sha256": "73b0cfbda74c9bba6438339be3ece64a1c9eeb5abe9ce83871c3ba8ae65d902c"
+              }
+            },
+            "readback-owner-target-and-version": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            }
+          },
+          "tasks": {
+            "S11": "1",
+            "S12": "1"
+          }
+        },
+        "PRE-17": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Handoff à abertura separado: corte, recibos, prontidão/limites, próxima decisão, condições, novo gatilho; A01–A10 nunca aqui",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+            "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+            "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+          },
+          "criteria": {
+            "p5-handoff-with-preconditions": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            },
+            "opening-not-executed": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            }
+          },
+          "tasks": {
+            "S12": "1"
+          }
+        },
+        "PRE-18": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Sem spoilers, dados brutos, publicação de segredo, riscos de contexto ou fatos não conhecidos; progresso somente informação genérica, pergunta indispensável",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+            "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+            "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+          },
+          "criteria": {
+            "audience-boundary": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            },
+            "opaque-proof-inventory": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "governanca/direcao/MANDATO-E-DELIBERACOES.md",
+                "blob": "d49349e19170de4c13895dfe6d6370c598c07601",
+                "sha256": "d43da366f3a0da887ed08adbbe762241b87f22b6560fd76892a80b0f767e3f41"
+              }
+            }
+          },
+          "tasks": {
+            "S00": "1",
+            "S09": "1",
+            "S12": "1"
+          }
+        },
+        "PRE-19": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Sem movimento, relógio, evento, narração, identidade, XP, fichas, consumo ou resultado; preservar escopo antes de cada execução",
+          "source": {
+            "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+            "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+            "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+            "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+          },
+          "criteria": {
+            "non-game-scope": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+                "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+                "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+              }
+            },
+            "no-game-write-proof": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            }
+          },
+          "tasks": {
+            "S00": "1",
+            "S12": "1"
+          }
+        },
+        "PRE-20": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Retomada idempotente: mesmas identidades/versões, divergência e pós-corte revalidar parte afetada, prova de não duplicar",
+          "source": {
+            "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+            "path": "preparacao/MODELO-CICLO.md",
+            "blob": "65cc2a7fcee555f98b9c8962f851f92f37efab4b",
+            "sha256": "73b0cfbda74c9bba6438339be3ece64a1c9eeb5abe9ce83871c3ba8ae65d902c"
+          },
+          "criteria": {
+            "checkpoint-source-and-cursor": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "preparacao/MODELO-CICLO.md",
+                "blob": "65cc2a7fcee555f98b9c8962f851f92f37efab4b",
+                "sha256": "73b0cfbda74c9bba6438339be3ece64a1c9eeb5abe9ce83871c3ba8ae65d902c"
+              }
+            },
+            "drift-readback": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:CP11-FACTUAL-INPUT",
+                "blob": "350bb990717f3fb54e4fad35c36cdb09b60dc603",
+                "sha256": "50bdec12e8004ffe06c0cf165ea5598cb2c0386e15e8b32aa57d85dbfe36511f"
+              }
+            }
+          },
+          "tasks": {
+            "S01": "1",
+            "S10": "1",
+            "S12": "1"
+          }
+        },
+        "PRE-21": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "description": "Encerramento do quadro só após reconciliação de requisitos, provas por requisito, revisão independente e aceite explícito do mesmo alvo, sem aprovação inventada",
+          "source": {
+            "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+            "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+            "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+            "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+          },
+          "criteria": {
+            "scope-ledger-complete": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+                "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+                "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+              }
+            },
+            "acceptance-bound-to-target": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "d6600ad892a3e3eacc6b37be920e561691e35af0",
+                "path": "instrumentos/documentacao/Fluxo-Preparacao-e-Recuperacao-V7.2.md",
+                "blob": "a680a256011252a321dfbdf56502a3f97f0fb04d",
+                "sha256": "9acd89ec85eedc11175b98f8f3b98f4935f219b61b252f9e1a211977b7656c3f"
+              }
+            }
+          },
+          "tasks": {
+            "S10": "1",
+            "S11": "1",
+            "S12": "1"
+          }
+        }
+      },
+      "completenessReview": {
+        "reviewerRef": "AUX-F25-MEASURE-INDEPENDENT-PRESESSION",
+        "identityProof": {
+          "commit": "a146dc635d307191e7d5e2a82548c2bc53739b09",
+          "path": "boards/trono/KG-TR-PREP-PRE-SES10-001/evidencias/SG1-REVIEWER-IDENTITY.json",
+          "blob": "c9f9337b1cefc9eafac6e15761feb5ab24f02885",
+          "sha256": "2ea239444ea1c40d677998ddfd82063a7724603f300c643b737885569e6ffc68"
+        },
+        "proof": {
+          "commit": "25302e152829a6f09f3c45a3eb275ce8af95adc6",
+          "path": "boards/trono/KG-TR-PREP-PRE-SES10-001/evidencias/SG1-COMPLETENESS-REVIEW.json",
+          "blob": "6a13194e629a472eace7d2f430208b4ad09552b3",
+          "sha256": "7b85df7c2537f19b9d417c7574299fb5f5b403e448354b3bdd909e7b6fbee621"
+        },
+        "mandate": {
+          "commit": "PRIVATE_MAPPING:SES10-PRE:AUTHENTICATED_READBACK",
+          "path": "PRIVATE_MAPPING:SES10-PRE:OWNER-MANDATE",
+          "blob": "1f67a393065464eb8929e06b856ef2d3a9bc28a8",
+          "sha256": "f9fc69b0aa904d3a48d626c49f62d269f7083f4b0adce51e1817283ec0f7c50b"
+        },
+        "inventoryCount": 21,
+        "verdict": "COMPLETE",
+        "baselineDraftDigest": "e5d77d571cf29a5933be1b594bc9a1ab881be2740e61f88964ba7dff3a548680"
+      }
+    },
+    "digest": "10979e4f8cad6d46a6908c9fcc63cbd654b40e5d28f561a341e1a75ae37629c2",
+    "approval": {
+      "boardId": "KG-TR-PREP-PRE-SES10-001",
+      "projectId": "trono",
+      "deliveryVersion": "PRE-SES10-MODEL-V2-SG1",
+      "baselineDigest": "10979e4f8cad6d46a6908c9fcc63cbd654b40e5d28f561a341e1a75ae37629c2",
+      "scope": "APPROVED_SCOPE",
+      "receiptId": "AUTH-SES10-PRESESSION-20261231-0929",
+      "proof": {
+        "commit": "a146dc635d307191e7d5e2a82548c2bc53739b09",
+        "path": "boards/trono/KG-TR-PREP-PRE-SES10-001/evidencias/SG1-AUTH-START.json",
+        "blob": "6a358212050e878c56a1683078e6ee874d7d8185",
+        "sha256": "3880c1481cd9b57f3b2f28697a61d91332c172463b85a1b9a98347c4c8007650"
+      }
+    },
+    "deliveries": {},
+    "acceptances": {},
+    "exceptions": {},
+    "history": []
+  },
+  "updatedAt": "2026-12-31T12:42:57.599Z",
+  "executorPolicy": {
+    "mode": "HYBRID_COORDINATOR",
+    "authorization": {
+      "receiptId": "AUTH-KG-HYBRID-20261230-2208",
+      "scope": "HYBRID_COORDINATOR_EXECUTION"
+    },
+    "instantAuthorization": {
+      "receiptId": "AUTH-KG-INSTANT-REAL-NEED-20261230-2209",
+      "scope": "INSTANT_REAL_NEED"
+    },
+    "proof": {
+      "commit": "8e3bea467196def135c88114af0c91a078c497a2",
+      "path": "engine/evidence/hybrid-coordinator-policy.json",
+      "blob": "403f0e23cdda143b21bd7f5e4a26b453a60cc950"
+    },
+    "at": "2026-12-31T12:42:57.599Z"
+  }
 }
