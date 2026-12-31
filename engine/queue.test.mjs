@@ -253,3 +253,23 @@ test('direct migration preserves gates and prevents external dispatch',()=>{
  x=step(x,'RESERVE_DIRECT','R',{runId:'D2',expiresAt});x=step(x,'START_DIRECT','R',{runId:'D2'});x=step(x,'RESULT','R',{runId:'D2',evidence:proof('R')});
  assert.throws(()=>step(x,'VERIFY','R',{runId:'D2',verification:proof('R'),verified:true}),/independent reviewer/);
 });
+
+test('hybrid policy: internal auxiliaries and selective Instant only, gates preserved',()=>{
+ let x=step(state(createGlobalState(),managed('hybrid',[task('R',[],{requiresIndependentReviewer:true,priority:10}),task('I',[],{priority:5}),task('D')])),'ACTIVATE');
+ const authorization={receiptId:'hybrid-test',scope:'HYBRID_COORDINATOR_EXECUTION'},instantAuthorization={receiptId:'instant-test',scope:'INSTANT_REAL_NEED'};
+ assert.throws(()=>step(x,'SET_HYBRID_EXECUTOR',undefined,{authorization,proof:proof('p')}));
+ x=step(x,'SET_HYBRID_EXECUTOR',undefined,{authorization,instantAuthorization,proof:proof('p')});
+ assert.throws(()=>step(x,'RESERVE','I',{runId:'I1',expiresAt}),/concrete need/);
+ assert.throws(()=>step(x,'RESERVE','I',{runId:'I1',expiresAt,realNeed:'specific',externalMode:'WORK'}));
+ x=step(x,'RESERVE_INTERNAL','R',{runId:'A1',expiresAt,auxRef:'AUX-TEST'});
+ assert.throws(()=>step(x,'START_INTERNAL','R',{runId:'A1',auxRef:'AUX-WRONG'}));
+ assert.throws(()=>step(x,'ATTACH_CHAT','R',{runId:'A1',chatRef:'CHAT-fake'}));
+ x=step(x,'START_INTERNAL','R',{runId:'A1',auxRef:'AUX-TEST'});assert.equal(x.board.tasks.R.actualExecutor,'INTERNAL_AUXILIARY');
+ x=step(x,'RESULT','R',{runId:'A1',evidence:proof('R')});
+ assert.throws(()=>step(x,'VERIFY','R',{runId:'A1',verification:proof('R'),verified:true}),/independent reviewer/);
+ x=step(x,'VERIFY','R',{runId:'A1',verification:proof('R'),verified:true,independentProof:proof('review')});x=release(x,'R','A1');
+ x=step(x,'RESERVE','I',{runId:'I1',expiresAt,realNeed:'specific task requiring supported chat context',externalMode:'INSTANT'});
+ assert.equal(x.global.leases.I1.mode,'INSTANT');
+ x=step(x,'RESERVE_DIRECT','D',{runId:'D1',expiresAt});x=step(x,'START_DIRECT','D',{runId:'D1'});
+ assert.equal(x.board.tasks.D.actualExecutor,'DIRECT_COORDINATOR');
+});

@@ -52,8 +52,8 @@ export function ready(s,now,globalFilter=()=>true,allEligible=false,manual=false
   return Object.values(s.tasks).filter(t=>waiting.has(t.status)&&t.authorized===true&&(!t.notBefore||Date.parse(t.notBefore)<=Date.parse(now))&&(!t.trigger||t.triggerSatisfied===true)&&t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.globalLockRequired||!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))&&!localCollision(s,t)&&globalFilter(t)&&(manual?(human(t)&&(t.lockKeys||[]).length>0&&nonempty(t.authorization?.receiptId)):!human(t))).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id)).slice(0,allEligible?Infinity:slots).map(t=>t.id);
 }
 function proofFor(t,p){return p&&p.runId===t.runId&&evidence(p)}
-function archive(t){t.history=[...(t.history||[]),{actualExecutor:t.actualExecutor||null,independentProof:t.independentProof||null,version:t.version,runId:t.runId||null,status:t.status,evidence:t.evidence||null,verification:t.verification||null,approval:t.approval||null,reconciliation:t.reconciliation||null,releaseProof:t.releaseProof||null,humanReceipt:t.humanReceipt||null,checkpoints:t.checkpoints||[],rejection:t.rejection||null}];}
-function clearAttempt(t){for(const k of ['runId','chatRef','actualExecutor','independentProof','reservedAt','evidence','verification','approval','reconciliation','blockedFrom','blockReason','rejection','releasedRunId','releaseProof','humanReceipt','checkpoints'])delete t[k]}
+function archive(t){t.history=[...(t.history||[]),{actualExecutor:t.actualExecutor||null,auxRef:t.auxRef||null,independentProof:t.independentProof||null,version:t.version,runId:t.runId||null,status:t.status,evidence:t.evidence||null,verification:t.verification||null,approval:t.approval||null,reconciliation:t.reconciliation||null,releaseProof:t.releaseProof||null,humanReceipt:t.humanReceipt||null,checkpoints:t.checkpoints||[],rejection:t.rejection||null}];}
+function clearAttempt(t){for(const k of ['runId','chatRef','actualExecutor','auxRef','independentProof','reservedAt','evidence','verification','approval','reconciliation','blockedFrom','blockReason','rejection','releasedRunId','releaseProof','humanReceipt','checkpoints'])delete t[k]}
 function affected(s,id){
   const found=new Set([id]);let changed=true;while(changed){changed=false;for(const t of Object.values(s.tasks))if(!found.has(t.id)&&t.dependsOn.some(d=>found.has(d))){found.add(t.id);changed=true}}
   return [...found];
@@ -87,6 +87,9 @@ function reduceBoard(state,e,managed=false){
   const s=clone(state),t=e.taskId&&own(s.tasks,e.taskId)?s.tasks[e.taskId]:null;
   if(e.taskId&&!t)fail('unknown task');
   switch(e.type){
+    case 'SET_HYBRID_EXECUTOR':
+      if(!managed||!['ATIVO','PAUSADO'].includes(s.status)||!nonempty(e.authorization?.receiptId)||e.authorization.scope!=='HYBRID_COORDINATOR_EXECUTION'||!evidence(e.proof)||!nonempty(e.instantAuthorization?.receiptId)||e.instantAuthorization.scope!=='INSTANT_REAL_NEED')fail('hybrid executor authorization required');
+      s.executorPolicy={mode:'HYBRID_COORDINATOR',authorization:e.authorization,instantAuthorization:e.instantAuthorization,proof:e.proof,at:e.now};break;
     case 'SET_DIRECT_EXECUTOR':
       if(!managed||!['ATIVO','PAUSADO'].includes(s.status)||!nonempty(e.authorization?.receiptId)||e.authorization.scope!=='DIRECT_COORDINATOR_EXECUTION'||!evidence(e.proof))fail('direct executor authorization required');
       s.executorPolicy={mode:'DIRECT_COORDINATOR',authorization:e.authorization,proof:e.proof,at:e.now};break;
@@ -106,16 +109,22 @@ function reduceBoard(state,e,managed=false){
     case 'HUMAN_RESULT':
       if(!managed||!t||!human(t)||((t.lockKeys||[]).length>0?(t.status!=='RESERVADA'||e.runId!==t.runId||e.humanReceipt?.runId!==t.runId):(s.status!=='ATIVO'||s.activationBlocked===true||!waiting.has(t.status)||e.runId!==undefined))||t.authorized!==true||!nonempty(t.authorization?.receiptId)||(t.notBefore&&Date.parse(t.notBefore)>Date.parse(e.now))||(t.trigger&&t.triggerSatisfied!==true)||!t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))||!evidence(e.evidence)||!sameEvidence(e.evidence,e.verification)||e.verified!==true||!nonempty(e.humanReceipt?.receiptId)||e.humanReceipt.version!==t.version||e.humanReceipt.blob!==e.evidence.blob)fail('human proof or gate required');
       t.evidence=e.evidence;t.verification=e.verification;t.humanReceipt=e.humanReceipt;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
+    case 'RESERVE_INTERNAL':
+      if(!managed||s.executorPolicy?.mode!=='HYBRID_COORDINATOR'||!/^AUX-[A-Za-z0-9-]+$/.test(e.auxRef||''))fail('internal executor not authorized');
     case 'RESERVE_DIRECT':
-      if(!managed||s.executorPolicy?.mode!=='DIRECT_COORDINATOR')fail('direct executor not authorized');
+      if(!managed||!['DIRECT_COORDINATOR','HYBRID_COORDINATOR'].includes(s.executorPolicy?.mode))fail('direct executor not authorized');
     case 'RESERVE_MANUAL':
     case 'RESERVE':
       if(e.type==='RESERVE'&&s.executorPolicy?.mode==='DIRECT_COORDINATOR')fail('external worker dispatch suspended');
+      if(e.type==='RESERVE'&&s.executorPolicy?.mode==='HYBRID_COORDINATOR'&&(!nonempty(e.realNeed)||e.externalMode!=='INSTANT'))fail('external Instant requires concrete need');
       if(!t||(e.type==='RESERVE_MANUAL'&&!managed)||!ready(s,e.now,()=>true,managed,e.type==='RESERVE_MANUAL').includes(t.id)||!nonempty(e.runId))fail('not eligible');
       if(Object.values(s.tasks).some(x=>x.runId===e.runId||(x.history||[]).some(h=>h.runId===e.runId)))fail('duplicate run');
       t.status='RESERVADA';t.runId=e.runId;t.reservedAt=e.now;t.attempts=(t.attempts||0)+1;break;
+    case 'START_INTERNAL':
+      if(!managed||s.executorPolicy?.mode!=='HYBRID_COORDINATOR'||!t||human(t)||t.status!=='RESERVADA'||t.runId!==e.runId||!/^AUX-[A-Za-z0-9-]+$/.test(e.auxRef||''))fail('internal reservation required');
+      t.actualExecutor='INTERNAL_AUXILIARY';t.auxRef=e.auxRef;t.status='EM_EXECUCAO';break;
     case 'START_DIRECT':
-      if(!managed||s.executorPolicy?.mode!=='DIRECT_COORDINATOR'||!t||human(t)||t.status!=='RESERVADA'||t.runId!==e.runId)fail('direct reservation required');
+      if(!managed||!['DIRECT_COORDINATOR','HYBRID_COORDINATOR'].includes(s.executorPolicy?.mode)||!t||human(t)||t.status!=='RESERVADA'||t.runId!==e.runId)fail('direct reservation required');
       t.actualExecutor='DIRECT_COORDINATOR';t.status='EM_EXECUCAO';break;
     case 'ATTACH_CHAT':
       if(s.executorPolicy?.mode==='DIRECT_COORDINATOR')fail('external worker dispatch suspended');
@@ -127,7 +136,7 @@ function reduceBoard(state,e,managed=false){
       if(!t||t.status!=='EM_EXECUCAO'||t.runId!==e.runId||!evidence(e.evidence))fail('missing remote evidence');
       t.evidence=e.evidence;t.status='VERIFICACAO';break;
     case 'VERIFY':
-      if(t?.actualExecutor==='DIRECT_COORDINATOR'&&t.requiresIndependentReviewer===true&&!evidence(e.independentProof))fail('independent reviewer proof required');
+      if(['DIRECT_COORDINATOR','INTERNAL_AUXILIARY'].includes(t?.actualExecutor)&&t.requiresIndependentReviewer===true&&!evidence(e.independentProof))fail('independent reviewer proof required');
       if(!t||human(t)||t.status!=='VERIFICACAO'||!e.verification||e.verified!==true)fail('verification required');
       if(managed&&(e.runId!==t.runId||!sameEvidence(t.evidence,e.verification)))fail('verification mismatch');
       t.verification=e.verification;if(e.independentProof)t.independentProof=e.independentProof;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
@@ -201,11 +210,11 @@ export function globalTransition(registry,board,event){
   const l=leaseFor(g,b,t),when=Date.parse(event.now);
   let next;
   if(event.type==='EXTEND_PLAN'&&Object.values(g.leases).some(lease=>lease.boardId===b.boardId))fail('active or unreleased attempts block plan expansion');
-  if(['RESERVE','RESERVE_DIRECT','RESERVE_MANUAL'].includes(event.type)){
+  if(['RESERVE','RESERVE_DIRECT','RESERVE_INTERNAL','RESERVE_MANUAL'].includes(event.type)){
     if(!t||!globalEligible(g,b,event.now,event.type==='RESERVE_MANUAL').includes(t.id)||own(g.runs,event.runId)||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=when)fail('global reservation unavailable');
     next=reduceBoard(b,event,true);
-    const lease={boardId:b.boardId,taskId:t.id,runId:event.runId,lockKeys:[...(t.lockKeys||[])],mode:event.type==='RESERVE_MANUAL'?'HUMAN':event.type==='RESERVE_DIRECT'?'DIRECT_COORDINATOR':'INSTANT',version:t.version,acquiredAt:event.now,expiresAt:event.expiresAt};
-    record(g.leases,event.runId,lease);record(g.runs,event.runId,{boardId:b.boardId,taskId:t.id,acquiredAt:event.now});
+    const lease={boardId:b.boardId,taskId:t.id,runId:event.runId,lockKeys:[...(t.lockKeys||[])],mode:event.type==='RESERVE_MANUAL'?'HUMAN':event.type==='RESERVE_DIRECT'?'DIRECT_COORDINATOR':event.type==='RESERVE_INTERNAL'?'INTERNAL_AUXILIARY':'INSTANT',version:t.version,acquiredAt:event.now,expiresAt:event.expiresAt};
+    if(event.type==='RESERVE_INTERNAL')lease.auxRef=event.auxRef;if(event.type==='RESERVE'&&b.executorPolicy?.mode==='HYBRID_COORDINATOR')lease.realNeed=event.realNeed;record(g.leases,event.runId,lease);record(g.runs,event.runId,{boardId:b.boardId,taskId:t.id,acquiredAt:event.now});
   }else if(event.type==='RELEASE'){
     if(!l||event.runId!==l.runId||!proofFor(t,event.proof)||!['FINISHED','STOPPED_NO_EFFECT'].includes(event.proof.outcome))fail('release proof required');
     const finished=(terminal.has(t.status)||t.status==='AGUARDANDO_ACEITE'||t.blockedFrom==='AGUARDANDO_ACEITE')&&sameEvidence(t.evidence,event.proof)&&event.proof.outcome==='FINISHED';
@@ -217,10 +226,12 @@ export function globalTransition(registry,board,event){
     if(!l||event.runId!==l.runId||!occupied(t)||!proofFor(t,event.proof)||event.proof.outcome!=='SAME_RUN_CONFIRMED'||!eventTime(event.expiresAt)||Date.parse(event.expiresAt)<=Math.max(when,Date.parse(l.expiresAt)))fail('renewal reconciliation required');
     l.expiresAt=event.expiresAt;l.renewalProof=event.proof;remember(b,event);next=b;
   }else{
-    if(['ATTACH_CHAT','START_DIRECT','CHECKPOINT','RESULT','VERIFY','RECONCILE','RECONCILE_ABORT'].includes(event.type)){
+    if(['ATTACH_CHAT','START_DIRECT','START_INTERNAL','CHECKPOINT','RESULT','VERIFY','RECONCILE','RECONCILE_ABORT'].includes(event.type)){
       if(!l||event.runId!==l.runId)fail('lease required');
       if(event.type==='START_DIRECT'&&l.mode!=='DIRECT_COORDINATOR')fail('direct lease required');
-      if(['ATTACH_CHAT','START_DIRECT'].includes(event.type)&&(b.status!=='ATIVO'||when>=Date.parse(l.expiresAt)))fail('paused or expired dispatch');
+      if(event.type==='START_INTERNAL'&&(l.mode!=='INTERNAL_AUXILIARY'||l.auxRef!==event.auxRef))fail('internal lease required');
+      if(event.type==='ATTACH_CHAT'&&l.mode!=='INSTANT')fail('external worker dispatch suspended: Instant lease required');
+      if(['ATTACH_CHAT','START_DIRECT','START_INTERNAL'].includes(event.type)&&(b.status!=='ATIVO'||when>=Date.parse(l.expiresAt)))fail('paused or expired dispatch');
     }
     if(event.type==='HUMAN_RESULT'&&t&&human(t)&&(t.lockKeys||[]).length>0){
       if(!l||l.mode!=='HUMAN'||event.runId!==l.runId)fail('manual lease required');
