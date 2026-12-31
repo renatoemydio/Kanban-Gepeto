@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 295,
+  "revision": 297,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -301,7 +301,9 @@
     "KG-TR-ENC-SES9-001-CP3-B04-L09-DIRECT-INTEGRATION-01-START_DIRECT",
     "KG-TR-ENC-SES9-001-CP3-B04-L09-DIRECT-INTEGRATION-01-RESULT",
     "KG-TR-ENC-SES9-001-CP3-B04-L09-DIRECT-INTEGRATION-01-VERIFY",
-    "KG-TR-ENC-SES9-001-CP3-B04-L09-DIRECT-INTEGRATION-01-RELEASE"
+    "KG-TR-ENC-SES9-001-CP3-B04-L09-DIRECT-INTEGRATION-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP3-B04-L10-MANUAL-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP3-B04-L10-MANUAL-01-RESERVE_MANUAL"
   ],
   "tasks": {
     "CP1-01": {
@@ -7923,10 +7925,10 @@
       "requiresAcceptance": false,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP3-B04-L10.json",
       "executionMode": "MANUAL",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "EXACT_ACCEPTED_PACKAGE",
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
@@ -7974,9 +7976,15 @@
         "sourceRef": "SES9-CP2-PUBLIC-PROTECTED-APPROVED"
       },
       "requiresIndependentReviewer": false,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
-      "evidence": null
+      "evidence": null,
+      "authorization": {
+        "receiptId": "AUTH-SES9-CP3-LOTE04-ACEITE-20261230-2247",
+        "scope": "EXACT_ACCEPTED_PACKAGE"
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP3-B04-L10-MANUAL-01",
+      "reservedAt": "2026-12-31T01:47:50.054Z"
     },
     "CP3-B04-L12": {
       "id": "CP3-B04-L12",
@@ -10527,9 +10535,17 @@
     "KG-TR-ENC-SES9-001-CP3-B04-L09-DIRECT-INTEGRATION-01-RELEASE": {
       "fingerprint": "a4edd0cf07bebb44e43f9119e3c43940a2a6e16708ae67759b0b1aba8dafe894",
       "revision": 295
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L10-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "5a39376babc55c36295c31343ceafdce66e67e781f5f329a94438270d866cc0f",
+      "revision": 296
+    },
+    "KG-TR-ENC-SES9-001-CP3-B04-L10-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "daafbdf191e48da58d799bf91735a073fae044653fe76c72dcdd030c778c7c88",
+      "revision": 297
     }
   },
-  "updatedAt": "2026-12-31T01:32:45.264Z",
+  "updatedAt": "2026-12-31T01:47:50.054Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
