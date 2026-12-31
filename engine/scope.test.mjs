@@ -171,3 +171,26 @@ test('delivery rejects substituted SHA-256 even when same legacy triples and reh
  d.review.deliveryDigest=scopeDigest({...d,review:null});
  assert.throws(()=>step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:d}),/criterion/);
 });
+test('guarded manual review requires a distinct authenticated reviewer tied to version/run/result; legacy remains compatible',()=>{
+ const manual=(guard=true,review=true,locked=true,id='new-guarded-manual')=>{
+   let y=x(id,guard);y.board.tasks.A={...task('A'),executionMode:'MANUAL',requiresIndependentReviewer:review,lockKeys:locked?['synthetic-lock']:[],authorization:{receiptId:'auth-A',scope:'MANUAL'}};
+   if(guard)y=register(y);y=step(y,'ACTIVATE');
+   if(locked)y=step(y,'RESERVE_MANUAL',{taskId:'A',runId:'manual-run',expiresAt});
+   return y;
+ };
+ const result=(locked=true)=>({taskId:'A',...(locked?{runId:'manual-run'}:{}),evidence:proof('A'),verification:proof('A'),verified:true,humanReceipt:{receiptId:'human',version:'1',blob:proof('A').blob,...(locked?{runId:'manual-run'}:{})}});
+ const reviewer=(locked=true)=>({...proof('independent-review'),taskId:'A',version:'1',...(locked?{runId:'manual-run'}:{}),reviewedEvidence:proof('A'),producerRef:'author-1',reviewerRef:'reviewer-2',producerIdentityProof:proof('author-1-identity'),reviewerIdentityProof:proof('reviewer-2-identity'),verdict:'PASS'});
+ let y=manual();
+ assert.throws(()=>step(y,'HUMAN_RESULT',result()),/guarded manual independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),reviewerRef:'author-1'}}),/independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),reviewerIdentityProof:proof('author-1-identity')}}),/independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),runId:'other-run'}}),/independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),reviewedEvidence:{...proof('A'),sha256:proof('wrong').sha256}}}),/independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),...proof('A')}}),/independent reviewer/);
+ y=step(y,'HUMAN_RESULT',{...result(),independentProof:reviewer()});assert.equal(y.board.tasks.A.status,'CONCLUIDA');assert.deepEqual(y.board.tasks.A.independentProof,reviewer());
+ y=step(y,'RELEASE',{taskId:'A',runId:'manual-run',proof:{...proof('A'),runId:'manual-run',outcome:'FINISHED'}});assert.equal(y.board.status,'AGUARDANDO_HOMOLOGACAO');
+ let noLock=manual(true,true,false);assert.throws(()=>step(noLock,'HUMAN_RESULT',result(false)),/independent reviewer/);
+ noLock=step(noLock,'HUMAN_RESULT',{...result(false),independentProof:reviewer(false)});assert.equal(noLock.board.tasks.A.status,'CONCLUIDA');
+ let noReview=manual(true,false,false);noReview=step(noReview,'HUMAN_RESULT',result(false));assert.equal(noReview.board.tasks.A.status,'CONCLUIDA');
+ let legacy=manual(false,true,false,'KG-TR-ENC-SES9-001');legacy=step(legacy,'HUMAN_RESULT',result(false));assert.equal(legacy.board.tasks.A.status,'CONCLUIDA');
+});

@@ -1,7 +1,7 @@
 // Pure reducers. Persist both board and registry in a single conditional commit
 // before dispatching. Neither a reducer call nor a lease alone proves persistence.
 import {createHash} from 'node:crypto';
-import {validateScope,updateScope,endStatus,scopeNeedsBaseline,scopeTaskCovered,assertScopeAncestry} from './scope.mjs';
+import {validateScope,updateScope,endStatus,scopeNeedsBaseline,scopeTaskCovered,assertScopeAncestry,guardedManualReviewOK} from './scope.mjs';
 const fail=m=>{throw new Error(m)};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const own=(o,k)=>Object.hasOwn(o||{},k);
@@ -113,9 +113,10 @@ function reduceBoard(state,e,managed=false){
     case 'SATISFY_TRIGGER':
       if(!t||!waiting.has(t.status)||!t.trigger||e.trigger!==t.trigger||!evidence(e.proof))fail('trigger proof required');t.triggerSatisfied=true;t.triggerProof=e.proof;break;
     case 'HUMAN_RESULT':
+      if(s.scopeGuard&&t?.requiresIndependentReviewer===true&&!guardedManualReviewOK(t,e))fail('guarded manual independent reviewer proof required');
       if(t&&!scopeTaskCovered(s,t))fail('scope baseline or current task mapping required');
       if(!managed||!t||!human(t)||((t.lockKeys||[]).length>0?(t.status!=='RESERVADA'||e.runId!==t.runId||e.humanReceipt?.runId!==t.runId):(s.status!=='ATIVO'||s.activationBlocked===true||!waiting.has(t.status)||e.runId!==undefined))||t.authorized!==true||!nonempty(t.authorization?.receiptId)||(t.notBefore&&Date.parse(t.notBefore)>Date.parse(e.now))||(t.trigger&&t.triggerSatisfied!==true)||!t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))||!evidence(e.evidence)||!sameEvidence(e.evidence,e.verification)||e.verified!==true||!nonempty(e.humanReceipt?.receiptId)||e.humanReceipt.version!==t.version||e.humanReceipt.blob!==e.evidence.blob)fail('human proof or gate required');
-      t.evidence=e.evidence;t.verification=e.verification;t.humanReceipt=e.humanReceipt;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
+      t.evidence=e.evidence;t.verification=e.verification;t.humanReceipt=e.humanReceipt;if(s.scopeGuard&&t.requiresIndependentReviewer===true)t.independentProof=e.independentProof;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
     case 'RESERVE_INTERNAL':
       if(!managed||s.executorPolicy?.mode!=='HYBRID_COORDINATOR'||!/^AUX-[A-Za-z0-9-]+$/.test(e.auxRef||''))fail('internal executor not authorized');
     case 'RESERVE_DIRECT':
