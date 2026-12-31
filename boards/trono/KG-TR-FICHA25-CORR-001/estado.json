@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-CORR-001",
   "projectId": "trono",
-  "revision": 166,
+  "revision": 173,
   "status": "ATIVO",
   "activationBlocked": false,
   "scopeGuardRequired": true,
@@ -176,7 +176,14 @@
     "KG-TR-FICHA25-CORR-001-R5-01-DIRECT-01-START_DIRECT",
     "KG-TR-FICHA25-CORR-001-R5-01-DIRECT-01-RESULT",
     "KG-TR-FICHA25-CORR-001-R5-01-DIRECT-01-VERIFY",
-    "KG-TR-FICHA25-CORR-001-R5-01-DIRECT-01-RELEASE"
+    "KG-TR-FICHA25-CORR-001-R5-01-DIRECT-01-RELEASE",
+    "KG-TR-FICHA25-CORR-001-R5-02-AUTHORIZE-1948",
+    "KG-TR-FICHA25-CORR-001-R5-02-SATISFY_TRIGGER-1948",
+    "KG-TR-FICHA25-CORR-001-R5-02-HUMAN_RESULT-1948",
+    "KG-TR-FICHA25-CORR-001-R5-02-ACCEPT-1948",
+    "KG-TR-FICHA25-CORR-001-R5-03-AUTHORIZE-1948",
+    "KG-TR-FICHA25-CORR-001-R5-03-SATISFY_TRIGGER-1948",
+    "KG-TR-FICHA25-CORR-001-R5-03-RESERVE_MANUAL-1948"
   ],
   "eventReceipts": {
     "KG-TR-FICHA25-CORR-001-BOARD-REGISTER_SCOPE-01": {
@@ -842,6 +849,34 @@
     "KG-TR-FICHA25-CORR-001-R5-01-DIRECT-01-RELEASE": {
       "fingerprint": "b1de0b48dfc4927e89f19e4ce7cdab509a4f70c75af4923c83a26ed5fc2281c8",
       "revision": 166
+    },
+    "KG-TR-FICHA25-CORR-001-R5-02-AUTHORIZE-1948": {
+      "fingerprint": "9a0b101126c350f52d7792bef663fb48e544812f50df1459bf06fe7d953e3faf",
+      "revision": 167
+    },
+    "KG-TR-FICHA25-CORR-001-R5-02-SATISFY_TRIGGER-1948": {
+      "fingerprint": "6a5ab1a2a50fdc91c93cbbec68eb9db4eea3cdd9dfbdb6ab0af26428624bf846",
+      "revision": 168
+    },
+    "KG-TR-FICHA25-CORR-001-R5-02-HUMAN_RESULT-1948": {
+      "fingerprint": "61f119ca5caa5377bd46e95bae3c229b8d9b95acfc847b9645b70643d9543499",
+      "revision": 169
+    },
+    "KG-TR-FICHA25-CORR-001-R5-02-ACCEPT-1948": {
+      "fingerprint": "c991ebfe2cacbff5a70a3494212de46c55c9a3a1137bf045f2a2778b467b9e76",
+      "revision": 170
+    },
+    "KG-TR-FICHA25-CORR-001-R5-03-AUTHORIZE-1948": {
+      "fingerprint": "e80166a82a823ec23c8c95483998fefa7e6fa83745a276dd663e34fdb21266ae",
+      "revision": 171
+    },
+    "KG-TR-FICHA25-CORR-001-R5-03-SATISFY_TRIGGER-1948": {
+      "fingerprint": "53a5a7129724e9d99bd4390e16c65054e6bfe59a3d00802648f865d49e28af64",
+      "revision": 172
+    },
+    "KG-TR-FICHA25-CORR-001-R5-03-RESERVE_MANUAL-1948": {
+      "fingerprint": "db3a1758ce236b685591bf5007d0776c5db2fb678210f45512707b38c79f5f7b",
+      "revision": 173
     }
   },
   "tasks": {
@@ -4566,13 +4601,18 @@
       "priority": 95,
       "attempts": 0,
       "contractPath": "tarefas/R5-02.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "6585307b4f2182a00f87e8a5452a75567e8957ae",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-02.json",
+        "blob": "fd3fc73a87b547047e28a227bbd466e772519fce",
+        "sha256": "dcbded3b61b0b2c2ca0de1761c614298d7f7551fb6ded27c1ec09a3dbb5b5902"
+      },
       "lockKeys": [],
       "trigger": "EXPLICIT_RELEASE_ACCEPTANCE",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "DOC",
@@ -4595,6 +4635,32 @@
           "Preservar escopo original; sem repetir ensaios aceitos sem motivo de regressão, sem design Ficha4.0.",
           "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-F25-CORRECTIVE-RELEASE-20261231-1948",
+        "scope": "F25_CORRECTIVE_RELEASE_EXPLICIT"
+      },
+      "triggerProof": {
+        "commit": "6585307b4f2182a00f87e8a5452a75567e8957ae",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-02.json",
+        "blob": "fd3fc73a87b547047e28a227bbd466e772519fce",
+        "sha256": "dcbded3b61b0b2c2ca0de1761c614298d7f7551fb6ded27c1ec09a3dbb5b5902"
+      },
+      "verification": {
+        "commit": "6585307b4f2182a00f87e8a5452a75567e8957ae",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-02.json",
+        "blob": "fd3fc73a87b547047e28a227bbd466e772519fce",
+        "sha256": "dcbded3b61b0b2c2ca0de1761c614298d7f7551fb6ded27c1ec09a3dbb5b5902"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-F25-CORRECTIVE-RELEASE-20261231-1948",
+        "version": "1",
+        "blob": "fd3fc73a87b547047e28a227bbd466e772519fce"
+      },
+      "approval": {
+        "receiptId": "AUTH-F25-CORRECTIVE-RELEASE-20261231-1948",
+        "version": "1",
+        "blob": "fd3fc73a87b547047e28a227bbd466e772519fce"
       }
     },
     "R5-03": {
@@ -4623,17 +4689,17 @@
       "requiresIndependentReviewer": true,
       "version": "1",
       "priority": 95,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/R5-03.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
         "resource:private:F25CORR:R5-03"
       ],
       "trigger": "EXPLICIT_RELEASE_ACCEPTANCE",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "DOC",
@@ -4656,7 +4722,19 @@
           "Preservar escopo original; sem repetir ensaios aceitos sem motivo de regressão, sem design Ficha4.0.",
           "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-F25-CORRECTIVE-RELEASE-20261231-1948",
+        "scope": "F25_CORRECTIVE_RELEASE_EXPLICIT"
+      },
+      "triggerProof": {
+        "commit": "6585307b4f2182a00f87e8a5452a75567e8957ae",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-02.json",
+        "blob": "fd3fc73a87b547047e28a227bbd466e772519fce",
+        "sha256": "dcbded3b61b0b2c2ca0de1761c614298d7f7551fb6ded27c1ec09a3dbb5b5902"
+      },
+      "runId": "KG-TR-FICHA25-CORR-001-R5-03-MANUAL-01",
+      "reservedAt": "2026-12-31T22:49:15.979Z"
     },
     "R5-04": {
       "id": "R5-04",
@@ -6789,7 +6867,7 @@
     "exceptions": {},
     "history": []
   },
-  "updatedAt": "2026-12-31T22:47:07.769Z",
+  "updatedAt": "2026-12-31T22:49:15.979Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {
