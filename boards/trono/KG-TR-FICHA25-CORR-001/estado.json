@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-CORR-001",
   "projectId": "trono",
-  "revision": 189,
-  "status": "ATIVO",
+  "revision": 192,
+  "status": "AGUARDANDO_HOMOLOGACAO",
   "activationBlocked": false,
   "scopeGuardRequired": true,
   "globalLockRequired": true,
@@ -199,7 +199,10 @@
     "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-AUTHORIZE",
     "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-SATISFY_TRIGGER",
     "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-RESERVE_DIRECT",
-    "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-START_DIRECT"
+    "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-START_DIRECT",
+    "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-RESULT",
+    "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-VERIFY",
+    "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-RELEASE"
   ],
   "eventReceipts": {
     "KG-TR-FICHA25-CORR-001-BOARD-REGISTER_SCOPE-01": {
@@ -957,6 +960,18 @@
     "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-START_DIRECT": {
       "fingerprint": "59df480674e81a1f2dee85a0a074ac51baa72fd16a7357a82e082af4d92de1f0",
       "revision": 189
+    },
+    "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-RESULT": {
+      "fingerprint": "ff81b8b9dd397f5df54c931a6b0eec284c7dc2679f40b318200063ab914d3ea2",
+      "revision": 190
+    },
+    "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-VERIFY": {
+      "fingerprint": "0268a4984875be5cd6b493b0042d2b7730df68391770fce2ae44140ccb1684a1",
+      "revision": 191
+    },
+    "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01-RELEASE": {
+      "fingerprint": "390115ea440f1a7299f5ca71ca4f9bd62494d963da357ef2ede2e5253670e077",
+      "revision": 192
     }
   },
   "tasks": {
@@ -5159,9 +5174,14 @@
       "attempts": 1,
       "contractPath": "tarefas/R5-06.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "a6154638c258fb373d6899ce76c478167d8901e4",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-06.json",
+        "blob": "d1b3fcea47816430bafb0bf2fa94272a0cd57af4",
+        "sha256": "332f32b4dde6c57179c88a7bdc65fc6688d45d9c3f7190294262863d715df632"
+      },
       "lockKeys": [],
       "trigger": "EXPLICIT_RELEASE_ACCEPTANCE",
       "triggerSatisfied": true,
@@ -5202,7 +5222,28 @@
       },
       "runId": "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01",
       "reservedAt": "2026-12-31T23:03:27.817Z",
-      "actualExecutor": "DIRECT_COORDINATOR"
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "verification": {
+        "commit": "a6154638c258fb373d6899ce76c478167d8901e4",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-06.json",
+        "blob": "d1b3fcea47816430bafb0bf2fa94272a0cd57af4",
+        "sha256": "332f32b4dde6c57179c88a7bdc65fc6688d45d9c3f7190294262863d715df632"
+      },
+      "independentProof": {
+        "commit": "a6154638c258fb373d6899ce76c478167d8901e4",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-06-review.json",
+        "blob": "db2a783c287a0b49f4e7734e8c45af1bae7046d5",
+        "sha256": "ab44d865162522db777acd5384bb511f0b802e5258836d66b41ebfd65ced5769"
+      },
+      "releasedRunId": "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01",
+      "releaseProof": {
+        "commit": "a6154638c258fb373d6899ce76c478167d8901e4",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-06.json",
+        "blob": "d1b3fcea47816430bafb0bf2fa94272a0cd57af4",
+        "sha256": "332f32b4dde6c57179c88a7bdc65fc6688d45d9c3f7190294262863d715df632",
+        "runId": "KG-TR-FICHA25-CORR-001-R5-06-DIRECT-01",
+        "outcome": "FINISHED"
+      }
     }
   },
   "scopeGuard": {
@@ -7152,7 +7193,7 @@
     "exceptions": {},
     "history": []
   },
-  "updatedAt": "2026-12-31T23:03:27.817Z",
+  "updatedAt": "2026-12-31T23:07:18.592Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {
