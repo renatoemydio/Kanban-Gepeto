@@ -1,0 +1,43 @@
+{
+  "evidence": null,
+  "description": "Verificar reaplicacao isolada da correcao privada ja autorizada na fonte recuperada, sem escrever no repositorio oficial ou publicar.",
+  "status": "PLANEJADA",
+  "criteria": "Delta focal original e testes sinteticos, preservar limite de origem e demais gates; revisao independente.",
+  "acceptance": null,
+  "triggerSatisfied": true,
+  "authorizationScope": "P007_SCOPE_FP01_PRIVATE",
+  "mode": "write",
+  "attempts": 0,
+  "requiresAcceptance": false,
+  "authorized": false,
+  "dependsOn": [
+    "FP01",
+    "B20-SRC"
+  ],
+  "executionMode": "MANUAL",
+  "owner": "Coordenação",
+  "contractPath": "tarefas/FP01-REPLAY.json",
+  "priority": 93,
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:FP01-REPLAY:CONTRACT"
+  ],
+  "lockKeys": [
+    "resource:private:P007:implementation:branch"
+  ],
+  "trigger": null,
+  "version": "1",
+  "requiresIndependentReviewer": true,
+  "id": "FP01-REPLAY",
+  "title": "Cartao FP01-REPLAY",
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:FP01-REPLAY:CONTRACT"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:FP01-REPLAY:LOCAL_PROOF"
+    ],
+    "restrictions": [
+      "Somente nova copia local e testes sinteticos; sem escrever remoto oficial, publicar, coletar dados ou reconectar."
+    ]
+  }
+}
