@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-CORR-001",
   "projectId": "trono",
-  "revision": 135,
+  "revision": 136,
   "status": "ATIVO",
   "activationBlocked": false,
   "scopeGuardRequired": true,
@@ -145,7 +145,8 @@
     "KG-TR-FICHA25-CORR-001-R4-02-MANUAL-01-RESERVE_MANUAL",
     "KG-TR-FICHA25-CORR-001-R4-03-MANUAL-01-RESERVE_MANUAL",
     "KG-TR-FICHA25-CORR-001-R4-06-MANUAL-01-RESERVE_MANUAL",
-    "KG-TR-FICHA25-CORR-001-R4-07-MANUAL-01-RESERVE_MANUAL"
+    "KG-TR-FICHA25-CORR-001-R4-07-MANUAL-01-RESERVE_MANUAL",
+    "KG-TR-FICHA25-CORR-001-R4-04-MANUAL-01-RESERVE_MANUAL"
   ],
   "eventReceipts": {
     "KG-TR-FICHA25-CORR-001-BOARD-REGISTER_SCOPE-01": {
@@ -687,6 +688,10 @@
     "KG-TR-FICHA25-CORR-001-R4-07-MANUAL-01-RESERVE_MANUAL": {
       "fingerprint": "4550b7b693e04a6732b5d5cb19e13172ec1d53097b664fc784dc6ec53a8468a7",
       "revision": 135
+    },
+    "KG-TR-FICHA25-CORR-001-R4-04-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "353deed8673e887a4444354f06031b111fb9f3a6fb3e8a07621fec9e591d1ae8",
+      "revision": 136
     }
   },
   "tasks": {
@@ -3612,10 +3617,10 @@
       "requiresIndependentReviewer": true,
       "version": "1",
       "priority": 96,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/R4-04.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -3649,7 +3654,9 @@
       "authorization": {
         "receiptId": "AUTH-F25-CORRECTIVE-20261231-0813",
         "scope": "F25_CORRECTIVE_IMPLEMENTATION"
-      }
+      },
+      "runId": "KG-TR-FICHA25-CORR-001-R4-04-MANUAL-01",
+      "reservedAt": "2026-12-31T12:46:25.178Z"
     },
     "R4-05": {
       "id": "R4-05",
@@ -6228,7 +6235,7 @@
     "exceptions": {},
     "history": []
   },
-  "updatedAt": "2026-12-31T12:44:36.089Z",
+  "updatedAt": "2026-12-31T12:46:25.178Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {
