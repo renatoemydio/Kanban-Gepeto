@@ -4,7 +4,7 @@
   "templateId": "KG-TR-PREP-PRE-SESSAO",
   "profileMode": "LOCALIZADA",
   "scopeRef": "PRE-SES10-LOCALIZADA",
-  "revision": 7,
+  "revision": 13,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -18,7 +18,13 @@
     "KG-TR-PREP-PRE-SES10-001-S00-AUTHORIZE-01",
     "KG-TR-PREP-PRE-SES10-001-S00-SATISFY_TRIGGER-01",
     "KG-TR-PREP-PRE-SES10-001-S00-RESERVE_INTERNAL-01",
-    "KG-TR-PREP-PRE-SES10-001-S00-START_INTERNAL-01"
+    "KG-TR-PREP-PRE-SES10-001-S00-START_INTERNAL-01",
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-RESULT",
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-VERIFY",
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-RELEASE",
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-AUTHORIZE",
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-RESERVE_INTERNAL",
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-START_INTERNAL"
   ],
   "eventReceipts": {
     "KG-TR-PREP-PRE-SES10-001-BOARD-REGISTER_SCOPE-01": {
@@ -48,6 +54,30 @@
     "KG-TR-PREP-PRE-SES10-001-S00-START_INTERNAL-01": {
       "fingerprint": "e2c3370103f24ed0e0f6d239ec56bd3636e460ebbbd7d2ec1314732be82ba573",
       "revision": 7
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-RESULT": {
+      "fingerprint": "508c2bcc18fce2e74f9756c1da1107c205dd48911e1640565ef75441d9deb8d5",
+      "revision": 8
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-VERIFY": {
+      "fingerprint": "39877027cd392133757a8684e394e89c039f8258641359b49f2814ad0962b568",
+      "revision": 9
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-RELEASE": {
+      "fingerprint": "6380fe7a7982666b7a75a226a823b0c17f66acc30b641b838a4c194f1dabf75a",
+      "revision": 10
+    },
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-AUTHORIZE": {
+      "fingerprint": "76cc7980951ab13e31ddd39592d644d008c433d4dfb7193bb85ca3f5b2d7d224",
+      "revision": 11
+    },
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-RESERVE_INTERNAL": {
+      "fingerprint": "4cde566f5846914147386f988788168f71ffb7833bddee20cffcf11ca5fe9328",
+      "revision": 12
+    },
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-START_INTERNAL": {
+      "fingerprint": "a379340e32f9a71d9b5217204b94386e812c5433b749dd6fa0e1a55f17022f7f",
+      "revision": 13
     }
   },
   "tasks": {
@@ -95,9 +125,14 @@
         "requiredCP11Count": 28,
         "strictCutAuthority": "AUTH-SES10-PRESESSION-20261231-0929"
       },
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "13e9c0803ed7b40f095ba89c14183a69db03b37f",
+        "path": "boards/trono/KG-TR-PREP-PRE-SES10-001/evidencias/S00.json",
+        "blob": "da4fc4091416ee541931240be777070901b1526a",
+        "sha256": "3d3dcfb42eab933b5f3986681d23e08a5b5fbba5887747f657e2919cc068e23e"
+      },
       "requiresIndependentReviewer": true,
       "authorization": {
         "receiptId": "AUTH-SES10-PRESESSION-20261231-0929",
@@ -112,7 +147,28 @@
       "runId": "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01",
       "reservedAt": "2026-12-31T12:42:57.599Z",
       "actualExecutor": "INTERNAL_AUXILIARY",
-      "auxRef": "AUX-CP8-REVIEW-PRESESSION"
+      "auxRef": "AUX-CP8-REVIEW-PRESESSION",
+      "verification": {
+        "commit": "13e9c0803ed7b40f095ba89c14183a69db03b37f",
+        "path": "boards/trono/KG-TR-PREP-PRE-SES10-001/evidencias/S00.json",
+        "blob": "da4fc4091416ee541931240be777070901b1526a",
+        "sha256": "3d3dcfb42eab933b5f3986681d23e08a5b5fbba5887747f657e2919cc068e23e"
+      },
+      "independentProof": {
+        "commit": "13e9c0803ed7b40f095ba89c14183a69db03b37f",
+        "path": "boards/trono/KG-TR-PREP-PRE-SES10-001/evidencias/S00-review.json",
+        "blob": "987ad56501e71879895996482beb87f9806aeec5",
+        "sha256": "7a0170667d8bed43bc18cea190220d8a37c53a739f99850ec41af79d7e2f72a8"
+      },
+      "releasedRunId": "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01",
+      "releaseProof": {
+        "commit": "13e9c0803ed7b40f095ba89c14183a69db03b37f",
+        "path": "boards/trono/KG-TR-PREP-PRE-SES10-001/evidencias/S00.json",
+        "blob": "da4fc4091416ee541931240be777070901b1526a",
+        "sha256": "3d3dcfb42eab933b5f3986681d23e08a5b5fbba5887747f657e2919cc068e23e",
+        "runId": "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01",
+        "outcome": "FINISHED"
+      }
     },
     "S01": {
       "id": "S01",
@@ -128,10 +184,10 @@
       "requiresAcceptance": false,
       "version": "1",
       "priority": 70,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/S01.json",
       "executionMode": "INSTANT",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "PRE_SESSION_READ_ONLY",
       "lockKeys": [],
       "references": [
@@ -157,10 +213,18 @@
         "requiredCP11Count": 28,
         "strictCutAuthority": "AUTH-SES10-PRESESSION-20261231-0929"
       },
-      "status": "PLANEJADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
-      "requiresIndependentReviewer": false
+      "requiresIndependentReviewer": false,
+      "authorization": {
+        "receiptId": "AUTH-SES10-PRESESSION-20261231-0929",
+        "scope": "PRE_SESSION_READ_ONLY"
+      },
+      "runId": "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01",
+      "reservedAt": "2026-12-31T12:46:06.192Z",
+      "actualExecutor": "INTERNAL_AUXILIARY",
+      "auxRef": "AUX-CP8-REVIEW-PRESESSION"
     },
     "S02": {
       "id": "S02",
@@ -1459,7 +1523,7 @@
     "exceptions": {},
     "history": []
   },
-  "updatedAt": "2026-12-31T12:42:57.599Z",
+  "updatedAt": "2026-12-31T12:46:06.192Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {

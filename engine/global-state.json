@@ -1,19 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 4825,
+  "revision": 4831,
   "maxParallel": 16,
   "leases": {
-    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01": {
-      "boardId": "KG-TR-PREP-PRE-SES10-001",
-      "taskId": "S00",
-      "runId": "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01",
-      "lockKeys": [],
-      "mode": "INTERNAL_AUXILIARY",
-      "version": "1",
-      "acquiredAt": "2026-12-31T12:42:57.599Z",
-      "expiresAt": "2026-12-31T13:42:57.645Z",
-      "auxRef": "AUX-CP8-REVIEW-PRESESSION"
-    },
     "KG-TR-FICHA25-CORR-001-R4-02-MANUAL-01": {
       "boardId": "KG-TR-FICHA25-CORR-001",
       "taskId": "R4-02",
@@ -61,6 +50,17 @@
       "version": "1",
       "acquiredAt": "2026-12-31T12:44:36.089Z",
       "expiresAt": "2026-12-31T13:44:36.527Z"
+    },
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01": {
+      "boardId": "KG-TR-PREP-PRE-SES10-001",
+      "taskId": "S01",
+      "runId": "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01",
+      "lockKeys": [],
+      "mode": "INTERNAL_AUXILIARY",
+      "version": "1",
+      "acquiredAt": "2026-12-31T12:46:06.192Z",
+      "expiresAt": "2026-12-31T13:46:06.434Z",
+      "auxRef": "AUX-CP8-REVIEW-PRESESSION"
     }
   },
   "runs": {
@@ -4837,7 +4837,8 @@
     "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01": {
       "boardId": "KG-TR-PREP-PRE-SES10-001",
       "taskId": "S00",
-      "acquiredAt": "2026-12-31T12:42:57.599Z"
+      "acquiredAt": "2026-12-31T12:42:57.599Z",
+      "releasedAt": "2026-12-31T12:46:06.192Z"
     },
     "KG-TR-FICHA25-CORR-001-R4-02-MANUAL-01": {
       "boardId": "KG-TR-FICHA25-CORR-001",
@@ -4858,6 +4859,11 @@
       "boardId": "KG-TR-FICHA25-CORR-001",
       "taskId": "R4-07",
       "acquiredAt": "2026-12-31T12:44:36.089Z"
+    },
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01": {
+      "boardId": "KG-TR-PREP-PRE-SES10-001",
+      "taskId": "S01",
+      "acquiredAt": "2026-12-31T12:46:06.192Z"
     }
   },
   "appliedEvents": [
@@ -9683,7 +9689,13 @@
     "KG-TR-FICHA25-CORR-001-R4-02-MANUAL-01-RESERVE_MANUAL",
     "KG-TR-FICHA25-CORR-001-R4-03-MANUAL-01-RESERVE_MANUAL",
     "KG-TR-FICHA25-CORR-001-R4-06-MANUAL-01-RESERVE_MANUAL",
-    "KG-TR-FICHA25-CORR-001-R4-07-MANUAL-01-RESERVE_MANUAL"
+    "KG-TR-FICHA25-CORR-001-R4-07-MANUAL-01-RESERVE_MANUAL",
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-RESULT",
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-VERIFY",
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-RELEASE",
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-AUTHORIZE",
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-RESERVE_INTERNAL",
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-START_INTERNAL"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -33800,7 +33812,37 @@
       "fingerprint": "4550b7b693e04a6732b5d5cb19e13172ec1d53097b664fc784dc6ec53a8468a7",
       "revision": 4825,
       "boardId": "KG-TR-FICHA25-CORR-001"
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-RESULT": {
+      "fingerprint": "508c2bcc18fce2e74f9756c1da1107c205dd48911e1640565ef75441d9deb8d5",
+      "revision": 4826,
+      "boardId": "KG-TR-PREP-PRE-SES10-001"
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-VERIFY": {
+      "fingerprint": "39877027cd392133757a8684e394e89c039f8258641359b49f2814ad0962b568",
+      "revision": 4827,
+      "boardId": "KG-TR-PREP-PRE-SES10-001"
+    },
+    "KG-TR-PREP-PRE-SES10-001-S00-INTERNAL-01-RELEASE": {
+      "fingerprint": "6380fe7a7982666b7a75a226a823b0c17f66acc30b641b838a4c194f1dabf75a",
+      "revision": 4828,
+      "boardId": "KG-TR-PREP-PRE-SES10-001"
+    },
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-AUTHORIZE": {
+      "fingerprint": "76cc7980951ab13e31ddd39592d644d008c433d4dfb7193bb85ca3f5b2d7d224",
+      "revision": 4829,
+      "boardId": "KG-TR-PREP-PRE-SES10-001"
+    },
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-RESERVE_INTERNAL": {
+      "fingerprint": "4cde566f5846914147386f988788168f71ffb7833bddee20cffcf11ca5fe9328",
+      "revision": 4830,
+      "boardId": "KG-TR-PREP-PRE-SES10-001"
+    },
+    "KG-TR-PREP-PRE-SES10-001-S01-INTERNAL-01-START_INTERNAL": {
+      "fingerprint": "a379340e32f9a71d9b5217204b94386e812c5433b749dd6fa0e1a55f17022f7f",
+      "revision": 4831,
+      "boardId": "KG-TR-PREP-PRE-SES10-001"
     }
   },
-  "updatedAt": "2026-12-31T12:44:36.089Z"
+  "updatedAt": "2026-12-31T12:46:06.192Z"
 }
