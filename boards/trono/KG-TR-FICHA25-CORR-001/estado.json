@@ -2,16 +2,48 @@
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-CORR-001",
   "projectId": "trono",
-  "revision": 0,
-  "status": "PAUSADO",
+  "revision": 6,
+  "status": "ATIVO",
   "activationBlocked": false,
   "scopeGuardRequired": true,
   "globalLockRequired": true,
   "maxParallel": 8,
   "coordinatorLease": null,
   "scheduleRef": null,
-  "appliedEvents": [],
-  "eventReceipts": {},
+  "appliedEvents": [
+    "KG-TR-FICHA25-CORR-001-BOARD-REGISTER_SCOPE-01",
+    "KG-TR-FICHA25-CORR-001-BOARD-SET_HYBRID_EXECUTOR-01",
+    "KG-TR-FICHA25-CORR-001-BOARD-ACTIVATE-01",
+    "KG-TR-FICHA25-CORR-001-R0-01-AUTHORIZE-01",
+    "KG-TR-FICHA25-CORR-001-R0-01-RESERVE_INTERNAL-01",
+    "KG-TR-FICHA25-CORR-001-R0-01-START_INTERNAL-01"
+  ],
+  "eventReceipts": {
+    "KG-TR-FICHA25-CORR-001-BOARD-REGISTER_SCOPE-01": {
+      "fingerprint": "13121b86288c832d1c22e1bbf891c8ed9ea5f74ef765488b2b1d6762b97dda43",
+      "revision": 1
+    },
+    "KG-TR-FICHA25-CORR-001-BOARD-SET_HYBRID_EXECUTOR-01": {
+      "fingerprint": "e26770645506c4017822a0269292a02fa4b87a18bdd2bbe19a81753c93f69977",
+      "revision": 2
+    },
+    "KG-TR-FICHA25-CORR-001-BOARD-ACTIVATE-01": {
+      "fingerprint": "33e7ab8deb12dbaa3f4f04ec62e6f1be69a7346ac97ebae3f5896cb85fe47e97",
+      "revision": 3
+    },
+    "KG-TR-FICHA25-CORR-001-R0-01-AUTHORIZE-01": {
+      "fingerprint": "f865c7dcb53a592ff5a9a6162dced493b0be916eb4c264a2657db0eae4f33a26",
+      "revision": 4
+    },
+    "KG-TR-FICHA25-CORR-001-R0-01-RESERVE_INTERNAL-01": {
+      "fingerprint": "ac726b686f1d82b807f7adde414adb833b24e68be681ea04e2cc8bee632d688c",
+      "revision": 5
+    },
+    "KG-TR-FICHA25-CORR-001-R0-01-START_INTERNAL-01": {
+      "fingerprint": "d962db4053c22da4e19e792dcd0781b3fda2e0391975338367df8d1a42da3812",
+      "revision": 6
+    }
+  },
   "tasks": {
     "R0-01": {
       "id": "R0-01",
@@ -37,10 +69,10 @@
       "requiresIndependentReviewer": true,
       "version": "1",
       "priority": 100,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/R0-01.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -69,7 +101,15 @@
           "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada."
         ]
       },
-      "executorPolicyHint": "INTERNAL_AUXILIARY_OR_COORDINATOR_FIRST; EXTERNAL_INSTANT_ONLY_IF_REAL_NEED"
+      "executorPolicyHint": "INTERNAL_AUXILIARY_OR_COORDINATOR_FIRST; EXTERNAL_INSTANT_ONLY_IF_REAL_NEED",
+      "authorization": {
+        "receiptId": "AUTH-F25-CORRECTIVE-20261231-0813",
+        "scope": "F25_CORRECTIVE_IMPLEMENTATION"
+      },
+      "runId": "KG-TR-FICHA25-CORR-001-R0-01-INTERNAL-01",
+      "reservedAt": "2026-12-31T11:23:52.997Z",
+      "actualExecutor": "INTERNAL_AUXILIARY",
+      "auxRef": "AUX-F25-PREPARER"
     },
     "R0-02": {
       "id": "R0-02",
@@ -2329,5 +2369,1970 @@
       },
       "executorPolicyHint": "RESERVE_DIRECT or RESERVE_INTERNAL; VERIFY with independentProof for real independent reviewer; no external chat unless genuine need, Instant only"
     }
+  },
+  "scopeGuard": {
+    "baseline": {
+      "schemaVersion": 1,
+      "boardId": "KG-TR-FICHA25-CORR-001",
+      "projectId": "trono",
+      "deliveryVersion": "F25-CORRECTIVE_AFTER_V47",
+      "version": "1",
+      "mandate": {
+        "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+        "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+        "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+        "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+      },
+      "preparerRef": "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:PREPARER",
+      "preparerIdentityProof": {
+        "commit": "0026485b5f7416f306c22a458f072032f6a61aa2",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/SG1-PREPARER-IDENTITY.json",
+        "blob": "a8d8452eb53984937d4c5578f671b766f4ffdae6",
+        "sha256": "5b9fa542956ec4a54d835e5beed6dce8e6408b4cc494c4c7e76553c1554386e5"
+      },
+      "requirements": {
+        "V001.01": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R0-03": "1",
+            "R0-05": "1",
+            "R2-01": "1",
+            "R2-06": "1",
+            "R4-02": "1",
+            "R4-03": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V001.02": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R0-02": "1",
+            "R2-01": "1",
+            "R2-03": "1",
+            "R2-04": "1",
+            "R2-05": "1",
+            "R4-02": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V001.03": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R1-05": "1",
+            "R2-02": "1",
+            "R4-02": "1",
+            "R4-04": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V001.04": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R2-03": "1",
+            "R4-02": "1",
+            "R4-04": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V001.05": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R0-02": "1",
+            "R1-02": "1",
+            "R2-03": "1",
+            "R4-02": "1",
+            "R4-04": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V001.06": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R1-02": "1",
+            "R2-04": "1",
+            "R4-02": "1",
+            "R4-04": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V001.07": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R1-03": "1",
+            "R1-04": "1",
+            "R1-06": "1",
+            "R2-04": "1",
+            "R4-02": "1",
+            "R4-04": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V001.08": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R2-06": "1",
+            "R4-03": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V002": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R1-01": "1",
+            "R1-05": "1",
+            "R1-07": "1",
+            "R2-02": "1",
+            "R4-04": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V003.01": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R2-05": "1",
+            "R4-02": "1",
+            "R4-05": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V003.02": {
+          "version": "1",
+          "kind": "VISUAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "approved-composition": {
+              "kind": "SCREENSHOT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "actual-interactions": {
+              "kind": "CONTROL",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R2-05": "1",
+            "R4-02": "1",
+            "R4-05": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "V004": {
+          "version": "1",
+          "kind": "FUNCTIONAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "bounded-functional": {
+              "kind": "TEST",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R3-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "POL-ALT-A": {
+          "version": "1",
+          "kind": "FUNCTIONAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "bounded-functional": {
+              "kind": "TEST",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R0-04": "1",
+            "R3-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "WARN-CAP": {
+          "version": "1",
+          "kind": "FUNCTIONAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "bounded-functional": {
+              "kind": "TEST",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R3-01": "1",
+            "R3-04": "1",
+            "R4-06": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "WARN-SKILL": {
+          "version": "1",
+          "kind": "FUNCTIONAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "bounded-functional": {
+              "kind": "TEST",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R3-01": "1",
+            "R3-02": "1",
+            "R3-03": "1",
+            "R4-06": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "WARN-ALL": {
+          "version": "1",
+          "kind": "FUNCTIONAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "bounded-functional": {
+              "kind": "TEST",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R3-01": "1",
+            "R3-04": "1",
+            "R4-06": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "XP": {
+          "version": "1",
+          "kind": "FUNCTIONAL",
+          "source": {
+            "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+            "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+            "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+            "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            },
+            "bounded-functional": {
+              "kind": "TEST",
+              "source": {
+                "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+                "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+                "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+                "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+              }
+            }
+          },
+          "tasks": {
+            "R0-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F01-TIME": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+            "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+            "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            }
+          },
+          "tasks": {
+            "R0-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F01-DICE": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+            "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+            "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            }
+          },
+          "tasks": {
+            "R0-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F01-AMMO": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+            "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+            "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            }
+          },
+          "tasks": {
+            "R0-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F01-RAGE": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+            "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+            "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            }
+          },
+          "tasks": {
+            "R0-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F01-ARBITER": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+            "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+            "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F01-diretrizes-antecipadas-v2.json",
+                "blob": "795586dffd30c53aca5546fa436429469d6b2128",
+                "sha256": "049abd7705e166864f878c33428f4aea1a1d8c8d7fdd3d3f621ebc161fe80749"
+              }
+            }
+          },
+          "tasks": {
+            "R0-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F01-DOMAINS": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:AUTHENTICATED_READBACK",
+            "path": "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:DOMAIN_DECISIONS",
+            "blob": "432415797b5efca321f0c0b5deed5d3fd7cef931",
+            "sha256": "a99c5f509b54cdd10fe6aacc5f4e4567138ae1aaa2b44d4a60bbb4a8e528a626"
+          },
+          "criteria": {
+            "owner-campaign-policy": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:DOMAIN_DECISIONS",
+                "blob": "432415797b5efca321f0c0b5deed5d3fd7cef931",
+                "sha256": "a99c5f509b54cdd10fe6aacc5f4e4567138ae1aaa2b44d4a60bbb4a8e528a626"
+              }
+            },
+            "ollam-ordinary-channel": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/G02-P03-Ollam-politica-aprovada.json",
+                "blob": "e93170fb0f6873a898116f0e5c86149e621c9a14",
+                "sha256": "d1938b16d85a63a26d4e75805c3fdd37afc0f8bcf6f2f846eca2d2ad6cabcd12"
+              }
+            },
+            "dm02-delimited-regression": {
+              "kind": "TEST",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-DM02-02.json",
+                "blob": "80492a04f307c12e67960d34fdaff407f12cda60",
+                "sha256": "4bbb8be1534817cedbf72b96b7fcd6493b6e0b6539c13ca310693f35242af591"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-DM02-02.json",
+                "blob": "80492a04f307c12e67960d34fdaff407f12cda60",
+                "sha256": "4bbb8be1534817cedbf72b96b7fcd6493b6e0b6539c13ca310693f35242af591"
+              }
+            }
+          },
+          "tasks": {
+            "R0-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F01-NAMING": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:AUTHENTICATED_READBACK",
+            "path": "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:NAMING_DECISION",
+            "blob": "fe9964bda4321960ed6c9a2a80bc25dabd2dd1f3",
+            "sha256": "c5ca0bdfb6e27a162577b2dd3f25c73839dbbaa4522d1e8953f804b5c3c66e35"
+          },
+          "criteria": {
+            "owner-naming-and-revision-distinction": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:AUTHENTICATED_READBACK",
+                "path": "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:NAMING_DECISION",
+                "blob": "fe9964bda4321960ed6c9a2a80bc25dabd2dd1f3",
+                "sha256": "c5ca0bdfb6e27a162577b2dd3f25c73839dbbaa4522d1e8953f804b5c3c66e35"
+              }
+            },
+            "release-identity": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/evidencias/J01.json",
+                "blob": "1e42256e18822a10d97121d4643d11bc2d2ddbaa",
+                "sha256": "27cb9e62742e18c98a99228a03a05bd7d8ed2636dc031a36e37a9f31e8419d91"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/evidencias/J02.json",
+                "blob": "902c82dffc44eb35823336f9d322e88b85f27a00",
+                "sha256": "b2387dae699c0d9387dc089f6c1084fcb55981d69c44056f2668bf15f05fcef7"
+              }
+            }
+          },
+          "tasks": {
+            "R0-04": "1",
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P01": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P02": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P03": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P04": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P05": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P06": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P08": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P09": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P10": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P11": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P12": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P13": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P14": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R4-08": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        },
+        "F00-P16": {
+          "version": "1",
+          "kind": "DOCUMENTAL",
+          "source": {
+            "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+            "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+            "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+            "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+          },
+          "criteria": {
+            "requirement-exact": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "target-recheck": {
+              "kind": "READBACK",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            },
+            "preservation-or-explicit-limit": {
+              "kind": "DOCUMENT",
+              "source": {
+                "commit": "0303062f287dfb8f4e7ad56755ef56722edfbe92",
+                "path": "boards/trono/KG-TR-FICHA25-001/cobertura/F00-plano-v2.json",
+                "blob": "31f527c3df6780ef3e163751ee6fdea6d5b56949",
+                "sha256": "81f082cd1f12b0f7b337256ba85996262e8b36045493f0dc73c710dadaef506d"
+              }
+            }
+          },
+          "tasks": {
+            "R4-07": "1",
+            "R0-01": "1",
+            "R2-07": "1",
+            "R3-05": "1",
+            "R4-01": "1",
+            "R4-08": "1",
+            "R5-01": "1",
+            "R5-02": "1",
+            "R5-03": "1",
+            "R5-04": "1",
+            "R5-05": "1",
+            "R5-06": "1"
+          }
+        }
+      },
+      "completenessReview": {
+        "reviewerRef": "AUX-SCOPE-GUARD-REVIEW",
+        "identityProof": {
+          "commit": "0026485b5f7416f306c22a458f072032f6a61aa2",
+          "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/SG1-REVIEWER-IDENTITY.json",
+          "blob": "acfb0fa666210d8767e469624f3e64e0c86d090a",
+          "sha256": "b0cc27a55bfebe1a9ac75e75d058bed672fa63e2aa2e0ebaa646cc6147172a58"
+        },
+        "proof": {
+          "commit": "754d2721d788568a12c5f85190dc73c532b084ea",
+          "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/SG1-COMPLETENESS-REVIEW.json",
+          "blob": "202775bf198a23f7ad724e800d3578ee44fb1197",
+          "sha256": "7c74b10a1e430aff2b8a40f0cf2dfc1bb665067a631a0e3853c231cc3e7ccf8a"
+        },
+        "mandate": {
+          "commit": "16123f8e4787151737d2915a00cffde41b7d8ec8",
+          "path": "ficha/AUDITORIA-GERADOR-FICHAS-BLOCO-1-E-MOTOR-2026-12-22.md",
+          "blob": "4f21da255dde536bcd11095ee878999f14233d3c",
+          "sha256": "b277302e9feead35bded7b57a0399f83b0fc06c6022bc9ae1b70ab1c2dee1c9d"
+        },
+        "inventoryCount": 38,
+        "verdict": "COMPLETE",
+        "baselineDraftDigest": "628e9a1ddc7e28944058c606bfb5ad593112ff69c9840da30df6bf771e5777a6"
+      }
+    },
+    "digest": "bb567b1dc0adb30ceb96923fcd011676d473975a0481c87ff34db735978e15d1",
+    "approval": {
+      "boardId": "KG-TR-FICHA25-CORR-001",
+      "projectId": "trono",
+      "deliveryVersion": "F25-CORRECTIVE_AFTER_V47",
+      "baselineDigest": "bb567b1dc0adb30ceb96923fcd011676d473975a0481c87ff34db735978e15d1",
+      "scope": "APPROVED_SCOPE",
+      "receiptId": "AUTH-F25-CORRECTIVE-20261231-0813",
+      "proof": {
+        "commit": "0026485b5f7416f306c22a458f072032f6a61aa2",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/SG1-AUTH-START.json",
+        "blob": "0e887bdda9edffcb0b936abb826a5817dae8efc0",
+        "sha256": "71e8e5e3bdc6eb38f08fdd288a079fb38a499a791d686510204c3b1d6c565186"
+      }
+    },
+    "deliveries": {},
+    "acceptances": {},
+    "exceptions": {},
+    "history": []
+  },
+  "updatedAt": "2026-12-31T11:23:52.997Z",
+  "executorPolicy": {
+    "mode": "HYBRID_COORDINATOR",
+    "authorization": {
+      "receiptId": "AUTH-KG-HYBRID-20261230-2208",
+      "scope": "HYBRID_COORDINATOR_EXECUTION"
+    },
+    "instantAuthorization": {
+      "receiptId": "AUTH-KG-INSTANT-REAL-NEED-20261230-2209",
+      "scope": "INSTANT_REAL_NEED"
+    },
+    "proof": {
+      "commit": "8e3bea467196def135c88114af0c91a078c497a2",
+      "path": "engine/evidence/hybrid-coordinator-policy.json",
+      "blob": "403f0e23cdda143b21bd7f5e4a26b453a60cc950"
+    },
+    "at": "2026-12-31T11:23:52.997Z"
   }
 }
