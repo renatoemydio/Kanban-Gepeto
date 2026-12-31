@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 72,
+  "revision": 73,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -79,7 +79,8 @@
     "KG-TR-FICHA40-14A1-001-A01-Z-01-AUTHORIZE",
     "KG-TR-FICHA40-14A1-001-A01-Z-01-RESERVE",
     "KG-TR-FICHA40-14A1-001-A01-Z-01-ATTACH",
-    "KG-TR-FICHA40-14A1-001-A01-Z-01-RENEW-20261230T2350Z"
+    "KG-TR-FICHA40-14A1-001-A01-Z-01-RENEW-20261230T2350Z",
+    "DIRECT-20261230-KG-TR-FICHA40-14A1-001"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -365,6 +366,10 @@
     "KG-TR-FICHA40-14A1-001-A01-Z-01-RENEW-20261230T2350Z": {
       "fingerprint": "cb5092003cf68400708e7df47b09402121740adf1ddb70a53569749948aba6d7",
       "revision": 72
+    },
+    "DIRECT-20261230-KG-TR-FICHA40-14A1-001": {
+      "fingerprint": "6e2066ec591ea999649ca9488040695f5f01425e18c42d404ee61d2ce9683348",
+      "revision": 73
     }
   },
   "tasks": {
@@ -2440,5 +2445,18 @@
       }
     }
   },
-  "updatedAt": "2026-12-30T23:49:54.180Z"
+  "updatedAt": "2026-12-31T00:51:34.797Z",
+  "executorPolicy": {
+    "mode": "DIRECT_COORDINATOR",
+    "authorization": {
+      "receiptId": "AUTH-KG-DIRECT-20261230-2149",
+      "scope": "DIRECT_COORDINATOR_EXECUTION"
+    },
+    "proof": {
+      "commit": "0ecc8f90748cea82c0cfbab67f6bb8fc629c9172",
+      "path": "engine/evidence/direct-coordinator-policy.json",
+      "blob": "08ebe54b9fd083945a4ad8447aaa2d1edbf737c4"
+    },
+    "at": "2026-12-31T00:51:34.797Z"
+  }
 }

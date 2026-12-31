@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 215,
+  "revision": 216,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -221,7 +221,8 @@
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RESERVE",
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-ATTACH",
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RECONCILE_ABORT",
-    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RELEASE"
+    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RELEASE",
+    "DIRECT-20261230-KG-TR-ENC-SES9-001"
   ],
   "tasks": {
     "CP1-01": {
@@ -9741,9 +9742,13 @@
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RELEASE": {
       "fingerprint": "717951101e136c4842e6a64d91577442e96d04ac79b9db9eaa27137ebd472e72",
       "revision": 215
+    },
+    "DIRECT-20261230-KG-TR-ENC-SES9-001": {
+      "fingerprint": "31e99e56a8ca8bfb1d772f2c3d0810a19da2f0a1ddb61fc4782268a6560c835c",
+      "revision": 216
     }
   },
-  "updatedAt": "2026-12-31T00:46:56.870Z",
+  "updatedAt": "2026-12-31T00:51:34.797Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
@@ -9824,5 +9829,18 @@
         ]
       }
     }
-  ]
+  ],
+  "executorPolicy": {
+    "mode": "DIRECT_COORDINATOR",
+    "authorization": {
+      "receiptId": "AUTH-KG-DIRECT-20261230-2149",
+      "scope": "DIRECT_COORDINATOR_EXECUTION"
+    },
+    "proof": {
+      "commit": "0ecc8f90748cea82c0cfbab67f6bb8fc629c9172",
+      "path": "engine/evidence/direct-coordinator-policy.json",
+      "blob": "08ebe54b9fd083945a4ad8447aaa2d1edbf737c4"
+    },
+    "at": "2026-12-31T00:51:34.797Z"
+  }
 }

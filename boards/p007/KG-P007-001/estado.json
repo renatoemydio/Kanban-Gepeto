@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 138,
+  "revision": 139,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -144,7 +144,8 @@
     "KG-P007-001-DX07-01-RESULT",
     "KG-P007-001-DX07-01-VERIFY",
     "KG-P007-001-DX07-01-RELEASE",
-    "KG-P007-001-DX08-01-AUTHORIZE"
+    "KG-P007-001-DX08-01-AUTHORIZE",
+    "DIRECT-20261230-KG-P007-001"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -690,6 +691,10 @@
     "KG-P007-001-DX08-01-AUTHORIZE": {
       "fingerprint": "221023d61fb102cf5862b2951f41607b439347a5851f6318bd9fe5592270a623",
       "revision": 138
+    },
+    "DIRECT-20261230-KG-P007-001": {
+      "fingerprint": "dbf3b45bbcb0463dbcb1fdf6ddc26bca3bbb7f85297a6e67256f9bfbfbdb9cf4",
+      "revision": 139
     }
   },
   "tasks": {
@@ -7785,7 +7790,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T00:28:58.479Z",
+  "updatedAt": "2026-12-31T00:51:34.797Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -7865,5 +7870,18 @@
         ]
       }
     }
-  ]
+  ],
+  "executorPolicy": {
+    "mode": "DIRECT_COORDINATOR",
+    "authorization": {
+      "receiptId": "AUTH-KG-DIRECT-20261230-2149",
+      "scope": "DIRECT_COORDINATOR_EXECUTION"
+    },
+    "proof": {
+      "commit": "0ecc8f90748cea82c0cfbab67f6bb8fc629c9172",
+      "path": "engine/evidence/direct-coordinator-policy.json",
+      "blob": "08ebe54b9fd083945a4ad8447aaa2d1edbf737c4"
+    },
+    "at": "2026-12-31T00:51:34.797Z"
+  }
 }
