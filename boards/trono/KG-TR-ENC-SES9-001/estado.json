@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 213,
+  "revision": 215,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -219,7 +219,9 @@
     "KG-TR-ENC-SES9-001-CP3-B03-L03-M003-01-RELEASE",
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-AUTHORIZE",
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RESERVE",
-    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-ATTACH"
+    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-ATTACH",
+    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RECONCILE_ABORT",
+    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RELEASE"
   ],
   "tasks": {
     "CP1-01": {
@@ -6266,7 +6268,7 @@
         "independenceProofRef": null
       },
       "requiresIndependentReviewer": false,
-      "status": "EM_EXECUCAO",
+      "status": "BLOQUEADA",
       "acceptance": null,
       "evidence": null,
       "authorization": {
@@ -6275,7 +6277,24 @@
       },
       "runId": "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01",
       "reservedAt": "2026-12-31T00:35:29.755Z",
-      "chatRef": "CHAT-KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01"
+      "chatRef": "CHAT-KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01",
+      "blockedFrom": "ABORTADA",
+      "blockReason": "EXECUCAO_RECONCILIADA_SEM_EFEITO",
+      "reconciliation": {
+        "commit": "48f94f1f5930040011f2b96c108e726d7f7c5de1",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP3-B03-L02-M004-BLOCKED.json",
+        "blob": "fcf237eebe6ff2fb8cae0a95494e19f647b407f9",
+        "runId": "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      },
+      "releasedRunId": "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01",
+      "releaseProof": {
+        "commit": "48f94f1f5930040011f2b96c108e726d7f7c5de1",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP3-B03-L02-M004-BLOCKED.json",
+        "blob": "fcf237eebe6ff2fb8cae0a95494e19f647b407f9",
+        "runId": "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      }
     },
     "CP3-B03-L03-M004": {
       "id": "CP3-B03-L03-M004",
@@ -9714,9 +9733,17 @@
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-ATTACH": {
       "fingerprint": "5f3b565a0317a126cf2f001cd92d832e837df04f912ee80ca0f3c7083de39df0",
       "revision": 213
+    },
+    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RECONCILE_ABORT": {
+      "fingerprint": "b952fa55b9669961c817e37b51dccd67524ecd347858c185b80ec6fe6d0323eb",
+      "revision": 214
+    },
+    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-01-RELEASE": {
+      "fingerprint": "717951101e136c4842e6a64d91577442e96d04ac79b9db9eaa27137ebd472e72",
+      "revision": 215
     }
   },
-  "updatedAt": "2026-12-31T00:36:16.506Z",
+  "updatedAt": "2026-12-31T00:46:56.870Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
