@@ -1,17 +1,19 @@
 {
   "schemaVersion": 1,
-  "revision": 4574,
+  "revision": 4579,
   "maxParallel": 16,
   "leases": {
-    "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01": {
+    "KG-TR-ENC-SES9-001-CP11.B-06-MANUAL-01": {
       "boardId": "KG-TR-ENC-SES9-001",
-      "taskId": "CP11.B-05",
-      "runId": "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01",
-      "lockKeys": [],
-      "mode": "DIRECT_COORDINATOR",
+      "taskId": "CP11.B-06",
+      "runId": "KG-TR-ENC-SES9-001-CP11.B-06-MANUAL-01",
+      "lockKeys": [
+        "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
+      ],
+      "mode": "HUMAN",
       "version": "2",
-      "acquiredAt": "2026-12-31T11:02:13.031Z",
-      "expiresAt": "2026-12-31T12:02:13.135Z"
+      "acquiredAt": "2026-12-31T11:05:37.048Z",
+      "expiresAt": "2026-12-31T12:05:37.149Z"
     }
   },
   "runs": {
@@ -4518,7 +4520,13 @@
     "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01": {
       "boardId": "KG-TR-ENC-SES9-001",
       "taskId": "CP11.B-05",
-      "acquiredAt": "2026-12-31T11:02:13.031Z"
+      "acquiredAt": "2026-12-31T11:02:13.031Z",
+      "releasedAt": "2026-12-31T11:05:37.048Z"
+    },
+    "KG-TR-ENC-SES9-001-CP11.B-06-MANUAL-01": {
+      "boardId": "KG-TR-ENC-SES9-001",
+      "taskId": "CP11.B-06",
+      "acquiredAt": "2026-12-31T11:05:37.048Z"
     }
   },
   "appliedEvents": [
@@ -9093,7 +9101,12 @@
     "KG-TR-ENC-SES9-001-CP11.B-04-DIRECT-01-RELEASE",
     "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-AUTHORIZE",
     "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-RESERVE_DIRECT",
-    "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-START_DIRECT"
+    "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-START_DIRECT",
+    "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-RESULT",
+    "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-VERIFY",
+    "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP11.B-06-MANUAL-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP11.B-06-MANUAL-01-RESERVE_MANUAL"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -31955,7 +31968,32 @@
       "fingerprint": "6bc1eb20d7561d176880f21d3488837b0183113e81af94beea2587f95e76407c",
       "revision": 4574,
       "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-RESULT": {
+      "fingerprint": "4724ad9c2afdfac57b92db952e141a62d872580f720503957d717d6fbd1e0423",
+      "revision": 4575,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-VERIFY": {
+      "fingerprint": "f75131065751ef39db6300d30a5e40b3a83562e4311027f0932e8343600583f0",
+      "revision": 4576,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP11.B-05-DIRECT-01-RELEASE": {
+      "fingerprint": "5975fc20ea58bc4a509a45a26d3c8cef861d3973b0abe86e3260fddb2022a8e2",
+      "revision": 4577,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP11.B-06-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "b516e5b505c7ff1821d187836d315a8635a936935005a699d43cb6a9a84a6449",
+      "revision": 4578,
+      "boardId": "KG-TR-ENC-SES9-001"
+    },
+    "KG-TR-ENC-SES9-001-CP11.B-06-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "d285afe13ae1861a023a089a8e489adebf5fcbd9cd7a8559cd880e0f30fbfe28",
+      "revision": 4579,
+      "boardId": "KG-TR-ENC-SES9-001"
     }
   },
-  "updatedAt": "2026-12-31T11:02:13.031Z"
+  "updatedAt": "2026-12-31T11:05:37.048Z"
 }
