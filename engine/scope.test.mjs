@@ -187,6 +187,11 @@ test('guarded manual review requires a distinct authenticated reviewer tied to v
  assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),runId:'other-run'}}),/independent reviewer/);
  assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),reviewedEvidence:{...proof('A'),sha256:proof('wrong').sha256}}}),/independent reviewer/);
  assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),...proof('A')}}),/independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),verification:{...proof('A'),sha256:proof('wrong').sha256},independentProof:reviewer()}),/independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),evidence:{commit:proof('A').commit,path:proof('A').path,blob:proof('A').blob},independentProof:reviewer()}),/independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),...proof('A'),sha256:proof('wrong').sha256}}),/independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),reviewerIdentityProof:{...proof('author-1-identity'),sha256:proof('wrong').sha256}}}),/independent reviewer/);
+ assert.throws(()=>step(y,'HUMAN_RESULT',{...result(),independentProof:{...reviewer(),reviewerIdentityProof:{...proof('independent-review'),sha256:proof('wrong').sha256}}}),/independent reviewer/);
  y=step(y,'HUMAN_RESULT',{...result(),independentProof:reviewer()});assert.equal(y.board.tasks.A.status,'CONCLUIDA');assert.deepEqual(y.board.tasks.A.independentProof,reviewer());
  y=step(y,'RELEASE',{taskId:'A',runId:'manual-run',proof:{...proof('A'),runId:'manual-run',outcome:'FINISHED'}});assert.equal(y.board.status,'AGUARDANDO_HOMOLOGACAO');
  let noLock=manual(true,true,false);assert.throws(()=>step(noLock,'HUMAN_RESULT',result(false)),/independent reviewer/);

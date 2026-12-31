@@ -5,7 +5,8 @@ const fail=m=>{throw new Error('scope gate: '+m)}, req=(x,m)=>{if(!x)fail(m)};
 const txt=x=>typeof x==='string'&&!!x.trim(), map=x=>x&&typeof x==='object'&&!Array.isArray(x);
 const own=(o,k)=>Object.hasOwn(o||{},k), clone=x=>JSON.parse(JSON.stringify(x));
 const proof=x=>map(x)&&['commit','path','blob'].every(k=>txt(x[k]))&&/^[a-f0-9]{64}$/.test(x.sha256||'');
-const same=(a,b)=>proof(a)&&proof(b)&&['commit','path','blob','sha256'].every(k=>a[k]===b[k]);
+const locatorSame=(a,b)=>a&&b&&['commit','path','blob'].every(k=>txt(a[k])&&a[k]===b[k]);
+const same=(a,b)=>proof(a)&&proof(b)&&locatorSame(a,b)&&a.sha256===b.sha256;
 const taskSame=(a,b)=>a&&b&&['commit','path','blob'].every(k=>txt(a[k])&&a[k]===b[k])&&(a.sha256===undefined||a.sha256===b.sha256);
 // A guarded MANUAL task that declares independent review must carry that review
 // on its actual result transition, not just a generic human/authorization receipt.
@@ -15,10 +16,10 @@ export function guardedManualReviewOK(t,e){
   const p=e.independentProof;
   return proof(p)&&p.taskId===t.id&&p.version===t.version&&
     (t.runId?p.runId===t.runId:p.runId===undefined||p.runId===null)&&
-    proof(p.reviewedEvidence)&&taskSame(e.evidence,p.reviewedEvidence)&&
-    !taskSame(e.evidence,p)&&txt(p.producerRef)&&txt(p.reviewerRef)&&p.producerRef!==p.reviewerRef&&
+    same(e.evidence,e.verification)&&same(e.evidence,p.reviewedEvidence)&&
+    txt(p.producerRef)&&txt(p.reviewerRef)&&p.producerRef!==p.reviewerRef&&
     proof(p.producerIdentityProof)&&proof(p.reviewerIdentityProof)&&
-    !same(p.producerIdentityProof,p.reviewerIdentityProof)&&!same(p.reviewerIdentityProof,p)&&
+    [e.evidence,p,p.producerIdentityProof,p.reviewerIdentityProof].every((a,i,all)=>all.slice(i+1).every(b=>!locatorSame(a,b)))&&
     p.verdict==='PASS';
 }
 
