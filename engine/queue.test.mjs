@@ -238,3 +238,18 @@ test('retificacao de um digito omitido em referencia historica liberada sem alte
  assert.equal(x.board.tasks.A.status,'CONCLUIDA');assert.deepEqual(x.board.tasks.A.evidence,actual);assert.deepEqual(x.board.tasks.A.verification,actual);assert.equal(x.board.tasks.A.releaseProof.blob,actual.blob);
  assert.deepEqual(x.board.tasks.A.referenceCorrections[0].previous,old);assert.deepEqual(x.board.tasks.B,before.board.tasks.B);assert.deepEqual(x.global.leases,before.global.leases);
 });
+
+test('direct migration preserves gates and prevents external dispatch',()=>{
+ let x=step(state(createGlobalState(),managed('direct',[task('A',[],{requiresAcceptance:true}),task('B',['A']),task('R',[],{requiresIndependentReviewer:true})])),'ACTIVATE');
+ assert.throws(()=>step(x,'RESERVE_DIRECT','A',{runId:'D1',expiresAt}));
+ x=step(x,'SET_DIRECT_EXECUTOR',undefined,{authorization:{receiptId:'approval',scope:'DIRECT_COORDINATOR_EXECUTION'},proof:proof('policy')});
+ assert.throws(()=>step(x,'RESERVE','A',{runId:'D1',expiresAt}),/suspended/);
+ x=step(x,'RESERVE_DIRECT','A',{runId:'D1',expiresAt});assert.equal(x.global.leases.D1.mode,'DIRECT_COORDINATOR');
+ assert.throws(()=>step(x,'ATTACH_CHAT','A',{runId:'D1',chatRef:'CHAT-test'}),/suspended/);
+ x=step(x,'START_DIRECT','A',{runId:'D1'});assert.equal(x.board.tasks.A.actualExecutor,'DIRECT_COORDINATOR');
+ x=step(x,'RESULT','A',{runId:'D1',evidence:proof('A')});
+ x=step(x,'VERIFY','A',{runId:'D1',verification:proof('A'),verified:true});x=release(x,'A','D1');
+ assert.equal(x.board.tasks.A.status,'AGUARDANDO_ACEITE');assert.ok(!globalReady(x.global,x.board,now).includes('B'));
+ x=step(x,'RESERVE_DIRECT','R',{runId:'D2',expiresAt});x=step(x,'START_DIRECT','R',{runId:'D2'});x=step(x,'RESULT','R',{runId:'D2',evidence:proof('R')});
+ assert.throws(()=>step(x,'VERIFY','R',{runId:'D2',verification:proof('R'),verified:true}),/independent reviewer/);
+});
