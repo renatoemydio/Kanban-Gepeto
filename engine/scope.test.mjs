@@ -139,3 +139,35 @@ test('projeto e versao do cartao devem coincidir no registro; historico nao pode
  assert.throws(()=>checkScopeBoard(rewritten,{previous:w.board}),/history rewritten/);
  assert.throws(()=>checkScopeBoard(w.board,{projectId:'different-project'}),/project/);
 });
+test('reverse coverage: unmapped/new-version cards cannot authorize, reserve or satisfy closure',()=>{
+ let y=x();y.board.tasks.B={...task('B'),authorized:true};
+ y=register(y);y=step(y,'ACTIVATE');
+ assert.deepEqual(globalReady(y.global,y.board,now),['A']);
+ assert.throws(()=>step(y,'RESERVE',{taskId:'B',runId:'B-orphan',expiresAt}),/reservation unavailable/);
+ assert.throws(()=>step(y,'AUTHORIZE',{taskId:'B',authorization:{receiptId:'auth-B',scope:'SCOPE'}}),/task mapping/);
+ // A new task version is also unmapped until an explicit amendment.
+ let s=structuredClone(y);s.board.tasks.A.version='2';
+ assert.deepEqual(globalReady(s.global,s.board,now),[]);
+ assert.throws(()=>step(s,'RESERVE',{taskId:'A',runId:'A-wrong-version',expiresAt}),/reservation unavailable/);
+ // Even an externally injected completed orphan does not permit closure.
+ let z=done(register(x()));z.board.tasks.B={...task('B'),status:'CANCELADA'};
+ const d=delivery(z.board.scopeGuard.baseline);
+ z=step(z,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:d});z=accept(z,d);
+ assert.deepEqual(scopeStatus(z.board).unmappedTasks,['B']);assert.throws(()=>final(z),/unmapped tasks/);
+});
+test('no-lock MANUAL result fails closed without baseline or current mapping; legacy attempt still operable',()=>{
+ let y=x('KG-NEW-002',false);y.board.status='ATIVO';y.board.tasks.A.executionMode='MANUAL';y.board.tasks.A.authorization={receiptId:'auth-A',scope:'MANUAL'};
+ const result={taskId:'A',evidence:proof('A'),verification:proof('A'),verified:true,humanReceipt:{receiptId:'human-proof',version:'1',blob:proof('A').blob}};
+ assert.throws(()=>step(y,'HUMAN_RESULT',result),/scope baseline/);
+ let z=x();z.board.tasks.B={...task('B'),executionMode:'MANUAL',authorization:{receiptId:'auth-B',scope:'MANUAL'}};
+ z=step(register(z),'ACTIVATE');
+ assert.throws(()=>step(z,'HUMAN_RESULT',{...result,taskId:'B'}),/task mapping/);
+ let legacy=x('KG-TR-ENC-SES9-001',false);legacy.board.status='ATIVO';legacy.board.tasks.A.executionMode='MANUAL';legacy.board.tasks.A.authorization={receiptId:'auth-A',scope:'MANUAL'};
+ legacy=step(legacy,'HUMAN_RESULT',result);assert.equal(legacy.board.tasks.A.status,'CONCLUIDA');assert.equal(legacy.board.status,'AGUARDANDO_HOMOLOGACAO');
+});
+test('delivery rejects substituted SHA-256 even when same legacy triples and rehashed independent review',()=>{
+ const y=done(register(x())), b=y.board.scopeGuard.baseline, d=delivery(b);
+ d.tasks.A.sha256=proof('swapped-bytes').sha256;
+ d.review.deliveryDigest=scopeDigest({...d,review:null});
+ assert.throws(()=>step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:d}),/criterion/);
+});

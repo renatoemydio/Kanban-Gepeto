@@ -1,7 +1,7 @@
 // Pure reducers. Persist both board and registry in a single conditional commit
 // before dispatching. Neither a reducer call nor a lease alone proves persistence.
 import {createHash} from 'node:crypto';
-import {validateScope,updateScope,endStatus,scopeNeedsBaseline} from './scope.mjs';
+import {validateScope,updateScope,endStatus,scopeNeedsBaseline,scopeTaskCovered} from './scope.mjs';
 const fail=m=>{throw new Error(m)};
 const clone=x=>JSON.parse(JSON.stringify(x));
 const own=(o,k)=>Object.hasOwn(o||{},k);
@@ -51,7 +51,7 @@ const localCollision=(s,t)=>Object.values(s.tasks).some(o=>o.id!==t.id&&occupied
 export function ready(s,now,globalFilter=()=>true,allEligible=false,manual=false){
   validate(s);if(s.status!=='ATIVO'||s.activationBlocked===true||scopeNeedsBaseline(s))return [];
   const slots=s.maxParallel-Object.values(s.tasks).filter(occupied).length;if(slots<=0)return [];
-  return Object.values(s.tasks).filter(t=>waiting.has(t.status)&&t.authorized===true&&(!t.notBefore||Date.parse(t.notBefore)<=Date.parse(now))&&(!t.trigger||t.triggerSatisfied===true)&&t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.globalLockRequired||!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))&&!localCollision(s,t)&&globalFilter(t)&&(manual?(human(t)&&(t.lockKeys||[]).length>0&&nonempty(t.authorization?.receiptId)):!human(t))).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id)).slice(0,allEligible?Infinity:slots).map(t=>t.id);
+  return Object.values(s.tasks).filter(t=>scopeTaskCovered(s,t)&&waiting.has(t.status)&&t.authorized===true&&(!t.notBefore||Date.parse(t.notBefore)<=Date.parse(now))&&(!t.trigger||t.triggerSatisfied===true)&&t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.globalLockRequired||!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))&&!localCollision(s,t)&&globalFilter(t)&&(manual?(human(t)&&(t.lockKeys||[]).length>0&&nonempty(t.authorization?.receiptId)):!human(t))).sort((a,b)=>(b.priority||0)-(a.priority||0)||a.id.localeCompare(b.id)).slice(0,allEligible?Infinity:slots).map(t=>t.id);
 }
 function proofFor(t,p){return p&&p.runId===t.runId&&evidence(p)}
 function archive(t){t.history=[...(t.history||[]),{actualExecutor:t.actualExecutor||null,auxRef:t.auxRef||null,independentProof:t.independentProof||null,version:t.version,runId:t.runId||null,status:t.status,evidence:t.evidence||null,verification:t.verification||null,approval:t.approval||null,reconciliation:t.reconciliation||null,releaseProof:t.releaseProof||null,humanReceipt:t.humanReceipt||null,checkpoints:t.checkpoints||[],rejection:t.rejection||null}];}
@@ -107,11 +107,13 @@ function reduceBoard(state,e,managed=false){
     case 'ARCHIVE':
       if(s.status!=='CONCLUIDO'||Object.values(s.tasks).some(a=>!terminal.has(a.status)||(managed&&a.runId&&a.releasedRunId!==a.runId)))fail('archive requires closed and released');s.status='ARQUIVADO';break;
     case 'AUTHORIZE':
+      if(t&&!scopeTaskCovered(s,t))fail('scope baseline or current task mapping required');
       if(!t||!waiting.has(t.status)||!nonempty(e.authorization?.receiptId)||!nonempty(e.authorization?.scope)||(t.authorizationScope&&e.authorization.scope!==t.authorizationScope))fail('authorization required');
       t.authorized=true;t.authorization=e.authorization;break;
     case 'SATISFY_TRIGGER':
       if(!t||!waiting.has(t.status)||!t.trigger||e.trigger!==t.trigger||!evidence(e.proof))fail('trigger proof required');t.triggerSatisfied=true;t.triggerProof=e.proof;break;
     case 'HUMAN_RESULT':
+      if(t&&!scopeTaskCovered(s,t))fail('scope baseline or current task mapping required');
       if(!managed||!t||!human(t)||((t.lockKeys||[]).length>0?(t.status!=='RESERVADA'||e.runId!==t.runId||e.humanReceipt?.runId!==t.runId):(s.status!=='ATIVO'||s.activationBlocked===true||!waiting.has(t.status)||e.runId!==undefined))||t.authorized!==true||!nonempty(t.authorization?.receiptId)||(t.notBefore&&Date.parse(t.notBefore)>Date.parse(e.now))||(t.trigger&&t.triggerSatisfied!==true)||!t.dependsOn.every(id=>s.tasks[id].status==='CONCLUIDA'&&(!s.tasks[id].runId||s.tasks[id].releasedRunId===s.tasks[id].runId))||!evidence(e.evidence)||!sameEvidence(e.evidence,e.verification)||e.verified!==true||!nonempty(e.humanReceipt?.receiptId)||e.humanReceipt.version!==t.version||e.humanReceipt.blob!==e.evidence.blob)fail('human proof or gate required');
       t.evidence=e.evidence;t.verification=e.verification;t.humanReceipt=e.humanReceipt;t.status=t.requiresAcceptance?'AGUARDANDO_ACEITE':'CONCLUIDA';break;
     case 'RESERVE_INTERNAL':

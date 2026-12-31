@@ -6,7 +6,7 @@ const txt=x=>typeof x==='string'&&!!x.trim(), map=x=>x&&typeof x==='object'&&!Ar
 const own=(o,k)=>Object.hasOwn(o||{},k), clone=x=>JSON.parse(JSON.stringify(x));
 const proof=x=>map(x)&&['commit','path','blob'].every(k=>txt(x[k]))&&/^[a-f0-9]{64}$/.test(x.sha256||'');
 const same=(a,b)=>proof(a)&&proof(b)&&['commit','path','blob','sha256'].every(k=>a[k]===b[k]);
-const taskSame=(a,b)=>a&&b&&['commit','path','blob'].every(k=>txt(a[k])&&a[k]===b[k]);
+const taskSame=(a,b)=>a&&b&&['commit','path','blob'].every(k=>txt(a[k])&&a[k]===b[k])&&(a.sha256===undefined||a.sha256===b.sha256);
 const canon=x=>Array.isArray(x)?'['+x.map(canon).join(',')+']':map(x)?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canon(x[k])).join(',')+'}':JSON.stringify(x);
 export const scopeDigest=x=>createHash('sha256').update(canon(x)).digest('hex');
 // Frozen migration census. Closed legacy states remain historical; active legacy
@@ -15,6 +15,9 @@ export const historicalScopeBoards=Object.freeze(['KG-HOM-001','KG-TR-FICHA25-00
 export const activeScopeMigrationBoards=Object.freeze(['KG-HOM-002','KG-P007-001','KG-TR-ENC-SES9-001']);
 const newKG=s=>/^KG-/.test(s.boardId)&&!historicalScopeBoards.includes(s.boardId)&&!activeScopeMigrationBoards.includes(s.boardId);
 export const scopeNeedsBaseline=s=>!s.scopeGuard&&(s.scopeGuardRequired===true||newKG(s));
+// Reverse trace: every attempted card in a guarded board needs a present
+// approved requirement-to-card-version mapping. Legacy active boards drain.
+export const scopeTaskCovered=(s,t)=>!scopeNeedsBaseline(s)&&(!s.scopeGuard||Object.values(s.scopeGuard.baseline.requirements).some(r=>own(r.tasks,t.id)&&r.tasks[t.id]===t.version));
 export const scopeEnforced=s=>newKG(s)||s.scopeGuardRequired===true||!!s.scopeGuard||activeScopeMigrationBoards.includes(s.boardId)||(historicalScopeBoards.includes(s.boardId)&&!['CONCLUIDO','ARQUIVADO'].includes(s.status));
 const kinds=['VISUAL','FUNCTIONAL','DOCUMENTAL','OTHER'], types=['SCREENSHOT','CONTROL','TEST','DOCUMENT','ARTIFACT','READBACK'];
 function baselineOK(s,b,requireCurrentTasks=false){
@@ -53,9 +56,10 @@ export function scopeStatus(s){
     else if(accepted(s,g,id,g.acceptances[id])){deliveredCount++;settled[id]={delivery:scopeDigest(g.deliveries[id]),acceptance:scopeDigest(g.acceptances[id])}}
     else open.push(id);
   }
+  const unmappedTasks=Object.values(s.tasks).filter(t=>!scopeTaskCovered(s,t)).map(t=>t.id).sort();
   const f=g.finalAcceptance, settlementDigest=scopeDigest(settled);
   const finalAccepted=!!f&&approval(g,f,'SCOPE_FINAL_ACCEPTANCE')&&f.settlementDigest===settlementDigest&&proof(f.target)&&Object.keys(settled).filter(id=>settled[id].delivery).every(id=>same(g.deliveries[id].target,f.target));
-  return {mode:'GUARDED',required:true,approved:Object.keys(g.baseline.requirements).length,delivered:deliveredCount,exceptions,open,settlementDigest,finalAccepted,readyToClose:!open.length&&finalAccepted&&terminal(s)&&noLive(s)};
+  return {mode:'GUARDED',required:true,approved:Object.keys(g.baseline.requirements).length,delivered:deliveredCount,exceptions,open,unmappedTasks,settlementDigest,finalAccepted,readyToClose:!open.length&&!unmappedTasks.length&&finalAccepted&&terminal(s)&&noLive(s)};
 }
 export function validateScope(s){
   if(!s.scopeGuard)return true;
@@ -105,7 +109,7 @@ export function updateScope(s,e){
       set(g.exceptions,id,e.approval);delete g.finalAcceptance;break;
     case 'ACCEPT_SCOPE_FINAL':{
       const before=scopeStatus(s);
-      req(!before.open.length&&noLive(s)&&terminal(s),'unfinished requirements or attempts');
+      req(!before.open.length&&!before.unmappedTasks.length&&noLive(s)&&terminal(s),'unfinished requirements, unmapped tasks or attempts');
       req(approval(g,e.approval,'SCOPE_FINAL_ACCEPTANCE')&&e.approval.settlementDigest===before.settlementDigest&&proof(e.approval.target),'final approval of exact reconciled requirements/target required');
       g.finalAcceptance=clone(e.approval);req(scopeStatus(s).readyToClose,'mixed target or stale evidence');break;
     }
