@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3279,
+  "revision": 3282,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3285,7 +3285,10 @@
     "KG-TR-FICHA25-001-G06-P15-A-MANUAL-01-HUMAN_RESULT",
     "KG-TR-FICHA25-001-G06-P15-A-MANUAL-01-RELEASE",
     "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01-AUTHORIZE",
-    "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01-RESERVE_MANUAL"
+    "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01-RESERVE_MANUAL",
+    "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01-HUMAN_RESULT",
+    "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01-RELEASE",
+    "KG-TR-FICHA25-001-G06-P16-HANDOFF-MANUAL-01-AUTHORIZE"
   ],
   "tasks": {
     "A00": {
@@ -46502,9 +46505,13 @@
       "attempts": 1,
       "contractPath": "tarefas/G06-P15-B.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "9294b30c5a2646e39df821d6ed589b7c6ea8227a",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P15-B.json",
+        "blob": "b8cf46eca18a9695d9fa2bedecb79a0760a6a195"
+      },
       "lockKeys": [
         "resource:private:FICHA25:G06:P15-B"
       ],
@@ -46532,7 +46539,26 @@
         "scope": "FICHA25_IMPLEMENTATION_APPROVED"
       },
       "runId": "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01",
-      "reservedAt": "2026-12-31T04:07:38.896Z"
+      "reservedAt": "2026-12-31T04:07:38.896Z",
+      "verification": {
+        "commit": "9294b30c5a2646e39df821d6ed589b7c6ea8227a",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P15-B.json",
+        "blob": "b8cf46eca18a9695d9fa2bedecb79a0760a6a195"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "version": "1",
+        "blob": "b8cf46eca18a9695d9fa2bedecb79a0760a6a195",
+        "runId": "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01",
+      "releaseProof": {
+        "commit": "9294b30c5a2646e39df821d6ed589b7c6ea8227a",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P15-B.json",
+        "blob": "b8cf46eca18a9695d9fa2bedecb79a0760a6a195",
+        "runId": "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01",
+        "outcome": "FINISHED"
+      }
     },
     "G06-P16-HANDOFF": {
       "id": "G06-P16-HANDOFF",
@@ -46563,7 +46589,7 @@
       "priority": 90,
       "attempts": 0,
       "contractPath": "tarefas/G06-P16-HANDOFF.json",
-      "authorized": false,
+      "authorized": true,
       "status": "PLANEJADA",
       "acceptance": null,
       "evidence": null,
@@ -46586,10 +46612,14 @@
           "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
           "Candidata local isolada; integração privada somente pelo coordenador após revisão."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
       }
     }
   },
-  "updatedAt": "2026-12-31T04:07:38.896Z",
+  "updatedAt": "2026-12-31T04:11:46.194Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -59698,6 +59728,18 @@
     "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01-RESERVE_MANUAL": {
       "fingerprint": "3c4af7dc8519dd017e35773ce29b23cce7db95aa2462ca4384d3a90ab578f495",
       "revision": 3279
+    },
+    "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01-HUMAN_RESULT": {
+      "fingerprint": "917c056f6276ccdce077c435d8d496d494f187bb1e519c03f80a0888e8ad41f7",
+      "revision": 3280
+    },
+    "KG-TR-FICHA25-001-G06-P15-B-MANUAL-01-RELEASE": {
+      "fingerprint": "82a37a0800975bbf367eb21278a9b08b0e88e2d14373357d44fe710e4a38e64e",
+      "revision": 3281
+    },
+    "KG-TR-FICHA25-001-G06-P16-HANDOFF-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "9491e1b6a9ce4de2428f667696638693a2b30b0fd66018f38dd1768072f409c0",
+      "revision": 3282
     }
   },
   "planExpansions": [
