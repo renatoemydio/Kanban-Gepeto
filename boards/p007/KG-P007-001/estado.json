@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 150,
+  "revision": 159,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -156,7 +156,16 @@
     "KG-P007-001-FP01-MANUAL-01-AUTHORIZE",
     "KG-P007-001-FP01-MANUAL-01-RESERVE_MANUAL",
     "KG-P007-001-FP01-MANUAL-01-HUMAN_RESULT",
-    "KG-P007-001-FP01-MANUAL-01-RELEASE"
+    "KG-P007-001-FP01-MANUAL-01-RELEASE",
+    "P007-B20-RECOVERY-REPLAY",
+    "KG-P007-001-B20-SRC-DIRECT-01-AUTHORIZE",
+    "KG-P007-001-B20-SRC-DIRECT-01-RESERVE_DIRECT",
+    "KG-P007-001-B20-SRC-DIRECT-01-START_DIRECT",
+    "KG-P007-001-B20-SRC-DIRECT-01-RESULT",
+    "KG-P007-001-B20-SRC-DIRECT-01-VERIFY",
+    "KG-P007-001-B20-SRC-DIRECT-01-RELEASE",
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-AUTHORIZE",
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-RESERVE_MANUAL"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -750,6 +759,42 @@
     "KG-P007-001-FP01-MANUAL-01-RELEASE": {
       "fingerprint": "7d1f5b200b50c8f9aaed2af7c015ec953dd03d0379e1427c6f7b40dae576c4bc",
       "revision": 150
+    },
+    "P007-B20-RECOVERY-REPLAY": {
+      "fingerprint": "ce4247a836b0c28015298403bf172e0132a826adfe7889b859f7c3ae4b24620a",
+      "revision": 151
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-AUTHORIZE": {
+      "fingerprint": "1704ddb35853975984f9f2f14663591191dc70cc8948729c670c12deee49f9a7",
+      "revision": 152
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "748419e27b7f04aade8fdec561e684cd824a5bcd13e2f141a966e0a2d4c03234",
+      "revision": 153
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-START_DIRECT": {
+      "fingerprint": "66ac833d6a5ef6dce3507baa78e225e5ec7243d61bc4fde2ff5165099c02f8e0",
+      "revision": 154
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-RESULT": {
+      "fingerprint": "3f7345a0c560a9221843bc43f46e3dd2f4841a4c3d823239dd7379f52bd10d3a",
+      "revision": 155
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-VERIFY": {
+      "fingerprint": "166a8b95b3cbfce9c7620b7cb09ef86125701d05116c2126c6b46ef837b5daf4",
+      "revision": 156
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-RELEASE": {
+      "fingerprint": "22d49eb5056684d456e892e842bdbf4cf90d60af8e1d7dbcc7077f883c591afe",
+      "revision": 157
+    },
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "e4aafd7072776c97785d2393cc195706d13571f1cdb46866751b704e8a826ab0",
+      "revision": 158
+    },
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "9ad4e0a1bcd0d001402617a92c228c8de7aa12d56dc9006b31e17c941a82c80f",
+      "revision": 159
     }
   },
   "tasks": {
@@ -2391,7 +2436,8 @@
       "criteria": "Prova privada relida pelo coordenador; atestação pública sanitizada e opaca; respeitar o gate e a revisão.",
       "dependsOn": [
         "B19",
-        "A08"
+        "A08",
+        "B20-SRC"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:B20:CONTRACT"
@@ -2445,7 +2491,8 @@
         "B20",
         "A08",
         "DX08",
-        "FP01"
+        "FP01",
+        "FP01-REPLAY"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:B21:CONTRACT"
@@ -7938,9 +7985,127 @@
         "runId": "KG-P007-001-FP01-MANUAL-01",
         "outcome": "FINISHED"
       }
+    },
+    "B20-SRC": {
+      "id": "B20-SRC",
+      "title": "Cartao B20-SRC",
+      "description": "Conferir fonte oficial recuperada conforme autorizacao restrita, sem dados, mutacao ou publicacao.",
+      "criteria": "Recibo privado e revisao independente; distinguir fonte recuperada de pacote publicado.",
+      "dependsOn": [
+        "DX08"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:B20-SRC:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_B20_SOURCE_READ",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 92,
+      "attempts": 1,
+      "contractPath": "tarefas/B20-SRC.json",
+      "authorized": true,
+      "status": "CONCLUIDA",
+      "acceptance": null,
+      "evidence": {
+        "commit": "eae2b76e1a2be600427cf4f9ddda50f8d13edc35",
+        "path": "boards/p007/KG-P007-001/evidencias/B20-SRC.json",
+        "blob": "7d1b84ffd949305147f20d071cb894d9f82cda70"
+      },
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:B20-SRC:CONTRACT"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:B20-SRC:PROOF"
+        ],
+        "restrictions": [
+          "Somente fonte e comparacao; sem publicar, dados ou credenciais."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B20-SOURCE-READ-20261231-0846",
+        "scope": "P007_SCOPE_B20_SOURCE_READ"
+      },
+      "runId": "KG-P007-001-B20-SRC-DIRECT-01",
+      "reservedAt": "2026-12-31T11:50:39.907Z",
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "verification": {
+        "commit": "eae2b76e1a2be600427cf4f9ddda50f8d13edc35",
+        "path": "boards/p007/KG-P007-001/evidencias/B20-SRC.json",
+        "blob": "7d1b84ffd949305147f20d071cb894d9f82cda70"
+      },
+      "independentProof": {
+        "commit": "eae2b76e1a2be600427cf4f9ddda50f8d13edc35",
+        "path": "boards/p007/KG-P007-001/evidencias/B20-SRC-review.json",
+        "blob": "1172168378e47101014dd412230933ac9da3dc46"
+      },
+      "releasedRunId": "KG-P007-001-B20-SRC-DIRECT-01",
+      "releaseProof": {
+        "commit": "eae2b76e1a2be600427cf4f9ddda50f8d13edc35",
+        "path": "boards/p007/KG-P007-001/evidencias/B20-SRC.json",
+        "blob": "7d1b84ffd949305147f20d071cb894d9f82cda70",
+        "runId": "KG-P007-001-B20-SRC-DIRECT-01",
+        "outcome": "FINISHED"
+      }
+    },
+    "FP01-REPLAY": {
+      "evidence": null,
+      "description": "Verificar reaplicacao isolada da correcao privada ja autorizada na fonte recuperada, sem escrever no repositorio oficial ou publicar.",
+      "status": "RESERVADA",
+      "criteria": "Delta focal original e testes sinteticos, preservar limite de origem e demais gates; revisao independente.",
+      "acceptance": null,
+      "triggerSatisfied": true,
+      "authorizationScope": "P007_SCOPE_FP01_PRIVATE",
+      "mode": "write",
+      "attempts": 1,
+      "requiresAcceptance": false,
+      "authorized": true,
+      "dependsOn": [
+        "FP01",
+        "B20-SRC"
+      ],
+      "executionMode": "MANUAL",
+      "owner": "Coordenação",
+      "contractPath": "tarefas/FP01-REPLAY.json",
+      "priority": 93,
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:FP01-REPLAY:CONTRACT"
+      ],
+      "lockKeys": [
+        "resource:private:P007:implementation:branch"
+      ],
+      "trigger": null,
+      "version": "1",
+      "requiresIndependentReviewer": true,
+      "id": "FP01-REPLAY",
+      "title": "Cartao FP01-REPLAY",
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:FP01-REPLAY:CONTRACT"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:FP01-REPLAY:LOCAL_PROOF"
+        ],
+        "restrictions": [
+          "Somente nova copia local e testes sinteticos; sem escrever remoto oficial, publicar, coletar dados ou reconectar."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-FP01-PRIVATE-20261230-2321",
+        "scope": "P007_SCOPE_FP01_PRIVATE"
+      },
+      "runId": "KG-P007-001-FP01-REPLAY-MANUAL-01",
+      "reservedAt": "2026-12-31T11:50:39.907Z"
     }
   },
-  "updatedAt": "2026-12-31T02:34:33.151Z",
+  "updatedAt": "2026-12-31T11:50:39.907Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -8045,6 +8210,41 @@
           "A08",
           "DX08",
           "FP01"
+        ]
+      }
+    },
+    {
+      "eventKey": "P007-B20-RECOVERY-REPLAY",
+      "proof": {
+        "commit": "eae2b76e1a2be600427cf4f9ddda50f8d13edc35",
+        "path": "boards/p007/KG-P007-001/evidencias/B20-SRC.json",
+        "blob": "7d1b84ffd949305147f20d071cb894d9f82cda70"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B20-SOURCE-READ-20261231-0846",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B20-SRC",
+        "FP01-REPLAY"
+      ],
+      "dependencyUpdates": {
+        "B20": [
+          "B19",
+          "A08",
+          "B20-SRC"
+        ],
+        "B21": [
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B18",
+          "B20",
+          "A08",
+          "DX08",
+          "FP01",
+          "FP01-REPLAY"
         ]
       }
     }

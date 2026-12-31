@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 4753,
+  "revision": 4762,
   "maxParallel": 16,
   "leases": {
     "KG-TR-FICHA25-CORR-001-R1-06-MANUAL-01": {
@@ -26,6 +26,18 @@
       "version": "1",
       "acquiredAt": "2026-12-31T11:47:21.126Z",
       "expiresAt": "2026-12-31T12:47:21.352Z"
+    },
+    "KG-P007-001-FP01-REPLAY-MANUAL-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "FP01-REPLAY",
+      "runId": "KG-P007-001-FP01-REPLAY-MANUAL-01",
+      "lockKeys": [
+        "resource:private:P007:implementation:branch"
+      ],
+      "mode": "HUMAN",
+      "version": "1",
+      "acquiredAt": "2026-12-31T11:50:39.907Z",
+      "expiresAt": "2026-12-31T12:50:40.065Z"
     }
   },
   "runs": {
@@ -4724,6 +4736,17 @@
       "boardId": "KG-TR-FICHA25-CORR-001",
       "taskId": "R3-03",
       "acquiredAt": "2026-12-31T11:47:21.126Z"
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "B20-SRC",
+      "acquiredAt": "2026-12-31T11:50:39.907Z",
+      "releasedAt": "2026-12-31T11:50:39.907Z"
+    },
+    "KG-P007-001-FP01-REPLAY-MANUAL-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "FP01-REPLAY",
+      "acquiredAt": "2026-12-31T11:50:39.907Z"
     }
   },
   "appliedEvents": [
@@ -9477,7 +9500,16 @@
     "KG-TR-FICHA25-CORR-001-R3-03-MANUAL-01-AUTHORIZE",
     "KG-TR-FICHA25-CORR-001-R3-03-MANUAL-01-RESERVE_MANUAL",
     "KG-TR-FICHA25-CORR-001-R1-05-MANUAL-01-HUMAN_RESULT",
-    "KG-TR-FICHA25-CORR-001-R1-05-MANUAL-01-RELEASE"
+    "KG-TR-FICHA25-CORR-001-R1-05-MANUAL-01-RELEASE",
+    "P007-B20-RECOVERY-REPLAY",
+    "KG-P007-001-B20-SRC-DIRECT-01-AUTHORIZE",
+    "KG-P007-001-B20-SRC-DIRECT-01-RESERVE_DIRECT",
+    "KG-P007-001-B20-SRC-DIRECT-01-START_DIRECT",
+    "KG-P007-001-B20-SRC-DIRECT-01-RESULT",
+    "KG-P007-001-B20-SRC-DIRECT-01-VERIFY",
+    "KG-P007-001-B20-SRC-DIRECT-01-RELEASE",
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-AUTHORIZE",
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-RESERVE_MANUAL"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -33234,7 +33266,52 @@
       "fingerprint": "a853b2f9b729eabb940e34cf26faadc6842827b2d1a8f299b87b6f8ccdb6cd6e",
       "revision": 4753,
       "boardId": "KG-TR-FICHA25-CORR-001"
+    },
+    "P007-B20-RECOVERY-REPLAY": {
+      "fingerprint": "ce4247a836b0c28015298403bf172e0132a826adfe7889b859f7c3ae4b24620a",
+      "revision": 4754,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-AUTHORIZE": {
+      "fingerprint": "1704ddb35853975984f9f2f14663591191dc70cc8948729c670c12deee49f9a7",
+      "revision": 4755,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "748419e27b7f04aade8fdec561e684cd824a5bcd13e2f141a966e0a2d4c03234",
+      "revision": 4756,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-START_DIRECT": {
+      "fingerprint": "66ac833d6a5ef6dce3507baa78e225e5ec7243d61bc4fde2ff5165099c02f8e0",
+      "revision": 4757,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-RESULT": {
+      "fingerprint": "3f7345a0c560a9221843bc43f46e3dd2f4841a4c3d823239dd7379f52bd10d3a",
+      "revision": 4758,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-VERIFY": {
+      "fingerprint": "166a8b95b3cbfce9c7620b7cb09ef86125701d05116c2126c6b46ef837b5daf4",
+      "revision": 4759,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B20-SRC-DIRECT-01-RELEASE": {
+      "fingerprint": "22d49eb5056684d456e892e842bdbf4cf90d60af8e1d7dbcc7077f883c591afe",
+      "revision": 4760,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "e4aafd7072776c97785d2393cc195706d13571f1cdb46866751b704e8a826ab0",
+      "revision": 4761,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "9ad4e0a1bcd0d001402617a92c228c8de7aa12d56dc9006b31e17c941a82c80f",
+      "revision": 4762,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2026-12-31T11:49:59.262Z"
+  "updatedAt": "2026-12-31T11:50:39.907Z"
 }
