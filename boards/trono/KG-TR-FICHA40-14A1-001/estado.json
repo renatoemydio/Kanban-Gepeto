@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 287,
+  "revision": 293,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -294,7 +294,13 @@
     "KG-TR-FICHA40-14A1-001-A07-03-DIRECT-INTEGRATION-01-START_DIRECT",
     "KG-TR-FICHA40-14A1-001-A07-03-DIRECT-INTEGRATION-01-RESULT",
     "KG-TR-FICHA40-14A1-001-A07-03-DIRECT-INTEGRATION-01-VERIFY",
-    "KG-TR-FICHA40-14A1-001-A07-03-DIRECT-INTEGRATION-01-RELEASE"
+    "KG-TR-FICHA40-14A1-001-A07-03-DIRECT-INTEGRATION-01-RELEASE",
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-AUTHORIZE",
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-RESERVE_DIRECT",
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-START_DIRECT",
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-RESULT",
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-VERIFY",
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-RELEASE"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -1440,6 +1446,30 @@
     "KG-TR-FICHA40-14A1-001-A07-03-DIRECT-INTEGRATION-01-RELEASE": {
       "fingerprint": "d3eba3111a54bc5b33679d5c9bd021056f9074731bf45bce4664a3b0490433e0",
       "revision": 287
+    },
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-AUTHORIZE": {
+      "fingerprint": "7475ae2d4352af2a0078ea116377bf70d66ce72cb47567a7e0712da42426cec7",
+      "revision": 288
+    },
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "38a428b8fd72458bdbb1133ecb37f188ef5a0c36a70bbd9e1bd3a95bb536195a",
+      "revision": 289
+    },
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-START_DIRECT": {
+      "fingerprint": "c361a8b776de2a846361a2f4a8319b6b8bfea99d930e551103a4bfa052ab82b8",
+      "revision": 290
+    },
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-RESULT": {
+      "fingerprint": "76e625c76aab0be39536cd0b249844786c241964ab24a34cd876bf2f33affd77",
+      "revision": 291
+    },
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-VERIFY": {
+      "fingerprint": "57bbb42e34db8dc7b70af30045188c13c127a72b9cbe71f1185954bba6967af4",
+      "revision": 292
+    },
+    "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01-RELEASE": {
+      "fingerprint": "f251ab7ea924964437bfc24fd302be785b9a3e347043766c6e09d879210ca24a",
+      "revision": 293
     }
   },
   "tasks": {
@@ -3788,12 +3818,16 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/A08-01.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "75c6dfaa0d9a2f7054536f03d7712600fdda6645",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A08-01.json",
+        "blob": "c743cae15e1c0efa12498328672d8f472f2930ae"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -3817,6 +3851,26 @@
           "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
           "Sem Work automático; respeitar premissas, locks, autorização e CAS."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "scope": "FICHA40_14A1_DIAGNOSTICO"
+      },
+      "runId": "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01",
+      "reservedAt": "2026-12-31T02:20:03.181Z",
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "verification": {
+        "commit": "75c6dfaa0d9a2f7054536f03d7712600fdda6645",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A08-01.json",
+        "blob": "c743cae15e1c0efa12498328672d8f472f2930ae"
+      },
+      "releasedRunId": "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01",
+      "releaseProof": {
+        "commit": "75c6dfaa0d9a2f7054536f03d7712600fdda6645",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A08-01.json",
+        "blob": "c743cae15e1c0efa12498328672d8f472f2930ae",
+        "runId": "KG-TR-FICHA40-14A1-001-A08-01-DIRECT-01",
+        "outcome": "FINISHED"
       }
     },
     "A08-02": {
@@ -5510,7 +5564,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T02:13:26.054Z",
+  "updatedAt": "2026-12-31T02:20:03.181Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {

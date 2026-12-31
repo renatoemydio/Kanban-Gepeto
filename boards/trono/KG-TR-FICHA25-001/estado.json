@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3217,
+  "revision": 3220,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3223,7 +3223,10 @@
     "KG-TR-FICHA25-001-G04-P08-S12-02-01-RENEW-V21-20261230-2250",
     "KG-TR-FICHA25-001-G04-P08-DM02-01-01-RESULT",
     "KG-TR-FICHA25-001-G04-P08-DM02-01-01-VERIFY",
-    "KG-TR-FICHA25-001-G04-P08-DM02-01-01-RELEASE"
+    "KG-TR-FICHA25-001-G04-P08-DM02-01-01-RELEASE",
+    "KG-TR-FICHA25-001-G04-P08-S12-02-01-HUMAN_RESULT",
+    "KG-TR-FICHA25-001-G04-P08-S12-02-01-RELEASE",
+    "KG-TR-FICHA25-001-G05-P13-02-MANUAL-01-RESERVE_MANUAL"
   ],
   "tasks": {
     "A00": {
@@ -44547,10 +44550,10 @@
       "requiresIndependentReviewer": true,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/G05-P13-02.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -44582,7 +44585,9 @@
       "authorization": {
         "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
         "scope": "FICHA25_IMPLEMENTATION_APPROVED"
-      }
+      },
+      "runId": "KG-TR-FICHA25-001-G05-P13-02-MANUAL-01",
+      "reservedAt": "2026-12-31T02:20:03.181Z"
     },
     "G04-P07-01": {
       "id": "G04-P07-01",
@@ -45337,9 +45342,13 @@
       "attempts": 1,
       "contractPath": "tarefas/G04-P08-S12-02.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "75c6dfaa0d9a2f7054536f03d7712600fdda6645",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-S12-02.json",
+        "blob": "36b362695479969ee81712c232751ba293fc84ea"
+      },
       "lockKeys": [
         "resource:private:FICHA25-IMPLEMENTATION:branch",
         "resource:private:FICHA25-TEST:isolated"
@@ -45372,7 +45381,26 @@
         "scope": "FICHA25_IMPLEMENTATION_APPROVED"
       },
       "runId": "KG-TR-FICHA25-001-G04-P08-S12-02-01",
-      "reservedAt": "2026-12-30T23:52:50.367Z"
+      "reservedAt": "2026-12-30T23:52:50.367Z",
+      "verification": {
+        "commit": "75c6dfaa0d9a2f7054536f03d7712600fdda6645",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-S12-02.json",
+        "blob": "36b362695479969ee81712c232751ba293fc84ea"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "version": "1",
+        "blob": "36b362695479969ee81712c232751ba293fc84ea",
+        "runId": "KG-TR-FICHA25-001-G04-P08-S12-02-01"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-G04-P08-S12-02-01",
+      "releaseProof": {
+        "commit": "75c6dfaa0d9a2f7054536f03d7712600fdda6645",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G04-P08-S12-02.json",
+        "blob": "36b362695479969ee81712c232751ba293fc84ea",
+        "runId": "KG-TR-FICHA25-001-G04-P08-S12-02-01",
+        "outcome": "FINISHED"
+      }
     },
     "G04-P08-DM02-02": {
       "id": "G04-P08-DM02-02",
@@ -45645,7 +45673,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T02:05:49.828Z",
+  "updatedAt": "2026-12-31T02:20:03.181Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -58506,6 +58534,18 @@
     "KG-TR-FICHA25-001-G04-P08-DM02-01-01-RELEASE": {
       "fingerprint": "70a44b5caf39645c2ee8af13932283126cffd4691837fb2ff8a7e693fc28e096",
       "revision": 3217
+    },
+    "KG-TR-FICHA25-001-G04-P08-S12-02-01-HUMAN_RESULT": {
+      "fingerprint": "9675803b6ca4ff7b37f12823776eefbd8cec90a0d3cbb01dc2033c96b6e62035",
+      "revision": 3218
+    },
+    "KG-TR-FICHA25-001-G04-P08-S12-02-01-RELEASE": {
+      "fingerprint": "3d655d8a8d0bae99a75531f405e883510e3417cda466d14db8344296490199f5",
+      "revision": 3219
+    },
+    "KG-TR-FICHA25-001-G05-P13-02-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "8aacdefd5a11b81a7680cf4a21245860476ee48331867b5f16900dc75538f0cd",
+      "revision": 3220
     }
   },
   "planExpansions": [
