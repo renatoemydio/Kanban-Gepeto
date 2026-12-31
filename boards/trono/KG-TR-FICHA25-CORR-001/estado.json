@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-CORR-001",
   "projectId": "trono",
-  "revision": 154,
+  "revision": 157,
   "status": "ATIVO",
   "activationBlocked": false,
   "scopeGuardRequired": true,
@@ -164,7 +164,10 @@
     "KG-TR-FICHA25-CORR-001-R4-05-MANUAL-01-RELEASE",
     "KG-TR-FICHA25-CORR-001-R4-06-MANUAL-01-RENEW",
     "KG-TR-FICHA25-CORR-001-R4-06-MANUAL-01-HUMAN_RESULT",
-    "KG-TR-FICHA25-CORR-001-R4-06-MANUAL-01-RELEASE"
+    "KG-TR-FICHA25-CORR-001-R4-06-MANUAL-01-RELEASE",
+    "KG-TR-FICHA25-CORR-001-R4-08-DIRECT-01-AUTHORIZE",
+    "KG-TR-FICHA25-CORR-001-R4-08-DIRECT-01-RESERVE_DIRECT",
+    "KG-TR-FICHA25-CORR-001-R4-08-DIRECT-01-START_DIRECT"
   ],
   "eventReceipts": {
     "KG-TR-FICHA25-CORR-001-BOARD-REGISTER_SCOPE-01": {
@@ -782,6 +785,18 @@
     "KG-TR-FICHA25-CORR-001-R4-06-MANUAL-01-RELEASE": {
       "fingerprint": "513900638a2adbf872cbdb5651e343dfd14d8d9d75d452a34068480913fb29f8",
       "revision": 154
+    },
+    "KG-TR-FICHA25-CORR-001-R4-08-DIRECT-01-AUTHORIZE": {
+      "fingerprint": "10019865a333837e8fc5bd19946d0b6dfcfe281b89976948d7cde3e7e828497a",
+      "revision": 155
+    },
+    "KG-TR-FICHA25-CORR-001-R4-08-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "79d25c9eb8733c650cfd966b197e446ba61103336d8bf9705fd155099ff9cd20",
+      "revision": 156
+    },
+    "KG-TR-FICHA25-CORR-001-R4-08-DIRECT-01-START_DIRECT": {
+      "fingerprint": "a3b422801381edc6a11bdc2452cc1102d27192eff7ae7d145efbc5119b01905d",
+      "revision": 157
     }
   },
   "tasks": {
@@ -4316,10 +4331,10 @@
       "requiresIndependentReviewer": true,
       "version": "1",
       "priority": 96,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/R4-08.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -4349,7 +4364,14 @@
           "Este gate documental exige RESERVE_DIRECT ou RESERVE_INTERNAL e VERIFY com independentProof real, identificado e distinto do produtor; HUMAN_RESULT ou relato do produtor não substituem revisão."
         ]
       },
-      "executorPolicyHint": "RESERVE_DIRECT or RESERVE_INTERNAL; VERIFY with independentProof for real independent reviewer; no external chat unless genuine need, Instant only"
+      "executorPolicyHint": "RESERVE_DIRECT or RESERVE_INTERNAL; VERIFY with independentProof for real independent reviewer; no external chat unless genuine need, Instant only",
+      "authorization": {
+        "receiptId": "AUTH-F25-CORRECTIVE-20261231-0813",
+        "scope": "F25_CORRECTIVE_IMPLEMENTATION"
+      },
+      "runId": "KG-TR-FICHA25-CORR-001-R4-08-DIRECT-01",
+      "reservedAt": "2026-12-31T22:41:18.041Z",
+      "actualExecutor": "DIRECT_COORDINATOR"
     },
     "R5-01": {
       "id": "R5-01",
@@ -6663,7 +6685,7 @@
     "exceptions": {},
     "history": []
   },
-  "updatedAt": "2026-12-31T22:40:58.997Z",
+  "updatedAt": "2026-12-31T22:41:18.041Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {
