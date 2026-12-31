@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 159,
+  "revision": 161,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -165,7 +165,9 @@
     "KG-P007-001-B20-SRC-DIRECT-01-VERIFY",
     "KG-P007-001-B20-SRC-DIRECT-01-RELEASE",
     "KG-P007-001-FP01-REPLAY-MANUAL-01-AUTHORIZE",
-    "KG-P007-001-FP01-REPLAY-MANUAL-01-RESERVE_MANUAL"
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-RESERVE_MANUAL",
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-HUMAN_RESULT",
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-RELEASE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -795,6 +797,14 @@
     "KG-P007-001-FP01-REPLAY-MANUAL-01-RESERVE_MANUAL": {
       "fingerprint": "9ad4e0a1bcd0d001402617a92c228c8de7aa12d56dc9006b31e17c941a82c80f",
       "revision": 159
+    },
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-HUMAN_RESULT": {
+      "fingerprint": "59b8c4817a531a432f047a6b209948d82b1f883b4f6b768e3e40d7b37848d40c",
+      "revision": 160
+    },
+    "KG-P007-001-FP01-REPLAY-MANUAL-01-RELEASE": {
+      "fingerprint": "6072eeffa7796d5f196c39b0aaff2d93c83f2db8ee927791028b629b75d87bf8",
+      "revision": 161
     }
   },
   "tasks": {
@@ -8056,9 +8066,13 @@
       }
     },
     "FP01-REPLAY": {
-      "evidence": null,
+      "evidence": {
+        "commit": "3c807c6b9e8a6a612c663759a653ef4b1c6a3333",
+        "path": "boards/p007/KG-P007-001/evidencias/FP01-REPLAY.json",
+        "blob": "6333fe4c500449057ae3e5c87945e5439e655111"
+      },
       "description": "Verificar reaplicacao isolada da correcao privada ja autorizada na fonte recuperada, sem escrever no repositorio oficial ou publicar.",
-      "status": "RESERVADA",
+      "status": "CONCLUIDA",
       "criteria": "Delta focal original e testes sinteticos, preservar limite de origem e demais gates; revisao independente.",
       "acceptance": null,
       "triggerSatisfied": true,
@@ -8102,10 +8116,29 @@
         "scope": "P007_SCOPE_FP01_PRIVATE"
       },
       "runId": "KG-P007-001-FP01-REPLAY-MANUAL-01",
-      "reservedAt": "2026-12-31T11:50:39.907Z"
+      "reservedAt": "2026-12-31T11:50:39.907Z",
+      "verification": {
+        "commit": "3c807c6b9e8a6a612c663759a653ef4b1c6a3333",
+        "path": "boards/p007/KG-P007-001/evidencias/FP01-REPLAY.json",
+        "blob": "6333fe4c500449057ae3e5c87945e5439e655111"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-P007-FP01-PRIVATE-20261230-2321",
+        "version": "1",
+        "blob": "6333fe4c500449057ae3e5c87945e5439e655111",
+        "runId": "KG-P007-001-FP01-REPLAY-MANUAL-01"
+      },
+      "releasedRunId": "KG-P007-001-FP01-REPLAY-MANUAL-01",
+      "releaseProof": {
+        "commit": "3c807c6b9e8a6a612c663759a653ef4b1c6a3333",
+        "path": "boards/p007/KG-P007-001/evidencias/FP01-REPLAY.json",
+        "blob": "6333fe4c500449057ae3e5c87945e5439e655111",
+        "runId": "KG-P007-001-FP01-REPLAY-MANUAL-01",
+        "outcome": "FINISHED"
+      }
     }
   },
-  "updatedAt": "2026-12-31T11:50:39.907Z",
+  "updatedAt": "2026-12-31T11:54:21.085Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
