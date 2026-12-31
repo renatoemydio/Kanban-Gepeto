@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3379,
+  "revision": 3383,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3385,7 +3385,11 @@
     "KG-TR-FICHA25-001-I02-V2-DIRECT-01-RESULT",
     "KG-TR-FICHA25-001-I02-V2-DIRECT-01-VERIFY",
     "KG-TR-FICHA25-001-I02-V2-DIRECT-01-RELEASE",
-    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-ACCEPT"
+    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-ACCEPT",
+    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-REOPEN",
+    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-SATISFY_TRIGGER",
+    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-HUMAN_RESULT",
+    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-ACCEPT"
   ],
   "tasks": {
     "A00": {
@@ -9492,16 +9496,16 @@
       "authorizationScope": "FICHA25_PUBLISH_APPROVED",
       "requiresAcceptance": true,
       "requiresIndependentReviewer": false,
-      "version": "1",
+      "version": "2",
       "priority": 50,
       "attempts": 0,
       "contractPath": "tarefas/J00.json",
-      "authorized": false,
-      "status": "BLOQUEADA",
+      "authorized": true,
+      "status": "CONCLUIDA",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "EXPLICIT_RELEASE_ACCEPTANCE",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "KG",
@@ -9533,6 +9537,22 @@
           "humanReceipt": null,
           "checkpoints": [],
           "rejection": null
+        },
+        {
+          "actualExecutor": null,
+          "auxRef": null,
+          "independentProof": null,
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
         }
       ],
       "invalidation": {
@@ -9547,8 +9567,35 @@
           "scope": "AUDIT_2_5_DIAGNOSTIC"
         }
       },
-      "blockedFrom": "INVALIDADA",
-      "blockReason": "DEPENDENCIA_INVALIDADA"
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-J00-ACEITE-20261231-0727",
+        "scope": "FICHA25_PUBLISH_APPROVED"
+      },
+      "triggerProof": {
+        "commit": "22bc423620026a61b0dee3f79dc05731bee5aab7",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/J00.json",
+        "blob": "da40180d7f8da58bfc098c6dc6abc655e1b42cd9"
+      },
+      "evidence": {
+        "commit": "22bc423620026a61b0dee3f79dc05731bee5aab7",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/J00.json",
+        "blob": "da40180d7f8da58bfc098c6dc6abc655e1b42cd9"
+      },
+      "verification": {
+        "commit": "22bc423620026a61b0dee3f79dc05731bee5aab7",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/J00.json",
+        "blob": "da40180d7f8da58bfc098c6dc6abc655e1b42cd9"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-FICHA25-J00-ACEITE-20261231-0727",
+        "version": "2",
+        "blob": "da40180d7f8da58bfc098c6dc6abc655e1b42cd9"
+      },
+      "approval": {
+        "receiptId": "AUTH-FICHA25-J00-ACEITE-20261231-0727",
+        "version": "2",
+        "blob": "da40180d7f8da58bfc098c6dc6abc655e1b42cd9"
+      }
     },
     "J01": {
       "id": "J01",
@@ -47663,7 +47710,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T06:22:12.574Z",
+  "updatedAt": "2026-12-31T10:28:34.258Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -61172,6 +61219,22 @@
     "KG-TR-FICHA25-001-I02-V2-DIRECT-01-ACCEPT": {
       "fingerprint": "bfebac3cb939f8bb29fa0d8237dfbb6dc0b47fd02c8e7361174357eb9cb21120",
       "revision": 3379
+    },
+    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-REOPEN": {
+      "fingerprint": "e6deafb220da1970e4b144be17652a7a817371ba46889e03433afb23289cc691",
+      "revision": 3380
+    },
+    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-SATISFY_TRIGGER": {
+      "fingerprint": "dc1560f0dc82066c348ab87e219e2389eb804fcbd0fe103d79e9f96923e3691d",
+      "revision": 3381
+    },
+    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-HUMAN_RESULT": {
+      "fingerprint": "857b2d1ddedde9e482b77a3d94f9ded3d9819de136262274c3131eef06381e3a",
+      "revision": 3382
+    },
+    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-ACCEPT": {
+      "fingerprint": "d42182150625eeded098201635ba160e0484b9faea7334eb8f1c93316908cbc7",
+      "revision": 3383
     }
   },
   "planExpansions": [
