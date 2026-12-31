@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 94,
+  "revision": 109,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -100,7 +100,22 @@
     "KG-P007-001-B13-01-AUTHORIZE",
     "KG-P007-001-B13-01-RESERVE_MANUAL",
     "KG-P007-001-B13-01-RECONCILE_ABORT",
-    "KG-P007-001-B13-01-RELEASE"
+    "KG-P007-001-B13-01-RELEASE",
+    "KG-P007-001-DX-01-EXTEND_PLAN",
+    "KG-P007-001-DX01-01-AUTHORIZE",
+    "KG-P007-001-DX01-01-RESERVE",
+    "KG-P007-001-DX02-01-AUTHORIZE",
+    "KG-P007-001-DX02-01-RESERVE",
+    "KG-P007-001-DX03-01-AUTHORIZE",
+    "KG-P007-001-DX03-01-RESERVE",
+    "KG-P007-001-DX04-01-AUTHORIZE",
+    "KG-P007-001-DX04-01-RESERVE",
+    "KG-P007-001-DX05-01-AUTHORIZE",
+    "KG-P007-001-DX05-01-RESERVE",
+    "KG-P007-001-DX06-01-AUTHORIZE",
+    "KG-P007-001-DX06-01-RESERVE",
+    "KG-P007-001-DX07-01-AUTHORIZE",
+    "KG-P007-001-DX07-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -470,6 +485,66 @@
     "KG-P007-001-B13-01-RELEASE": {
       "fingerprint": "c6f9b9e5b894a5896f809ba73db6d771e35c73025f325b09f5f5b80ed92de30d",
       "revision": 94
+    },
+    "KG-P007-001-DX-01-EXTEND_PLAN": {
+      "fingerprint": "70f54b2bcc131ff8d39404eb275fb1f768da0c49228d08be8f31c2ad15db0732",
+      "revision": 95
+    },
+    "KG-P007-001-DX01-01-AUTHORIZE": {
+      "fingerprint": "c45c15ee4833510416c01a27728eb22fa936cebb9be6281e12a6b82c2d8460d9",
+      "revision": 96
+    },
+    "KG-P007-001-DX01-01-RESERVE": {
+      "fingerprint": "5b2e1d073769b52af8b4994569b0ecc976cedf10da76357bb29889760b20bf62",
+      "revision": 97
+    },
+    "KG-P007-001-DX02-01-AUTHORIZE": {
+      "fingerprint": "c401136ed9ed532788f68e90c888f331db66445aac51bf5ede897f2bbeabc1f1",
+      "revision": 98
+    },
+    "KG-P007-001-DX02-01-RESERVE": {
+      "fingerprint": "5e0aea51fadbdd829cc32d9a02abeab6cf9e3bac4e0a52989a31805fdebf895a",
+      "revision": 99
+    },
+    "KG-P007-001-DX03-01-AUTHORIZE": {
+      "fingerprint": "fe3d8b6f3ddafb401a1ef733ae249d91f4ce87fab01f05c627ce6e81666fbf0d",
+      "revision": 100
+    },
+    "KG-P007-001-DX03-01-RESERVE": {
+      "fingerprint": "d36f3fbe93e39cf5f6b5f3ab8917a441bd7bf39d1149b11c307e7f02ee3a3e2b",
+      "revision": 101
+    },
+    "KG-P007-001-DX04-01-AUTHORIZE": {
+      "fingerprint": "c1514ccf9aa7ab4fb79978f245427def6b4045156e6787659cb991516b79764d",
+      "revision": 102
+    },
+    "KG-P007-001-DX04-01-RESERVE": {
+      "fingerprint": "6bf8760f6582d6aa5a8a494d4ac78a29bd205ba4b6c2c7de2459cda3b98201da",
+      "revision": 103
+    },
+    "KG-P007-001-DX05-01-AUTHORIZE": {
+      "fingerprint": "c808c3d85a162b9199c763f6c8adfd266700542c810fd9b9dea247012a7318f1",
+      "revision": 104
+    },
+    "KG-P007-001-DX05-01-RESERVE": {
+      "fingerprint": "a511dacbe087e41cc0a033302963a0d4e8ecb2296c3b3b9f99cd4503f6757a93",
+      "revision": 105
+    },
+    "KG-P007-001-DX06-01-AUTHORIZE": {
+      "fingerprint": "22e1d76b5d1c71da3c187dd7ef8a1808436d85522dfc66c53ef32523bb627481",
+      "revision": 106
+    },
+    "KG-P007-001-DX06-01-RESERVE": {
+      "fingerprint": "8f3f85144e5549d0616d7d1104aa189d7fb722d0168e7809ce03079fb2179657",
+      "revision": 107
+    },
+    "KG-P007-001-DX07-01-AUTHORIZE": {
+      "fingerprint": "a4505ed754adf1959d09056ea42fc88d854953d78850b0d1061aa2d44b29fabd",
+      "revision": 108
+    },
+    "KG-P007-001-DX07-01-RESERVE": {
+      "fingerprint": "a371c836e556561c3560c8de5c9e56356f184e09502a66d8506fabbe5b74de6a",
+      "revision": 109
     }
   },
   "tasks": {
@@ -2163,7 +2238,8 @@
         "B15",
         "B18",
         "B20",
-        "A08"
+        "A08",
+        "DX08"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:B21:CONTRACT"
@@ -7041,9 +7117,400 @@
         "runId": "KG-P007-001-A08-R-01",
         "outcome": "FINISHED"
       }
+    },
+    "DX01": {
+      "id": "DX01",
+      "title": "Cartão DX01",
+      "description": "Executar diagnóstico privado correspondente a PRIVATE_MAPPING:KG-P007-001:DX01:CONTRACT; somente leitura.",
+      "criteria": "Prova privada de diagnóstico; atestação pública opaca; nenhuma execução ou homologação real.",
+      "dependsOn": [
+        "A08",
+        "B05"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:DX01:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_DX01",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 99,
+      "attempts": 1,
+      "contractPath": "tarefas/DX01.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "restrictions": [
+          "Somente diagnóstico; sem execução de fases posteriores, coleta externa, mutação de produção ou publicação.",
+          "Nenhum dado privado ou vínculo resolvível ao público."
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:DX01:PROOF",
+          "boards/p007/KG-P007-001/evidencias/DX01.json"
+        ],
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:DX01:CONTRACT"
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-DIAGNOSTIC-FIRST-20261230-2058",
+        "scope": "P007_SCOPE_DX01"
+      },
+      "runId": "KG-P007-001-DX01-01",
+      "reservedAt": "2026-12-31T00:00:01.366Z"
+    },
+    "DX02": {
+      "id": "DX02",
+      "title": "Cartão DX02",
+      "description": "Executar diagnóstico privado correspondente a PRIVATE_MAPPING:KG-P007-001:DX02:CONTRACT; somente leitura.",
+      "criteria": "Prova privada de diagnóstico; atestação pública opaca; nenhuma execução ou homologação real.",
+      "dependsOn": [
+        "A08",
+        "B05"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:DX02:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_DX02",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "contractPath": "tarefas/DX02.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "restrictions": [
+          "Somente diagnóstico; sem execução de fases posteriores, coleta externa, mutação de produção ou publicação.",
+          "Nenhum dado privado ou vínculo resolvível ao público."
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:DX02:PROOF",
+          "boards/p007/KG-P007-001/evidencias/DX02.json"
+        ],
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:DX02:CONTRACT"
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-DIAGNOSTIC-FIRST-20261230-2058",
+        "scope": "P007_SCOPE_DX02"
+      },
+      "runId": "KG-P007-001-DX02-01",
+      "reservedAt": "2026-12-31T00:00:01.366Z"
+    },
+    "DX03": {
+      "id": "DX03",
+      "title": "Cartão DX03",
+      "description": "Executar diagnóstico privado correspondente a PRIVATE_MAPPING:KG-P007-001:DX03:CONTRACT; somente leitura.",
+      "criteria": "Prova privada de diagnóstico; atestação pública opaca; nenhuma execução ou homologação real.",
+      "dependsOn": [
+        "A08",
+        "B05"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:DX03:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_DX03",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 97,
+      "attempts": 1,
+      "contractPath": "tarefas/DX03.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "restrictions": [
+          "Somente diagnóstico; sem execução de fases posteriores, coleta externa, mutação de produção ou publicação.",
+          "Nenhum dado privado ou vínculo resolvível ao público."
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:DX03:PROOF",
+          "boards/p007/KG-P007-001/evidencias/DX03.json"
+        ],
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:DX03:CONTRACT"
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-DIAGNOSTIC-FIRST-20261230-2058",
+        "scope": "P007_SCOPE_DX03"
+      },
+      "runId": "KG-P007-001-DX03-01",
+      "reservedAt": "2026-12-31T00:00:01.366Z"
+    },
+    "DX04": {
+      "id": "DX04",
+      "title": "Cartão DX04",
+      "description": "Executar diagnóstico privado correspondente a PRIVATE_MAPPING:KG-P007-001:DX04:CONTRACT; somente leitura.",
+      "criteria": "Prova privada de diagnóstico; atestação pública opaca; nenhuma execução ou homologação real.",
+      "dependsOn": [
+        "A08",
+        "B05"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:DX04:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_DX04",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "contractPath": "tarefas/DX04.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "restrictions": [
+          "Somente diagnóstico; sem execução de fases posteriores, coleta externa, mutação de produção ou publicação.",
+          "Nenhum dado privado ou vínculo resolvível ao público."
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:DX04:PROOF",
+          "boards/p007/KG-P007-001/evidencias/DX04.json"
+        ],
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:DX04:CONTRACT"
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-DIAGNOSTIC-FIRST-20261230-2058",
+        "scope": "P007_SCOPE_DX04"
+      },
+      "runId": "KG-P007-001-DX04-01",
+      "reservedAt": "2026-12-31T00:00:01.366Z"
+    },
+    "DX05": {
+      "id": "DX05",
+      "title": "Cartão DX05",
+      "description": "Executar diagnóstico privado correspondente a PRIVATE_MAPPING:KG-P007-001:DX05:CONTRACT; somente leitura.",
+      "criteria": "Prova privada de diagnóstico; atestação pública opaca; nenhuma execução ou homologação real.",
+      "dependsOn": [
+        "A08",
+        "B05"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:DX05:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_DX05",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 95,
+      "attempts": 1,
+      "contractPath": "tarefas/DX05.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "restrictions": [
+          "Somente diagnóstico; sem execução de fases posteriores, coleta externa, mutação de produção ou publicação.",
+          "Nenhum dado privado ou vínculo resolvível ao público."
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:DX05:PROOF",
+          "boards/p007/KG-P007-001/evidencias/DX05.json"
+        ],
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:DX05:CONTRACT"
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-DIAGNOSTIC-FIRST-20261230-2058",
+        "scope": "P007_SCOPE_DX05"
+      },
+      "runId": "KG-P007-001-DX05-01",
+      "reservedAt": "2026-12-31T00:00:01.366Z"
+    },
+    "DX06": {
+      "id": "DX06",
+      "title": "Cartão DX06",
+      "description": "Executar diagnóstico privado correspondente a PRIVATE_MAPPING:KG-P007-001:DX06:CONTRACT; somente leitura.",
+      "criteria": "Prova privada de diagnóstico; atestação pública opaca; nenhuma execução ou homologação real.",
+      "dependsOn": [
+        "A08",
+        "B05"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:DX06:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_DX06",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 94,
+      "attempts": 1,
+      "contractPath": "tarefas/DX06.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "restrictions": [
+          "Somente diagnóstico; sem execução de fases posteriores, coleta externa, mutação de produção ou publicação.",
+          "Nenhum dado privado ou vínculo resolvível ao público."
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:DX06:PROOF",
+          "boards/p007/KG-P007-001/evidencias/DX06.json"
+        ],
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:DX06:CONTRACT"
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-DIAGNOSTIC-FIRST-20261230-2058",
+        "scope": "P007_SCOPE_DX06"
+      },
+      "runId": "KG-P007-001-DX06-01",
+      "reservedAt": "2026-12-31T00:00:01.366Z"
+    },
+    "DX07": {
+      "id": "DX07",
+      "title": "Cartão DX07",
+      "description": "Executar diagnóstico privado correspondente a PRIVATE_MAPPING:KG-P007-001:DX07:CONTRACT; somente leitura.",
+      "criteria": "Prova privada de diagnóstico; atestação pública opaca; nenhuma execução ou homologação real.",
+      "dependsOn": [
+        "A08",
+        "B05"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:DX07:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_DX07",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 93,
+      "attempts": 1,
+      "contractPath": "tarefas/DX07.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "restrictions": [
+          "Somente diagnóstico; sem execução de fases posteriores, coleta externa, mutação de produção ou publicação.",
+          "Nenhum dado privado ou vínculo resolvível ao público."
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:DX07:PROOF",
+          "boards/p007/KG-P007-001/evidencias/DX07.json"
+        ],
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:DX07:CONTRACT"
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-DIAGNOSTIC-FIRST-20261230-2058",
+        "scope": "P007_SCOPE_DX07"
+      },
+      "runId": "KG-P007-001-DX07-01",
+      "reservedAt": "2026-12-31T00:00:01.366Z"
+    },
+    "DX08": {
+      "id": "DX08",
+      "title": "Cartão DX08",
+      "description": "Executar diagnóstico privado correspondente a PRIVATE_MAPPING:KG-P007-001:DX08:CONTRACT; somente leitura.",
+      "criteria": "Prova privada de diagnóstico; atestação pública opaca; nenhuma execução ou homologação real.",
+      "dependsOn": [
+        "DX01",
+        "DX02",
+        "DX03",
+        "DX04",
+        "DX05",
+        "DX06",
+        "DX07"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:DX08:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_DX08",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 92,
+      "attempts": 0,
+      "contractPath": "tarefas/DX08.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "restrictions": [
+          "Somente diagnóstico; sem execução de fases posteriores, coleta externa, mutação de produção ou publicação.",
+          "Nenhum dado privado ou vínculo resolvível ao público."
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:DX08:PROOF",
+          "boards/p007/KG-P007-001/evidencias/DX08.json"
+        ],
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:DX08:CONTRACT"
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-30T23:55:38.192Z",
+  "updatedAt": "2026-12-31T00:00:01.366Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -7086,6 +7553,40 @@
           "A06",
           "A07",
           "A08-R"
+        ]
+      }
+    },
+    {
+      "eventKey": "KG-P007-001-DX-01-EXTEND_PLAN",
+      "proof": {
+        "commit": "b13a3fc978194c8957977a4244163f2723ae4896",
+        "path": "boards/p007/KG-P007-001/evidencias/DX-REORDER.json",
+        "blob": "f203a9824e75f8ec8c9587554722b1117096e46c"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-DIAGNOSTIC-FIRST-20261230-2058",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "DX01",
+        "DX02",
+        "DX03",
+        "DX04",
+        "DX05",
+        "DX06",
+        "DX07",
+        "DX08"
+      ],
+      "dependencyUpdates": {
+        "B21": [
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B18",
+          "B20",
+          "A08",
+          "DX08"
         ]
       }
     }
