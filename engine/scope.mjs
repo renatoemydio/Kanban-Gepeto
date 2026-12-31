@@ -7,6 +7,9 @@ const own=(o,k)=>Object.hasOwn(o||{},k), clone=x=>JSON.parse(JSON.stringify(x));
 const proof=x=>map(x)&&['commit','path','blob'].every(k=>txt(x[k]))&&/^[a-f0-9]{64}$/.test(x.sha256||'');
 const locatorSame=(a,b)=>a&&b&&['commit','path','blob'].every(k=>txt(a[k])&&a[k]===b[k]);
 const same=(a,b)=>proof(a)&&proof(b)&&locatorSame(a,b)&&a.sha256===b.sha256;
+const distinctLocators=xs=>xs.every((a,i)=>xs.slice(i+1).every(b=>!locatorSame(a,b)));
+// Repeated exact locations may cite the same bytes, never contradictory SHA values.
+const coherentProofs=x=>{const seen=new Map();const visit=v=>{if(proof(v)){const k=JSON.stringify([v.commit,v.path,v.blob]),h=seen.get(k);if(h!==undefined&&h!==v.sha256)return false;seen.set(k,v.sha256)}return !map(v)&&!Array.isArray(v)||Object.values(v).every(visit)};return visit(x)};
 const taskSame=(a,b)=>a&&b&&['commit','path','blob'].every(k=>txt(a[k])&&a[k]===b[k])&&(a.sha256===undefined||a.sha256===b.sha256);
 // A guarded MANUAL task that declares independent review must carry that review
 // on its actual result transition, not just a generic human/authorization receipt.
@@ -19,7 +22,7 @@ export function guardedManualReviewOK(t,e){
     same(e.evidence,e.verification)&&same(e.evidence,p.reviewedEvidence)&&
     txt(p.producerRef)&&txt(p.reviewerRef)&&p.producerRef!==p.reviewerRef&&
     proof(p.producerIdentityProof)&&proof(p.reviewerIdentityProof)&&
-    [e.evidence,p,p.producerIdentityProof,p.reviewerIdentityProof].every((a,i,all)=>all.slice(i+1).every(b=>!locatorSame(a,b)))&&
+    distinctLocators([e.evidence,p,p.producerIdentityProof,p.reviewerIdentityProof])&&
     p.verdict==='PASS';
 }
 
@@ -46,18 +49,18 @@ function baselineOK(s,b,requireCurrentTasks=false){
     for(const [tid,v] of Object.entries(r.tasks))req(own(s.tasks,tid)&&txt(v)&&(!requireCurrentTasks||s.tasks[tid].version===v),'unknown task or version: '+id+'/'+tid);
   }
   const c=b.completenessReview;
-  req(txt(b.preparerRef)&&proof(b.preparerIdentityProof)&&txt(c?.reviewerRef)&&c.reviewerRef!==b.preparerRef&&proof(c.identityProof)&&!same(c.identityProof,b.preparerIdentityProof)&&proof(c.proof)&&!same(c.proof,c.identityProof)&&same(c.mandate,b.mandate)&&c.verdict==='COMPLETE'&&c.inventoryCount===Object.keys(b.requirements).length&&c.baselineDraftDigest===scopeDigest({...b,completenessReview:null}),'independent baseline completeness review with verified identities required');
+  req(txt(b.preparerRef)&&proof(b.preparerIdentityProof)&&txt(c?.reviewerRef)&&c.reviewerRef!==b.preparerRef&&proof(c.identityProof)&&proof(c.proof)&&distinctLocators([b.preparerIdentityProof,c.identityProof,c.proof])&&coherentProofs(b)&&same(c.mandate,b.mandate)&&c.verdict==='COMPLETE'&&c.inventoryCount===Object.keys(b.requirements).length&&c.baselineDraftDigest===scopeDigest({...b,completenessReview:null}),'independent baseline completeness review with verified identities required');
 }
 const bound=(g,x)=>x?.boardId===g.baseline.boardId&&x?.projectId===g.baseline.projectId&&x?.deliveryVersion===g.baseline.deliveryVersion&&x?.baselineDigest===g.digest;
 const approval=(g,x,scope)=>bound(g,x)&&x.scope===scope&&txt(x.receiptId)&&proof(x.proof);
 function delivered(s,g,id,d){
   const r=g.baseline.requirements[id];
-  if(!own(g.baseline.requirements,id)||!r||!bound(g,d)||d.requirementId!==id||d.requirementVersion!==r.version||!map(d.tasks)||!map(d.criteria)||!txt(d.producerRef)||!proof(d.producerIdentityProof)||!proof(d.target)||!bound(g,d.review)||d.review.requirementId!==id||d.review.requirementVersion!==r.version||d.review.verdict!=='PASS'||!proof(d.review.proof)||!txt(d.review.reviewerRef)||d.review.reviewerRef===d.producerRef||!proof(d.review.identityProof)||same(d.review.identityProof,d.producerIdentityProof)||same(d.review.identityProof,d.review.proof))return false;
+  if(!own(g.baseline.requirements,id)||!r||!bound(g,d)||d.requirementId!==id||d.requirementVersion!==r.version||!map(d.tasks)||!map(d.criteria)||!txt(d.producerRef)||!proof(d.producerIdentityProof)||!proof(d.target)||!bound(g,d.review)||d.review.requirementId!==id||d.review.requirementVersion!==r.version||d.review.verdict!=='PASS'||!proof(d.review.proof)||!txt(d.review.reviewerRef)||d.review.reviewerRef===d.producerRef||!proof(d.review.identityProof)||!distinctLocators([d.producerIdentityProof,d.review.identityProof,d.review.proof])||!coherentProofs(d))return false;
   if(Object.keys(d.tasks).length!==Object.keys(r.tasks).length||Object.keys(d.criteria).length!==Object.keys(r.criteria).length)return false;
   if(!Object.entries(r.tasks).every(([tid,v])=>{const t=s.tasks[tid],p=d.tasks[tid];return t?.version===v&&t.status==='CONCLUIDA'&&(!t.runId||t.releasedRunId===t.runId)&&proof(p)&&taskSame(t.evidence,p)&&taskSame(t.verification,p)}))return false;
   if(!Object.entries(r.criteria).every(([cid,c])=>d.criteria[cid]?.kind===c.kind&&proof(d.criteria[cid].proof)&&same(d.criteria[cid].target,d.target)))return false;
-  if(r.kind==='VISUAL'){const shots=Object.values(d.criteria).filter(c=>c.kind==='SCREENSHOT'),controls=Object.values(d.criteria).filter(c=>c.kind==='CONTROL');if(shots.some(a=>controls.some(b=>same(a.proof,b.proof))))return false;}
-  return same(d.review.target,d.target)&&d.review.deliveryDigest===scopeDigest({...d,review:null})&&!same(d.review.proof,d.target)&&!Object.values(d.tasks).some(p=>same(p,d.review.proof))&&!Object.values(d.criteria).some(c=>same(c.proof,d.review.proof));
+  if(r.kind==='VISUAL'){const shots=Object.values(d.criteria).filter(c=>c.kind==='SCREENSHOT'),controls=Object.values(d.criteria).filter(c=>c.kind==='CONTROL');if(shots.some(a=>controls.some(b=>locatorSame(a.proof,b.proof))))return false;}
+  return same(d.review.target,d.target)&&d.review.deliveryDigest===scopeDigest({...d,review:null})&&!locatorSame(d.review.proof,d.target)&&!Object.values(d.tasks).some(p=>locatorSame(p,d.review.proof))&&!Object.values(d.criteria).some(c=>locatorSame(c.proof,d.review.proof));
 }
 const exception=(g,id,x)=>own(g.baseline.requirements,id)&&approval(g,x,'SCOPE_EXCEPTION')&&x.requirementId===id&&x.requirementVersion===g.baseline.requirements[id].version&&['DEFERRED','DEVIATION_ACCEPTED','REMOVED_BY_USER'].includes(x.disposition)&&proof(x.rationale);
 const accepted=(s,g,id,x)=>own(g.baseline.requirements,id)&&approval(g,x,'SCOPE_REQUIREMENT_ACCEPTANCE')&&x.requirementId===id&&x.requirementVersion===g.baseline.requirements[id].version&&delivered(s,g,id,g.deliveries[id])&&x.deliveryDigest===scopeDigest(g.deliveries[id]);

@@ -199,3 +199,30 @@ test('guarded manual review requires a distinct authenticated reviewer tied to v
  let noReview=manual(true,false,false);noReview=step(noReview,'HUMAN_RESULT',result(false));assert.equal(noReview.board.tasks.A.status,'CONCLUIDA');
  let legacy=manual(false,true,false,'KG-TR-ENC-SES9-001');legacy=step(legacy,'HUMAN_RESULT',result(false));assert.equal(legacy.board.tasks.A.status,'CONCLUIDA');
 });
+
+test('baseline rejects identity/review locator aliases, contradictory source hashes, and stale binding even with recomputed approvals',()=>{
+ const y=x(),badHash=proof('other-hash').sha256;
+ for(const edit of [
+   b=>{b.completenessReview.identityProof={...b.preparerIdentityProof,sha256:badHash}},
+   b=>{b.completenessReview.proof={...b.preparerIdentityProof,sha256:badHash}},
+   b=>{b.completenessReview.proof={...b.completenessReview.identityProof,sha256:badHash}},
+   b=>{b.requirements.V001.criteria.controls.source={...b.mandate,sha256:badHash};b.completenessReview.baselineDraftDigest=scopeDigest({...b,completenessReview:null})},
+   b=>{b.version='2'},
+ ]){const b=baseline(y.board);edit(b);assert.throws(()=>register(y,b),/independent baseline/)}
+});
+test('scope delivery refuses same locator with conflicting SHA for independent roles, screenshot/control, and stale versions',()=>{
+ const y=done(register(x())),b=y.board.scopeGuard.baseline,badHash=proof('other-hash').sha256;
+ for(const edit of [
+   d=>{d.review.identityProof={...d.producerIdentityProof,sha256:badHash}},
+   d=>{d.review.proof={...d.producerIdentityProof,sha256:badHash}},
+   d=>{d.review.proof={...d.review.identityProof,sha256:badHash}},
+   d=>{d.criteria.controls.proof={...d.criteria.layout.proof,sha256:badHash}},
+   d=>{d.review.proof={...d.target,sha256:badHash}},
+   d=>{d.review.proof={...d.tasks.A,sha256:badHash}},
+   d=>{d.review.proof={...d.criteria.layout.proof,sha256:badHash}},
+   d=>{d.review.requirementVersion='2'},
+   d=>{d.requirementVersion='2';d.review.requirementVersion='2'},
+   d=>{d.review.deliveryVersion='v48'},
+ ]){const d=delivery(b);edit(d);d.review.deliveryDigest=scopeDigest({...d,review:null});assert.throws(()=>step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:d}),/criterion/)}
+ const d=delivery(b);assert.equal(step(y,'RECORD_SCOPE_DELIVERY',{requirementId:'V001',delivery:d}).board.scopeGuard.deliveries.V001.requirementVersion,'1');
+});
