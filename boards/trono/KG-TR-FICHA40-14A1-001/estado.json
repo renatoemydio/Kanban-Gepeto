@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 118,
+  "revision": 125,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -125,7 +125,14 @@
     "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-AUTHORIZE",
     "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-RESERVE_MANUAL",
     "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-HUMAN_RESULT",
-    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-RELEASE"
+    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-RELEASE",
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-AUTHORIZE",
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-RESERVE_DIRECT",
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-START_DIRECT",
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-RESULT",
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-VERIFY",
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-RELEASE",
+    "FICHA40-A05-EXPANSION-20261230"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -595,6 +602,34 @@
     "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-RELEASE": {
       "fingerprint": "a5b27cc0ad753328800dcbfbae22189b7a9f43cd4caf391e54b0608e9956f011",
       "revision": 118
+    },
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-AUTHORIZE": {
+      "fingerprint": "4711b8ba2926f9a6f94ec6f458dbbc9d901922517522d9be050531cd00b615f5",
+      "revision": 119
+    },
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-RESERVE_DIRECT": {
+      "fingerprint": "bbfce2fa6a15df9b8b0da1937c728bfa3cc18c0d3a45a83bf697f9b55144ea67",
+      "revision": 120
+    },
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-START_DIRECT": {
+      "fingerprint": "1d0793d7ca37671ed96ba2c9ab87e2b09234e57315129627c6e5bcb4d828fa4f",
+      "revision": 121
+    },
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-RESULT": {
+      "fingerprint": "36f3d8d59cc74616eb8d3c84211b56a2c05afe1d708234776a54c8ca0c34c7b1",
+      "revision": 122
+    },
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-VERIFY": {
+      "fingerprint": "c805a0e914a8d396efc07c28f2e8856777e0729ca004cdec7a47e0da6426a7de",
+      "revision": 123
+    },
+    "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01-RELEASE": {
+      "fingerprint": "fa19df417d8109ab7d6de33c61876bb3990ba4f56418612f453a5ad9439529ad",
+      "revision": 124
+    },
+    "FICHA40-A05-EXPANSION-20261230": {
+      "fingerprint": "35d34d28e38ad6c3b80c836c9f76ffcfbde90a591818afc43e38aebdda878bb2",
+      "revision": 125
     }
   },
   "tasks": {
@@ -2020,12 +2055,16 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/A03-Z.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "bc5eb8dc92577e4881232e87cea693def0699dcf",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A03-Z.json",
+        "blob": "23898c424458f6de6c7d18eb066b93537bb8c07e"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -2049,6 +2088,26 @@
           "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
           "Sem Work automático; respeitar premissas, locks, autorização e CAS."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "scope": "FICHA40_14A1_DIAGNOSTICO"
+      },
+      "runId": "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01",
+      "reservedAt": "2026-12-31T01:53:30.569Z",
+      "actualExecutor": "DIRECT_COORDINATOR",
+      "verification": {
+        "commit": "bc5eb8dc92577e4881232e87cea693def0699dcf",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A03-Z.json",
+        "blob": "23898c424458f6de6c7d18eb066b93537bb8c07e"
+      },
+      "releasedRunId": "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01",
+      "releaseProof": {
+        "commit": "bc5eb8dc92577e4881232e87cea693def0699dcf",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A03-Z.json",
+        "blob": "23898c424458f6de6c7d18eb066b93537bb8c07e",
+        "runId": "KG-TR-FICHA40-14A1-001-A03-Z-DIRECT-INTEGRATION-01",
+        "outcome": "FINISHED"
       }
     },
     "A04-01": {
@@ -2290,7 +2349,26 @@
       "criteria": "Cobertura por componente 100% com evidência ou limitação; preservar soluções adequadas.",
       "dependsOn": [
         "A03-Z",
-        "A04-03"
+        "A04-03",
+        "A05-C01",
+        "A05-C02",
+        "A05-C03",
+        "A05-C04",
+        "A05-C05",
+        "A05-C06",
+        "A05-C07",
+        "A05-C08",
+        "A05-C09",
+        "A05-C10",
+        "A05-C11",
+        "A05-C12",
+        "A05-C13",
+        "A05-C14",
+        "A05-C15",
+        "A05-C16",
+        "A05-C17",
+        "A05-C18",
+        "A05-C19"
       ],
       "references": [
         "KG",
@@ -2908,9 +2986,1073 @@
           "Sem Work automático; respeitar premissas, locks, autorização e CAS."
         ]
       }
+    },
+    "A05-C01": {
+      "id": "A05-C01",
+      "title": "A05 — Navegação e painel de detalhes",
+      "description": "Workbench, abas desktop/mobile e rail; abertura/fechamento do detalhe, rota/hash e retorno. Pergunta de auditoria: A troca preserva contexto, foco, filtros pertinentes e título? Modal/compact dock/rolagem ocultam controles?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Ir de Ações a Inventário, abrir item, fechar, retornar; variar resolução sem preferência persistida. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C01.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C01:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C01.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C02": {
+      "id": "A05-C02",
+      "title": "A05 — Ações: combate e rolagens",
+      "description": "Filtros Todos/Armas, seleção de arma, configurações de mão, munição, ataque/dano/crítico, resultados e ordem. Pergunta de auditoria: O jogador encontra o ataque correto e o comando não exige interpretar dados duplicados? A rolagem e configuração se distinguem de acerto narrativo?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Início do combate, alternar armamento, consultar dano/crítico e munição; teste escrita somente fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C02.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C02:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C02.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C03": {
+      "id": "A05-C03",
+      "title": "A05 — Ações: poderes, consumíveis e recursos",
+      "description": "Atalhos de ação, lista de efeitos, consumíveis, recursos e manobras; registro de uso/carga/desativação. Pergunta de auditoria: Disponibilidade, saldo e bloqueio ficam claros antes da confirmação? Botões ambíguos ou duplicados?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar carga/poder/efeito e registrar uso somente fixture; verificar vazios e avisos. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C03.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C03:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C03.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C04": {
+      "id": "A05-C04",
+      "title": "A05 — Magias: repertório, busca e catálogo",
+      "description": "Canal, tradição, grupo, círculo, repertório, filtros, arquivadas, detalhe e busca/seleção do acervo. Pergunta de auditoria: A identidade de grupo/círculo e o acesso são discerníveis? Busca e seleção evitam homônimos e perda de contexto?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Localizar magia conhecida, abrir detalhes e consultar referência; edição somente fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C04.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C04:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C04.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C05": {
+      "id": "A05-C05",
+      "title": "A05 — Magias: preparação, conjuração e revisão",
+      "description": "Preparações, reservas, seleção de espaço, substituição, metamagia, revisão de uso espontâneo/preparado. Pergunta de auditoria: O custo, espaço ocupado, bloqueio e resultado são explicados antes da ação? Há duplicação ou confirmação inconsistente?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Preparar/substituir/conjurar apenas fixture; sem isolamento, observar leitura e reconstruir a sequência no código. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C05.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C05:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C05.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C06": {
+      "id": "A05-C06",
+      "title": "A05 — Magias: grimórios, canais e perfis",
+      "description": "Editor de grimório, listas/canais, capacidade/reservas e perfis de preparo. Pergunta de auditoria: O vínculo entre acesso, grimório, saldo e perfil é claro? Guardar/aplicar perfil expõe o impacto sem confusão?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar grimórios/canais e perfil; alterações somente em fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C06.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C06:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C06.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C07": {
+      "id": "A05-C07",
+      "title": "A05 — Inventário: listas, busca, filtros e colunas",
+      "description": "Lista, rail de locais, busca/filtros, ordenação, colunas, exibição do conteúdo, lote de 32, miniaturas. Pergunta de auditoria: Um item pode ser localizado com rapidez, inclusive ausente/fora do local? Filtros/ordem/colunas mantêm contexto e não confundem dados?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Localizar item em lista longa, ordenar, filtrar e abrir detalhe; observar fim/lista vazia. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C07.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C07:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C07.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C08": {
+      "id": "A05-C08",
+      "title": "A05 — Inventário: detalhe e equipamento",
+      "description": "Detalhe de item, identificação/adatação, edição, propriedades, estado equipado e posições/mãos/modos, ícones. Pergunta de auditoria: Distingue item localizado, disponível e equipado; conflitos de posição e edição são compreensíveis?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar item equipado e não equipado, inspecionar possibilidades de troca; mudança só fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C08.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C08:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C08.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C09": {
+      "id": "A05-C09",
+      "title": "A05 — Inventário: recipientes e bens/propriedades",
+      "description": "Hierarquia de recipientes, bolsos, aljavas, compartimentos, carga, volume, transporte e propriedade. Pergunta de auditoria: O caminho/posse/conteúdo e restrições aparecem antes de mover? Há risco de localização ambígua ou peso mal interpretado?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Explorar recipientes e bens, conferir transferência entre locais/compartimentos e carga prevista sem alterar ficha real. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C09.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C09:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C09.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C10": {
+      "id": "A05-C10",
+      "title": "A05 — Inventário: seleção em massa, venda e tesouro",
+      "description": "Seleção e operações em massa; grupos, marcação para venda; moedas, tesouro, valores e lotes. Pergunta de auditoria: A seleção e seu alcance estão visíveis? A marcação de venda difere de venda efetiva? Quantidade/valor e confirmação estão claros?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Simular seleção/edição de vários itens, venda e tesouro apenas em fixture; sem isolamento, revisão estática. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C10.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C10:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C10.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C11": {
+      "id": "A05-C11",
+      "title": "A05 — Inventário/Ações: itens mágicos e ativações",
+      "description": "Poderes e ativações de itens, cargas, absorção/armazenamento, modos e efeito associado. Pergunta de auditoria: O item, poder, consumo e resultado ficam vinculados? Estados suprimidos/sem carga e edição de poderes explicados?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar item mágico, carga e efeito; uso/liberação/alteração somente fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C11.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C11:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C11.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C12": {
+      "id": "A05-C12",
+      "title": "A05 — Companheiros",
+      "description": "Listagem, busca, ficha/detalhe, dados, treino, ataques/perícias e edição. Pergunta de auditoria: Leitura distingue personagem principal e companheiro? Ações preservam vínculo e não sobrescrevem dados?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Buscar companheiro, abrir ficha/detalhe; verificar lista vazia e validação de formulário sem gravar real. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C12.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C12:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C12.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C13": {
+      "id": "A05-C13",
+      "title": "A05 — Características e talentos",
+      "description": "Grupos racial/classe/talento/outra, expansão, referência e vigência de características. Pergunta de auditoria: Origem, tipo, condição e descrição são distinguíveis? Consulta de talento/classe é direta?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar talento, classe, detalhe e estado ativo/inativo; editar só fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C13.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C13:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C13.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C14": {
+      "id": "A05-C14",
+      "title": "A05 — Perícias",
+      "description": "Rail desktop e aba mobile, busca, favoritos, agrupamento, bônus/indisponibilidade e detalhe/edição. Pergunta de auditoria: Leitura de graduações, disponibilidade e efeitos é inequívoca? Busca/favorito/teclado não escondem perícia?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar perícia e detalhar bônus; preferência persistente/edição somente fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C14.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C14:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C14.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C15": {
+      "id": "A05-C15",
+      "title": "A05 — Anotações",
+      "description": "Grupos, busca, ordem, pin e detalhe/formulário. Pergunta de auditoria: Texto, grupo e destaque são recuperáveis sem confundir referência com edição?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Abrir nota, trocar grupo/busca, testar vazios e erro; editar apenas fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C15.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C15:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C15.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C16": {
+      "id": "A05-C16",
+      "title": "A05 — Biografia",
+      "description": "Texto biográfico, painel de leitura e formulário. Pergunta de auditoria: Legibilidade, edição longa e recuperação de contexto são adequadas?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar e abrir formulário sem gravar; erro/cancelar somente se seguro. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C16.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C16:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C16.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C17": {
+      "id": "A05-C17",
+      "title": "A05 — Progressão e evolução",
+      "description": "Histórico, consulta do próximo nível, pendências, revisão/reconstrução e confirmação. Pergunta de auditoria: Separam fato atual, plano, prévia e confirmação? Alteração concorrente ou navegação interrompida fica inteligível?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar evolução e plano; confirmar/reconstruir somente fixture isolada com antes/depois. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C17.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C17:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C17.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C18": {
+      "id": "A05-C18",
+      "title": "A05 — Extras: regras, ajustes e referências",
+      "description": "Regras, ajustes, idiomas, referências e extras apresentados no bloco2. Pergunta de auditoria: Origem, estado e função distinguem consulta/edição? Não se confunde com configuração global?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Consultar regras/ajustes, idioma e referência; edição só fixture. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C18.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C18:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C18.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
+    },
+    "A05-C19": {
+      "id": "A05-C19",
+      "title": "A05 — Fronteira operacional comum: estado e confirmação",
+      "description": "Despacho/rotas dinâmicas, formulários partilhados, prévia, busy/pending, op/seq, conflito, gravação local/web. Pergunta de auditoria: O acionamento distingue consulta, prévia e confirmação? Erro/incerteza, dupla execução e concorrência têm feedback verificável?",
+      "criteria": "Diagnóstico individual com cenário, elementos/campos/operações e evidência A03/A04; Reconciliar 153 literais e rotas dinâmicas por componente, sem testar mutação real; fixture necessária para CAS/antes/depois. Não repetir a síntese transversal de A06. Classificar preservar/aperfeiçoar/reorganizar/substituir/eliminar/acrescentar, gravidade, tipo de evidência, limite e funcionalidade a preservar; sem decisão de design.",
+      "dependsOn": [
+        "A03-Z",
+        "A04-03"
+      ],
+      "references": [
+        "KG",
+        "MANDATO",
+        "CONTEXTO",
+        "GOVERNANCA",
+        "SOURCE",
+        "UI"
+      ],
+      "owner": "Gepeto / auditor Instant",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "FICHA40_14A1_DIAGNOSTICO",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/A05-C19.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "MANDATO",
+          "CONTEXTO",
+          "GOVERNANCA",
+          "SOURCE",
+          "UI"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-TR-FICHA40-14A1-001:A05-C19:EVIDENCIA",
+          "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A05-C19.json"
+        ],
+        "restrictions": [
+          "Somente diagnóstico bloco 2; nenhuma alteração a código, site, ficha real ou decisão de design.",
+          "Provas visuais e material privado apenas no repositório proprietário ou Drive privado; atestação central opaca.",
+          "Não testar mutação fora de fixture comprovadamente isolada.",
+          "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
+          "Sem Work automático; respeitar premissas, locks, autorização e CAS."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-31T01:48:59.466Z",
+  "updatedAt": "2026-12-31T01:53:30.569Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {
@@ -2927,5 +4069,65 @@
       "blob": "403f0e23cdda143b21bd7f5e4a26b453a60cc950"
     },
     "at": "2026-12-31T01:10:45.604Z"
-  }
+  },
+  "planExpansions": [
+    {
+      "eventKey": "FICHA40-A05-EXPANSION-20261230",
+      "proof": {
+        "commit": "bc5eb8dc92577e4881232e87cea693def0699dcf",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A03-Z.json",
+        "blob": "23898c424458f6de6c7d18eb066b93537bb8c07e"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "A05-C01",
+        "A05-C02",
+        "A05-C03",
+        "A05-C04",
+        "A05-C05",
+        "A05-C06",
+        "A05-C07",
+        "A05-C08",
+        "A05-C09",
+        "A05-C10",
+        "A05-C11",
+        "A05-C12",
+        "A05-C13",
+        "A05-C14",
+        "A05-C15",
+        "A05-C16",
+        "A05-C17",
+        "A05-C18",
+        "A05-C19"
+      ],
+      "dependencyUpdates": {
+        "A05-Z": [
+          "A03-Z",
+          "A04-03",
+          "A05-C01",
+          "A05-C02",
+          "A05-C03",
+          "A05-C04",
+          "A05-C05",
+          "A05-C06",
+          "A05-C07",
+          "A05-C08",
+          "A05-C09",
+          "A05-C10",
+          "A05-C11",
+          "A05-C12",
+          "A05-C13",
+          "A05-C14",
+          "A05-C15",
+          "A05-C16",
+          "A05-C17",
+          "A05-C18",
+          "A05-C19"
+        ]
+      }
+    }
+  ]
 }
