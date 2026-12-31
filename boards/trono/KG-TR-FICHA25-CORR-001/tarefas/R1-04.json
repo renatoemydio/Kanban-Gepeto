@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "R1-04",
+  "title": "Mapear RM, RD, resistências elementais",
+  "description": "Rastrear fontes, tipo, condição e controle de detalhe para RM, RD e resistências elementais; não tratar descrição textual como cálculo comprovado.",
+  "criteria": "Projeção autoritativa ou limitação explícita por campo; negativos de ausência/condição.",
+  "dependsOn": [
+    "R0-05"
+  ],
+  "references": [
+    "DOC",
+    "F00",
+    "F01",
+    "J02",
+    "VISUAL",
+    "BASE",
+    "TRACE",
+    "AUTH"
+  ],
+  "owner": "Gepeto / auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "F25_CORRECTIVE_IMPLEMENTATION",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 99,
+  "attempts": 0,
+  "contractPath": "tarefas/R1-04.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "DOC",
+      "F00",
+      "F01",
+      "J02",
+      "VISUAL",
+      "BASE",
+      "TRACE",
+      "AUTH"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:R1-04:EVIDENCE",
+      "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R1-04.json"
+    ],
+    "restrictions": [
+      "Sem Work/Codex ou nova conversa nao Instant sem autorização específica.",
+      "Sem divulgar material privado, URLs privadas, dados brutos, credenciais ou imagens da ficha em Git público.",
+      "Sem publicar, alterar produção ou ficha real antes de autorização R5-02 e preflight R5-03; nenhuma alteração de dados reais em qualquer teste.",
+      "Preservar escopo original; sem repetir ensaios aceitos sem motivo de regressão, sem design Ficha4.0.",
+      "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada."
+    ]
+  },
+  "executorPolicyHint": "INTERNAL_AUXILIARY_OR_COORDINATOR_FIRST; EXTERNAL_INSTANT_ONLY_IF_REAL_NEED"
+}

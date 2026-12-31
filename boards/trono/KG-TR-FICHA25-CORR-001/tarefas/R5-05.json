@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "R5-05",
+  "title": "Releitura pós-publicação e evidência visual",
+  "description": "Conferir target efetivo, abrir somente leitura, validar composição e controles sem mutação, verificar conservação de dados/estado e screenshot relevante; se falha, parar/reconciliar.",
+  "criteria": "App e controles reais correspondentes; evidência de exibição da versão publicada e limites preservados.",
+  "dependsOn": [
+    "R5-04"
+  ],
+  "references": [
+    "DOC",
+    "F00",
+    "F01",
+    "J02",
+    "VISUAL",
+    "BASE",
+    "TRACE",
+    "AUTH"
+  ],
+  "owner": "Gepeto / auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "F25_CORRECTIVE_RELEASE_EXPLICIT",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 95,
+  "attempts": 0,
+  "contractPath": "tarefas/R5-05.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:F25CORR:R5-05"
+  ],
+  "trigger": "EXPLICIT_RELEASE_ACCEPTANCE",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "DOC",
+      "F00",
+      "F01",
+      "J02",
+      "VISUAL",
+      "BASE",
+      "TRACE",
+      "AUTH"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:R5-05:EVIDENCE",
+      "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-05.json"
+    ],
+    "restrictions": [
+      "Sem Work/Codex ou nova conversa nao Instant sem autorização específica.",
+      "Sem divulgar material privado, URLs privadas, dados brutos, credenciais ou imagens da ficha em Git público.",
+      "Sem publicar, alterar produção ou ficha real antes de autorização R5-02 e preflight R5-03; nenhuma alteração de dados reais em qualquer teste.",
+      "Preservar escopo original; sem repetir ensaios aceitos sem motivo de regressão, sem design Ficha4.0.",
+      "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada."
+    ]
+  }
+}

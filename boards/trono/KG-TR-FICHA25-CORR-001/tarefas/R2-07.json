@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "R2-07",
+  "title": "Integração visual isolada e inspeção",
+  "description": "Consolidar deltas com build reprodutível, recapturar aplicação sintética e comparar com imagem aprovada; guardar artefato privado e somente hashes públicos.",
+  "criteria": "Cada requisito visual ligado à implementação exata; sem usar mockup como prova de produção.",
+  "dependsOn": [
+    "R2-06"
+  ],
+  "references": [
+    "DOC",
+    "F00",
+    "F01",
+    "J02",
+    "VISUAL",
+    "BASE",
+    "TRACE",
+    "AUTH"
+  ],
+  "owner": "Gepeto / auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "F25_CORRECTIVE_IMPLEMENTATION",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "contractPath": "tarefas/R2-07.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:F25CORR:R2-07"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "DOC",
+      "F00",
+      "F01",
+      "J02",
+      "VISUAL",
+      "BASE",
+      "TRACE",
+      "AUTH"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:R2-07:EVIDENCE",
+      "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R2-07.json"
+    ],
+    "restrictions": [
+      "Sem Work/Codex ou nova conversa nao Instant sem autorização específica.",
+      "Sem divulgar material privado, URLs privadas, dados brutos, credenciais ou imagens da ficha em Git público.",
+      "Sem publicar, alterar produção ou ficha real antes de autorização R5-02 e preflight R5-03; nenhuma alteração de dados reais em qualquer teste.",
+      "Preservar escopo original; sem repetir ensaios aceitos sem motivo de regressão, sem design Ficha4.0.",
+      "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada."
+    ]
+  }
+}

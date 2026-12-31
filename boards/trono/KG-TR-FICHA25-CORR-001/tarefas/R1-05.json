@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "R1-05",
+  "title": "Implementar rotas Mod./Teste isoladas",
+  "description": "Modificar exclusivamente apresentação/rota do teste e modificador, preservando regra e independência de rolagem. Usar cópia isolada, sem impacto de estado.",
+  "criteria": "Dois números clicáveis por atributo, detalhe e cálculo testáveis, não duplicam efeito/recurso.",
+  "dependsOn": [
+    "R1-01"
+  ],
+  "references": [
+    "DOC",
+    "F00",
+    "F01",
+    "J02",
+    "VISUAL",
+    "BASE",
+    "TRACE",
+    "AUTH"
+  ],
+  "owner": "Gepeto / auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "F25_CORRECTIVE_IMPLEMENTATION",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 99,
+  "attempts": 0,
+  "contractPath": "tarefas/R1-05.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:F25CORR:SOURCE:R1-05"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "DOC",
+      "F00",
+      "F01",
+      "J02",
+      "VISUAL",
+      "BASE",
+      "TRACE",
+      "AUTH"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:R1-05:EVIDENCE",
+      "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R1-05.json"
+    ],
+    "restrictions": [
+      "Sem Work/Codex ou nova conversa nao Instant sem autorização específica.",
+      "Sem divulgar material privado, URLs privadas, dados brutos, credenciais ou imagens da ficha em Git público.",
+      "Sem publicar, alterar produção ou ficha real antes de autorização R5-02 e preflight R5-03; nenhuma alteração de dados reais em qualquer teste.",
+      "Preservar escopo original; sem repetir ensaios aceitos sem motivo de regressão, sem design Ficha4.0.",
+      "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada."
+    ]
+  }
+}

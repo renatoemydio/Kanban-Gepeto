@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "R5-01",
+  "title": "Plano final, backup e porta de autorização",
+  "description": "Preparar plano de publicação controlada, identidade exata, riscos residuais, janela sem gravações, backup/restore e reversão; apresentar resumo ao Renato.",
+  "criteria": "Candidata exata e decisão de release ainda pendente; caso limite de backup relevante, parar e explicitar.",
+  "dependsOn": [
+    "R4-08"
+  ],
+  "references": [
+    "DOC",
+    "F00",
+    "F01",
+    "J02",
+    "VISUAL",
+    "BASE",
+    "TRACE",
+    "AUTH"
+  ],
+  "owner": "Gepeto / auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "F25_CORRECTIVE_IMPLEMENTATION",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 95,
+  "attempts": 0,
+  "contractPath": "tarefas/R5-01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "DOC",
+      "F00",
+      "F01",
+      "J02",
+      "VISUAL",
+      "BASE",
+      "TRACE",
+      "AUTH"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:R5-01:EVIDENCE",
+      "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-01.json"
+    ],
+    "restrictions": [
+      "Sem Work/Codex ou nova conversa nao Instant sem autorização específica.",
+      "Sem divulgar material privado, URLs privadas, dados brutos, credenciais ou imagens da ficha em Git público.",
+      "Sem publicar, alterar produção ou ficha real antes de autorização R5-02 e preflight R5-03; nenhuma alteração de dados reais em qualquer teste.",
+      "Preservar escopo original; sem repetir ensaios aceitos sem motivo de regressão, sem design Ficha4.0.",
+      "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada.",
+      "Este gate documental exige RESERVE_DIRECT ou RESERVE_INTERNAL e VERIFY com independentProof real, identificado e distinto do produtor; HUMAN_RESULT ou relato do produtor não substituem revisão."
+    ]
+  },
+  "executorPolicyHint": "RESERVE_DIRECT or RESERVE_INTERNAL; VERIFY with independentProof for real independent reviewer; no external chat unless genuine need, Instant only"
+}

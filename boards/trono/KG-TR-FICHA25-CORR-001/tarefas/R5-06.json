@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "R5-06",
+  "title": "Consolidação de aceites por requisito",
+  "description": "Revisor distinto confronta todos requisitos e evidências com target efetivo; preparar minutas de entregas, aceites individuais ou exceções e decisão final SG-1. Não registrar ainda eventos RECORD_SCOPE_DELIVERY/ACCEPT_SCOPE_REQUIREMENT/ACCEPT_SCOPE_FINAL: R5-06 deve estar concluído e liberado primeiro para não criar dependência circular. Coordenador então efetiva eventos vinculados a provas verificadas e aceites reais.",
+  "criteria": "38 requisitos e respectivas provas/limites para decisão humana; exclusão fica fora. Recibo documental revisado por revisor distinto, concluído e liberado antes dos eventos SG-1. Exceção exige aprovação expressa por requisito/versão/target e rationale vinculados; ressalva técnica não é aceite. Conclusão somente por ACCEPT_SCOPE_FINAL.",
+  "dependsOn": [
+    "R5-05"
+  ],
+  "references": [
+    "DOC",
+    "F00",
+    "F01",
+    "J02",
+    "VISUAL",
+    "BASE",
+    "TRACE",
+    "AUTH"
+  ],
+  "owner": "Gepeto / auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "F25_CORRECTIVE_RELEASE_EXPLICIT",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 95,
+  "attempts": 0,
+  "contractPath": "tarefas/R5-06.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": "EXPLICIT_RELEASE_ACCEPTANCE",
+  "triggerSatisfied": false,
+  "scope": {
+    "read": [
+      "DOC",
+      "F00",
+      "F01",
+      "J02",
+      "VISUAL",
+      "BASE",
+      "TRACE",
+      "AUTH"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA25-CORR-001:R5-06:EVIDENCE",
+      "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R5-06.json"
+    ],
+    "restrictions": [
+      "Sem Work/Codex ou nova conversa nao Instant sem autorização específica.",
+      "Sem divulgar material privado, URLs privadas, dados brutos, credenciais ou imagens da ficha em Git público.",
+      "Sem publicar, alterar produção ou ficha real antes de autorização R5-02 e preflight R5-03; nenhuma alteração de dados reais em qualquer teste.",
+      "Preservar escopo original; sem repetir ensaios aceitos sem motivo de regressão, sem design Ficha4.0.",
+      "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada.",
+      "Este gate documental exige RESERVE_DIRECT ou RESERVE_INTERNAL e VERIFY com independentProof real, identificado e distinto do produtor; HUMAN_RESULT ou relato do produtor não substituem revisão."
+    ]
+  },
+  "executorPolicyHint": "RESERVE_DIRECT or RESERVE_INTERNAL; VERIFY with independentProof for real independent reviewer; no external chat unless genuine need, Instant only"
+}
