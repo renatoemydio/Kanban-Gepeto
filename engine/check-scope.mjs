@@ -14,6 +14,8 @@ export function checkScopeBoard(s,{previous=null,projectId=null}={}){
   if(closed&&!scopeStatus(s).readyToClose){
     if(!historicalScopeBoards.includes(s.boardId)||s.scopeGuardRequired||previous&&(!['CONCLUIDO','ARQUIVADO'].includes(previous.status)||previous.revision!==s.revision&&s.status!=='ARQUIVADO'))throw Error('new closure lacks approved scope '+s.boardId);
   }
+  if(previous&&previous.boardId!==s.boardId)throw Error('board identity changed '+s.boardId);
+  if(previous?.scopeGuard&&s.scopeGuard&&scopeDigest(s.scopeGuard.history.slice(0,previous.scopeGuard.history.length))!==scopeDigest(previous.scopeGuard.history))throw Error('scope history rewritten '+s.boardId);
   if(previous?.scopeGuardRequired&&(!s.scopeGuardRequired||previous.scopeGuard&&!s.scopeGuard))throw Error('scope guard removed '+s.boardId);
   if(previous?.scopeGuard&&s.scopeGuard&&previous.scopeGuard.digest!==s.scopeGuard.digest){
     const old=previous.scopeGuard;
@@ -33,19 +35,26 @@ function* files(dir){for(const e of readdirSync(dir,{withFileTypes:true})){const
 if(process.argv[1]&&resolve(process.argv[1])===resolve(fileURLToPath(import.meta.url))){
   const args=process.argv.slice(2),base=args[args.indexOf('--base')+1];const useBase=args.includes('--base');
   if(useBase){if(!base)throw Error('--base requires a commit');execFileSync('git',['cat-file','-e',base+'^{commit}'],{stdio:'ignore'});}
-  let count=0;const ids=new Set();
+  let count=0;const ids=new Set(),oldById=new Map(),oldByPath=new Map();
+  if(useBase){
+    const oldPaths=execFileSync('git',['ls-tree','-r','--name-only',base,'boards'],{encoding:'utf8',maxBuffer:64*1024*1024}).split(/\r?\n/).filter(p=>p.endsWith('/estado.json'));
+    for(const path of oldPaths){
+      const previous=JSON.parse(execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:64*1024*1024}));
+      if(oldById.has(previous.boardId))throw Error('duplicate prior board '+previous.boardId);
+      oldById.set(previous.boardId,previous);oldByPath.set(path,previous);
+    }
+  }
   for(const p of files('boards')){
     const s=JSON.parse(readFileSync(p,'utf8')),path=relative('.',p).replaceAll('\\','/');
     if(ids.has(s.boardId))throw Error('duplicate board id '+s.boardId);ids.add(s.boardId);
-    let previous=null;if(useBase&&execFileSync('git',['ls-tree','-r',base,'--',path],{encoding:'utf8',maxBuffer:64*1024*1024}).trim())previous=JSON.parse(execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:64*1024*1024}));
+    if(oldByPath.has(path)&&oldByPath.get(path).boardId!==s.boardId)throw Error('board replaced at '+path);
+    const previous=oldById.get(s.boardId)||null;
     const manifest=JSON.parse(readFileSync(join(p,'../manifesto.json'),'utf8'));
+    if(manifest.boardId!==s.boardId)throw Error('manifest identity mismatch '+path);
     const status=checkScopeBoard(s,{previous,projectId:manifest.projectId||null});
     if(status.mode==='UNVERIFIED_LEGACY')console.log(s.boardId+' LEGACY/NON-HOMOLOGATED-BY-SCOPE (historical state preserved)');
     count++;
   }
-  if(useBase){
-    const oldPaths=execFileSync('git',['ls-tree','-r','--name-only',base,'boards'],{encoding:'utf8',maxBuffer:64*1024*1024}).split(/\r?\n/).filter(p=>p.endsWith('/estado.json'));
-    for(const path of oldPaths){const previous=JSON.parse(execFileSync('git',['show',base+':'+path],{encoding:'utf8',maxBuffer:64*1024*1024}));if(previous.scopeGuardRequired&&!ids.has(previous.boardId))throw Error('guarded board removed '+previous.boardId);}
-  }
+  for(const previous of oldById.values())if(previous.scopeGuardRequired&&!ids.has(previous.boardId))throw Error('guarded board removed '+previous.boardId);
   console.log('scope checker: '+count+' boards');
 }

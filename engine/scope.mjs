@@ -17,14 +17,14 @@ const newKG=s=>/^KG-/.test(s.boardId)&&!historicalScopeBoards.includes(s.boardId
 export const scopeNeedsBaseline=s=>!s.scopeGuard&&(s.scopeGuardRequired===true||newKG(s));
 export const scopeEnforced=s=>newKG(s)||s.scopeGuardRequired===true||!!s.scopeGuard||activeScopeMigrationBoards.includes(s.boardId)||(historicalScopeBoards.includes(s.boardId)&&!['CONCLUIDO','ARQUIVADO'].includes(s.status));
 const kinds=['VISUAL','FUNCTIONAL','DOCUMENTAL','OTHER'], types=['SCREENSHOT','CONTROL','TEST','DOCUMENT','ARTIFACT','READBACK'];
-function baselineOK(s,b){
+function baselineOK(s,b,requireCurrentTasks=false){
   req(b?.schemaVersion===1&&b.boardId===s.boardId&&txt(b.projectId)&&txt(b.deliveryVersion)&&txt(b.version)&&proof(b.mandate)&&map(b.requirements)&&Object.keys(b.requirements).length,'approved baseline/mandate required');
   if(s.projectId!==undefined)req(b.projectId===s.projectId,'project mismatch');
   for(const [id,r] of Object.entries(b.requirements)){
     req(txt(id)&&txt(r.version)&&kinds.includes(r.kind)&&proof(r.source)&&map(r.criteria)&&Object.keys(r.criteria).length&&map(r.tasks)&&Object.keys(r.tasks).length,'requirement source/criteria/task map missing: '+id);
     for(const [cid,c] of Object.entries(r.criteria))req(txt(cid)&&types.includes(c.kind)&&proof(c.source),'invalid criterion '+id+'/'+cid);
     if(r.kind==='VISUAL'){const k=Object.values(r.criteria).map(c=>c.kind);req(k.includes('SCREENSHOT')&&k.includes('CONTROL'),'visual requirement needs screenshot and controls: '+id)}
-    for(const [tid,v] of Object.entries(r.tasks))req(own(s.tasks,tid)&&txt(v),'unknown task or version: '+id+'/'+tid);
+    for(const [tid,v] of Object.entries(r.tasks))req(own(s.tasks,tid)&&txt(v)&&(!requireCurrentTasks||s.tasks[tid].version===v),'unknown task or version: '+id+'/'+tid);
   }
   const c=b.completenessReview;
   req(txt(b.preparerRef)&&proof(b.preparerIdentityProof)&&txt(c?.reviewerRef)&&c.reviewerRef!==b.preparerRef&&proof(c.identityProof)&&!same(c.identityProof,b.preparerIdentityProof)&&proof(c.proof)&&!same(c.proof,c.identityProof)&&same(c.mandate,b.mandate)&&c.verdict==='COMPLETE'&&c.inventoryCount===Object.keys(b.requirements).length&&c.baselineDraftDigest===scopeDigest({...b,completenessReview:null}),'independent baseline completeness review with verified identities required');
@@ -72,7 +72,7 @@ export function updateScope(s,e){
   req(!['CONCLUIDO','ARQUIVADO'].includes(s.status),'historical close requires separate correction instance');
   if(e.type==='REGISTER_SCOPE'){
     req(!s.scopeGuard&&noLive(s),'register once, no unreleased attempts');
-    baselineOK(s,e.baseline);
+    baselineOK(s,e.baseline,true);
     const g={baseline:clone(e.baseline),digest:scopeDigest(e.baseline),approval:clone(e.approval),deliveries:{},acceptances:{},exceptions:{},history:[]};
     req(approval(g,e.approval,'APPROVED_SCOPE'),'approval must bind digest/project/version');
     s.scopeGuardRequired=true;s.scopeGuard=g;return;
@@ -82,7 +82,7 @@ export function updateScope(s,e){
   const set=(o,k,v)=>Object.defineProperty(o,k,{value:clone(v),enumerable:true,writable:true,configurable:true});
   switch(e.type){
     case 'AMEND_SCOPE':{
-      req(noLive(s),'amendment requires released attempts');baselineOK(s,e.baseline);
+      req(noLive(s),'amendment requires released attempts');baselineOK(s,e.baseline,true);
       req(e.baseline.projectId===g.baseline.projectId&&e.baseline.deliveryVersion===g.baseline.deliveryVersion&&e.baseline.version!==g.baseline.version&&e.previousDigest===g.digest,'amendment must preserve project/release and bind predecessor/new version');
       for(const [key,old] of Object.entries(g.baseline.requirements)){
         const next=e.baseline.requirements[key];req(!!next,'approved requirement cannot be deleted: '+key);

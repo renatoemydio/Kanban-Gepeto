@@ -129,3 +129,13 @@ test('approved requirement missing after 100% cards can expand without losing hi
  assert.equal(y.board.status,'PAUSADO');assert.equal(y.board.tasks.A.status,'CONCLUIDA');assert.equal(y.board.tasks.B.status,'PLANEJADA');
  assert.deepEqual(scopeStatus(y.board).open,['V001']);
 });
+test('projeto e versao do cartao devem coincidir no registro; historico nao pode ser apagado',()=>{
+ const y=x();let b=baseline(y.board);b.requirements.V001.tasks.A='99';reviewBaseline(b);
+ assert.throws(()=>register(y,b),/unknown task or version/);
+ const z=register(y),old=z.board.scopeGuard.baseline,oldD=scopeDigest(old);
+ let next=structuredClone(old);next.version='2';next.requirements.SECOND=structuredClone(old.requirements.V001);reviewBaseline(next);
+ const w=step(z,'AMEND_SCOPE',{baseline:next,previousDigest:oldD,reason:proof('expansion'),approval:auth(next,'APPROVED_SCOPE',{previousDigest:oldD})});
+ const rewritten=structuredClone(w.board);rewritten.scopeGuard.history=[];
+ assert.throws(()=>checkScopeBoard(rewritten,{previous:w.board}),/history rewritten/);
+ assert.throws(()=>checkScopeBoard(w.board,{projectId:'different-project'}),/project/);
+});
