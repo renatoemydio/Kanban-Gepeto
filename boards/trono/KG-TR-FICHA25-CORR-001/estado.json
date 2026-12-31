@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-CORR-001",
   "projectId": "trono",
-  "revision": 68,
+  "revision": 74,
   "status": "ATIVO",
   "activationBlocked": false,
   "scopeGuardRequired": true,
@@ -78,7 +78,13 @@
     "KG-TR-FICHA25-CORR-001-R2-01-INTERNAL-01-VERIFY",
     "KG-TR-FICHA25-CORR-001-R2-01-INTERNAL-01-RELEASE",
     "KG-TR-FICHA25-CORR-001-R1-06-MANUAL-01-AUTHORIZE",
-    "KG-TR-FICHA25-CORR-001-R1-06-MANUAL-01-RESERVE_MANUAL"
+    "KG-TR-FICHA25-CORR-001-R1-06-MANUAL-01-RESERVE_MANUAL",
+    "KG-TR-FICHA25-CORR-001-R3-01-INTERNAL-01-RESULT",
+    "KG-TR-FICHA25-CORR-001-R3-01-INTERNAL-01-VERIFY",
+    "KG-TR-FICHA25-CORR-001-R3-01-INTERNAL-01-RELEASE",
+    "KG-TR-FICHA25-CORR-001-R3-02-INTERNAL-01-AUTHORIZE",
+    "KG-TR-FICHA25-CORR-001-R3-02-INTERNAL-01-RESERVE_INTERNAL",
+    "KG-TR-FICHA25-CORR-001-R3-02-INTERNAL-01-START_INTERNAL"
   ],
   "eventReceipts": {
     "KG-TR-FICHA25-CORR-001-BOARD-REGISTER_SCOPE-01": {
@@ -352,6 +358,30 @@
     "KG-TR-FICHA25-CORR-001-R1-06-MANUAL-01-RESERVE_MANUAL": {
       "fingerprint": "be2b62a147b4162b1619504b92a7036c3d778328541dd44305692eb194134501",
       "revision": 68
+    },
+    "KG-TR-FICHA25-CORR-001-R3-01-INTERNAL-01-RESULT": {
+      "fingerprint": "1566b73e5e35682383501cb68093ec02f0339038cc02ff056e695c94c2abbe6b",
+      "revision": 69
+    },
+    "KG-TR-FICHA25-CORR-001-R3-01-INTERNAL-01-VERIFY": {
+      "fingerprint": "8e9a10f3f914dc3f526330549b1476b7b0a8952aa1882466bab4c04ade9f7897",
+      "revision": 70
+    },
+    "KG-TR-FICHA25-CORR-001-R3-01-INTERNAL-01-RELEASE": {
+      "fingerprint": "f5c783118c24b2c95e35a8330b160b41ac7be2795ef08028a5cc699b0d389ffe",
+      "revision": 71
+    },
+    "KG-TR-FICHA25-CORR-001-R3-02-INTERNAL-01-AUTHORIZE": {
+      "fingerprint": "5c4f82d4a5a9c865db71c05a5864818ebcde64fa6a986a417c8370dd61ff833f",
+      "revision": 72
+    },
+    "KG-TR-FICHA25-CORR-001-R3-02-INTERNAL-01-RESERVE_INTERNAL": {
+      "fingerprint": "3b5133392610f082a9b5382c10ecc4b3f75b956ddb166161caaafe1dd764bb92",
+      "revision": 73
+    },
+    "KG-TR-FICHA25-CORR-001-R3-02-INTERNAL-01-START_INTERNAL": {
+      "fingerprint": "05d5320a1ee270b3df2927643ca88781f53efb07ce6594b278df788247a81084",
+      "revision": 74
     }
   },
   "tasks": {
@@ -1919,9 +1949,14 @@
       "attempts": 1,
       "contractPath": "tarefas/R3-01.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "2b4f31563e6b3e0cddc313a7cde6a296e64e03e1",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R3-01.json",
+        "blob": "448119a1b3b1dd6f72ea0e301ba52887a207690a",
+        "sha256": "b41d3234e2e6f8d48b4d0e68333f58b39776ceaedbc5bf4e7c7c6c4c7e24b692"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -1956,7 +1991,28 @@
       "runId": "KG-TR-FICHA25-CORR-001-R3-01-INTERNAL-01",
       "reservedAt": "2026-12-31T11:40:02.008Z",
       "actualExecutor": "INTERNAL_AUXILIARY",
-      "auxRef": "AUX-F25-PREPARER"
+      "auxRef": "AUX-F25-PREPARER",
+      "verification": {
+        "commit": "2b4f31563e6b3e0cddc313a7cde6a296e64e03e1",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R3-01.json",
+        "blob": "448119a1b3b1dd6f72ea0e301ba52887a207690a",
+        "sha256": "b41d3234e2e6f8d48b4d0e68333f58b39776ceaedbc5bf4e7c7c6c4c7e24b692"
+      },
+      "independentProof": {
+        "commit": "2b4f31563e6b3e0cddc313a7cde6a296e64e03e1",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R3-01-review.json",
+        "blob": "a0f0d1384daf6867ffd7e1deef3f7c743a668a94",
+        "sha256": "39b239a12dceffaa3c6eca5c1c10b1120ad675ab92a93c74ec007f62370e2e96"
+      },
+      "releasedRunId": "KG-TR-FICHA25-CORR-001-R3-01-INTERNAL-01",
+      "releaseProof": {
+        "commit": "2b4f31563e6b3e0cddc313a7cde6a296e64e03e1",
+        "path": "boards/trono/KG-TR-FICHA25-CORR-001/evidencias/R3-01.json",
+        "blob": "448119a1b3b1dd6f72ea0e301ba52887a207690a",
+        "sha256": "b41d3234e2e6f8d48b4d0e68333f58b39776ceaedbc5bf4e7c7c6c4c7e24b692",
+        "runId": "KG-TR-FICHA25-CORR-001-R3-01-INTERNAL-01",
+        "outcome": "FINISHED"
+      }
     },
     "R3-02": {
       "id": "R3-02",
@@ -1984,10 +2040,10 @@
       "requiresIndependentReviewer": true,
       "version": "1",
       "priority": 97,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/R3-02.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -2016,7 +2072,15 @@
           "Sem prova simulada, aprovação inferida, avanço em dependência não concluída ou tentativa não liberada."
         ]
       },
-      "executorPolicyHint": "INTERNAL_AUXILIARY_OR_COORDINATOR_FIRST; EXTERNAL_INSTANT_ONLY_IF_REAL_NEED"
+      "executorPolicyHint": "INTERNAL_AUXILIARY_OR_COORDINATOR_FIRST; EXTERNAL_INSTANT_ONLY_IF_REAL_NEED",
+      "authorization": {
+        "receiptId": "AUTH-F25-CORRECTIVE-20261231-0813",
+        "scope": "F25_CORRECTIVE_IMPLEMENTATION"
+      },
+      "runId": "KG-TR-FICHA25-CORR-001-R3-02-INTERNAL-01",
+      "reservedAt": "2026-12-31T11:43:52.215Z",
+      "actualExecutor": "INTERNAL_AUXILIARY",
+      "auxRef": "AUX-F25-PREPARER"
     },
     "R3-03": {
       "id": "R3-03",
@@ -5007,7 +5071,7 @@
     "exceptions": {},
     "history": []
   },
-  "updatedAt": "2026-12-31T11:42:58.575Z",
+  "updatedAt": "2026-12-31T11:43:52.215Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {
