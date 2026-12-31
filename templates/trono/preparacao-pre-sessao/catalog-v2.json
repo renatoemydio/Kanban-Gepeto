@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "templateId": "KG-TR-PREP-PRE-SESSAO",
+  "version": "2-SG1",
+  "kind": "REUSABLE_TEMPLATE",
+  "executable": false,
+  "baseTemplateId": "KG-TR-PREP-V72",
+  "baseCatalogVersion": 1,
+  "defaultMode": "LOCALIZADA",
+  "modes": [
+    "LOCALIZADA",
+    "REVALIDACAO_FOCAL"
+  ],
+  "sourceLearning": {
+    "reference": "PREPARACAO-MANUAL-SES9-RECIBO",
+    "microtasks": 13,
+    "instantChats": 3,
+    "messageAttempts": 14,
+    "maximumParallel": 2,
+    "learningCommit": "d6600ad892a3e3eacc6b37be920e561691e35af0"
+  },
+  "resourceLocks": {
+    "canonical": "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write",
+    "identities": "campaign:trono-das-cinco-chamas:identities",
+    "workflow": "workflow:renatoemydio/o-trono-das-cinco-chamas:cp3",
+    "drive": "drive:trono-das-cinco-chamas:official-backup",
+    "fichaUI": "ficha:trono-das-cinco-chamas:ui"
+  },
+  "anchors": [
+    {
+      "id": "S00",
+      "title": "Identidade, autorização e alvo localizado",
+      "owner": "Direção",
+      "typeRefs": [
+        "PR-00",
+        "PR-01",
+        "PR-03"
+      ],
+      "dependsOn": [],
+      "description": "Verificar campanha, mandato autenticado, fonte e revisão pinadas, sessão-alvo e corte anterior. Exigir prova independente de CP11 efetivo integral e de releitura real; não emitir identidade nem iniciar abertura.",
+      "criteria": "Corte e mandato independentes exatos, censo CP11 e leitura comprovada; sem autorização de jogo.",
+      "references": [
+        "flow",
+        "adocao",
+        "mandato",
+        "homologacao",
+        "continuada",
+        "producao",
+        "protocolo"
+      ]
+    },
+    {
+      "id": "S01",
+      "title": "Marco e autoridade documental",
+      "owner": "Histórico/Preparação",
+      "typeRefs": [
+        "PR-02",
+        "PR-11",
+        "PR-12",
+        "PR-14",
+        "PR-21"
+      ],
+      "dependsOn": [
+        "S00"
+      ],
+      "description": "Recuperar CP9, CP10 efetivo, CP11 concluído, deltas posteriores e normas de fonte pinada. Preservar limites documentais; não executar CP11, ficha, XP ou tempo.",
+      "criteria": "Corte com versão, provas, última ação resolvida, intenção já declarada, limites e lacunas. CP11 ou escritura nunca executados aqui.",
+      "references": [
+        "flow",
+        "ciclo",
+        "continuada",
+        "profunda"
+      ]
+    },
+    {
+      "id": "S02",
+      "title": "Lugar, posições e fontes situadas",
+      "owner": "Atlas",
+      "typeRefs": [
+        "PR-12",
+        "U02",
+        "U08"
+      ],
+      "dependsOn": [
+        "S01"
+      ],
+      "description": "Conferir o lugar e posições realmente alcançados, testemunhos, geografia, propriedades de origem e destino relevantes; não fixar localização sem prova.",
+      "criteria": "Referências por trecho/linha, revisão e SHA, distinguir descrição, posição relacional e métrica.",
+      "references": [
+        "flow",
+        "continuada",
+        "aventura"
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "Intenções e agência no corte",
+      "owner": "Histórico/Núcleos",
+      "typeRefs": [
+        "PR-14",
+        "PR-32",
+        "U03",
+        "U05"
+      ],
+      "dependsOn": [
+        "S01"
+      ],
+      "description": "Identificar próxima ação já declarada, grupo, estado, decisões e intenções pendentes; não pedir redeclaração nem escolher por agente ou jogador. Identificar somente sinais condicionais pertinentes.",
+      "criteria": "Intenção, tentativa, ação e fato distintos; sem spoilers, sem narrar e sem efeitos.",
+      "references": [
+        "flow",
+        "continuada",
+        "adaptativa",
+        "aventura",
+        "secundarias"
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "Recorte mecânico documental",
+      "owner": "Preparação/Ficha — leitura",
+      "typeRefs": [
+        "PR-13",
+        "U06",
+        "PR-11"
+      ],
+      "dependsOn": [
+        "S02",
+        "S03"
+      ],
+      "description": "Identificar regra, meios e campos mecânicos indispensáveis, com fontes de sessão e provas de conciliação posteriores. Não transferir saldo nem aplicar efeitos.",
+      "criteria": "Mapa causa/efeito/recebido/pendente com proveniência; admitir revisão viva necessária ou no-op justificado.",
+      "references": [
+        "flow",
+        "procedimentos",
+        "continuada",
+        "aventura"
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "Contraprova de vínculo e efeitos",
+      "owner": "Crítica",
+      "typeRefs": [
+        "PR-13",
+        "PR-56",
+        "PR-57"
+      ],
+      "dependsOn": [
+        "S04"
+      ],
+      "description": "Confrontar atribuições de sessão, efeitos e saldos com fontes/recibos oficiais; corrigir afirmações equivocadas seletivamente e sinalizar exigência de comprovação viva.",
+      "criteria": "Parecer adversarial registra conflitos e versões sem replicar CP4/CP5, consulta rotineira ou lançamento.",
+      "references": [
+        "flow",
+        "procedimentos",
+        "continuada"
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "Prova mecânica viva ou reuso fundamentado",
+      "owner": "Ficha/coordenação — leitura",
+      "typeRefs": [
+        "PR-13",
+        "U06"
+      ],
+      "dependsOn": [
+        "S05"
+      ],
+      "description": "Demonstrar necessidade de consulta atual ou reuso/não necessidade comprovados. Leitura da ficha somente por expansão versionada com lock, autorização específica, SG1 e prova de necessidade; não alterar ficha e não alegar leitura inexistente.",
+      "criteria": "Recibo de leitura técnica vinculada e recorte pertinente ou reuso/não necessidade demonstrados. Sem edição, importação, gasto ou publicação de JSON bruto.",
+      "references": [
+        "flow",
+        "procedimentos",
+        "continuada",
+        "aventura"
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "Espaço, alcance e geometria",
+      "owner": "Atlas/Crítica",
+      "typeRefs": [
+        "PR-12",
+        "U02",
+        "U08"
+      ],
+      "dependsOn": [
+        "S02",
+        "S05"
+      ],
+      "description": "Conferir medidas e escala apenas quando indispensáveis; separar distância indicativa, faixa e medida exata. Não exigir nova arte ou inventar coordenadas.",
+      "criteria": "Grau de prova, fonte e limitações verificáveis, sem extrapolar croqui ou mapas.",
+      "references": [
+        "flow",
+        "continuada",
+        "aventura"
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "Contraprova de suficiência espacial e mecânica",
+      "owner": "Crítica",
+      "typeRefs": [
+        "PR-33",
+        "PR-56",
+        "U06",
+        "U10"
+      ],
+      "dependsOn": [
+        "S06",
+        "S07"
+      ],
+      "description": "Confrontar limites de meios, espaço, condições, regras e contraprovas. Se persistir incerteza indispensável, reter aquele ato; não fabricar certeza ou bloquear vias independentes.",
+      "criteria": "Condições e limites explícitos, explicação causal e fonte; sem arbitrar resultado.",
+      "references": [
+        "flow",
+        "adaptativa",
+        "continuada",
+        "aventura"
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "Oportunidades e continuidade condicional",
+      "owner": "Preparação/Atlas/Núcleos",
+      "typeRefs": [
+        "PR-31",
+        "PR-32",
+        "PR-33",
+        "U03",
+        "U05",
+        "U07"
+      ],
+      "dependsOn": [
+        "S03",
+        "S08"
+      ],
+      "description": "Revalidar os possíveis destinos, retorno, compromissos, comércio ou interações acessíveis segundo a decisão real, sem pressupor interlocutor, venda ou cumprimento.",
+      "criteria": "Horizonte localizado com sinais, acesso e dependências reais. Material já preparado não repetido; nenhum novo evento.",
+      "references": [
+        "flow",
+        "continuada",
+        "adaptativa",
+        "aventura",
+        "secundarias"
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "Matriz de cobertura e reserva localizada",
+      "owner": "Preparação/Direção",
+      "typeRefs": [
+        "PR-16",
+        "PR-34",
+        "PR-35",
+        "PR-53"
+      ],
+      "dependsOn": [
+        "S09"
+      ],
+      "description": "Matriz de requisitos/critério/versão: classificar reuso verificado, revalidação, lacuna local, retenção ou não aplicável com prova. Nova tarefa exige expansão independente, escopo aprovado versionado e mapeamento bidirecional antes de autorização.",
+      "criteria": "Matriz de cobertura, deltas propostos nos donos e plano relido para eventual expansão U ou no-op.",
+      "references": [
+        "flow",
+        "ciclo",
+        "continuada",
+        "secundarias",
+        "producao"
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "P5 localizado adversarial independente",
+      "owner": "Crítica",
+      "typeRefs": [
+        "PR-55",
+        "PR-56",
+        "PR-57",
+        "PR-58"
+      ],
+      "dependsOn": [
+        "S10"
+      ],
+      "description": "Revisor distinto recupera mesmo manifesto, fontes e versões; conferir fatos, condicionalidade, solução de conflitos, efeitos ausentes e prontidão no alcance. Retornar somente partes atingidas.",
+      "criteria": "Parecer independente, limites e prova; corrigir/revalidar antes do próximo gate. Ilustração ornamental ou não demonstrada não é criada.",
+      "references": [
+        "flow",
+        "continuada",
+        "ciclo"
+      ]
+    },
+    {
+      "id": "S12",
+      "title": "Releitura e handoff P5 documental",
+      "owner": "Controle/Preparação",
+      "typeRefs": [
+        "PR-51",
+        "PR-52",
+        "PR-53",
+        "PR-54",
+        "PR-58",
+        "PR-59"
+      ],
+      "dependsOn": [
+        "S11"
+      ],
+      "description": "Conferir fonte, recorte, versões, provas, limites e handoff privado. Leitura apenas; demonstrar no-op material se aplicável. Se houver delta indispensável, requer tarefa escritora separada, nova autoridade expressa, lock canônico, CAS, revisão independente e AMEND_SCOPE antes de execução; executar essa tarefa fora deste cartão. Não iniciar abertura.",
+      "criteria": "Handoff/readback comprovado, requisitos/critério com provas, corte, hash, pendências e próxima ação declarada; nenhum efeito, abertura, ficha, publicação ou aceite final por este cartão.",
+      "references": [
+        "flow",
+        "producao",
+        "ciclo",
+        "protocolo",
+        "homologacao"
+      ]
+    }
+  ],
+  "guardPolicy": {
+    "required": true,
+    "generator": "generator-v2.mjs",
+    "registration": "REGISTER_SCOPE_WITH_INDEPENDENT_REVIEW",
+    "sourcePin": "REQUIRED",
+    "writableByDefault": false,
+    "optionalWriter": "SEPARATE_EXPLICIT_WRITER_SCOPE_AMENDMENT"
+  }
+}
