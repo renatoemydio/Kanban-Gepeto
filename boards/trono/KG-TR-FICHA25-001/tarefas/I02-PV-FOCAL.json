@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "I02-PV-FOCAL",
+  "title": "Diagnóstico focal do cálculo de PV após correção inicial de classe",
+  "description": "Confrontar registro derivado de PV máximos, retorno oficial, projeção e reconstrução na correção inicial de classe. Determinar se divergência histórica permanece funcionalmente relevante; implementar apenas correção mínima se desvio atual demonstrado ou contrato explícito descumprido.",
+  "criteria": "Provas de 12→10→8 em personagem fictício, coerência de PV/ferimentos/XP/causas, histórico e importado/manual preservados; determinar fronteira de representação derivada versus evento canônico. Não patchar por hipótese, não suprimir divergência na comparação. Revisão independente e regressões afetadas.",
+  "dependsOn": [
+    "I01"
+  ],
+  "references": [
+    "F00-P02",
+    "F00-P16",
+    "I00-GATE",
+    "I01"
+  ],
+  "owner": "Gepeto + auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_ADVERSARIAL",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/I02-PV-FOCAL.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25:I02:PV-FOCAL"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:FICHA25:I02-PV-FOCAL:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/I02-PV-FOCAL.json"
+    ],
+    "restrictions": [
+      "Somente personagem fictício, ambiente isolado e candidata privada. Sem ficha real, site, produção ou main.",
+      "Não repetir tarefa bloqueada H02-C, não testar segurança, recursos ou lote inventário; nenhuma expansão por hipótese.",
+      "Somente correção mecânica focal sob autoridade existente, integração privada pelo coordenador após revisão."
+    ]
+  }
+}
