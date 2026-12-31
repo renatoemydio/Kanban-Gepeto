@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 452,
+  "revision": 456,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -458,7 +458,11 @@
     "KG-TR-ENC-SES9-001-CP5-05-DIRECT-01-START_DIRECT",
     "KG-TR-ENC-SES9-001-CP5-05-DIRECT-01-RESULT",
     "KG-TR-ENC-SES9-001-CP5-05-DIRECT-01-VERIFY",
-    "KG-TR-ENC-SES9-001-CP5-05-DIRECT-01-RELEASE"
+    "KG-TR-ENC-SES9-001-CP5-05-DIRECT-01-RELEASE",
+    "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01-AUTHORIZE",
+    "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01-RESERVE_MANUAL",
+    "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01-HUMAN_RESULT",
+    "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01-RELEASE"
   ],
   "tasks": {
     "CP1-01": {
@@ -1823,10 +1827,10 @@
       "requiresAcceptance": true,
       "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/CP5-06.json",
       "executionMode": "MANUAL",
-      "authorized": false,
+      "authorized": true,
       "authorizationScope": "EXPLICIT_WRITE",
       "lockKeys": [
         "repo:renatoemydio/o-trono-das-cinco-chamas:canonical-write"
@@ -1843,9 +1847,38 @@
       "trigger": null,
       "triggerSatisfied": true,
       "requiresIndependentReviewer": false,
-      "status": "PLANEJADA",
+      "status": "AGUARDANDO_ACEITE",
       "acceptance": null,
-      "evidence": null
+      "evidence": {
+        "commit": "1b567e8f9b4da2b6289ff8df2a7de31e10c53041",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP5-06.json",
+        "blob": "a26cb97fe8c45c89e374e483af62a0e98941b4d5"
+      },
+      "authorization": {
+        "receiptId": "AUTH-SES9-CP4-ACEITE-20261230-2338",
+        "scope": "EXPLICIT_WRITE"
+      },
+      "runId": "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01",
+      "reservedAt": "2026-12-31T02:48:02.093Z",
+      "verification": {
+        "commit": "1b567e8f9b4da2b6289ff8df2a7de31e10c53041",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP5-06.json",
+        "blob": "a26cb97fe8c45c89e374e483af62a0e98941b4d5"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-SES9-CP4-ACEITE-20261230-2338",
+        "version": "2",
+        "blob": "a26cb97fe8c45c89e374e483af62a0e98941b4d5",
+        "runId": "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01"
+      },
+      "releasedRunId": "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01",
+      "releaseProof": {
+        "commit": "1b567e8f9b4da2b6289ff8df2a7de31e10c53041",
+        "path": "boards/trono/KG-TR-ENC-SES9-001/evidencias/CP5-06.json",
+        "blob": "a26cb97fe8c45c89e374e483af62a0e98941b4d5",
+        "runId": "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01",
+        "outcome": "FINISHED"
+      }
     },
     "CP6-01": {
       "id": "CP6-01",
@@ -12040,9 +12073,25 @@
     "KG-TR-ENC-SES9-001-CP5-05-DIRECT-01-RELEASE": {
       "fingerprint": "3956d7fcec3644a71c35f4987b6da20b32b25380af99d7dfe2696476c58fc8c0",
       "revision": 452
+    },
+    "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "9994ef8c4b8e72440645cf84345cdb7f04b1e67e0aa3d5b04d7bbe6b607f0cd4",
+      "revision": 453
+    },
+    "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "0b00834926c50091472fe3cd483e4c5f85199bfeeb3c7eb00c589309f4ae4e66",
+      "revision": 454
+    },
+    "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01-HUMAN_RESULT": {
+      "fingerprint": "2e863a9244f79d598fcdb7b7cf74285e61cdb4cac34604b37e156c406773a15d",
+      "revision": 455
+    },
+    "KG-TR-ENC-SES9-001-CP5-06-MANUAL-01-RELEASE": {
+      "fingerprint": "66b7807609bfc00c706bf3d7d045b40b7065506bffa8c2777e0ab9196bdba129",
+      "revision": 456
     }
   },
-  "updatedAt": "2026-12-31T02:47:17.321Z",
+  "updatedAt": "2026-12-31T02:48:02.093Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
