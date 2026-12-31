@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-ENC-SES9-001",
-  "revision": 222,
+  "revision": 223,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -228,7 +228,8 @@
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-DIRECT-01-START_DIRECT",
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-DIRECT-01-RESULT",
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-DIRECT-01-VERIFY",
-    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-DIRECT-01-RELEASE"
+    "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-DIRECT-01-RELEASE",
+    "HYBRID-20261230-KG-TR-ENC-SES9-001"
   ],
   "tasks": {
     "CP1-01": {
@@ -9805,9 +9806,13 @@
     "KG-TR-ENC-SES9-001-CP3-B03-L02-M004-DIRECT-01-RELEASE": {
       "fingerprint": "4e2da4a4b4ffa5c8943a10db329244f1c87e7590bba72046e0cf6df28e1c6f54",
       "revision": 222
+    },
+    "HYBRID-20261230-KG-TR-ENC-SES9-001": {
+      "fingerprint": "15ddd71b6b7fb026e11b2191155ad79500fdfdedf36e2b26eb89a7e589af21a1",
+      "revision": 223
     }
   },
-  "updatedAt": "2026-12-31T00:53:10.008Z",
+  "updatedAt": "2026-12-31T01:10:45.604Z",
   "planExpansions": [
     {
       "eventKey": "SES9-CP3-EXPAND-55-20261230",
@@ -9890,16 +9895,20 @@
     }
   ],
   "executorPolicy": {
-    "mode": "DIRECT_COORDINATOR",
+    "mode": "HYBRID_COORDINATOR",
     "authorization": {
-      "receiptId": "AUTH-KG-DIRECT-20261230-2149",
-      "scope": "DIRECT_COORDINATOR_EXECUTION"
+      "receiptId": "AUTH-KG-HYBRID-20261230-2208",
+      "scope": "HYBRID_COORDINATOR_EXECUTION"
+    },
+    "instantAuthorization": {
+      "receiptId": "AUTH-KG-INSTANT-REAL-NEED-20261230-2209",
+      "scope": "INSTANT_REAL_NEED"
     },
     "proof": {
-      "commit": "0ecc8f90748cea82c0cfbab67f6bb8fc629c9172",
-      "path": "engine/evidence/direct-coordinator-policy.json",
-      "blob": "08ebe54b9fd083945a4ad8447aaa2d1edbf737c4"
+      "commit": "8e3bea467196def135c88114af0c91a078c497a2",
+      "path": "engine/evidence/hybrid-coordinator-policy.json",
+      "blob": "403f0e23cdda143b21bd7f5e4a26b453a60cc950"
     },
-    "at": "2026-12-31T00:51:34.797Z"
+    "at": "2026-12-31T01:10:45.604Z"
   }
 }
