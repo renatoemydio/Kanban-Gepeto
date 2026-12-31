@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 148,
+  "revision": 150,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -154,7 +154,9 @@
     "HYBRID-20261230-KG-P007-001",
     "KG-P007-001-FP01-MANUAL-01-EXTEND_PLAN",
     "KG-P007-001-FP01-MANUAL-01-AUTHORIZE",
-    "KG-P007-001-FP01-MANUAL-01-RESERVE_MANUAL"
+    "KG-P007-001-FP01-MANUAL-01-RESERVE_MANUAL",
+    "KG-P007-001-FP01-MANUAL-01-HUMAN_RESULT",
+    "KG-P007-001-FP01-MANUAL-01-RELEASE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -740,6 +742,14 @@
     "KG-P007-001-FP01-MANUAL-01-RESERVE_MANUAL": {
       "fingerprint": "4110b9f53a824517e4e648932b1dadf87ecf11f764d1f31c30dea9900d651927",
       "revision": 148
+    },
+    "KG-P007-001-FP01-MANUAL-01-HUMAN_RESULT": {
+      "fingerprint": "3db5b3141c7a969df18739c303c080f7fcee7f4cc387b14aa892c9a508be802e",
+      "revision": 149
+    },
+    "KG-P007-001-FP01-MANUAL-01-RELEASE": {
+      "fingerprint": "7d1f5b200b50c8f9aaed2af7c015ec953dd03d0379e1427c6f7b40dae576c4bc",
+      "revision": 150
     }
   },
   "tasks": {
@@ -7856,9 +7866,13 @@
       }
     },
     "FP01": {
-      "evidence": null,
+      "evidence": {
+        "commit": "e540e3b41b660300a160294df103e3c80d7ba45d",
+        "path": "boards/p007/KG-P007-001/evidencias/FP01.json",
+        "blob": "6c81590fe268d9971da237ffb12d9c1af8232b8d"
+      },
       "description": "Executar somente correção privada autorizada conforme contrato privado PRIVATE_MAPPING:KG-P007-001:FP01:CONTRACT; sem produção.",
-      "status": "RESERVADA",
+      "status": "CONCLUIDA",
       "criteria": "Código e testes em branch privada, separação de operações/tipos de validação, revisão independente real, limites e releitura; sem homologação operacional.",
       "acceptance": null,
       "triggerSatisfied": true,
@@ -7904,10 +7918,29 @@
         "scope": "P007_SCOPE_FP01_PRIVATE"
       },
       "runId": "KG-P007-001-FP01-MANUAL-01",
-      "reservedAt": "2026-12-31T02:26:07.487Z"
+      "reservedAt": "2026-12-31T02:26:07.487Z",
+      "verification": {
+        "commit": "e540e3b41b660300a160294df103e3c80d7ba45d",
+        "path": "boards/p007/KG-P007-001/evidencias/FP01.json",
+        "blob": "6c81590fe268d9971da237ffb12d9c1af8232b8d"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-P007-FP01-PRIVATE-20261230-2321",
+        "version": "1",
+        "blob": "6c81590fe268d9971da237ffb12d9c1af8232b8d",
+        "runId": "KG-P007-001-FP01-MANUAL-01"
+      },
+      "releasedRunId": "KG-P007-001-FP01-MANUAL-01",
+      "releaseProof": {
+        "commit": "e540e3b41b660300a160294df103e3c80d7ba45d",
+        "path": "boards/p007/KG-P007-001/evidencias/FP01.json",
+        "blob": "6c81590fe268d9971da237ffb12d9c1af8232b8d",
+        "runId": "KG-P007-001-FP01-MANUAL-01",
+        "outcome": "FINISHED"
+      }
     }
   },
-  "updatedAt": "2026-12-31T02:26:07.487Z",
+  "updatedAt": "2026-12-31T02:34:33.151Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
