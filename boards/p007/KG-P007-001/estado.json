@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 145,
+  "revision": 148,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -151,7 +151,10 @@
     "KG-P007-001-DX08-DIRECT-01-RESULT",
     "KG-P007-001-DX08-DIRECT-01-VERIFY",
     "KG-P007-001-DX08-DIRECT-01-RELEASE",
-    "HYBRID-20261230-KG-P007-001"
+    "HYBRID-20261230-KG-P007-001",
+    "KG-P007-001-FP01-MANUAL-01-EXTEND_PLAN",
+    "KG-P007-001-FP01-MANUAL-01-AUTHORIZE",
+    "KG-P007-001-FP01-MANUAL-01-RESERVE_MANUAL"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -725,6 +728,18 @@
     "HYBRID-20261230-KG-P007-001": {
       "fingerprint": "95f5b3718392f227c2775af204b6af73ea0993f77e3549a80e78e7e17fe63e43",
       "revision": 145
+    },
+    "KG-P007-001-FP01-MANUAL-01-EXTEND_PLAN": {
+      "fingerprint": "0e968ce8737005a925d1a97c33f97f0a4b872017067b14ffb53773df8c75a4a5",
+      "revision": 146
+    },
+    "KG-P007-001-FP01-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "c900508586437573c891fcf8f3313bedcc3b326b2f3be7ffbb5c3ef4a5b65163",
+      "revision": 147
+    },
+    "KG-P007-001-FP01-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "4110b9f53a824517e4e648932b1dadf87ecf11f764d1f31c30dea9900d651927",
+      "revision": 148
     }
   },
   "tasks": {
@@ -2419,7 +2434,8 @@
         "B18",
         "B20",
         "A08",
-        "DX08"
+        "DX08",
+        "FP01"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:B21:CONTRACT"
@@ -7838,9 +7854,60 @@
         "runId": "KG-P007-001-DX08-DIRECT-01",
         "outcome": "FINISHED"
       }
+    },
+    "FP01": {
+      "evidence": null,
+      "description": "Executar somente correção privada autorizada conforme contrato privado PRIVATE_MAPPING:KG-P007-001:FP01:CONTRACT; sem produção.",
+      "status": "RESERVADA",
+      "criteria": "Código e testes em branch privada, separação de operações/tipos de validação, revisão independente real, limites e releitura; sem homologação operacional.",
+      "acceptance": null,
+      "triggerSatisfied": true,
+      "authorizationScope": "P007_SCOPE_FP01_PRIVATE",
+      "mode": "write",
+      "attempts": 1,
+      "requiresAcceptance": false,
+      "authorized": true,
+      "dependsOn": [
+        "DX08"
+      ],
+      "executionMode": "MANUAL",
+      "owner": "Coordenação",
+      "contractPath": "tarefas/FP01.json",
+      "priority": 93,
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:FP01:CONTRACT"
+      ],
+      "lockKeys": [
+        "resource:private:P007:implementation:branch"
+      ],
+      "trigger": null,
+      "version": "1",
+      "requiresIndependentReviewer": true,
+      "id": "FP01",
+      "title": "Cartão FP01",
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:FP01:CONTRACT"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:FP01:PROOF",
+          "boards/p007/KG-P007-001/evidencias/FP01.json"
+        ],
+        "restrictions": [
+          "Somente branch privada e testes isolados; nenhuma coleta/reconexão/publicação/produção.",
+          "Nenhum dado privado ou vínculo resolvível ao público.",
+          "Gates operacionais anteriores mantidos."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-FP01-PRIVATE-20261230-2321",
+        "scope": "P007_SCOPE_FP01_PRIVATE"
+      },
+      "runId": "KG-P007-001-FP01-MANUAL-01",
+      "reservedAt": "2026-12-31T02:26:07.487Z"
     }
   },
-  "updatedAt": "2026-12-31T01:10:45.604Z",
+  "updatedAt": "2026-12-31T02:26:07.487Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -7917,6 +7984,34 @@
           "B20",
           "A08",
           "DX08"
+        ]
+      }
+    },
+    {
+      "eventKey": "KG-P007-001-FP01-MANUAL-01-EXTEND_PLAN",
+      "proof": {
+        "commit": "d55e7bfda530f098cac505459f1a4b3ba9a27f4d",
+        "path": "boards/p007/KG-P007-001/evidencias/FP01-EXPANSION.json",
+        "blob": "df8b45ae840a9bf1f604e438da000189048d8245"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-FP01-PRIVATE-20261230-2321",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "FP01"
+      ],
+      "dependencyUpdates": {
+        "B21": [
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B18",
+          "B20",
+          "A08",
+          "DX08",
+          "FP01"
         ]
       }
     }
