@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA40-14A1-001",
-  "revision": 110,
+  "revision": 118,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -117,7 +117,15 @@
     "KG-TR-FICHA40-14A1-001-A03-03-DIRECT-INTEGRATION-01-START_DIRECT",
     "KG-TR-FICHA40-14A1-001-A03-03-DIRECT-INTEGRATION-01-RESULT",
     "KG-TR-FICHA40-14A1-001-A03-03-DIRECT-INTEGRATION-01-VERIFY",
-    "KG-TR-FICHA40-14A1-001-A03-03-DIRECT-INTEGRATION-01-RELEASE"
+    "KG-TR-FICHA40-14A1-001-A03-03-DIRECT-INTEGRATION-01-RELEASE",
+    "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01-AUTHORIZE",
+    "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01-RESERVE_MANUAL",
+    "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01-HUMAN_RESULT",
+    "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01-RELEASE",
+    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-AUTHORIZE",
+    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-RESERVE_MANUAL",
+    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-HUMAN_RESULT",
+    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-RELEASE"
   ],
   "eventReceipts": {
     "KG-TR-FICHA40-14A1-001-ACTIVATE-AUTH-20261230": {
@@ -555,6 +563,38 @@
     "KG-TR-FICHA40-14A1-001-A03-03-DIRECT-INTEGRATION-01-RELEASE": {
       "fingerprint": "fc3a6663612ec064cbb9a71876afefabc76aa8748ec90c03a52f4d9be2828736",
       "revision": 110
+    },
+    "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01-AUTHORIZE": {
+      "fingerprint": "14f124dab980e350bda3c51b528ac5081c3d4009d0cadce2151f2857f619c20f",
+      "revision": 111
+    },
+    "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01-RESERVE_MANUAL": {
+      "fingerprint": "c475fe11ad1fe14d4bde4949e918b11695d28f9cdc0d1d1a4604784ff9f03acd",
+      "revision": 112
+    },
+    "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01-HUMAN_RESULT": {
+      "fingerprint": "1b319b1bef50fd2e60bf1143dfec44c53cb199a17d20796152a1cd43cacb2147",
+      "revision": 113
+    },
+    "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01-RELEASE": {
+      "fingerprint": "a9f3d57d1ade9bfbb30fc0bb9a3847642ea57de4cca757e45cb26ad5c6e00c6d",
+      "revision": 114
+    },
+    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-AUTHORIZE": {
+      "fingerprint": "b97f274226413f289680b51766558d042754db5fa2db105cbbb93f7f88e3901f",
+      "revision": 115
+    },
+    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-RESERVE_MANUAL": {
+      "fingerprint": "80b23a5ed92aa55f42a2299501ae1d4706dd579d35aad72ae72c6c993a40a41b",
+      "revision": 116
+    },
+    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-HUMAN_RESULT": {
+      "fingerprint": "9610dd400a4abdfe3c4a0115724fe448c3c9ecc1df707858fcccafc2a57aedfb",
+      "revision": 117
+    },
+    "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01-RELEASE": {
+      "fingerprint": "a5b27cc0ad753328800dcbfbae22189b7a9f43cd4caf391e54b0608e9956f011",
+      "revision": 118
     }
   },
   "tasks": {
@@ -2036,12 +2076,16 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/A04-01.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "cfcd6ab5452ef5c46eace1d93d26c9a6e5f62f96",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A04-01.json",
+        "blob": "ba715b38e54e8ab68a1560c1674a8c4f6c5e43eb"
+      },
       "lockKeys": [
         "resource:trono:ficha40:ui-readonly"
       ],
@@ -2067,6 +2111,31 @@
           "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
           "Sem Work automático; respeitar premissas, locks, autorização e CAS."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "scope": "FICHA40_14A1_DIAGNOSTICO"
+      },
+      "runId": "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01",
+      "reservedAt": "2026-12-31T01:48:59.466Z",
+      "verification": {
+        "commit": "cfcd6ab5452ef5c46eace1d93d26c9a6e5f62f96",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A04-01.json",
+        "blob": "ba715b38e54e8ab68a1560c1674a8c4f6c5e43eb"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "runId": "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01",
+        "version": "1",
+        "blob": "ba715b38e54e8ab68a1560c1674a8c4f6c5e43eb"
+      },
+      "releasedRunId": "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01",
+      "releaseProof": {
+        "commit": "cfcd6ab5452ef5c46eace1d93d26c9a6e5f62f96",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A04-01.json",
+        "blob": "ba715b38e54e8ab68a1560c1674a8c4f6c5e43eb",
+        "runId": "KG-TR-FICHA40-14A1-001-A04-01-MANUAL-INTEGRATION-01",
+        "outcome": "FINISHED"
       }
     },
     "A04-02": {
@@ -2094,12 +2163,16 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/A04-02.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "cfcd6ab5452ef5c46eace1d93d26c9a6e5f62f96",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A04-02.json",
+        "blob": "a91d3432f773a63ca4512ef38821ae62c1afa551"
+      },
       "lockKeys": [
         "resource:trono:ficha40:ui-readonly"
       ],
@@ -2125,6 +2198,31 @@
           "Não interferir na Ficha 2.5, outros quadros ou bloco 1/cabeçalho/configurações.",
           "Sem Work automático; respeitar premissas, locks, autorização e CAS."
         ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "scope": "FICHA40_14A1_DIAGNOSTICO"
+      },
+      "runId": "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01",
+      "reservedAt": "2026-12-31T01:48:59.466Z",
+      "verification": {
+        "commit": "cfcd6ab5452ef5c46eace1d93d26c9a6e5f62f96",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A04-02.json",
+        "blob": "a91d3432f773a63ca4512ef38821ae62c1afa551"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-FICHA40-14A1-20261230",
+        "runId": "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01",
+        "version": "1",
+        "blob": "a91d3432f773a63ca4512ef38821ae62c1afa551"
+      },
+      "releasedRunId": "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01",
+      "releaseProof": {
+        "commit": "cfcd6ab5452ef5c46eace1d93d26c9a6e5f62f96",
+        "path": "boards/trono/KG-TR-FICHA40-14A1-001/evidencias/A04-02.json",
+        "blob": "a91d3432f773a63ca4512ef38821ae62c1afa551",
+        "runId": "KG-TR-FICHA40-14A1-001-A04-02-MANUAL-INTEGRATION-01",
+        "outcome": "FINISHED"
       }
     },
     "A04-03": {
@@ -2812,7 +2910,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T01:46:21.012Z",
+  "updatedAt": "2026-12-31T01:48:59.466Z",
   "executorPolicy": {
     "mode": "HYBRID_COORDINATOR",
     "authorization": {
