@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3369,
+  "revision": 3375,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3375,7 +3375,13 @@
     "KG-TR-FICHA25-001-I01-V2-DIRECT-01-RELEASE",
     "FICHA25-I02-PV-EXPANSION-20261231",
     "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-AUTHORIZE",
-    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-RESERVE_MANUAL"
+    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-RESERVE_MANUAL",
+    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-HUMAN_RESULT",
+    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-RELEASE",
+    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-REOPEN",
+    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-SATISFY_TRIGGER",
+    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-RESERVE_DIRECT",
+    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-START_DIRECT"
   ],
   "tasks": {
     "A00": {
@@ -9351,16 +9357,16 @@
       "authorizationScope": "FICHA25_ADVERSARIAL",
       "requiresAcceptance": true,
       "requiresIndependentReviewer": true,
-      "version": "1",
+      "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/I02.json",
-      "authorized": false,
-      "status": "BLOQUEADA",
+      "authorized": true,
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "lockKeys": [],
       "trigger": "REPAIR_PLAN_RECONCILED",
-      "triggerSatisfied": false,
+      "triggerSatisfied": true,
       "scope": {
         "read": [
           "KG",
@@ -9391,6 +9397,22 @@
           "humanReceipt": null,
           "checkpoints": [],
           "rejection": null
+        },
+        {
+          "actualExecutor": null,
+          "auxRef": null,
+          "independentProof": null,
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
         }
       ],
       "invalidation": {
@@ -9405,8 +9427,18 @@
           "scope": "AUDIT_2_5_DIAGNOSTIC"
         }
       },
-      "blockedFrom": "INVALIDADA",
-      "blockReason": "DEPENDENCIA_INVALIDADA"
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_ADVERSARIAL"
+      },
+      "triggerProof": {
+        "commit": "9b1bead8fc3330ba52cfb462ba7869463f8505c9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I02-PV-FOCAL.json",
+        "blob": "3851cefe683ca32f5b3aeb9f30108f4625ae2cd2"
+      },
+      "runId": "KG-TR-FICHA25-001-I02-V2-DIRECT-01",
+      "reservedAt": "2026-12-31T04:56:53.447Z",
+      "actualExecutor": "DIRECT_COORDINATOR"
     },
     "J00": {
       "id": "J00",
@@ -47543,9 +47575,13 @@
       "attempts": 1,
       "contractPath": "tarefas/I02-PV-FOCAL.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "9b1bead8fc3330ba52cfb462ba7869463f8505c9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I02-PV-FOCAL.json",
+        "blob": "3851cefe683ca32f5b3aeb9f30108f4625ae2cd2"
+      },
       "lockKeys": [
         "resource:private:FICHA25:I02:PV-FOCAL"
       ],
@@ -47573,10 +47609,29 @@
         "scope": "FICHA25_ADVERSARIAL"
       },
       "runId": "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01",
-      "reservedAt": "2026-12-31T04:50:34.332Z"
+      "reservedAt": "2026-12-31T04:50:34.332Z",
+      "verification": {
+        "commit": "9b1bead8fc3330ba52cfb462ba7869463f8505c9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I02-PV-FOCAL.json",
+        "blob": "3851cefe683ca32f5b3aeb9f30108f4625ae2cd2"
+      },
+      "humanReceipt": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "version": "1",
+        "blob": "3851cefe683ca32f5b3aeb9f30108f4625ae2cd2",
+        "runId": "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01"
+      },
+      "releasedRunId": "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01",
+      "releaseProof": {
+        "commit": "9b1bead8fc3330ba52cfb462ba7869463f8505c9",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/I02-PV-FOCAL.json",
+        "blob": "3851cefe683ca32f5b3aeb9f30108f4625ae2cd2",
+        "runId": "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01",
+        "outcome": "FINISHED"
+      }
     }
   },
-  "updatedAt": "2026-12-31T04:50:34.332Z",
+  "updatedAt": "2026-12-31T04:56:53.447Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -61045,6 +61100,30 @@
     "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-RESERVE_MANUAL": {
       "fingerprint": "44365d53277b59122e88a944816ba1892cbd40bf1a68aceb975b54656ceab3fe",
       "revision": 3369
+    },
+    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-HUMAN_RESULT": {
+      "fingerprint": "b4ba3edf3de543a6bb15c273f7468fcbde77e7f5929442017ed935a5b660fde2",
+      "revision": 3370
+    },
+    "KG-TR-FICHA25-001-I02-PV-FOCAL-MANUAL-01-RELEASE": {
+      "fingerprint": "737a611ea17f05220862d392c5f02126b494a627b51bfee08c8873ab28858a9f",
+      "revision": 3371
+    },
+    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-REOPEN": {
+      "fingerprint": "4757bb07061c767cb2806d0d196f63ebd6536b2e8637d90b0fdfd5e54399a648",
+      "revision": 3372
+    },
+    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-SATISFY_TRIGGER": {
+      "fingerprint": "e29b5a78411b35a865acc8bf99173310732d0218f49750a7235aff4244244b66",
+      "revision": 3373
+    },
+    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-RESERVE_DIRECT": {
+      "fingerprint": "61e9847bd3afe74872fffd49c631381bbba2cc8b58d1563875388f8abf7df65f",
+      "revision": 3374
+    },
+    "KG-TR-FICHA25-001-I02-V2-DIRECT-01-START_DIRECT": {
+      "fingerprint": "cf9b0a9ce6f7a1669edfed4ec280a2ecfd720838282ec4aa69861979b9fa3492",
+      "revision": 3375
     }
   },
   "planExpansions": [
