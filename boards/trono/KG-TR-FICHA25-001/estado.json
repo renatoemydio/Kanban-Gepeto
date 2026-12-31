@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3252,
+  "revision": 3257,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3258,7 +3258,12 @@
     "KG-TR-FICHA25-001-G04-V2-DIRECT-01-START_DIRECT",
     "KG-TR-FICHA25-001-G04-V2-DIRECT-01-RESULT",
     "KG-TR-FICHA25-001-G04-V2-DIRECT-01-VERIFY",
-    "KG-TR-FICHA25-001-G04-V2-DIRECT-01-RELEASE"
+    "KG-TR-FICHA25-001-G04-V2-DIRECT-01-RELEASE",
+    "FICHA25-G06-EXPANSION-20261231",
+    "KG-TR-FICHA25-001-G06-P14-A-MANUAL-01-AUTHORIZE",
+    "KG-TR-FICHA25-001-G06-P14-A-MANUAL-01-RESERVE",
+    "KG-TR-FICHA25-001-G06-P14-B-MANUAL-01-AUTHORIZE",
+    "KG-TR-FICHA25-001-G06-P14-B-MANUAL-01-RESERVE"
   ],
   "tasks": {
     "A00": {
@@ -45940,9 +45945,461 @@
         "runId": "KG-TR-FICHA25-001-G04-P08-T04-02-MANUAL-01",
         "outcome": "FINISHED"
       }
+    },
+    "G06-P14-A": {
+      "id": "G06-P14-A",
+      "title": "P14/A – proveniência de massa e valor",
+      "description": "Conferir notação de origem e distinguir valor desconhecido, zero e estimativa; corrigir somente divergência comprovada.",
+      "criteria": "Preservar identidade, preço, massa, proveniência e reabertura; teste focal e rollback.",
+      "dependsOn": [
+        "G04",
+        "G05",
+        "G00-P01",
+        "G05-P09-02",
+        "G05-P13-02"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "E00",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "owner": "Gepeto + auxiliar isolado",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/G06-P14-A.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25:G06:P14-A"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:G06-P14-A:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P14-A.json"
+        ],
+        "restrictions": [
+          "Sem produção, main, ficha real ou dados brutos.",
+          "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+          "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G06-P14-A-MANUAL-01",
+      "reservedAt": "2026-12-31T03:22:55.541Z"
+    },
+    "G06-P14-B": {
+      "id": "G06-P14-B",
+      "title": "P14/B – carga e advertências",
+      "description": "Confrontar excesso de capacidade permitido por advertência com restrições estruturais adotadas; verificar planejamento e mutação autorizada em fixture.",
+      "criteria": "Abaixo/no/acima do limite; excesso, fatores, dados desconhecidos; ciclos/destino inválido permanecem recusados; persistência sem efeito indevido.",
+      "dependsOn": [
+        "G04",
+        "G05",
+        "G00-P01",
+        "G05-P09-02",
+        "G05-P13-02"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "E00",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "owner": "Gepeto + auxiliar isolado",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 1,
+      "contractPath": "tarefas/G06-P14-B.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25:G06:P14-B"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:G06-P14-B:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P14-B.json"
+        ],
+        "restrictions": [
+          "Sem produção, main, ficha real ou dados brutos.",
+          "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+          "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G06-P14-B-MANUAL-01",
+      "reservedAt": "2026-12-31T03:22:55.541Z"
+    },
+    "G06-P14-C": {
+      "id": "G06-P14-C",
+      "title": "P14/C – custódia e operações compostas",
+      "description": "Testar transferência aninhada, divisão/mescla, custódia e propriedade, operações explicitamente separadas.",
+      "criteria": "Identidade, quantidade, fator, saldo e reabertura conservados; negativos atômicos; patch mínimo se necessário.",
+      "dependsOn": [
+        "G06-P14-B"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "E00",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "owner": "Gepeto + auxiliar isolado",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G06-P14-C.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25:G06:P14-SERIAL"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:G06-P14-C:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P14-C.json"
+        ],
+        "restrictions": [
+          "Sem produção, main, ficha real ou dados brutos.",
+          "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+          "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+        ]
+      }
+    },
+    "G06-P14-D": {
+      "id": "G06-P14-D",
+      "title": "P14/D – suporte e equipagem",
+      "description": "Testar o modelo autorizado de suporte e órbita, elegibilidade e equipamento armazenado; não extrapolar regra nem redesenhar.",
+      "criteria": "Host e mão elegíveis, armazenamento inerte, efeitos explícitos sem reativação automática; reabertura; regressão focal.",
+      "dependsOn": [
+        "G06-P14-C"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "E00",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "owner": "Gepeto + auxiliar isolado",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G06-P14-D.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25:G06:P14-SERIAL"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:G06-P14-D:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P14-D.json"
+        ],
+        "restrictions": [
+          "Sem produção, main, ficha real ou dados brutos.",
+          "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+          "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+        ]
+      }
+    },
+    "G06-P14-E": {
+      "id": "G06-P14-E",
+      "title": "P14/E – integração estado e itens",
+      "description": "Integrar os quatro subpacotes e exercitar somente fronteiras remanescentes de recursos, consumíveis e estado.",
+      "criteria": "Conservação de identidade e saldo; uma operação/um débito, consulta sem efeito, reabertura e rollback; sem recensear.",
+      "dependsOn": [
+        "G06-P14-A",
+        "G06-P14-B",
+        "G06-P14-C",
+        "G06-P14-D"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "E00",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "owner": "Gepeto + auxiliar isolado",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G06-P14-E.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25-IMPLEMENTATION:branch"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:G06-P14-E:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P14-E.json"
+        ],
+        "restrictions": [
+          "Sem produção, main, ficha real ou dados brutos.",
+          "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+          "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+        ]
+      }
+    },
+    "G06-P15-A": {
+      "id": "G06-P15-A",
+      "title": "P15/A – geometria Bloco 1",
+      "description": "Replicar medições reais de geometria em aplicação sintética e alterar estilo mínimo apenas se confirmado.",
+      "criteria": "Seis medições, escala e resoluções; alturas/larguras/margens e legibilidade; sem controles ocultos ou overflow; rollback.",
+      "dependsOn": [
+        "G06-P14-E",
+        "G05-P10-03",
+        "G05-P11-02",
+        "G05-P12-02",
+        "G05-P13-02"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "E00",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "owner": "Gepeto + auxiliar isolado",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G06-P15-A.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25:G06:P15-A"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:G06-P15-A:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P15-A.json"
+        ],
+        "restrictions": [
+          "Sem produção, main, ficha real ou dados brutos.",
+          "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+          "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+        ]
+      }
+    },
+    "G06-P15-B": {
+      "id": "G06-P15-B",
+      "title": "P15/B – revisão visual independente",
+      "description": "Conferir candidata exata, evidências visuais e medições, controles relevantes do Bloco 1.",
+      "criteria": "Capturas e métricas reproduzíveis, escala, controles, paridade fonte/asset e rollback; sem equivalência hospedada presumida.",
+      "dependsOn": [
+        "G06-P15-A"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "E00",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "owner": "Gepeto + auxiliar isolado",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G06-P15-B.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:private:FICHA25:G06:P15-B"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:G06-P15-B:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P15-B.json"
+        ],
+        "restrictions": [
+          "Sem produção, main, ficha real ou dados brutos.",
+          "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+          "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+        ]
+      }
+    },
+    "G06-P16-HANDOFF": {
+      "id": "G06-P16-HANDOFF",
+      "title": "P16 – preparar transferência aos gates finais",
+      "description": "Consolidar proveniência, rollback, matriz de cobertura e limites de testes para as etapas G07/H/I/J.",
+      "criteria": "Rastrear resultados e pendências sem declarar homologação nem autorizar publicação; revisão independente.",
+      "dependsOn": [
+        "G06-P14-E",
+        "G06-P15-B",
+        "G04",
+        "G05"
+      ],
+      "references": [
+        "F00",
+        "F01",
+        "E00",
+        "G04",
+        "G05",
+        "G06"
+      ],
+      "owner": "Gepeto + auxiliar isolado",
+      "mode": "draft",
+      "executionMode": "MANUAL",
+      "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": true,
+      "version": "1",
+      "priority": 90,
+      "attempts": 0,
+      "contractPath": "tarefas/G06-P16-HANDOFF.json",
+      "authorized": false,
+      "status": "PLANEJADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "KG",
+          "DOC",
+          "CODIGO",
+          "ENSAIO"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:FICHA25:G06-P16-HANDOFF:MINUTA",
+          "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P16-HANDOFF.json"
+        ],
+        "restrictions": [
+          "Sem produção, main, ficha real ou dados brutos.",
+          "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+          "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+        ]
+      }
     }
   },
-  "updatedAt": "2026-12-31T03:22:06.737Z",
+  "updatedAt": "2026-12-31T03:22:55.541Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -58943,6 +59400,26 @@
     "KG-TR-FICHA25-001-G04-V2-DIRECT-01-RELEASE": {
       "fingerprint": "17bf7c671b51a86d9d0d4359b78ae90d4fb7b4398ba91341643b3e3c1b985c9f",
       "revision": 3252
+    },
+    "FICHA25-G06-EXPANSION-20261231": {
+      "fingerprint": "d5c832c219538a328625648fe5b19ec682a779119dab48cca3eace47cc309836",
+      "revision": 3253
+    },
+    "KG-TR-FICHA25-001-G06-P14-A-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "2e1d69519aa0188d4a4df1f1b7458f108ad5091a17cb2cd8234e71261ce037c5",
+      "revision": 3254
+    },
+    "KG-TR-FICHA25-001-G06-P14-A-MANUAL-01-RESERVE": {
+      "fingerprint": "76e6dbdf2979eadf42f738c2becbbd9740f88fdf232599baf8da8e511b0ddfe2",
+      "revision": 3255
+    },
+    "KG-TR-FICHA25-001-G06-P14-B-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "dd769485e08f66a33ba06a5723dead76ff3b411a1595e40c54fad4091f486290",
+      "revision": 3256
+    },
+    "KG-TR-FICHA25-001-G06-P14-B-MANUAL-01-RESERVE": {
+      "fingerprint": "ecc0117c064caaea3557c5ed1c98e3481241385555be87a5effc7b3318c65f89",
+      "revision": 3257
     }
   },
   "planExpansions": [
@@ -61486,6 +61963,29 @@
           "G04-P08-T04-02"
         ]
       }
+    },
+    {
+      "eventKey": "FICHA25-G06-EXPANSION-20261231",
+      "proof": {
+        "commit": "961e69fd583df20844bb81fa3a316c8de067b05d",
+        "path": "boards/trono/KG-TR-FICHA25-001/evidencias/G06-EXPANSION.json",
+        "blob": "4fe79abd1fc7540c2b49de99e03f92e8530a875a"
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "G06-P14-A",
+        "G06-P14-B",
+        "G06-P14-C",
+        "G06-P14-D",
+        "G06-P14-E",
+        "G06-P15-A",
+        "G06-P15-B",
+        "G06-P16-HANDOFF"
+      ],
+      "dependencyUpdates": {}
     }
   ],
   "executorPolicy": {
