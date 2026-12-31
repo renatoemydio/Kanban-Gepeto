@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3383,
+  "revision": 3385,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3389,7 +3389,9 @@
     "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-REOPEN",
     "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-SATISFY_TRIGGER",
     "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-HUMAN_RESULT",
-    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-ACCEPT"
+    "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-ACCEPT",
+    "KG-TR-FICHA25-001-J01-V2-MANUAL-01-REOPEN",
+    "KG-TR-FICHA25-001-J01-V2-MANUAL-01-RESERVE_MANUAL"
   ],
   "tasks": {
     "A00": {
@@ -9618,12 +9620,12 @@
       "authorizationScope": "FICHA25_PUBLISH_APPROVED",
       "requiresAcceptance": false,
       "requiresIndependentReviewer": true,
-      "version": "1",
+      "version": "2",
       "priority": 50,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/J01.json",
-      "authorized": false,
-      "status": "BLOQUEADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "lockKeys": [
         "resource:private:FICHA25-CODE:write",
@@ -9664,6 +9666,22 @@
           "humanReceipt": null,
           "checkpoints": [],
           "rejection": null
+        },
+        {
+          "actualExecutor": null,
+          "auxRef": null,
+          "independentProof": null,
+          "version": "1",
+          "runId": null,
+          "status": "BLOQUEADA",
+          "evidence": null,
+          "verification": null,
+          "approval": null,
+          "reconciliation": null,
+          "releaseProof": null,
+          "humanReceipt": null,
+          "checkpoints": [],
+          "rejection": null
         }
       ],
       "invalidation": {
@@ -9678,8 +9696,12 @@
           "scope": "AUDIT_2_5_DIAGNOSTIC"
         }
       },
-      "blockedFrom": "INVALIDADA",
-      "blockReason": "DEPENDENCIA_INVALIDADA"
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-J00-ACEITE-20261231-0727",
+        "scope": "FICHA25_PUBLISH_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-J01-V2-MANUAL-01",
+      "reservedAt": "2026-12-31T10:29:54.764Z"
     },
     "J02": {
       "id": "J02",
@@ -47710,7 +47732,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T10:28:34.258Z",
+  "updatedAt": "2026-12-31T10:29:54.764Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -61235,6 +61257,14 @@
     "AUTH-FICHA25-J00-ACEITE-20261231-0727-J00-ACCEPT": {
       "fingerprint": "d42182150625eeded098201635ba160e0484b9faea7334eb8f1c93316908cbc7",
       "revision": 3383
+    },
+    "KG-TR-FICHA25-001-J01-V2-MANUAL-01-REOPEN": {
+      "fingerprint": "ba52f42d40e47cd71611dd1a5041248e56b4e2b0d9732e30fc54ff80810fc3f0",
+      "revision": 3384
+    },
+    "KG-TR-FICHA25-001-J01-V2-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "c1ed7d8fa41c8cff42785e3c92bd24178b2200231a6eaf2ec94931b504451e5c",
+      "revision": 3385
     }
   },
   "planExpansions": [
