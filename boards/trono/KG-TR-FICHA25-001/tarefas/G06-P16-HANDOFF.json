@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "G06-P16-HANDOFF",
+  "title": "P16 – preparar transferência aos gates finais",
+  "description": "Consolidar proveniência, rollback, matriz de cobertura e limites de testes para as etapas G07/H/I/J.",
+  "criteria": "Rastrear resultados e pendências sem declarar homologação nem autorizar publicação; revisão independente.",
+  "dependsOn": [
+    "G06-P14-E",
+    "G06-P15-B",
+    "G04",
+    "G05"
+  ],
+  "references": [
+    "F00",
+    "F01",
+    "E00",
+    "G04",
+    "G05",
+    "G06"
+  ],
+  "owner": "Gepeto + auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/G06-P16-HANDOFF.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:FICHA25:G06-P16-HANDOFF:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P16-HANDOFF.json"
+    ],
+    "restrictions": [
+      "Sem produção, main, ficha real ou dados brutos.",
+      "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+      "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "G06-P15-A",
+  "title": "P15/A – geometria Bloco 1",
+  "description": "Replicar medições reais de geometria em aplicação sintética e alterar estilo mínimo apenas se confirmado.",
+  "criteria": "Seis medições, escala e resoluções; alturas/larguras/margens e legibilidade; sem controles ocultos ou overflow; rollback.",
+  "dependsOn": [
+    "G06-P14-E",
+    "G05-P10-03",
+    "G05-P11-02",
+    "G05-P12-02",
+    "G05-P13-02"
+  ],
+  "references": [
+    "F00",
+    "F01",
+    "E00",
+    "G04",
+    "G05",
+    "G06"
+  ],
+  "owner": "Gepeto + auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/G06-P15-A.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25:G06:P15-A"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:FICHA25:G06-P15-A:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P15-A.json"
+    ],
+    "restrictions": [
+      "Sem produção, main, ficha real ou dados brutos.",
+      "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+      "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+    ]
+  }
+}

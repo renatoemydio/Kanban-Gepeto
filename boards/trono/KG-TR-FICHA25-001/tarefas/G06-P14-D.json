@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "G06-P14-D",
+  "title": "P14/D – suporte e equipagem",
+  "description": "Testar o modelo autorizado de suporte e órbita, elegibilidade e equipamento armazenado; não extrapolar regra nem redesenhar.",
+  "criteria": "Host e mão elegíveis, armazenamento inerte, efeitos explícitos sem reativação automática; reabertura; regressão focal.",
+  "dependsOn": [
+    "G06-P14-C"
+  ],
+  "references": [
+    "F00",
+    "F01",
+    "E00",
+    "G04",
+    "G05",
+    "G06"
+  ],
+  "owner": "Gepeto + auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/G06-P14-D.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25:G06:P14-SERIAL"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:FICHA25:G06-P14-D:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P14-D.json"
+    ],
+    "restrictions": [
+      "Sem produção, main, ficha real ou dados brutos.",
+      "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+      "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+    ]
+  }
+}

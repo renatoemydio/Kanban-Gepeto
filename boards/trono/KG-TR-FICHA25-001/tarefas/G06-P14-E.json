@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "G06-P14-E",
+  "title": "P14/E – integração estado e itens",
+  "description": "Integrar os quatro subpacotes e exercitar somente fronteiras remanescentes de recursos, consumíveis e estado.",
+  "criteria": "Conservação de identidade e saldo; uma operação/um débito, consulta sem efeito, reabertura e rollback; sem recensear.",
+  "dependsOn": [
+    "G06-P14-A",
+    "G06-P14-B",
+    "G06-P14-C",
+    "G06-P14-D"
+  ],
+  "references": [
+    "F00",
+    "F01",
+    "E00",
+    "G04",
+    "G05",
+    "G06"
+  ],
+  "owner": "Gepeto + auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "MANUAL",
+  "authorizationScope": "FICHA25_IMPLEMENTATION_APPROVED",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": true,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/G06-P14-E.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:private:FICHA25-IMPLEMENTATION:branch"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "KG",
+      "DOC",
+      "CODIGO",
+      "ENSAIO"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:FICHA25:G06-P14-E:MINUTA",
+      "boards/trono/KG-TR-FICHA25-001/evidencias/G06-P14-E.json"
+    ],
+    "restrictions": [
+      "Sem produção, main, ficha real ou dados brutos.",
+      "Sem alteração fora do escopo, sem Work externo, sem recensear controles já verificados.",
+      "Candidata local isolada; integração privada somente pelo coordenador após revisão."
+    ]
+  }
+}
