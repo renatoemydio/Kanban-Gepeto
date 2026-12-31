@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-TR-FICHA25-001",
-  "revision": 3226,
+  "revision": 3228,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -3232,7 +3232,9 @@
     "KG-TR-FICHA25-001-G04-P08-T04-02-MANUAL-01-AUTHORIZE",
     "KG-TR-FICHA25-001-G04-P08-T04-02-MANUAL-01-RESERVE_MANUAL",
     "KG-TR-FICHA25-001-G04-P08-T04-02-MANUAL-01-HUMAN_RESULT",
-    "KG-TR-FICHA25-001-G04-P08-T04-02-MANUAL-01-RELEASE"
+    "KG-TR-FICHA25-001-G04-P08-T04-02-MANUAL-01-RELEASE",
+    "KG-TR-FICHA25-001-G04-P08-ST04-02-MANUAL-01-AUTHORIZE",
+    "KG-TR-FICHA25-001-G04-P08-ST04-02-MANUAL-01-RESERVE_MANUAL"
   ],
   "tasks": {
     "A00": {
@@ -45517,10 +45519,10 @@
       "requiresIndependentReviewer": true,
       "version": "1",
       "priority": 90,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/G04-P08-ST04-02.json",
-      "authorized": false,
-      "status": "PLANEJADA",
+      "authorized": true,
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -45549,7 +45551,13 @@
           "Sem Work/raciocinio alto sem autorizacao expressa.",
           "Sem recensear; usar alvo, controle e fonte existentes."
         ]
-      }
+      },
+      "authorization": {
+        "receiptId": "AUTH-FICHA25-IMPLEMENTATION-20261230-1022",
+        "scope": "FICHA25_IMPLEMENTATION_APPROVED"
+      },
+      "runId": "KG-TR-FICHA25-001-G04-P08-ST04-02-MANUAL-01",
+      "reservedAt": "2026-12-31T02:30:46.610Z"
     },
     "G04-P08-NC04-02": {
       "id": "G04-P08-NC04-02",
@@ -45731,7 +45739,7 @@
       }
     }
   },
-  "updatedAt": "2026-12-31T02:29:16.171Z",
+  "updatedAt": "2026-12-31T02:30:46.610Z",
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
       "fingerprint": "7749beb479e34d5e038eaa7d2d3d4d8fcfa2501fec0425433514f4c5f294480a",
@@ -58628,6 +58636,14 @@
     "KG-TR-FICHA25-001-G04-P08-T04-02-MANUAL-01-RELEASE": {
       "fingerprint": "9188124b6e93865ec2e5613aaa5663f1a8afb49ae115c697518acc6ea15ecf43",
       "revision": 3226
+    },
+    "KG-TR-FICHA25-001-G04-P08-ST04-02-MANUAL-01-AUTHORIZE": {
+      "fingerprint": "917ae42dd6efe4d6fd5fa7ca6e4eceb9c70aaf4cc6ce2e18c294a169e2a23d49",
+      "revision": 3227
+    },
+    "KG-TR-FICHA25-001-G04-P08-ST04-02-MANUAL-01-RESERVE_MANUAL": {
+      "fingerprint": "274d60d447d92ae29fe7824ec60a2be1f2149c3d179785d7e04d5f9e4abc5c6e",
+      "revision": 3228
     }
   },
   "planExpansions": [
