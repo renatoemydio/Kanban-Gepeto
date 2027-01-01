@@ -1,21 +1,8 @@
 {
   "schemaVersion": 1,
-  "revision": 5479,
+  "revision": 5485,
   "maxParallel": 16,
   "leases": {
-    "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01": {
-      "boardId": "KG-TR-FICHA40-14A2-001",
-      "taskId": "D04",
-      "runId": "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01",
-      "lockKeys": [
-        "resource:f40a2:d04"
-      ],
-      "mode": "INTERNAL_AUXILIARY",
-      "version": "1",
-      "acquiredAt": "2027-01-01T13:42:37.853Z",
-      "expiresAt": "2027-01-01T14:42:40.288Z",
-      "auxRef": "AUX-F40A2-D04"
-    },
     "KG-P007-001-SG-D02-01": {
       "boardId": "KG-P007-001",
       "taskId": "SG-D02",
@@ -28,6 +15,19 @@
       "acquiredAt": "2027-01-01T13:43:26.430Z",
       "expiresAt": "2027-01-01T14:43:26.431Z",
       "realNeed": "Private segmented element interface contract"
+    },
+    "KG-TR-FICHA40-14A2-001-D05-INTERNAL-01": {
+      "boardId": "KG-TR-FICHA40-14A2-001",
+      "taskId": "D05",
+      "runId": "KG-TR-FICHA40-14A2-001-D05-INTERNAL-01",
+      "lockKeys": [
+        "resource:f40a2:d05"
+      ],
+      "mode": "INTERNAL_AUXILIARY",
+      "version": "1",
+      "acquiredAt": "2027-01-01T13:45:04.917Z",
+      "expiresAt": "2027-01-01T14:45:06.083Z",
+      "auxRef": "AUX-F40A2-D05"
     }
   },
   "runs": {
@@ -5326,12 +5326,18 @@
     "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01": {
       "boardId": "KG-TR-FICHA40-14A2-001",
       "taskId": "D04",
-      "acquiredAt": "2027-01-01T13:42:37.853Z"
+      "acquiredAt": "2027-01-01T13:42:37.853Z",
+      "releasedAt": "2027-01-01T13:45:04.917Z"
     },
     "KG-P007-001-SG-D02-01": {
       "boardId": "KG-P007-001",
       "taskId": "SG-D02",
       "acquiredAt": "2027-01-01T13:43:26.430Z"
+    },
+    "KG-TR-FICHA40-14A2-001-D05-INTERNAL-01": {
+      "boardId": "KG-TR-FICHA40-14A2-001",
+      "taskId": "D05",
+      "acquiredAt": "2027-01-01T13:45:04.917Z"
     }
   },
   "appliedEvents": [
@@ -10811,7 +10817,13 @@
     "KG-P007-001-SG-D01-01-FIN-VERIFY",
     "KG-P007-001-SG-D01-01-FIN-RELEASE",
     "KG-P007-001-SG-D02-01-RESERVE",
-    "KG-P007-001-SG-D02-01-ATTACH"
+    "KG-P007-001-SG-D02-01-ATTACH",
+    "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01-RESULT",
+    "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01-VERIFY",
+    "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01-RELEASE",
+    "KG-TR-FICHA40-14A2-001-D05-INTERNAL-01-AUTHORIZE",
+    "KG-TR-FICHA40-14A2-001-D05-INTERNAL-01-RESERVE_INTERNAL",
+    "KG-TR-FICHA40-14A2-001-D05-INTERNAL-01-START_INTERNAL"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -38198,7 +38210,37 @@
       "fingerprint": "3fd7213c0aceb6e5368ef94e8af3f5c2d4bacc583c12dc43d6c2a2a748e1864b",
       "revision": 5479,
       "boardId": "KG-P007-001"
+    },
+    "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01-RESULT": {
+      "fingerprint": "b0b1aa8f8373ace2a26b73582910a48d6099e4eb9c999ba63cb6e9d90c05af7a",
+      "revision": 5480,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01-VERIFY": {
+      "fingerprint": "df07cbfcf92945010cf03a9655df58eda58e086687356be66794177fdce3f2be",
+      "revision": 5481,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01-RELEASE": {
+      "fingerprint": "c6fe12a9d92c4a4ceced1b150f4563a99605a5ca1808903b895bd8c5c7a0af0a",
+      "revision": 5482,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-D05-INTERNAL-01-AUTHORIZE": {
+      "fingerprint": "70a19340e068c2b0bc2cbb38f467c95979ae3f2763d71181f7b5a81d676359df",
+      "revision": 5483,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-D05-INTERNAL-01-RESERVE_INTERNAL": {
+      "fingerprint": "df7924378243be257ccfad3dedcd3359c8f1a2c824381f84a41745d0583e6dec",
+      "revision": 5484,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-D05-INTERNAL-01-START_INTERNAL": {
+      "fingerprint": "f0007b7b19cf8cedea05ffe11e1805b4494bdf25a603558ee9000eed87c17392",
+      "revision": 5485,
+      "boardId": "KG-TR-FICHA40-14A2-001"
     }
   },
-  "updatedAt": "2027-01-01T13:44:11.195Z"
+  "updatedAt": "2027-01-01T13:45:04.917Z"
 }
