@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "B04",
+  "title": "Cartao B04",
+  "description": "Executar contrato privado delimitado correspondente a PRIVATE_MAPPING:KG-TR-FICHA40-14A2-001:B04:CONTRACT.",
+  "criteria": "Evidencia privada verificada, atestacao publica opaca e criterios do contrato; sem implementacao ou publicacao.",
+  "dependsOn": [
+    "B00"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-TR-FICHA40-14A2-001:B04:CONTRACT"
+  ],
+  "owner": "Gepeto / auxiliar isolado",
+  "mode": "draft",
+  "executionMode": "INSTANT",
+  "authorizationScope": "AUTH-F40-14A2-20270101-1009-B04",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 90,
+  "attempts": 0,
+  "contractPath": "tarefas/B04.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:f40a2:b04"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-TR-FICHA40-14A2-001:B04:CONTRACT"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-TR-FICHA40-14A2-001:B04:EVIDENCE"
+    ],
+    "restrictions": [
+      "Somente estudo documental, sem codigo, ficha real, site, publicacao ou homologacao funcional.",
+      "Nenhum conteudo privado, URL privada, dado bruto ou caminho local em Git publico.",
+      "Sem Work/Codex externo ou modo nao Instant sem autorizacao expressa.",
+      "Sem avancar dependencias, sem prova simulada e sem aprovar decisao humana."
+    ]
+  }
+}
