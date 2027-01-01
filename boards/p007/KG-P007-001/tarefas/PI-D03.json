@@ -1,0 +1,47 @@
+{
+  "id": "PI-D03",
+  "title": "Cartao PI-D03",
+  "description": "Executar contrato privado autorizado correspondente a PRIVATE_MAPPING:KG-P007-001:PI-D03:CONTRACT.",
+  "criteria": "Evidencia privada verificada e criterios do contrato; atestacao publica opaca.",
+  "dependsOn": [
+    "PI-A07",
+    "PI-B04",
+    "PI-B07",
+    "PI-D01",
+    "PI-D02"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:PI-D03:CONTRACT"
+  ],
+  "owner": "Coordenação",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_PI_D03",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 99,
+  "attempts": 0,
+  "contractPath": "tarefas/PI-D03.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:p007:segment-private-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:PI-D03:CONTRACT"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:PI-D03:PROOF"
+    ],
+    "restrictions": [
+      "Somente candidato privado e testes isolados; nenhuma publicacao, coleta externa, dados reais ou credencial.",
+      "Nenhum dado privado ou vinculo resolvivel ao publico."
+    ]
+  }
+}
