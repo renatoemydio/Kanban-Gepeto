@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 372,
+  "revision": 374,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -378,7 +378,9 @@
     "KG-P007-001-SG-C06A-REPLAN-RESERVE",
     "KG-P007-001-SG-C06L-REPLAN-AUTHORIZE",
     "KG-P007-001-SG-C06L-REPLAN-RESERVE",
-    "KG-P007-001-SG-C06T-REPLAN-AUTHORIZE"
+    "KG-P007-001-SG-C06T-REPLAN-AUTHORIZE",
+    "KG-P007-001-SG-C06A-01-ATTACH",
+    "KG-P007-001-SG-C06L-01-ATTACH"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -1860,6 +1862,14 @@
     "KG-P007-001-SG-C06T-REPLAN-AUTHORIZE": {
       "fingerprint": "a330f374dfbc560a4ec53ee5a6c53ca4a765809b03b582378bd2e9c9d16f5091",
       "revision": 372
+    },
+    "KG-P007-001-SG-C06A-01-ATTACH": {
+      "fingerprint": "8f331938870e6d110d3a0a8740e43e5ffc12962427f0b06a3194750e2d16c09a",
+      "revision": 373
+    },
+    "KG-P007-001-SG-C06L-01-ATTACH": {
+      "fingerprint": "bcadde1ca311738d5a2d3bb870b7ff068f721200fe1b86030441dc074cbe0aeb",
+      "revision": 374
     }
   },
   "tasks": {
@@ -11915,7 +11925,7 @@
       "attempts": 1,
       "contractPath": "tarefas/SG-C06A.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -11940,7 +11950,8 @@
         "scope": "P007_SCOPE_SG_C05A"
       },
       "runId": "KG-P007-001-SG-C06A-01",
-      "reservedAt": "2027-01-01T12:29:19.672Z"
+      "reservedAt": "2027-01-01T12:29:19.672Z",
+      "chatRef": "CHAT-SG-C06A-01"
     },
     "SG-C06L": {
       "id": "SG-C06L",
@@ -11966,7 +11977,7 @@
       "attempts": 1,
       "contractPath": "tarefas/SG-C06L.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -11991,7 +12002,8 @@
         "scope": "P007_SCOPE_SG_C05A"
       },
       "runId": "KG-P007-001-SG-C06L-01",
-      "reservedAt": "2027-01-01T12:29:19.672Z"
+      "reservedAt": "2027-01-01T12:29:19.672Z",
+      "chatRef": "CHAT-SG-C06L-01"
     },
     "SG-C06T": {
       "id": "SG-C06T",
@@ -12042,7 +12054,7 @@
       }
     }
   },
-  "updatedAt": "2027-01-01T12:29:19.672Z",
+  "updatedAt": "2027-01-01T12:31:03.063Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
