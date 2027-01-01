@@ -1,0 +1,41 @@
+{
+  "id": "B06-RESERVE",
+  "title": "Cartao B06-RESERVE",
+  "description": "Preparar reserva atomica de uma unica consulta autorizada em candidato privado.",
+  "criteria": "Prova isolada: uma reserva atomica, uma tentativa GET no maximo, replay e falha bloqueados, sem outros efeitos.",
+  "dependsOn": [
+    "B06-FIX"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:B06:RESERVE"
+  ],
+  "owner": "Coordenação",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_B06_RESERVE",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "contractPath": "tarefas/B06-RESERVE.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:RESERVE"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:RESERVE_PROOF"
+    ],
+    "restrictions": [
+      "Sem chamada real, publicacao, coleta, mudanca em campanha, credenciais ou reconexao; somente candidato privado e testes sinteticos.",
+      "Nenhum dado privado ou vinculo resolvivel ao publico."
+    ]
+  }
+}
