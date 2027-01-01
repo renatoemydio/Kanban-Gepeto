@@ -1,0 +1,41 @@
+{
+  "id": "B06-EXPORT-PRE",
+  "title": "Cartao B06-EXPORT-PRE",
+  "description": "Investigar viabilidade de exportacao oficial restrita, sem coleta ou alteracao.",
+  "criteria": "Verificar filtros por IDs, colunas e cobertura de campos no gerenciador oficial, sem exportar dados.",
+  "dependsOn": [
+    "B06-DEPLOY-PRE"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:B06:EXPORT_PRE"
+  ],
+  "owner": "Coordenação",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_B06_EXPORT_PRE",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "contractPath": "tarefas/B06-EXPORT-PRE.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:EXPORT_PRE"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:EXPORT_PRE_PROOF"
+    ],
+    "restrictions": [
+      "Somente investigar interface e recursos oficiais com escopo delimitado; sem exportacao, coleta ampla, campanha, credencial ou outro cliente.",
+      "Nenhum dado privado ou vinculo resolvivel ao publico."
+    ]
+  }
+}
