@@ -1,20 +1,33 @@
 {
   "schemaVersion": 1,
-  "revision": 5282,
+  "revision": 5291,
   "maxParallel": 16,
   "leases": {
-    "KG-P007-001-SG-C06-01": {
+    "KG-P007-001-SG-C06A-01": {
       "boardId": "KG-P007-001",
-      "taskId": "SG-C06",
-      "runId": "KG-P007-001-SG-C06-01",
+      "taskId": "SG-C06A",
+      "runId": "KG-P007-001-SG-C06A-01",
       "lockKeys": [
-        "resource:p007:segment-private-write"
+        "resource:p007:sg-c06a"
       ],
       "mode": "INSTANT",
       "version": "1",
-      "acquiredAt": "2027-01-01T12:21:39.241Z",
-      "expiresAt": "2027-01-01T13:21:39.366Z",
-      "realNeed": "Private material grain selection and segment filtering before aggregation"
+      "acquiredAt": "2027-01-01T12:29:19.672Z",
+      "expiresAt": "2027-01-01T13:29:19.804Z",
+      "realNeed": "Disjoint private material dataset adapter"
+    },
+    "KG-P007-001-SG-C06L-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "SG-C06L",
+      "runId": "KG-P007-001-SG-C06L-01",
+      "lockKeys": [
+        "resource:p007:sg-c06l"
+      ],
+      "mode": "INSTANT",
+      "version": "1",
+      "acquiredAt": "2027-01-01T12:29:19.672Z",
+      "expiresAt": "2027-01-01T13:29:19.822Z",
+      "realNeed": "Disjoint private material dataset adapter"
     }
   },
   "runs": {
@@ -5115,7 +5128,18 @@
     "KG-P007-001-SG-C06-01": {
       "boardId": "KG-P007-001",
       "taskId": "SG-C06",
-      "acquiredAt": "2027-01-01T12:21:39.241Z"
+      "acquiredAt": "2027-01-01T12:21:39.241Z",
+      "releasedAt": "2027-01-01T12:29:19.672Z"
+    },
+    "KG-P007-001-SG-C06A-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "SG-C06A",
+      "acquiredAt": "2027-01-01T12:29:19.672Z"
+    },
+    "KG-P007-001-SG-C06L-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "SG-C06L",
+      "acquiredAt": "2027-01-01T12:29:19.672Z"
     }
   },
   "appliedEvents": [
@@ -10398,7 +10422,16 @@
     "KG-P007-001-SG-C05-03-VERIFY",
     "KG-P007-001-SG-C05-03-RELEASE",
     "KG-P007-001-SG-C06-03-RESERVE",
-    "KG-P007-001-SG-C06-01-ATTACH"
+    "KG-P007-001-SG-C06-01-ATTACH",
+    "KG-P007-001-SG-C06-REPLAN-CHECKPOINT",
+    "KG-P007-001-SG-C06-REPLAN-RECONCILE_ABORT",
+    "KG-P007-001-SG-C06-REPLAN-RELEASE",
+    "KG-P007-001-SG-C06-FINITE-SUB-REPLAN-EXTEND_PLAN",
+    "KG-P007-001-SG-C06A-REPLAN-AUTHORIZE",
+    "KG-P007-001-SG-C06A-REPLAN-RESERVE",
+    "KG-P007-001-SG-C06L-REPLAN-AUTHORIZE",
+    "KG-P007-001-SG-C06L-REPLAN-RESERVE",
+    "KG-P007-001-SG-C06T-REPLAN-AUTHORIZE"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -36800,7 +36833,52 @@
       "fingerprint": "01e1a277c7f15b65cf9a8a081d73777ca6b2bdf58137c902c9d6d059c1a1fd89",
       "revision": 5282,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06-REPLAN-CHECKPOINT": {
+      "fingerprint": "3feff9a274f5c32b2ad5894a1d395b26a53d95e7c3cfd7b635cd23a0c62bdf0d",
+      "revision": 5283,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06-REPLAN-RECONCILE_ABORT": {
+      "fingerprint": "9d624fa3e996429e85d9e468061c62bf820ba3456fdaf02e4a5a334c2d3206c3",
+      "revision": 5284,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06-REPLAN-RELEASE": {
+      "fingerprint": "0e2b0bc3df982d12ff43d69a667c2ad504cb251b1b596af1275f84aed6d3cec7",
+      "revision": 5285,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06-FINITE-SUB-REPLAN-EXTEND_PLAN": {
+      "fingerprint": "816d9f3bad6b404e9967f41900f6a000269bac073590b47c289ba1b3f7dc4686",
+      "revision": 5286,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06A-REPLAN-AUTHORIZE": {
+      "fingerprint": "8c2137e4fd20ae3d167b01cda2639f09f68c8f778cd753409ec8a041ba1bc702",
+      "revision": 5287,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06A-REPLAN-RESERVE": {
+      "fingerprint": "9a0e91b3ea370345560c19f0aabf10ccb1cc415ae0bfed31914f7eb0d3f0a913",
+      "revision": 5288,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06L-REPLAN-AUTHORIZE": {
+      "fingerprint": "7b3e481c48c7e6ba4cd477fc46ec233bffc61fb024888d9967ec8a9be4202989",
+      "revision": 5289,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06L-REPLAN-RESERVE": {
+      "fingerprint": "de889b8d0e5b553ada8dfaa07374789adc129345b5e87fe63097cc1362d6def3",
+      "revision": 5290,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06T-REPLAN-AUTHORIZE": {
+      "fingerprint": "a330f374dfbc560a4ec53ee5a6c53ca4a765809b03b582378bd2e9c9d16f5091",
+      "revision": 5291,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-01T12:22:25.273Z"
+  "updatedAt": "2027-01-01T12:29:19.672Z"
 }
