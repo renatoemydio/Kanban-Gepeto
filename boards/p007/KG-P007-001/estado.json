@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 304,
+  "revision": 312,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -310,7 +310,15 @@
     "KG-P007-001-SG-C04-01-ATTACH",
     "KG-P007-001-SG-C04-01-RESULT",
     "KG-P007-001-SG-C04-01-VERIFY",
-    "KG-P007-001-SG-C04-01-RELEASE"
+    "KG-P007-001-SG-C04-01-RELEASE",
+    "KG-P007-001-SG-C05-SUB-01-EXTEND_PLAN",
+    "KG-P007-001-SG-C05-01-BLOCK",
+    "KG-P007-001-SG-C05S-01-AUTHORIZE",
+    "KG-P007-001-SG-C05S-01-RESERVE",
+    "KG-P007-001-SG-C05R-01-AUTHORIZE",
+    "KG-P007-001-SG-C05R-01-RESERVE",
+    "KG-P007-001-SG-C05L-01-AUTHORIZE",
+    "KG-P007-001-SG-C05L-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -1520,6 +1528,38 @@
     "KG-P007-001-SG-C04-01-RELEASE": {
       "fingerprint": "166c56f6b145c122b12074eac098e2e6289d6c80cb554ad7cb1ec014154bf003",
       "revision": 304
+    },
+    "KG-P007-001-SG-C05-SUB-01-EXTEND_PLAN": {
+      "fingerprint": "028e2e62143d222426c0b7c47f1c419b2baf61a6b81e20a7b13903cfda0d7537",
+      "revision": 305
+    },
+    "KG-P007-001-SG-C05-01-BLOCK": {
+      "fingerprint": "4e38cb9678d3966cc489df7b27e029d68ed9fa44061b3ee68979ca4178e5c9d4",
+      "revision": 306
+    },
+    "KG-P007-001-SG-C05S-01-AUTHORIZE": {
+      "fingerprint": "3b1599903b7efdf9acdee2891aeeb6d7c0895af7e3e0bd3e3589028f6bf9faf0",
+      "revision": 307
+    },
+    "KG-P007-001-SG-C05S-01-RESERVE": {
+      "fingerprint": "20d9b7a28793b7af9307cd54762cca79335301b79960dc5283c307a22d60b0ca",
+      "revision": 308
+    },
+    "KG-P007-001-SG-C05R-01-AUTHORIZE": {
+      "fingerprint": "237dfdffd91327487e9e762516dfc6778944a4e4e2a3bf19117b908e435462da",
+      "revision": 309
+    },
+    "KG-P007-001-SG-C05R-01-RESERVE": {
+      "fingerprint": "a2b3ee09ef40053ac279482047e04b7470c6732f3a30d1bf865484021b48d850",
+      "revision": 310
+    },
+    "KG-P007-001-SG-C05L-01-AUTHORIZE": {
+      "fingerprint": "d526de3bc3ab5e0b455cf5447c49f1bfedba88ebff03ef2d71198e4d3b25b8bb",
+      "revision": 311
+    },
+    "KG-P007-001-SG-C05L-01-RESERVE": {
+      "fingerprint": "50728ee59904e864fc380c62e22e73f79a49ec3b0328e25feba2d1d2b0aa9489",
+      "revision": 312
     }
   },
   "tasks": {
@@ -10219,7 +10259,7 @@
       "attempts": 0,
       "contractPath": "tarefas/SG-C05.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "BLOQUEADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -10242,7 +10282,9 @@
       "authorization": {
         "receiptId": "AUTH-P007-SG-20270101-0803",
         "scope": "P007_SCOPE_SG_C05"
-      }
+      },
+      "blockedFrom": "PLANEJADA",
+      "blockReason": "AGUARDA_SUBCONTRATOS_SG-C05S_SG-C05R_SG-C05L"
     },
     "SG-C06": {
       "id": "SG-C06",
@@ -10972,9 +11014,160 @@
         "receiptId": "AUTH-P007-SG-20270101-0803",
         "scope": "P007_SCOPE_SG_F02"
       }
+    },
+    "SG-C05S": {
+      "id": "SG-C05S",
+      "title": "Cartao SG-C05S",
+      "description": "Executar subcontrato privado delimitado correspondente a PRIVATE_MAPPING:KG-P007-001:SG-C05S:CONTRACT.",
+      "criteria": "Evidencia privada de subentrega, testes e escopo verificado; nunca publicacao.",
+      "dependsOn": [
+        "SG-B05",
+        "SG-C01",
+        "SG-C04"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:SG-C05S:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_SG_C05S",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "contractPath": "tarefas/SG-C05S.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:p007:sg-c05s"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:SG-C05S:CONTRACT"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:SG-C05S:PROOF"
+        ],
+        "restrictions": [
+          "Somente candidato privado e testes isolados; nenhuma publicacao, coleta externa, dados reais ou credencial.",
+          "Nenhum dado privado ou vinculo resolvivel ao publico."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-SG-20270101-0803",
+        "scope": "P007_SCOPE_SG_C05S"
+      },
+      "runId": "KG-P007-001-SG-C05S-01",
+      "reservedAt": "2027-01-01T11:42:58.597Z"
+    },
+    "SG-C05R": {
+      "id": "SG-C05R",
+      "title": "Cartao SG-C05R",
+      "description": "Executar subcontrato privado delimitado correspondente a PRIVATE_MAPPING:KG-P007-001:SG-C05R:CONTRACT.",
+      "criteria": "Evidencia privada de subentrega, testes e escopo verificado; nunca publicacao.",
+      "dependsOn": [
+        "SG-B05",
+        "SG-C01"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:SG-C05R:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_SG_C05R",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "contractPath": "tarefas/SG-C05R.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:p007:sg-c05r"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:SG-C05R:CONTRACT"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:SG-C05R:PROOF"
+        ],
+        "restrictions": [
+          "Somente candidato privado e testes isolados; nenhuma publicacao, coleta externa, dados reais ou credencial.",
+          "Nenhum dado privado ou vinculo resolvivel ao publico."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-SG-20270101-0803",
+        "scope": "P007_SCOPE_SG_C05R"
+      },
+      "runId": "KG-P007-001-SG-C05R-01",
+      "reservedAt": "2027-01-01T11:42:58.597Z"
+    },
+    "SG-C05L": {
+      "id": "SG-C05L",
+      "title": "Cartao SG-C05L",
+      "description": "Executar subcontrato privado delimitado correspondente a PRIVATE_MAPPING:KG-P007-001:SG-C05L:CONTRACT.",
+      "criteria": "Evidencia privada de subentrega, testes e escopo verificado; nunca publicacao.",
+      "dependsOn": [
+        "SG-B05",
+        "SG-C01"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:SG-C05L:CONTRACT"
+      ],
+      "owner": "Coordenação",
+      "mode": "write",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_SG_C05L",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 98,
+      "attempts": 1,
+      "contractPath": "tarefas/SG-C05L.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [
+        "resource:p007:sg-c05l"
+      ],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:SG-C05L:CONTRACT"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:SG-C05L:PROOF"
+        ],
+        "restrictions": [
+          "Somente candidato privado e testes isolados; nenhuma publicacao, coleta externa, dados reais ou credencial.",
+          "Nenhum dado privado ou vinculo resolvivel ao publico."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-SG-20270101-0803",
+        "scope": "P007_SCOPE_SG_C05L"
+      },
+      "runId": "KG-P007-001-SG-C05L-01",
+      "reservedAt": "2027-01-01T11:42:58.597Z"
     }
   },
-  "updatedAt": "2027-01-01T11:42:00.279Z",
+  "updatedAt": "2027-01-01T11:42:58.597Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -11327,6 +11520,24 @@
           "SG-F02"
         ]
       }
+    },
+    {
+      "eventKey": "KG-P007-001-SG-C05-SUB-01-EXTEND_PLAN",
+      "proof": {
+        "commit": "ff625160a14d02ab9f0d3ad0133659d0b6ef7faf",
+        "path": "boards/p007/KG-P007-001/evidencias/SG-C05-EXPANSION.json",
+        "blob": "1e12fec5ab27c6bcc791440e018598d28cb23259"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-SG-20270101-0803",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "SG-C05S",
+        "SG-C05R",
+        "SG-C05L"
+      ],
+      "dependencyUpdates": {}
     }
   ],
   "executorPolicy": {
