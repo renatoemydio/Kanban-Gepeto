@@ -1,0 +1,41 @@
+{
+  "id": "B06-DEPLOY-PRE",
+  "title": "Cartao B06-DEPLOY-PRE",
+  "description": "Verificar premissas de publicacao condicionada e consulta diagnostica unica.",
+  "criteria": "Prova de build, retorno seguro, destino e janela protegida; se faltar requisito bloquear publicacao e consulta.",
+  "dependsOn": [
+    "B06-RESERVE"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:B06:DEPLOY_PRE"
+  ],
+  "owner": "Coordenação",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_B06_DEPLOY_PRE",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "contractPath": "tarefas/B06-DEPLOY-PRE.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:DEPLOY_PRE"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:DEPLOY_PRE_PROOF"
+    ],
+    "restrictions": [
+      "Somente preflight, sem publicacao ou chamada real; a autorizacao condicionada nao libera etapa posterior antes da prova.",
+      "Nenhum dado privado ou vinculo resolvivel ao publico."
+    ]
+  }
+}
