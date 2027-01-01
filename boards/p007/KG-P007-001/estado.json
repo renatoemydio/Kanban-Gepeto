@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 196,
+  "revision": 199,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -202,7 +202,10 @@
     "KG-P007-001-B06-DEPLOY-PRE-01-ATTACH",
     "KG-P007-001-B06-DEPLOY-PRE-01-RESULT",
     "KG-P007-001-B06-DEPLOY-PRE-01-VERIFY",
-    "KG-P007-001-B06-DEPLOY-PRE-01-RELEASE"
+    "KG-P007-001-B06-DEPLOY-PRE-01-RELEASE",
+    "KG-P007-001-B06-EXPORT-PRE-01-EXTEND_PLAN",
+    "KG-P007-001-B06-EXPORT-PRE-01-AUTHORIZE",
+    "KG-P007-001-B06-EXPORT-PRE-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -980,6 +983,18 @@
     "KG-P007-001-B06-DEPLOY-PRE-01-RELEASE": {
       "fingerprint": "cedde8012a7cf8806d29e6ba1f983d3eea07ad8c15a05688193a6850ed9c63ea",
       "revision": 196
+    },
+    "KG-P007-001-B06-EXPORT-PRE-01-EXTEND_PLAN": {
+      "fingerprint": "399f180dce4688ac8805d91a6ee965ed135966de193a831beb19f7c9bdd31e62",
+      "revision": 197
+    },
+    "KG-P007-001-B06-EXPORT-PRE-01-AUTHORIZE": {
+      "fingerprint": "2c1eb66bd70a643e547facfc1ce1fe9c68efd7914a017e77d7595ccdf1950874",
+      "revision": 198
+    },
+    "KG-P007-001-B06-EXPORT-PRE-01-RESERVE": {
+      "fingerprint": "44ad5108961c96a0ac38ba4ad5820c0545ce1cf67a7aeb4bca40d88ab5af11c9",
+      "revision": 199
     }
   },
   "tasks": {
@@ -1930,7 +1945,8 @@
         "B06-DIAG",
         "B06-FIX",
         "B06-RESERVE",
-        "B06-DEPLOY-PRE"
+        "B06-DEPLOY-PRE",
+        "B06-EXPORT-PRE"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:B06:CONTRACT"
@@ -8643,9 +8659,56 @@
         "runId": "KG-P007-001-B06-DEPLOY-PRE-01",
         "outcome": "FINISHED"
       }
+    },
+    "B06-EXPORT-PRE": {
+      "id": "B06-EXPORT-PRE",
+      "title": "Cartao B06-EXPORT-PRE",
+      "description": "Investigar viabilidade de exportacao oficial restrita, sem coleta ou alteracao.",
+      "criteria": "Verificar filtros por IDs, colunas e cobertura de campos no gerenciador oficial, sem exportar dados.",
+      "dependsOn": [
+        "B06-DEPLOY-PRE"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:B06:EXPORT_PRE"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_B06_EXPORT_PRE",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "contractPath": "tarefas/B06-EXPORT-PRE.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:EXPORT_PRE"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:EXPORT_PRE_PROOF"
+        ],
+        "restrictions": [
+          "Somente investigar interface e recursos oficiais com escopo delimitado; sem exportacao, coleta ampla, campanha, credencial ou outro cliente.",
+          "Nenhum dado privado ou vinculo resolvivel ao publico."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-EXPORT-PRE-20270101-0053",
+        "scope": "P007_SCOPE_B06_EXPORT_PRE"
+      },
+      "runId": "KG-P007-001-B06-EXPORT-PRE-01",
+      "reservedAt": "2027-01-01T03:54:33.831Z"
     }
   },
-  "updatedAt": "2027-01-01T03:49:19.991Z",
+  "updatedAt": "2027-01-01T03:54:33.831Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -8910,6 +8973,34 @@
           "B06-FIX",
           "B06-RESERVE",
           "B06-DEPLOY-PRE"
+        ]
+      }
+    },
+    {
+      "eventKey": "KG-P007-001-B06-EXPORT-PRE-01-EXTEND_PLAN",
+      "proof": {
+        "commit": "f619fa5aba8ec5bc038d5e9ec8300902633da7eb",
+        "path": "boards/p007/KG-P007-001/evidencias/B06-EXPORT-PRE-EXPANSION.json",
+        "blob": "13db75d13785f8e8d32ff992a18e32e48d0575f7"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-EXPORT-PRE-20270101-0053",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B06-EXPORT-PRE"
+      ],
+      "dependencyUpdates": {
+        "B06": [
+          "B04",
+          "B05",
+          "A08",
+          "B06-PREFLIGHT",
+          "B06-DIAG",
+          "B06-FIX",
+          "B06-RESERVE",
+          "B06-DEPLOY-PRE",
+          "B06-EXPORT-PRE"
         ]
       }
     }
