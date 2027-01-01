@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 185,
+  "revision": 186,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -191,7 +191,8 @@
     "KG-P007-001-B06-FIX-01-RELEASE",
     "KG-P007-001-B06-RESERVE-01-EXTEND_PLAN",
     "KG-P007-001-B06-RESERVE-01-AUTHORIZE",
-    "KG-P007-001-B06-RESERVE-01-RESERVE"
+    "KG-P007-001-B06-RESERVE-01-RESERVE",
+    "KG-P007-001-B06-RESERVE-01-ATTACH"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -925,6 +926,10 @@
     "KG-P007-001-B06-RESERVE-01-RESERVE": {
       "fingerprint": "29812f43b4be1cada6dfaa01512d919b104ec1e35e23b9fa0b2357cc61a06db8",
       "revision": 185
+    },
+    "KG-P007-001-B06-RESERVE-01-ATTACH": {
+      "fingerprint": "a8e7ad94846f80c9bd763c806b88d192a051a684f916e58e9b1cd43362f2fb0f",
+      "revision": 186
     }
   },
   "tasks": {
@@ -8480,7 +8485,7 @@
       "attempts": 1,
       "contractPath": "tarefas/B06-RESERVE.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -8503,10 +8508,11 @@
         "scope": "P007_SCOPE_B06_RESERVE"
       },
       "runId": "KG-P007-001-B06-RESERVE-01",
-      "reservedAt": "2027-01-01T03:28:09.475Z"
+      "reservedAt": "2027-01-01T03:28:09.475Z",
+      "chatRef": "CHAT-B06-RESERVE-01"
     }
   },
-  "updatedAt": "2027-01-01T03:28:09.475Z",
+  "updatedAt": "2027-01-01T03:29:08.887Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
