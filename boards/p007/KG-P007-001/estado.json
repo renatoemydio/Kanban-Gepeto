@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 703,
+  "revision": 705,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -709,7 +709,9 @@
     "KG-P007-001-PI-D02-01-RELEASE",
     "KG-P007-001-PI-A04-01-RESULT",
     "KG-P007-001-PI-A04-01-VERIFY",
-    "KG-P007-001-PI-A04-01-RELEASE"
+    "KG-P007-001-PI-A04-01-RELEASE",
+    "KG-P007-001-PI-A05-01-RESERVE",
+    "KG-P007-001-PI-A05-01-ATTACH_CHAT"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -3515,6 +3517,14 @@
     "KG-P007-001-PI-A04-01-RELEASE": {
       "fingerprint": "05d8ce9b20fda1fbb66097de605c54fd511820a41979665f931edbec44edc920",
       "revision": 703
+    },
+    "KG-P007-001-PI-A05-01-RESERVE": {
+      "fingerprint": "a129217f215ed40313595699923f2fc62d8ace01f506639e4924e39c7aa1728a",
+      "revision": 704
+    },
+    "KG-P007-001-PI-A05-01-ATTACH_CHAT": {
+      "fingerprint": "c9e2d91b844cfe921869f521da75c05d4f9d94c0517944729633e6bb19987f39",
+      "revision": 705
     }
   },
   "tasks": {
@@ -15878,10 +15888,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 99,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/PI-A05.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -15904,7 +15914,10 @@
       "authorization": {
         "receiptId": "AUTH-P007-PI-20270101-2037",
         "scope": "P007_SCOPE_PI_A05"
-      }
+      },
+      "runId": "KG-P007-001-PI-A05-01",
+      "reservedAt": "2027-01-01T23:53:34.444Z",
+      "chatRef": "CHAT-PI-A05-01"
     },
     "PI-A06": {
       "id": "PI-A06",
@@ -17594,7 +17607,7 @@
       }
     }
   },
-  "updatedAt": "2027-01-01T23:52:43.626Z",
+  "updatedAt": "2027-01-01T23:53:34.444Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
