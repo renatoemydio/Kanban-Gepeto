@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 5477,
+  "revision": 5478,
   "maxParallel": 16,
   "leases": {
     "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01": {
@@ -15,6 +15,19 @@
       "acquiredAt": "2027-01-01T13:42:37.853Z",
       "expiresAt": "2027-01-01T14:42:40.288Z",
       "auxRef": "AUX-F40A2-D04"
+    },
+    "KG-P007-001-SG-D02-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "SG-D02",
+      "runId": "KG-P007-001-SG-D02-01",
+      "lockKeys": [
+        "resource:p007:segment-private-write"
+      ],
+      "mode": "INSTANT",
+      "version": "1",
+      "acquiredAt": "2027-01-01T13:43:26.430Z",
+      "expiresAt": "2027-01-01T14:43:26.431Z",
+      "realNeed": "Private segmented element interface contract"
     }
   },
   "runs": {
@@ -5314,6 +5327,11 @@
       "boardId": "KG-TR-FICHA40-14A2-001",
       "taskId": "D04",
       "acquiredAt": "2027-01-01T13:42:37.853Z"
+    },
+    "KG-P007-001-SG-D02-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "SG-D02",
+      "acquiredAt": "2027-01-01T13:43:26.430Z"
     }
   },
   "appliedEvents": [
@@ -10791,7 +10809,8 @@
     "KG-TR-FICHA40-14A2-001-D04-INTERNAL-01-START_INTERNAL",
     "KG-P007-001-SG-D01-01-FIN-RESULT",
     "KG-P007-001-SG-D01-01-FIN-VERIFY",
-    "KG-P007-001-SG-D01-01-FIN-RELEASE"
+    "KG-P007-001-SG-D01-01-FIN-RELEASE",
+    "KG-P007-001-SG-D02-01-RESERVE"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -38168,7 +38187,12 @@
       "fingerprint": "b3a5d1f61b011c6b006d5d88fdab0274d82fff2edb9f5cebf721969091bf691e",
       "revision": 5477,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-D02-01-RESERVE": {
+      "fingerprint": "9dd065894951434d64021b36bd3f1d8b15015d39552f16ddeef7f1f121f73855",
+      "revision": 5478,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-01T13:43:15.122Z"
+  "updatedAt": "2027-01-01T13:43:26.430Z"
 }
