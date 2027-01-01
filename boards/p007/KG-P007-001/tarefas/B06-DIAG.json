@@ -1,0 +1,41 @@
+{
+  "id": "B06-DIAG",
+  "title": "Cartao B06-DIAG",
+  "description": "Verificar possibilidade e executar no maximo uma consulta diagnostica oficial de leitura delimitada, se houver via autorizada.",
+  "criteria": "Prova de chamada unica com escopo/quota ou barreira concreta, sem coleta em lote ou mutacao.",
+  "dependsOn": [
+    "B06-PREFLIGHT"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:B06:DIAG"
+  ],
+  "owner": "Coordenação",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_B06_DIAG",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "contractPath": "tarefas/B06-DIAG.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:DIAG"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:DIAG_PROOF"
+    ],
+    "restrictions": [
+      "Uma unica consulta diagnostica autorizada, se via oficial efetiva; sem coleta em massa, alteracao, credenciais, reconexao, retry ou ampliacao.",
+      "Nenhum dado privado ou vinculo resolvivel ao publico."
+    ]
+  }
+}
