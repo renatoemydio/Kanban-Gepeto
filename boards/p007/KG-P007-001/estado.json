@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 165,
+  "revision": 168,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -171,7 +171,10 @@
     "KG-P007-001-B06-PREFLIGHT-01-EXTEND_PLAN",
     "KG-P007-001-B06-PREFLIGHT-01-AUTHORIZE",
     "KG-P007-001-B06-PREFLIGHT-01-RESERVE",
-    "KG-P007-001-B06-PREFLIGHT-01-ATTACH"
+    "KG-P007-001-B06-PREFLIGHT-01-ATTACH",
+    "KG-P007-001-B06-PREFLIGHT-01-RESULT",
+    "KG-P007-001-B06-PREFLIGHT-01-VERIFY",
+    "KG-P007-001-B06-PREFLIGHT-01-RELEASE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -825,6 +828,18 @@
     "KG-P007-001-B06-PREFLIGHT-01-ATTACH": {
       "fingerprint": "0bc8c1d324a5dbbf465a70949f2209819ece659bdd53ded47348a05231b41390",
       "revision": 165
+    },
+    "KG-P007-001-B06-PREFLIGHT-01-RESULT": {
+      "fingerprint": "ac98ddaf0d8656a12a746f6786705bb1658797323040615a12a54e6e2055f79f",
+      "revision": 166
+    },
+    "KG-P007-001-B06-PREFLIGHT-01-VERIFY": {
+      "fingerprint": "ff4daedc38bebbced2fde535476d1e0984f1b4dfc0358d765368071170eb4bfc",
+      "revision": 167
+    },
+    "KG-P007-001-B06-PREFLIGHT-01-RELEASE": {
+      "fingerprint": "3e55c4180c367ff81c3fbe0211df3ed1659e3573d62a5b976f200a646747a1be",
+      "revision": 168
     }
   },
   "tasks": {
@@ -8182,9 +8197,13 @@
       "attempts": 1,
       "contractPath": "tarefas/B06-PREFLIGHT.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "986b648d32ad3bccf46f7732fe6a4873b2bba642",
+        "path": "boards/p007/KG-P007-001/evidencias/B06-PREFLIGHT.json",
+        "blob": "1abb2b20c056b08ff3d586ac261046c56e700d4d"
+      },
       "lockKeys": [],
       "trigger": null,
       "triggerSatisfied": true,
@@ -8206,10 +8225,23 @@
       },
       "runId": "KG-P007-001-B06-PREFLIGHT-01",
       "reservedAt": "2027-01-01T02:01:28.981Z",
-      "chatRef": "CHAT-B06-PREFLIGHT-01"
+      "chatRef": "CHAT-B06-PREFLIGHT-01",
+      "verification": {
+        "commit": "986b648d32ad3bccf46f7732fe6a4873b2bba642",
+        "path": "boards/p007/KG-P007-001/evidencias/B06-PREFLIGHT.json",
+        "blob": "1abb2b20c056b08ff3d586ac261046c56e700d4d"
+      },
+      "releasedRunId": "KG-P007-001-B06-PREFLIGHT-01",
+      "releaseProof": {
+        "commit": "986b648d32ad3bccf46f7732fe6a4873b2bba642",
+        "path": "boards/p007/KG-P007-001/evidencias/B06-PREFLIGHT.json",
+        "blob": "1abb2b20c056b08ff3d586ac261046c56e700d4d",
+        "runId": "KG-P007-001-B06-PREFLIGHT-01",
+        "outcome": "FINISHED"
+      }
     }
   },
-  "updatedAt": "2027-01-01T02:03:18.732Z",
+  "updatedAt": "2027-01-01T02:06:08.003Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
