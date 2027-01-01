@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 398,
+  "revision": 406,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -404,7 +404,15 @@
     "KG-P007-001-SG-C07-C07FIN-VERIFY",
     "KG-P007-001-SG-C07-C07FIN-RELEASE",
     "KG-P007-001-SG-C08-C07FIN-RESERVE",
-    "KG-P007-001-SG-C08-01-ATTACH"
+    "KG-P007-001-SG-C08-01-ATTACH",
+    "KG-P007-001-SG-C08-C08FIN-RESULT",
+    "KG-P007-001-SG-C08-C08FIN-VERIFY",
+    "KG-P007-001-SG-C08-C08FIN-RELEASE",
+    "KG-P007-001-SG-D01-C08FIN-RESERVE",
+    "KG-P007-001-SG-E01-C08FIN-RESERVE",
+    "KG-P007-001-SG-E02-C08FIN-RESERVE",
+    "KG-P007-001-SG-E03-C08FIN-RESERVE",
+    "KG-P007-001-SG-E04-C08FIN-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -1990,6 +1998,38 @@
     "KG-P007-001-SG-C08-01-ATTACH": {
       "fingerprint": "67877319cea6c33b6c7e910f3ddae29de771ebfea97ac8eacb83ca2b41728d81",
       "revision": 398
+    },
+    "KG-P007-001-SG-C08-C08FIN-RESULT": {
+      "fingerprint": "70521c03c8840af51fdcc2dc98b492e637bb28b9f6a99a308d86e6f362eedadf",
+      "revision": 399
+    },
+    "KG-P007-001-SG-C08-C08FIN-VERIFY": {
+      "fingerprint": "37f5505660fef7c3bb22b69bb3ccead644347fe54dc0cc4be97bb727266433e7",
+      "revision": 400
+    },
+    "KG-P007-001-SG-C08-C08FIN-RELEASE": {
+      "fingerprint": "26819f0ea4772a0187b7c9c86263526bc41aed5a5201ea4de049535507777e1d",
+      "revision": 401
+    },
+    "KG-P007-001-SG-D01-C08FIN-RESERVE": {
+      "fingerprint": "0a3e3b5762b4fe84d23c4ffad6c72a3ed63ef71212f5e2e777dc904f7fecc535",
+      "revision": 402
+    },
+    "KG-P007-001-SG-E01-C08FIN-RESERVE": {
+      "fingerprint": "e4bd334949cca681c67f4f75e5d4e55b17be0759e14082233a8a08f2620f4a32",
+      "revision": 403
+    },
+    "KG-P007-001-SG-E02-C08FIN-RESERVE": {
+      "fingerprint": "bd5636d1a4053d6f8d611e76f38d646927158113259b466d256cb5e591bafbcc",
+      "revision": 404
+    },
+    "KG-P007-001-SG-E03-C08FIN-RESERVE": {
+      "fingerprint": "5e16397d26fae761ca8a853c620e9e95264da65849827c3763a09dd2ebb7ad26",
+      "revision": 405
+    },
+    "KG-P007-001-SG-E04-C08FIN-RESERVE": {
+      "fingerprint": "e0128f11199e1257ef5066389f9a5fa909a344ae3fe1c240a6428b2caf866bf6",
+      "revision": 406
     }
   },
   "tasks": {
@@ -10981,9 +11021,13 @@
       "attempts": 1,
       "contractPath": "tarefas/SG-C08.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "CONCLUIDA",
       "acceptance": null,
-      "evidence": null,
+      "evidence": {
+        "commit": "960ea8d35bb0f1bfe2b57924338044418f686377",
+        "path": "boards/p007/KG-P007-001/evidencias/SG-C08.json",
+        "blob": "7fea284ecfec207d83ccde9a9564de9adc83d78b"
+      },
       "lockKeys": [
         "resource:p007:segment-private-write"
       ],
@@ -11007,7 +11051,20 @@
       },
       "runId": "KG-P007-001-SG-C08-01",
       "reservedAt": "2027-01-01T13:00:59.807Z",
-      "chatRef": "CHAT-SG-C08-01"
+      "chatRef": "CHAT-SG-C08-01",
+      "verification": {
+        "commit": "960ea8d35bb0f1bfe2b57924338044418f686377",
+        "path": "boards/p007/KG-P007-001/evidencias/SG-C08.json",
+        "blob": "7fea284ecfec207d83ccde9a9564de9adc83d78b"
+      },
+      "releasedRunId": "KG-P007-001-SG-C08-01",
+      "releaseProof": {
+        "commit": "960ea8d35bb0f1bfe2b57924338044418f686377",
+        "path": "boards/p007/KG-P007-001/evidencias/SG-C08.json",
+        "blob": "7fea284ecfec207d83ccde9a9564de9adc83d78b",
+        "runId": "KG-P007-001-SG-C08-01",
+        "outcome": "FINISHED"
+      }
     },
     "SG-D01": {
       "id": "SG-D01",
@@ -11035,10 +11092,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 98,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/SG-D01.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -11061,7 +11118,9 @@
       "authorization": {
         "receiptId": "AUTH-P007-SG-20270101-0803",
         "scope": "P007_SCOPE_SG_D01"
-      }
+      },
+      "runId": "KG-P007-001-SG-D01-01",
+      "reservedAt": "2027-01-01T13:26:20.810Z"
     },
     "SG-D02": {
       "id": "SG-D02",
@@ -11294,10 +11353,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 98,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/SG-E01.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -11318,7 +11377,9 @@
       "authorization": {
         "receiptId": "AUTH-P007-SG-20270101-0803",
         "scope": "P007_SCOPE_SG_E01"
-      }
+      },
+      "runId": "KG-P007-001-SG-E01-01",
+      "reservedAt": "2027-01-01T13:26:20.810Z"
     },
     "SG-E02": {
       "id": "SG-E02",
@@ -11339,10 +11400,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 98,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/SG-E02.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -11363,7 +11424,9 @@
       "authorization": {
         "receiptId": "AUTH-P007-SG-20270101-0803",
         "scope": "P007_SCOPE_SG_E02"
-      }
+      },
+      "runId": "KG-P007-001-SG-E02-01",
+      "reservedAt": "2027-01-01T13:26:20.810Z"
     },
     "SG-E03": {
       "id": "SG-E03",
@@ -11384,10 +11447,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 98,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/SG-E03.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -11408,7 +11471,9 @@
       "authorization": {
         "receiptId": "AUTH-P007-SG-20270101-0803",
         "scope": "P007_SCOPE_SG_E03"
-      }
+      },
+      "runId": "KG-P007-001-SG-E03-01",
+      "reservedAt": "2027-01-01T13:26:20.810Z"
     },
     "SG-E04": {
       "id": "SG-E04",
@@ -11429,10 +11494,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 98,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/SG-E04.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -11453,7 +11518,9 @@
       "authorization": {
         "receiptId": "AUTH-P007-SG-20270101-0803",
         "scope": "P007_SCOPE_SG_E04"
-      }
+      },
+      "runId": "KG-P007-001-SG-E04-01",
+      "reservedAt": "2027-01-01T13:26:20.810Z"
     },
     "SG-E05": {
       "id": "SG-E05",
@@ -12280,7 +12347,7 @@
       }
     }
   },
-  "updatedAt": "2027-01-01T13:01:53.196Z",
+  "updatedAt": "2027-01-01T13:26:20.810Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
