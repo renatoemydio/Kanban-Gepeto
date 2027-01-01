@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 199,
+  "revision": 200,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -205,7 +205,8 @@
     "KG-P007-001-B06-DEPLOY-PRE-01-RELEASE",
     "KG-P007-001-B06-EXPORT-PRE-01-EXTEND_PLAN",
     "KG-P007-001-B06-EXPORT-PRE-01-AUTHORIZE",
-    "KG-P007-001-B06-EXPORT-PRE-01-RESERVE"
+    "KG-P007-001-B06-EXPORT-PRE-01-RESERVE",
+    "KG-P007-001-B06-EXPORT-PRE-01-ATTACH"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -995,6 +996,10 @@
     "KG-P007-001-B06-EXPORT-PRE-01-RESERVE": {
       "fingerprint": "44ad5108961c96a0ac38ba4ad5820c0545ce1cf67a7aeb4bca40d88ab5af11c9",
       "revision": 199
+    },
+    "KG-P007-001-B06-EXPORT-PRE-01-ATTACH": {
+      "fingerprint": "88f37e75a2cfc8d5d24bdb111242050037355bbf7c344c33aac122748004968e",
+      "revision": 200
     }
   },
   "tasks": {
@@ -8682,7 +8687,7 @@
       "attempts": 1,
       "contractPath": "tarefas/B06-EXPORT-PRE.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -8705,10 +8710,11 @@
         "scope": "P007_SCOPE_B06_EXPORT_PRE"
       },
       "runId": "KG-P007-001-B06-EXPORT-PRE-01",
-      "reservedAt": "2027-01-01T03:54:33.831Z"
+      "reservedAt": "2027-01-01T03:54:33.831Z",
+      "chatRef": "CHAT-B06-EXPORT-PRE-01"
     }
   },
-  "updatedAt": "2027-01-01T03:54:33.831Z",
+  "updatedAt": "2027-01-01T04:01:44.098Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
