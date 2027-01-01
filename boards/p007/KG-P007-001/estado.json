@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 175,
+  "revision": 178,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -181,7 +181,10 @@
     "KG-P007-001-B06-DIAG-01-ATTACH",
     "KG-P007-001-B06-DIAG-01-RESULT",
     "KG-P007-001-B06-DIAG-01-VERIFY",
-    "KG-P007-001-B06-DIAG-01-RELEASE"
+    "KG-P007-001-B06-DIAG-01-RELEASE",
+    "KG-P007-001-B06-FIX-01-EXTEND_PLAN",
+    "KG-P007-001-B06-FIX-01-AUTHORIZE",
+    "KG-P007-001-B06-FIX-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -875,6 +878,18 @@
     "KG-P007-001-B06-DIAG-01-RELEASE": {
       "fingerprint": "65082e3ffe030c1da0df2e51e8fe0d179fc6a4ac4838e5d46ecbeedf2bbf7c1e",
       "revision": 175
+    },
+    "KG-P007-001-B06-FIX-01-EXTEND_PLAN": {
+      "fingerprint": "f7d8e38246b6878d3447bce64a32d4c55d66780862154acd551e5737e31231c1",
+      "revision": 176
+    },
+    "KG-P007-001-B06-FIX-01-AUTHORIZE": {
+      "fingerprint": "b1ce98c388fe356f3380012c6230456fbbc19869f8271e18958ed3a762132a1c",
+      "revision": 177
+    },
+    "KG-P007-001-B06-FIX-01-RESERVE": {
+      "fingerprint": "41d7dbebe4a43ad72c74ee717ee544cce1d5827edd2de69590557549af505c0f",
+      "revision": 178
     }
   },
   "tasks": {
@@ -1822,7 +1837,8 @@
         "B05",
         "A08",
         "B06-PREFLIGHT",
-        "B06-DIAG"
+        "B06-DIAG",
+        "B06-FIX"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:B06:CONTRACT"
@@ -8340,9 +8356,56 @@
         "runId": "KG-P007-001-B06-DIAG-01",
         "outcome": "FINISHED"
       }
+    },
+    "B06-FIX": {
+      "id": "B06-FIX",
+      "title": "Cartao B06-FIX",
+      "description": "Preparar correcao privada para permitir diagnostico oficial unico e somente leitura.",
+      "criteria": "Patch privado e testes sinteticos: uma chamada somente, controle de escopo, quota sanitizada, nenhuma mutacao.",
+      "dependsOn": [
+        "B06-DIAG"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:B06:FIX"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_B06_FIX",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "contractPath": "tarefas/B06-FIX.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:FIX"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:FIX_PROOF"
+        ],
+        "restrictions": [
+          "Sem chamada real, publicacao, coleta, mudanca em campanha, credenciais ou reconexao; somente candidato privado e testes sinteticos.",
+          "Nenhum dado privado ou vinculo resolvivel ao publico."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-FIX-20261231-2356",
+        "scope": "P007_SCOPE_B06_FIX"
+      },
+      "runId": "KG-P007-001-B06-FIX-01",
+      "reservedAt": "2027-01-01T02:57:42.781Z"
     }
   },
-  "updatedAt": "2027-01-01T02:16:01.857Z",
+  "updatedAt": "2027-01-01T02:57:42.781Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -8529,6 +8592,31 @@
           "A08",
           "B06-PREFLIGHT",
           "B06-DIAG"
+        ]
+      }
+    },
+    {
+      "eventKey": "KG-P007-001-B06-FIX-01-EXTEND_PLAN",
+      "proof": {
+        "commit": "515706845b0faa8703b4d946bfa2e727ab0e8b38",
+        "path": "boards/p007/KG-P007-001/evidencias/B06-FIX-EXPANSION.json",
+        "blob": "34288a9e929fe8936c3f052eb135fc73b15b0e65"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-FIX-20261231-2356",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B06-FIX"
+      ],
+      "dependencyUpdates": {
+        "B06": [
+          "B04",
+          "B05",
+          "A08",
+          "B06-PREFLIGHT",
+          "B06-DIAG",
+          "B06-FIX"
         ]
       }
     }
