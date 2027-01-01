@@ -1,8 +1,20 @@
 {
   "schemaVersion": 1,
-  "revision": 5108,
+  "revision": 5111,
   "maxParallel": 16,
-  "leases": {},
+  "leases": {
+    "KG-P007-001-B06-DEPLOY-PRE-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "B06-DEPLOY-PRE",
+      "runId": "KG-P007-001-B06-DEPLOY-PRE-01",
+      "lockKeys": [],
+      "mode": "INSTANT",
+      "version": "1",
+      "acquiredAt": "2027-01-01T03:45:19.741Z",
+      "expiresAt": "2027-01-01T04:15:19.907Z",
+      "realNeed": "Conditional publication preflight; Instant only, no live query or publication"
+    }
+  },
   "runs": {
     "KG-TR-FICHA25-001-A01-01": {
       "boardId": "KG-TR-FICHA25-001",
@@ -4947,6 +4959,11 @@
       "taskId": "B06-RESERVE",
       "acquiredAt": "2027-01-01T03:28:09.475Z",
       "releasedAt": "2027-01-01T03:35:24.184Z"
+    },
+    "KG-P007-001-B06-DEPLOY-PRE-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "B06-DEPLOY-PRE",
+      "acquiredAt": "2027-01-01T03:45:19.741Z"
     }
   },
   "appliedEvents": [
@@ -10055,7 +10072,10 @@
     "KG-P007-001-B06-RESERVE-01-ATTACH",
     "KG-P007-001-B06-RESERVE-01-RESULT",
     "KG-P007-001-B06-RESERVE-01-VERIFY",
-    "KG-P007-001-B06-RESERVE-01-RELEASE"
+    "KG-P007-001-B06-RESERVE-01-RELEASE",
+    "KG-P007-001-B06-DEPLOY-PRE-01-EXTEND_PLAN",
+    "KG-P007-001-B06-DEPLOY-PRE-01-AUTHORIZE",
+    "KG-P007-001-B06-DEPLOY-PRE-01-RESERVE"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -35587,7 +35607,22 @@
       "fingerprint": "5b3779741fbe41a5e45d0080e8dc44e58792a1b330092af9face3e20bfdfba91",
       "revision": 5108,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B06-DEPLOY-PRE-01-EXTEND_PLAN": {
+      "fingerprint": "da4f4f2c01368c207a94ae68c69a4a81bbda91c869fd9f0bd650701db0f7437a",
+      "revision": 5109,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B06-DEPLOY-PRE-01-AUTHORIZE": {
+      "fingerprint": "225fa702d260526d60bed0d691499aacd906b5bae3769b955cb601a94906cab0",
+      "revision": 5110,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B06-DEPLOY-PRE-01-RESERVE": {
+      "fingerprint": "901fc2e71997344e42a13839006fb9331681bf365477ca157ed37aef74a202ce",
+      "revision": 5111,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-01T03:35:24.184Z"
+  "updatedAt": "2027-01-01T03:45:19.741Z"
 }

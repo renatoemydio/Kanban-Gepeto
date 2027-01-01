@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 189,
+  "revision": 192,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -195,7 +195,10 @@
     "KG-P007-001-B06-RESERVE-01-ATTACH",
     "KG-P007-001-B06-RESERVE-01-RESULT",
     "KG-P007-001-B06-RESERVE-01-VERIFY",
-    "KG-P007-001-B06-RESERVE-01-RELEASE"
+    "KG-P007-001-B06-RESERVE-01-RELEASE",
+    "KG-P007-001-B06-DEPLOY-PRE-01-EXTEND_PLAN",
+    "KG-P007-001-B06-DEPLOY-PRE-01-AUTHORIZE",
+    "KG-P007-001-B06-DEPLOY-PRE-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -945,6 +948,18 @@
     "KG-P007-001-B06-RESERVE-01-RELEASE": {
       "fingerprint": "5b3779741fbe41a5e45d0080e8dc44e58792a1b330092af9face3e20bfdfba91",
       "revision": 189
+    },
+    "KG-P007-001-B06-DEPLOY-PRE-01-EXTEND_PLAN": {
+      "fingerprint": "da4f4f2c01368c207a94ae68c69a4a81bbda91c869fd9f0bd650701db0f7437a",
+      "revision": 190
+    },
+    "KG-P007-001-B06-DEPLOY-PRE-01-AUTHORIZE": {
+      "fingerprint": "225fa702d260526d60bed0d691499aacd906b5bae3769b955cb601a94906cab0",
+      "revision": 191
+    },
+    "KG-P007-001-B06-DEPLOY-PRE-01-RESERVE": {
+      "fingerprint": "901fc2e71997344e42a13839006fb9331681bf365477ca157ed37aef74a202ce",
+      "revision": 192
     }
   },
   "tasks": {
@@ -1894,7 +1909,8 @@
         "B06-PREFLIGHT",
         "B06-DIAG",
         "B06-FIX",
-        "B06-RESERVE"
+        "B06-RESERVE",
+        "B06-DEPLOY-PRE"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:B06:CONTRACT"
@@ -8542,9 +8558,56 @@
         "runId": "KG-P007-001-B06-RESERVE-01",
         "outcome": "FINISHED"
       }
+    },
+    "B06-DEPLOY-PRE": {
+      "id": "B06-DEPLOY-PRE",
+      "title": "Cartao B06-DEPLOY-PRE",
+      "description": "Verificar premissas de publicacao condicionada e consulta diagnostica unica.",
+      "criteria": "Prova de build, retorno seguro, destino e janela protegida; se faltar requisito bloquear publicacao e consulta.",
+      "dependsOn": [
+        "B06-RESERVE"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:B06:DEPLOY_PRE"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_B06_DEPLOY_PRE",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "contractPath": "tarefas/B06-DEPLOY-PRE.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:DEPLOY_PRE"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:DEPLOY_PRE_PROOF"
+        ],
+        "restrictions": [
+          "Somente preflight, sem publicacao ou chamada real; a autorizacao condicionada nao libera etapa posterior antes da prova.",
+          "Nenhum dado privado ou vinculo resolvivel ao publico."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-DEPLOY-PRE-20270101-0043",
+        "scope": "P007_SCOPE_B06_DEPLOY_PRE"
+      },
+      "runId": "KG-P007-001-B06-DEPLOY-PRE-01",
+      "reservedAt": "2027-01-01T03:45:19.741Z"
     }
   },
-  "updatedAt": "2027-01-01T03:35:24.184Z",
+  "updatedAt": "2027-01-01T03:45:19.741Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -8782,6 +8845,33 @@
           "B06-DIAG",
           "B06-FIX",
           "B06-RESERVE"
+        ]
+      }
+    },
+    {
+      "eventKey": "KG-P007-001-B06-DEPLOY-PRE-01-EXTEND_PLAN",
+      "proof": {
+        "commit": "b03362872aac8e65d54a19b70331fcf6394ceef4",
+        "path": "boards/p007/KG-P007-001/evidencias/B06-DEPLOY-PRE-EXPANSION.json",
+        "blob": "c1a873815635214dba8706e8fdd8e0954c1d3ed6"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-DEPLOY-PRE-20270101-0043",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B06-DEPLOY-PRE"
+      ],
+      "dependencyUpdates": {
+        "B06": [
+          "B04",
+          "B05",
+          "A08",
+          "B06-PREFLIGHT",
+          "B06-DIAG",
+          "B06-FIX",
+          "B06-RESERVE",
+          "B06-DEPLOY-PRE"
         ]
       }
     }
