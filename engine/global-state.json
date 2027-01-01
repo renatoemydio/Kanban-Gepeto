@@ -1,46 +1,20 @@
 {
   "schemaVersion": 1,
-  "revision": 5234,
+  "revision": 5245,
   "maxParallel": 16,
   "leases": {
-    "KG-P007-001-SG-C05S-01": {
+    "KG-P007-001-SG-C05-02": {
       "boardId": "KG-P007-001",
-      "taskId": "SG-C05S",
-      "runId": "KG-P007-001-SG-C05S-01",
+      "taskId": "SG-C05",
+      "runId": "KG-P007-001-SG-C05-02",
       "lockKeys": [
-        "resource:p007:sg-c05s"
+        "resource:p007:segment-private-write"
       ],
       "mode": "INSTANT",
-      "version": "1",
-      "acquiredAt": "2027-01-01T11:42:58.597Z",
-      "expiresAt": "2027-01-01T12:42:58.691Z",
-      "realNeed": "Disjoint private implementation subcontract only"
-    },
-    "KG-P007-001-SG-C05R-01": {
-      "boardId": "KG-P007-001",
-      "taskId": "SG-C05R",
-      "runId": "KG-P007-001-SG-C05R-01",
-      "lockKeys": [
-        "resource:p007:sg-c05r"
-      ],
-      "mode": "INSTANT",
-      "version": "1",
-      "acquiredAt": "2027-01-01T11:42:58.597Z",
-      "expiresAt": "2027-01-01T12:42:58.710Z",
-      "realNeed": "Disjoint private implementation subcontract only"
-    },
-    "KG-P007-001-SG-C05L-01": {
-      "boardId": "KG-P007-001",
-      "taskId": "SG-C05L",
-      "runId": "KG-P007-001-SG-C05L-01",
-      "lockKeys": [
-        "resource:p007:sg-c05l"
-      ],
-      "mode": "INSTANT",
-      "version": "1",
-      "acquiredAt": "2027-01-01T11:42:58.597Z",
-      "expiresAt": "2027-01-01T12:42:58.728Z",
-      "realNeed": "Disjoint private implementation subcontract only"
+      "version": "2",
+      "acquiredAt": "2027-01-01T11:52:06.693Z",
+      "expiresAt": "2027-01-01T12:52:06.906Z",
+      "realNeed": "Integrate private tested segment store, resolver and layout into authorized server paths"
     }
   },
   "runs": {
@@ -5087,17 +5061,25 @@
     "KG-P007-001-SG-C05S-01": {
       "boardId": "KG-P007-001",
       "taskId": "SG-C05S",
-      "acquiredAt": "2027-01-01T11:42:58.597Z"
+      "acquiredAt": "2027-01-01T11:42:58.597Z",
+      "releasedAt": "2027-01-01T11:52:06.693Z"
     },
     "KG-P007-001-SG-C05R-01": {
       "boardId": "KG-P007-001",
       "taskId": "SG-C05R",
-      "acquiredAt": "2027-01-01T11:42:58.597Z"
+      "acquiredAt": "2027-01-01T11:42:58.597Z",
+      "releasedAt": "2027-01-01T11:52:06.693Z"
     },
     "KG-P007-001-SG-C05L-01": {
       "boardId": "KG-P007-001",
       "taskId": "SG-C05L",
-      "acquiredAt": "2027-01-01T11:42:58.597Z"
+      "acquiredAt": "2027-01-01T11:42:58.597Z",
+      "releasedAt": "2027-01-01T11:52:06.693Z"
+    },
+    "KG-P007-001-SG-C05-02": {
+      "boardId": "KG-P007-001",
+      "taskId": "SG-C05",
+      "acquiredAt": "2027-01-01T11:52:06.693Z"
     }
   },
   "appliedEvents": [
@@ -10332,7 +10314,18 @@
     "KG-P007-001-SG-C05L-01-RESERVE",
     "KG-P007-001-SG-C05S-01-ATTACH",
     "KG-P007-001-SG-C05R-01-ATTACH",
-    "KG-P007-001-SG-C05L-01-ATTACH"
+    "KG-P007-001-SG-C05L-01-ATTACH",
+    "KG-P007-001-SG-C05S-02-RESULT",
+    "KG-P007-001-SG-C05S-02-VERIFY",
+    "KG-P007-001-SG-C05S-02-RELEASE",
+    "KG-P007-001-SG-C05R-02-RESULT",
+    "KG-P007-001-SG-C05R-02-VERIFY",
+    "KG-P007-001-SG-C05R-02-RELEASE",
+    "KG-P007-001-SG-C05L-02-RESULT",
+    "KG-P007-001-SG-C05L-02-VERIFY",
+    "KG-P007-001-SG-C05L-02-RELEASE",
+    "KG-P007-001-SG-C05-02-REOPEN",
+    "KG-P007-001-SG-C05-02-RESERVE"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -36494,7 +36487,62 @@
       "fingerprint": "6b8781004d043e3de954fdafaf7d9540d2d0373e6f87f76fbbcf688e55c78616",
       "revision": 5234,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05S-02-RESULT": {
+      "fingerprint": "02e8ebccbcedcee451ddd4e7b0a0147374e8ac7622976db3488f217eabb271f9",
+      "revision": 5235,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05S-02-VERIFY": {
+      "fingerprint": "14bcae094c28ec956b8d01ca77df38b61069961bf3aec626be913f999fc81572",
+      "revision": 5236,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05S-02-RELEASE": {
+      "fingerprint": "3976ce22296c1957728c647ebb79724f1fa1eae660fc94615fdae941478bd3a8",
+      "revision": 5237,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05R-02-RESULT": {
+      "fingerprint": "fe256392fce343e27291e8c3f365c14077b8a0d394e414b8714562aeb389270b",
+      "revision": 5238,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05R-02-VERIFY": {
+      "fingerprint": "19aebc7aab6922e3b86c977f0fe50988a2193fc93fab9de0e6e20e36b6e5a9ad",
+      "revision": 5239,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05R-02-RELEASE": {
+      "fingerprint": "63c2db586719fe1a0dd3037974fe5db4761fd4892822c3c04f8300e2965aeb98",
+      "revision": 5240,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05L-02-RESULT": {
+      "fingerprint": "51a83133294d167c4951436e2a35d1438bcf010ca8ef96ebeb1486e8de1c340d",
+      "revision": 5241,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05L-02-VERIFY": {
+      "fingerprint": "bcc51546d9165c924df6111b92c91f306435236b474863f50f9b93a17be435d2",
+      "revision": 5242,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05L-02-RELEASE": {
+      "fingerprint": "51618cce1f399e75bf996a27039f5d88a6ea934cd705ff0a25b6561e65c8d18e",
+      "revision": 5243,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05-02-REOPEN": {
+      "fingerprint": "7c19dfc92543be93d3f08bf927cfcc079dfa934258c389e0ce094b6baabd1225",
+      "revision": 5244,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C05-02-RESERVE": {
+      "fingerprint": "5a382f0046f6683c3095b67929ceb24de815cd01b95e1d0479b7cb382de12992",
+      "revision": 5245,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-01T11:45:13.067Z"
+  "updatedAt": "2027-01-01T11:52:06.693Z"
 }
