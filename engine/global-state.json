@@ -1,33 +1,20 @@
 {
   "schemaVersion": 1,
-  "revision": 5293,
+  "revision": 5300,
   "maxParallel": 16,
   "leases": {
-    "KG-P007-001-SG-C06A-01": {
+    "KG-P007-001-SG-C06T-01": {
       "boardId": "KG-P007-001",
-      "taskId": "SG-C06A",
-      "runId": "KG-P007-001-SG-C06A-01",
+      "taskId": "SG-C06T",
+      "runId": "KG-P007-001-SG-C06T-01",
       "lockKeys": [
-        "resource:p007:sg-c06a"
+        "resource:p007:sg-c06t"
       ],
       "mode": "INSTANT",
       "version": "1",
-      "acquiredAt": "2027-01-01T12:29:19.672Z",
-      "expiresAt": "2027-01-01T13:29:19.804Z",
-      "realNeed": "Disjoint private material dataset adapter"
-    },
-    "KG-P007-001-SG-C06L-01": {
-      "boardId": "KG-P007-001",
-      "taskId": "SG-C06L",
-      "runId": "KG-P007-001-SG-C06L-01",
-      "lockKeys": [
-        "resource:p007:sg-c06l"
-      ],
-      "mode": "INSTANT",
-      "version": "1",
-      "acquiredAt": "2027-01-01T12:29:19.672Z",
-      "expiresAt": "2027-01-01T13:29:19.822Z",
-      "realNeed": "Disjoint private material dataset adapter"
+      "acquiredAt": "2027-01-01T12:41:19.094Z",
+      "expiresAt": "2027-01-01T13:41:19.240Z",
+      "realNeed": "Integrate verified private adapters and consumer transport against actual code"
     }
   },
   "runs": {
@@ -5134,12 +5121,19 @@
     "KG-P007-001-SG-C06A-01": {
       "boardId": "KG-P007-001",
       "taskId": "SG-C06A",
-      "acquiredAt": "2027-01-01T12:29:19.672Z"
+      "acquiredAt": "2027-01-01T12:29:19.672Z",
+      "releasedAt": "2027-01-01T12:41:19.094Z"
     },
     "KG-P007-001-SG-C06L-01": {
       "boardId": "KG-P007-001",
       "taskId": "SG-C06L",
-      "acquiredAt": "2027-01-01T12:29:19.672Z"
+      "acquiredAt": "2027-01-01T12:29:19.672Z",
+      "releasedAt": "2027-01-01T12:41:19.094Z"
+    },
+    "KG-P007-001-SG-C06T-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "SG-C06T",
+      "acquiredAt": "2027-01-01T12:41:19.094Z"
     }
   },
   "appliedEvents": [
@@ -10433,7 +10427,14 @@
     "KG-P007-001-SG-C06L-REPLAN-RESERVE",
     "KG-P007-001-SG-C06T-REPLAN-AUTHORIZE",
     "KG-P007-001-SG-C06A-01-ATTACH",
-    "KG-P007-001-SG-C06L-01-ATTACH"
+    "KG-P007-001-SG-C06L-01-ATTACH",
+    "KG-P007-001-SG-C06L-01-RESULT",
+    "KG-P007-001-SG-C06L-01-VERIFY",
+    "KG-P007-001-SG-C06L-01-RELEASE",
+    "KG-P007-001-SG-C06A-01-RESULT",
+    "KG-P007-001-SG-C06A-01-VERIFY",
+    "KG-P007-001-SG-C06A-01-RELEASE",
+    "KG-P007-001-SG-C06T-01-RESERVE"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -36890,7 +36891,42 @@
       "fingerprint": "bcadde1ca311738d5a2d3bb870b7ff068f721200fe1b86030441dc074cbe0aeb",
       "revision": 5293,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06L-01-RESULT": {
+      "fingerprint": "279d274909be128eaeab2ec3055f68be8ddc86132204674f5707189313b7b676",
+      "revision": 5294,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06L-01-VERIFY": {
+      "fingerprint": "7bbb06e3057fd85cc6f91454b026e38561f6816d19fbe64b0987ea39d781c5ab",
+      "revision": 5295,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06L-01-RELEASE": {
+      "fingerprint": "a17199e6649341ebfe60bb3a90c66b58ff88e8b39504d70053035f9e7affd6e7",
+      "revision": 5296,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06A-01-RESULT": {
+      "fingerprint": "b2ef5a988dd18ca40c89a507ed599111537a45cb3ddf0c0bcaa2e826ab5226e6",
+      "revision": 5297,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06A-01-VERIFY": {
+      "fingerprint": "438c8c57e48f292319d68339eea92c6a1b298190d411ce4f2abe51a737c4899d",
+      "revision": 5298,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06A-01-RELEASE": {
+      "fingerprint": "81a458e8a828da59b9e7ab733ad8068458d293c1b73af221d441117541dfa83a",
+      "revision": 5299,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C06T-01-RESERVE": {
+      "fingerprint": "809dba3f2e9a0289dbafa58a2cda42be97572b2bca573c1233a12d3c2b4f89b3",
+      "revision": 5300,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-01T12:31:03.063Z"
+  "updatedAt": "2027-01-01T12:41:19.094Z"
 }
