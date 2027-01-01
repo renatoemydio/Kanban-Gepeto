@@ -1,8 +1,20 @@
 {
   "schemaVersion": 1,
-  "revision": 5101,
+  "revision": 5104,
   "maxParallel": 16,
-  "leases": {},
+  "leases": {
+    "KG-P007-001-B06-RESERVE-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "B06-RESERVE",
+      "runId": "KG-P007-001-B06-RESERVE-01",
+      "lockKeys": [],
+      "mode": "INSTANT",
+      "version": "1",
+      "acquiredAt": "2027-01-01T03:28:09.475Z",
+      "expiresAt": "2027-01-01T03:58:09.552Z",
+      "realNeed": "Private one-shot reservation authorized; Instant only, no live query or publication"
+    }
+  },
   "runs": {
     "KG-TR-FICHA25-001-A01-01": {
       "boardId": "KG-TR-FICHA25-001",
@@ -4941,6 +4953,11 @@
       "taskId": "B06-FIX",
       "acquiredAt": "2027-01-01T02:57:42.781Z",
       "releasedAt": "2027-01-01T03:09:21.230Z"
+    },
+    "KG-P007-001-B06-RESERVE-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "B06-RESERVE",
+      "acquiredAt": "2027-01-01T03:28:09.475Z"
     }
   },
   "appliedEvents": [
@@ -10042,7 +10059,10 @@
     "KG-P007-001-B06-FIX-01-ATTACH",
     "KG-P007-001-B06-FIX-01-RESULT",
     "KG-P007-001-B06-FIX-01-VERIFY",
-    "KG-P007-001-B06-FIX-01-RELEASE"
+    "KG-P007-001-B06-FIX-01-RELEASE",
+    "KG-P007-001-B06-RESERVE-01-EXTEND_PLAN",
+    "KG-P007-001-B06-RESERVE-01-AUTHORIZE",
+    "KG-P007-001-B06-RESERVE-01-RESERVE"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -35539,7 +35559,22 @@
       "fingerprint": "fd4a334b2bb598b157448754404c04c91e91faac169ab703641f34c05cb9297f",
       "revision": 5101,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B06-RESERVE-01-EXTEND_PLAN": {
+      "fingerprint": "43597b1b320a6c6c78815c6cd5d57c9939dc39bc253c08c5c4d3b8a6eda08e3f",
+      "revision": 5102,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B06-RESERVE-01-AUTHORIZE": {
+      "fingerprint": "e15c75f7fe4057f2d24f84b0b4a61876663939b2aef4ed96483d047640a54361",
+      "revision": 5103,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-B06-RESERVE-01-RESERVE": {
+      "fingerprint": "29812f43b4be1cada6dfaa01512d919b104ec1e35e23b9fa0b2357cc61a06db8",
+      "revision": 5104,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-01T03:09:21.230Z"
+  "updatedAt": "2027-01-01T03:28:09.475Z"
 }

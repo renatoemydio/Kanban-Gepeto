@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 182,
+  "revision": 185,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -188,7 +188,10 @@
     "KG-P007-001-B06-FIX-01-ATTACH",
     "KG-P007-001-B06-FIX-01-RESULT",
     "KG-P007-001-B06-FIX-01-VERIFY",
-    "KG-P007-001-B06-FIX-01-RELEASE"
+    "KG-P007-001-B06-FIX-01-RELEASE",
+    "KG-P007-001-B06-RESERVE-01-EXTEND_PLAN",
+    "KG-P007-001-B06-RESERVE-01-AUTHORIZE",
+    "KG-P007-001-B06-RESERVE-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -910,6 +913,18 @@
     "KG-P007-001-B06-FIX-01-RELEASE": {
       "fingerprint": "fd4a334b2bb598b157448754404c04c91e91faac169ab703641f34c05cb9297f",
       "revision": 182
+    },
+    "KG-P007-001-B06-RESERVE-01-EXTEND_PLAN": {
+      "fingerprint": "43597b1b320a6c6c78815c6cd5d57c9939dc39bc253c08c5c4d3b8a6eda08e3f",
+      "revision": 183
+    },
+    "KG-P007-001-B06-RESERVE-01-AUTHORIZE": {
+      "fingerprint": "e15c75f7fe4057f2d24f84b0b4a61876663939b2aef4ed96483d047640a54361",
+      "revision": 184
+    },
+    "KG-P007-001-B06-RESERVE-01-RESERVE": {
+      "fingerprint": "29812f43b4be1cada6dfaa01512d919b104ec1e35e23b9fa0b2357cc61a06db8",
+      "revision": 185
     }
   },
   "tasks": {
@@ -1858,7 +1873,8 @@
         "A08",
         "B06-PREFLIGHT",
         "B06-DIAG",
-        "B06-FIX"
+        "B06-FIX",
+        "B06-RESERVE"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:B06:CONTRACT"
@@ -8441,9 +8457,56 @@
         "runId": "KG-P007-001-B06-FIX-01",
         "outcome": "FINISHED"
       }
+    },
+    "B06-RESERVE": {
+      "id": "B06-RESERVE",
+      "title": "Cartao B06-RESERVE",
+      "description": "Preparar reserva atomica de uma unica consulta autorizada em candidato privado.",
+      "criteria": "Prova isolada: uma reserva atomica, uma tentativa GET no maximo, replay e falha bloqueados, sem outros efeitos.",
+      "dependsOn": [
+        "B06-FIX"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:B06:RESERVE"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_B06_RESERVE",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "contractPath": "tarefas/B06-RESERVE.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:RESERVE"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:RESERVE_PROOF"
+        ],
+        "restrictions": [
+          "Sem chamada real, publicacao, coleta, mudanca em campanha, credenciais ou reconexao; somente candidato privado e testes sinteticos.",
+          "Nenhum dado privado ou vinculo resolvivel ao publico."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-RESERVE-20270101-0027",
+        "scope": "P007_SCOPE_B06_RESERVE"
+      },
+      "runId": "KG-P007-001-B06-RESERVE-01",
+      "reservedAt": "2027-01-01T03:28:09.475Z"
     }
   },
-  "updatedAt": "2027-01-01T03:09:21.230Z",
+  "updatedAt": "2027-01-01T03:28:09.475Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -8655,6 +8718,32 @@
           "B06-PREFLIGHT",
           "B06-DIAG",
           "B06-FIX"
+        ]
+      }
+    },
+    {
+      "eventKey": "KG-P007-001-B06-RESERVE-01-EXTEND_PLAN",
+      "proof": {
+        "commit": "e3172a609b3acd94156ce89581d6f93af18cb088",
+        "path": "boards/p007/KG-P007-001/evidencias/B06-RESERVE-EXPANSION.json",
+        "blob": "67d36ecc07a4729c84f41667362dc2141963c046"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-RESERVE-20270101-0027",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B06-RESERVE"
+      ],
+      "dependencyUpdates": {
+        "B06": [
+          "B04",
+          "B05",
+          "A08",
+          "B06-PREFLIGHT",
+          "B06-DIAG",
+          "B06-FIX",
+          "B06-RESERVE"
         ]
       }
     }
