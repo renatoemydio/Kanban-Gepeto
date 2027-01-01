@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 168,
+  "revision": 171,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -174,7 +174,10 @@
     "KG-P007-001-B06-PREFLIGHT-01-ATTACH",
     "KG-P007-001-B06-PREFLIGHT-01-RESULT",
     "KG-P007-001-B06-PREFLIGHT-01-VERIFY",
-    "KG-P007-001-B06-PREFLIGHT-01-RELEASE"
+    "KG-P007-001-B06-PREFLIGHT-01-RELEASE",
+    "KG-P007-001-B06-DIAG-01-EXTEND_PLAN",
+    "KG-P007-001-B06-DIAG-01-AUTHORIZE",
+    "KG-P007-001-B06-DIAG-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -840,6 +843,18 @@
     "KG-P007-001-B06-PREFLIGHT-01-RELEASE": {
       "fingerprint": "3e55c4180c367ff81c3fbe0211df3ed1659e3573d62a5b976f200a646747a1be",
       "revision": 168
+    },
+    "KG-P007-001-B06-DIAG-01-EXTEND_PLAN": {
+      "fingerprint": "60bb9164e671c71388e06dfbcf17e50a1a0aa84b91f0ed497139e5da815a9076",
+      "revision": 169
+    },
+    "KG-P007-001-B06-DIAG-01-AUTHORIZE": {
+      "fingerprint": "9e46c8d9636ef69d22ffd691d419d86585d0ddba58b99763ff81585148ecb805",
+      "revision": 170
+    },
+    "KG-P007-001-B06-DIAG-01-RESERVE": {
+      "fingerprint": "ff6a9e4ff28b10f62d92a28d0e655c7a8d26fec5d1c127c315568a12ca5e23e0",
+      "revision": 171
     }
   },
   "tasks": {
@@ -1786,7 +1801,8 @@
         "B04",
         "B05",
         "A08",
-        "B06-PREFLIGHT"
+        "B06-PREFLIGHT",
+        "B06-DIAG"
       ],
       "references": [
         "PRIVATE_MAPPING:KG-P007-001:B06:CONTRACT"
@@ -8239,9 +8255,56 @@
         "runId": "KG-P007-001-B06-PREFLIGHT-01",
         "outcome": "FINISHED"
       }
+    },
+    "B06-DIAG": {
+      "id": "B06-DIAG",
+      "title": "Cartao B06-DIAG",
+      "description": "Verificar possibilidade e executar no maximo uma consulta diagnostica oficial de leitura delimitada, se houver via autorizada.",
+      "criteria": "Prova de chamada unica com escopo/quota ou barreira concreta, sem coleta em lote ou mutacao.",
+      "dependsOn": [
+        "B06-PREFLIGHT"
+      ],
+      "references": [
+        "PRIVATE_MAPPING:KG-P007-001:B06:DIAG"
+      ],
+      "owner": "Coordenação",
+      "mode": "read",
+      "executionMode": "INSTANT",
+      "authorizationScope": "P007_SCOPE_B06_DIAG",
+      "requiresAcceptance": false,
+      "requiresIndependentReviewer": false,
+      "version": "1",
+      "priority": 96,
+      "attempts": 1,
+      "contractPath": "tarefas/B06-DIAG.json",
+      "authorized": true,
+      "status": "RESERVADA",
+      "acceptance": null,
+      "evidence": null,
+      "lockKeys": [],
+      "trigger": null,
+      "triggerSatisfied": true,
+      "scope": {
+        "read": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:DIAG"
+        ],
+        "write": [
+          "PRIVATE_MAPPING:KG-P007-001:B06:DIAG_PROOF"
+        ],
+        "restrictions": [
+          "Uma unica consulta diagnostica autorizada, se via oficial efetiva; sem coleta em massa, alteracao, credenciais, reconexao, retry ou ampliacao.",
+          "Nenhum dado privado ou vinculo resolvivel ao publico."
+        ]
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-DIAG-20261231-2312",
+        "scope": "P007_SCOPE_B06_DIAG"
+      },
+      "runId": "KG-P007-001-B06-DIAG-01",
+      "reservedAt": "2027-01-01T02:13:21.235Z"
     }
   },
-  "updatedAt": "2027-01-01T02:06:08.003Z",
+  "updatedAt": "2027-01-01T02:13:21.235Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
@@ -8404,6 +8467,30 @@
           "B05",
           "A08",
           "B06-PREFLIGHT"
+        ]
+      }
+    },
+    {
+      "eventKey": "KG-P007-001-B06-DIAG-01-EXTEND_PLAN",
+      "proof": {
+        "commit": "8ab06df229aadca6499beb0a5eda5c496eca6dc2",
+        "path": "boards/p007/KG-P007-001/evidencias/B06-DIAG-EXPANSION.json",
+        "blob": "2a072f6aae97d73f7eea2978dc82ebd136cab32d"
+      },
+      "authorization": {
+        "receiptId": "AUTH-P007-B06-DIAG-20261231-2312",
+        "scope": "PLAN_EXPANSION"
+      },
+      "additions": [
+        "B06-DIAG"
+      ],
+      "dependencyUpdates": {
+        "B06": [
+          "B04",
+          "B05",
+          "A08",
+          "B06-PREFLIGHT",
+          "B06-DIAG"
         ]
       }
     }
