@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 585,
+  "revision": 587,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -591,7 +591,9 @@
     "KG-P007-001-SI-D04-01-FIN-RESULT",
     "KG-P007-001-SI-D04-01-FIN-VERIFY",
     "KG-P007-001-SI-D04-01-FIN-RELEASE",
-    "KG-P007-001-SI-E01-01-RESERVE"
+    "KG-P007-001-SI-E01-01-RESERVE",
+    "KG-P007-001-SI-E01-01-RENEW",
+    "KG-P007-001-SI-E01-01-ATTACH_CHAT"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -2925,6 +2927,14 @@
     "KG-P007-001-SI-E01-01-RESERVE": {
       "fingerprint": "67bc087497a70f65d04db6611698b1190ae221fd7b9c0febc3c3742b14f1c8b4",
       "revision": 585
+    },
+    "KG-P007-001-SI-E01-01-RENEW": {
+      "fingerprint": "3592d7938a9d169a25880397964d5ebe47e4ec91de96f0a6bbc3d02c4d7ec050",
+      "revision": 586
+    },
+    "KG-P007-001-SI-E01-01-ATTACH_CHAT": {
+      "fingerprint": "ae30efc1b316de8d65566c36a4375a8014376f61b156b46100d03564b522f8b9",
+      "revision": 587
     }
   },
   "tasks": {
@@ -14830,7 +14840,7 @@
       "attempts": 1,
       "contractPath": "tarefas/SI-E01.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -14853,7 +14863,8 @@
         "scope": "P007_SCOPE_SI_E01"
       },
       "runId": "KG-P007-001-SI-E01-01",
-      "reservedAt": "2027-01-01T21:28:51.494Z"
+      "reservedAt": "2027-01-01T21:28:51.494Z",
+      "chatRef": "CHAT-SI-E01-01"
     },
     "SI-E02": {
       "id": "SI-E02",
@@ -14901,7 +14912,7 @@
       }
     }
   },
-  "updatedAt": "2027-01-01T21:28:51.494Z",
+  "updatedAt": "2027-01-01T22:56:16.737Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
