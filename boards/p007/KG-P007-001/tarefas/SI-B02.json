@@ -1,0 +1,43 @@
+{
+  "id": "SI-B02",
+  "title": "Cartao SI-B02",
+  "description": "Executar contrato privado autorizado correspondente a PRIVATE_MAPPING:KG-P007-001:SI-B02:CONTRACT.",
+  "criteria": "Evidencia privada verificada, atestacao publica opaca, criterios e dependencias do contrato.",
+  "dependsOn": [
+    "SI-A03"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:SI-B02:CONTRACT"
+  ],
+  "owner": "Coordenação",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_SI_B02",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 99,
+  "attempts": 0,
+  "contractPath": "tarefas/SI-B02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:p007:segment-private-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:SI-B02:CONTRACT"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:SI-B02:PROOF"
+    ],
+    "restrictions": [
+      "Somente candidato privado e testes isolados; nenhuma publicacao, coleta externa, dados reais ou credencial.",
+      "Nenhum dado privado ou vinculo resolvivel ao publico."
+    ]
+  }
+}
