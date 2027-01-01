@@ -1,0 +1,44 @@
+{
+  "id": "SG-C02",
+  "title": "Cartao SG-C02",
+  "description": "Executar contrato privado autorizado correspondente a PRIVATE_MAPPING:KG-P007-001:SG-C02:CONTRACT.",
+  "criteria": "Evidencia privada verificada, atestacao publica opaca, criterios e dependencias do contrato.",
+  "dependsOn": [
+    "SG-B05",
+    "SG-C01"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:SG-C02:CONTRACT"
+  ],
+  "owner": "Coordenação",
+  "mode": "write",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_SG_C02",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 98,
+  "attempts": 0,
+  "contractPath": "tarefas/SG-C02.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [
+    "resource:p007:segment-private-write"
+  ],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:SG-C02:CONTRACT"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:SG-C02:PROOF"
+    ],
+    "restrictions": [
+      "Somente candidato privado e testes isolados; nenhuma publicacao, coleta externa, dados reais ou credencial.",
+      "Nenhum dado privado ou vinculo resolvivel ao publico."
+    ]
+  }
+}
