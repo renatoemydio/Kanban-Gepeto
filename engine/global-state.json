@@ -1,18 +1,20 @@
 {
   "schemaVersion": 1,
-  "revision": 5199,
+  "revision": 5204,
   "maxParallel": 16,
   "leases": {
-    "KG-P007-001-SG-B05-01": {
+    "KG-P007-001-SG-C01-01": {
       "boardId": "KG-P007-001",
-      "taskId": "SG-B05",
-      "runId": "KG-P007-001-SG-B05-01",
-      "lockKeys": [],
+      "taskId": "SG-C01",
+      "runId": "KG-P007-001-SG-C01-01",
+      "lockKeys": [
+        "resource:p007:segment-private-write"
+      ],
       "mode": "INSTANT",
       "version": "1",
-      "acquiredAt": "2027-01-01T11:19:36.647Z",
-      "expiresAt": "2027-01-01T12:19:36.904Z",
-      "realNeed": "Consolidate four real private contracts, compatibility and migration prior to candidate code"
+      "acquiredAt": "2027-01-01T11:23:25.798Z",
+      "expiresAt": "2027-01-01T12:23:25.919Z",
+      "realNeed": "Implement canonical private type and filter validation module with synthetic tests"
     }
   },
   "runs": {
@@ -5029,7 +5031,13 @@
     "KG-P007-001-SG-B05-01": {
       "boardId": "KG-P007-001",
       "taskId": "SG-B05",
-      "acquiredAt": "2027-01-01T11:19:36.647Z"
+      "acquiredAt": "2027-01-01T11:19:36.647Z",
+      "releasedAt": "2027-01-01T11:23:25.798Z"
+    },
+    "KG-P007-001-SG-C01-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "SG-C01",
+      "acquiredAt": "2027-01-01T11:23:25.798Z"
     }
   },
   "appliedEvents": [
@@ -10229,7 +10237,12 @@
     "KG-P007-001-SG-B04-01-RESULT",
     "KG-P007-001-SG-B04-01-VERIFY",
     "KG-P007-001-SG-B04-01-RELEASE",
-    "KG-P007-001-SG-B05-01-RESERVE"
+    "KG-P007-001-SG-B05-01-RESERVE",
+    "KG-P007-001-SG-B05-01-ATTACH_CHAT",
+    "KG-P007-001-SG-B05-01-RESULT",
+    "KG-P007-001-SG-B05-01-VERIFY",
+    "KG-P007-001-SG-B05-01-RELEASE",
+    "KG-P007-001-SG-C01-01-RESERVE"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -36216,7 +36229,32 @@
       "fingerprint": "b567c34e0cac8e8f3d9db7a27a08540c0857a2aa5916c4b28e4d7335b6b3ff51",
       "revision": 5199,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-B05-01-ATTACH_CHAT": {
+      "fingerprint": "4b803f70fc8e3a1c6f4121794093bd83c2acc7c87c661d3c38b29dde8f8c6154",
+      "revision": 5200,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-B05-01-RESULT": {
+      "fingerprint": "68e8186e52745fdffa58d1c4829d595909aab518975d895a05effc961087f6b2",
+      "revision": 5201,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-B05-01-VERIFY": {
+      "fingerprint": "1727bb6c2310dd43aff9d382efd4aaa9a143f1cd7571265bc621a1baf12bc467",
+      "revision": 5202,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-B05-01-RELEASE": {
+      "fingerprint": "18b5c94befd732485508d66c210f3fb709d7c25bb0c497c608bb20f69fed307e",
+      "revision": 5203,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-SG-C01-01-RESERVE": {
+      "fingerprint": "2274053d090229bb96fde2a37ce415256c0133d5817e35d7cc57b3c87e1dd9a0",
+      "revision": 5204,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-01T11:19:36.647Z"
+  "updatedAt": "2027-01-01T11:23:25.798Z"
 }
