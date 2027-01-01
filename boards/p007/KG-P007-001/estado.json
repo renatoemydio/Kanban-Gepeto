@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 510,
+  "revision": 511,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -516,7 +516,8 @@
     "KG-P007-001-SI-B01-01-FIN-RESULT",
     "KG-P007-001-SI-B01-01-FIN-VERIFY",
     "KG-P007-001-SI-B01-01-FIN-RELEASE",
-    "KG-P007-001-SI-B02-01-RESERVE"
+    "KG-P007-001-SI-B02-01-RESERVE",
+    "KG-P007-001-SI-B02-01-ATTACH"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -2550,6 +2551,10 @@
     "KG-P007-001-SI-B02-01-RESERVE": {
       "fingerprint": "2c2c5ad6c140022d8c09f76f04787f7adcf53e1ff84ac7e941383738cb21505a",
       "revision": 510
+    },
+    "KG-P007-001-SI-B02-01-ATTACH": {
+      "fingerprint": "db0887fbb2b59506e1d54e9788f8cedc5b76d0098caf25046f852dac68699193",
+      "revision": 511
     }
   },
   "tasks": {
@@ -13446,7 +13451,7 @@
       "attempts": 1,
       "contractPath": "tarefas/SI-B02.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -13471,7 +13476,8 @@
         "scope": "P007_SCOPE_SI_B02"
       },
       "runId": "KG-P007-001-SI-B02-01",
-      "reservedAt": "2027-01-01T16:18:13.565Z"
+      "reservedAt": "2027-01-01T16:18:13.565Z",
+      "chatRef": "CHAT-SI-B02-01"
     },
     "SI-B03": {
       "id": "SI-B03",
@@ -14226,7 +14232,7 @@
       }
     }
   },
-  "updatedAt": "2027-01-01T16:18:13.565Z",
+  "updatedAt": "2027-01-01T16:19:13.311Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
