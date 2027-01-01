@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 338,
+  "revision": 341,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -344,7 +344,10 @@
     "KG-P007-001-SG-C05G-REPLAN-RESERVE",
     "KG-P007-001-SG-C05H-REPLAN-AUTHORIZE",
     "KG-P007-001-SG-C05H-REPLAN-RESERVE",
-    "KG-P007-001-SG-C05W-REPLAN-AUTHORIZE"
+    "KG-P007-001-SG-C05W-REPLAN-AUTHORIZE",
+    "KG-P007-001-SG-C05A-01-ATTACH",
+    "KG-P007-001-SG-C05H-01-ATTACH",
+    "KG-P007-001-SG-C05G-01-ATTACH"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -1690,6 +1693,18 @@
     "KG-P007-001-SG-C05W-REPLAN-AUTHORIZE": {
       "fingerprint": "5ed490936a4456b077c789a5e19155a21b0365e8b83a101bc2f1204de40c45cd",
       "revision": 338
+    },
+    "KG-P007-001-SG-C05A-01-ATTACH": {
+      "fingerprint": "8c69584c24dcef98b602403f644f78618a4d20371e054ecee2803e1c8cd7ca8d",
+      "revision": 339
+    },
+    "KG-P007-001-SG-C05H-01-ATTACH": {
+      "fingerprint": "2810bc591c913a5844c7cce4e1939b25abb71cb24c828a75f45a029f12a262c2",
+      "revision": 340
+    },
+    "KG-P007-001-SG-C05G-01-ATTACH": {
+      "fingerprint": "acd6ac4fca1d73d907b61f86f21202ab3af08917d22fe67a6c6643269a1d4767",
+      "revision": 341
     }
   },
   "tasks": {
@@ -11416,7 +11431,7 @@
       "attempts": 1,
       "contractPath": "tarefas/SG-C05A.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -11441,7 +11456,8 @@
         "scope": "P007_SCOPE_SG_C05A"
       },
       "runId": "KG-P007-001-SG-C05A-01",
-      "reservedAt": "2027-01-01T11:56:58.902Z"
+      "reservedAt": "2027-01-01T11:56:58.902Z",
+      "chatRef": "CHAT-SG-C05A-01"
     },
     "SG-C05G": {
       "id": "SG-C05G",
@@ -11467,7 +11483,7 @@
       "attempts": 1,
       "contractPath": "tarefas/SG-C05G.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -11492,7 +11508,8 @@
         "scope": "P007_SCOPE_SG_C05G"
       },
       "runId": "KG-P007-001-SG-C05G-01",
-      "reservedAt": "2027-01-01T11:56:58.902Z"
+      "reservedAt": "2027-01-01T11:56:58.902Z",
+      "chatRef": "CHAT-SG-C05G-01"
     },
     "SG-C05H": {
       "id": "SG-C05H",
@@ -11518,7 +11535,7 @@
       "attempts": 1,
       "contractPath": "tarefas/SG-C05H.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [
@@ -11543,7 +11560,8 @@
         "scope": "P007_SCOPE_SG_C05H"
       },
       "runId": "KG-P007-001-SG-C05H-01",
-      "reservedAt": "2027-01-01T11:56:58.902Z"
+      "reservedAt": "2027-01-01T11:56:58.902Z",
+      "chatRef": "CHAT-SG-C05H-01"
     },
     "SG-C05W": {
       "id": "SG-C05W",
@@ -11593,7 +11611,7 @@
       }
     }
   },
-  "updatedAt": "2027-01-01T11:56:58.902Z",
+  "updatedAt": "2027-01-01T11:58:04.034Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
