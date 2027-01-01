@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "B06-PREFLIGHT",
+  "title": "Cartao B06-PREFLIGHT",
+  "description": "Conferir premissas restritas de acesso e quota oficial antes da coleta condicional.",
+  "criteria": "Evidencia privada de permissoes, quota e capacidade de coleta; se ausentes, bloqueio explicito; nenhuma coleta neste preflight.",
+  "dependsOn": [
+    "B04",
+    "B05",
+    "A08"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:B06:PREFLIGHT"
+  ],
+  "owner": "Coordenação",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_B06_PREFLIGHT",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 96,
+  "attempts": 0,
+  "contractPath": "tarefas/B06-PREFLIGHT.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:PREFLIGHT"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:B06:PREFLIGHT_PROOF"
+    ],
+    "restrictions": [
+      "Somente leitura; sem coleta, mutacao, reconexao ou ampliacao do escopo.",
+      "Nenhum dado privado ou vinculo resolvivel ao publico."
+    ]
+  }
+}
