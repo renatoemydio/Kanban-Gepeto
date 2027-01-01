@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 5392,
+  "revision": 5398,
   "maxParallel": 16,
   "leases": {
     "KG-P007-001-SG-C08-01": {
@@ -15,19 +15,6 @@
       "acquiredAt": "2027-01-01T13:00:59.807Z",
       "expiresAt": "2027-01-01T14:00:59.905Z",
       "realNeed": "Private non-additive metric compatibility and exact projection contract"
-    },
-    "KG-TR-FICHA40-14A2-001-B05-INTERNAL-01": {
-      "boardId": "KG-TR-FICHA40-14A2-001",
-      "taskId": "B05",
-      "runId": "KG-TR-FICHA40-14A2-001-B05-INTERNAL-01",
-      "lockKeys": [
-        "resource:f40a2:b05"
-      ],
-      "mode": "INTERNAL_AUXILIARY",
-      "version": "1",
-      "acquiredAt": "2027-01-01T13:22:44.265Z",
-      "expiresAt": "2027-01-01T14:22:44.524Z",
-      "auxRef": "AUX-F40A2-B05"
     },
     "KG-TR-FICHA40-14A2-001-B06-INTERNAL-01": {
       "boardId": "KG-TR-FICHA40-14A2-001",
@@ -93,6 +80,19 @@
       "acquiredAt": "2027-01-01T13:25:19.973Z",
       "expiresAt": "2027-01-01T14:25:21.201Z",
       "auxRef": "AUX-F40A2-C01"
+    },
+    "KG-TR-FICHA40-14A2-001-C02-INTERNAL-01": {
+      "boardId": "KG-TR-FICHA40-14A2-001",
+      "taskId": "C02",
+      "runId": "KG-TR-FICHA40-14A2-001-C02-INTERNAL-01",
+      "lockKeys": [
+        "resource:f40a2:c02"
+      ],
+      "mode": "INTERNAL_AUXILIARY",
+      "version": "1",
+      "acquiredAt": "2027-01-01T13:25:35.830Z",
+      "expiresAt": "2027-01-01T14:25:36.966Z",
+      "auxRef": "AUX-F40A2-C02"
     }
   },
   "runs": {
@@ -5288,7 +5288,8 @@
     "KG-TR-FICHA40-14A2-001-B05-INTERNAL-01": {
       "boardId": "KG-TR-FICHA40-14A2-001",
       "taskId": "B05",
-      "acquiredAt": "2027-01-01T13:22:44.265Z"
+      "acquiredAt": "2027-01-01T13:22:44.265Z",
+      "releasedAt": "2027-01-01T13:25:35.830Z"
     },
     "KG-TR-FICHA40-14A2-001-B06-INTERNAL-01": {
       "boardId": "KG-TR-FICHA40-14A2-001",
@@ -5314,6 +5315,11 @@
       "boardId": "KG-TR-FICHA40-14A2-001",
       "taskId": "C01",
       "acquiredAt": "2027-01-01T13:25:19.973Z"
+    },
+    "KG-TR-FICHA40-14A2-001-C02-INTERNAL-01": {
+      "boardId": "KG-TR-FICHA40-14A2-001",
+      "taskId": "C02",
+      "acquiredAt": "2027-01-01T13:25:35.830Z"
     }
   },
   "appliedEvents": [
@@ -10706,7 +10712,13 @@
     "KG-TR-FICHA40-14A2-001-B09-INTERNAL-01-START_INTERNAL",
     "KG-TR-FICHA40-14A2-001-C01-INTERNAL-01-AUTHORIZE",
     "KG-TR-FICHA40-14A2-001-C01-INTERNAL-01-RESERVE_INTERNAL",
-    "KG-TR-FICHA40-14A2-001-C01-INTERNAL-01-START_INTERNAL"
+    "KG-TR-FICHA40-14A2-001-C01-INTERNAL-01-START_INTERNAL",
+    "KG-TR-FICHA40-14A2-001-B05-INTERNAL-01-RESULT",
+    "KG-TR-FICHA40-14A2-001-B05-INTERNAL-01-VERIFY",
+    "KG-TR-FICHA40-14A2-001-B05-INTERNAL-01-RELEASE",
+    "KG-TR-FICHA40-14A2-001-C02-INTERNAL-01-AUTHORIZE",
+    "KG-TR-FICHA40-14A2-001-C02-INTERNAL-01-RESERVE_INTERNAL",
+    "KG-TR-FICHA40-14A2-001-C02-INTERNAL-01-START_INTERNAL"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -37658,7 +37670,37 @@
       "fingerprint": "99435a14408396387130bbbc4ffcd1b758fe3b022d9a123fddff8f4d74ee74cb",
       "revision": 5392,
       "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-B05-INTERNAL-01-RESULT": {
+      "fingerprint": "b2e749bfa55336c1c079aab819bfd6a6e087f397d64e236895c0bcc534ca8b66",
+      "revision": 5393,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-B05-INTERNAL-01-VERIFY": {
+      "fingerprint": "da19eeee77d522c76ba396bad2062b4e967ce6ed3d6d014502b8caf8df42e70e",
+      "revision": 5394,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-B05-INTERNAL-01-RELEASE": {
+      "fingerprint": "9f0bda7f3e0db7a38f69b2962d7a0096433e56d07837051c4dc7b3d20d8eba11",
+      "revision": 5395,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-C02-INTERNAL-01-AUTHORIZE": {
+      "fingerprint": "0e4942fe1e3063a56dfc30c4e3a53d3a50d5c4f1816ffe97e84658c910ffa3b2",
+      "revision": 5396,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-C02-INTERNAL-01-RESERVE_INTERNAL": {
+      "fingerprint": "ae326d7239fc9412486a1565379c7eeaada9b857f0d2b94bc029101f06f9e168",
+      "revision": 5397,
+      "boardId": "KG-TR-FICHA40-14A2-001"
+    },
+    "KG-TR-FICHA40-14A2-001-C02-INTERNAL-01-START_INTERNAL": {
+      "fingerprint": "f6862460fe1aaaaf9f585178e85a8b2d3a446dacc6f224e16826ce7b12c81f40",
+      "revision": 5398,
+      "boardId": "KG-TR-FICHA40-14A2-001"
     }
   },
-  "updatedAt": "2027-01-01T13:25:19.973Z"
+  "updatedAt": "2027-01-01T13:25:35.830Z"
 }
