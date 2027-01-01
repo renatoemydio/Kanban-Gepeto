@@ -1,8 +1,22 @@
 {
   "schemaVersion": 1,
-  "revision": 5684,
+  "revision": 5688,
   "maxParallel": 16,
-  "leases": {},
+  "leases": {
+    "KG-P007-001-PI-A00-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "PI-A00",
+      "runId": "KG-P007-001-PI-A00-01",
+      "lockKeys": [
+        "resource:p007:PI-plan-private"
+      ],
+      "mode": "INSTANT",
+      "version": "1",
+      "acquiredAt": "2027-01-01T23:39:19.441Z",
+      "expiresAt": "2027-01-02T00:39:19.464Z",
+      "realNeed": "Private scope mapping in existing Instant conversation"
+    }
+  },
   "runs": {
     "KG-TR-FICHA25-001-A01-01": {
       "boardId": "KG-TR-FICHA25-001",
@@ -5499,6 +5513,11 @@
       "taskId": "SI-E02",
       "acquiredAt": "2027-01-01T23:00:55.155Z",
       "releasedAt": "2027-01-01T23:03:00.935Z"
+    },
+    "KG-P007-001-PI-A00-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "PI-A00",
+      "acquiredAt": "2027-01-01T23:39:19.441Z"
     }
   },
   "appliedEvents": [
@@ -11183,7 +11202,11 @@
     "KG-P007-001-SI-E02-01-ATTACH",
     "KG-P007-001-SI-E02-01-FIN-RESULT",
     "KG-P007-001-SI-E02-01-FIN-VERIFY",
-    "KG-P007-001-SI-E02-01-FIN-RELEASE"
+    "KG-P007-001-SI-E02-01-FIN-RELEASE",
+    "KG-P007-001-PI-A00-01-EXTEND_PLAN",
+    "KG-P007-001-PI-A00-01-AUTHORIZE",
+    "KG-P007-001-PI-A00-01-RESERVE",
+    "KG-P007-001-PI-A00-01-ATTACH_CHAT"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -39595,7 +39618,27 @@
       "fingerprint": "6beb9d3eb9a52e2f50e81e629d82be25dd073b4234dbd6ea69202c96bc435d50",
       "revision": 5684,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PI-A00-01-EXTEND_PLAN": {
+      "fingerprint": "d117d0a0f9ab674c1adfb05a1ed6c1e22a587cb5522af487eacaf55e92a889a5",
+      "revision": 5685,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PI-A00-01-AUTHORIZE": {
+      "fingerprint": "d0c703f6774c15c6c8b504fbc743851afc010402991a467eb8856f8f4d4759cc",
+      "revision": 5686,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PI-A00-01-RESERVE": {
+      "fingerprint": "4a5da2036e3422b46a829e7528ad649596762e089c6b13e055fc49937416a607",
+      "revision": 5687,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PI-A00-01-ATTACH_CHAT": {
+      "fingerprint": "31aba04474e9af1d0cffaf5bbd432284a7242353a77c5787ccd82ea93728628b",
+      "revision": 5688,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-01T23:03:00.935Z"
+  "updatedAt": "2027-01-01T23:39:19.441Z"
 }
