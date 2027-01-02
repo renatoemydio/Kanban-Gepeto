@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "revision": 5871,
+  "revision": 5874,
   "maxParallel": 16,
   "leases": {
-    "KG-P007-001-PC-F03-01": {
+    "KG-P007-001-PC-R02-01": {
       "boardId": "KG-P007-001",
-      "taskId": "PC-F03",
-      "runId": "KG-P007-001-PC-F03-01",
+      "taskId": "PC-R02",
+      "runId": "KG-P007-001-PC-R02-01",
       "lockKeys": [
         "resource:p007:segment-private-write"
       ],
       "mode": "INSTANT",
       "version": "1",
-      "acquiredAt": "2027-01-02T10:14:49.488Z",
-      "expiresAt": "2027-01-02T11:14:50.961Z",
-      "realNeed": "Private authorized service and surface integration"
+      "acquiredAt": "2027-01-02T15:48:31.972Z",
+      "expiresAt": "2027-01-02T16:48:33.342Z",
+      "realNeed": "Private synthetic material retention producer"
     }
   },
   "runs": {
@@ -5685,7 +5685,13 @@
     "KG-P007-001-PC-F03-01": {
       "boardId": "KG-P007-001",
       "taskId": "PC-F03",
-      "acquiredAt": "2027-01-02T10:14:49.488Z"
+      "acquiredAt": "2027-01-02T10:14:49.488Z",
+      "releasedAt": "2027-01-02T15:48:31.972Z"
+    },
+    "KG-P007-001-PC-R02-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "PC-R02",
+      "acquiredAt": "2027-01-02T15:48:31.972Z"
     }
   },
   "appliedEvents": [
@@ -11557,7 +11563,10 @@
     "KG-P007-001-PC-F02-01-VERIFY",
     "KG-P007-001-PC-F02-01-RELEASE",
     "KG-P007-001-PC-F03-01-RESERVE",
-    "KG-P007-001-PC-F03-01-ATTACH_CHAT"
+    "KG-P007-001-PC-F03-01-ATTACH_CHAT",
+    "KG-P007-001-PC-F03-01-RECONCILE_ABORT",
+    "KG-P007-001-PC-F03-01-RELEASE",
+    "KG-P007-001-PC-R02-01-RESERVE"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -40904,7 +40913,22 @@
       "fingerprint": "569c6229d697490e43d7730e5e13379c2568e2d21ff756d52784fd164d30880a",
       "revision": 5871,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-F03-01-RECONCILE_ABORT": {
+      "fingerprint": "a163b94b798d4e0b2fab0bd207fe1be8c611ef18ec8e1cdb43b1dd52498133ea",
+      "revision": 5872,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-F03-01-RELEASE": {
+      "fingerprint": "0efe20ce1c264949c9a287216620744129ee7399a5d85be46e44d403ed9ef89d",
+      "revision": 5873,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-R02-01-RESERVE": {
+      "fingerprint": "336c4ef4a92c83be2d38699b57af03d8bef5d834587acd700d5008442d65fe2c",
+      "revision": 5874,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-02T10:16:10.132Z"
+  "updatedAt": "2027-01-02T15:48:31.972Z"
 }
