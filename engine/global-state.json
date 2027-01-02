@@ -1,29 +1,20 @@
 {
   "schemaVersion": 1,
-  "revision": 5858,
+  "revision": 5865,
   "maxParallel": 16,
   "leases": {
-    "KG-P007-001-PC-F01-01": {
+    "KG-P007-001-PC-F02-01": {
       "boardId": "KG-P007-001",
-      "taskId": "PC-F01",
-      "runId": "KG-P007-001-PC-F01-01",
-      "lockKeys": [],
+      "taskId": "PC-F02",
+      "runId": "KG-P007-001-PC-F02-01",
+      "lockKeys": [
+        "resource:p007:segment-private-write"
+      ],
       "mode": "INSTANT",
       "version": "1",
-      "acquiredAt": "2027-01-02T09:49:22.491Z",
-      "expiresAt": "2027-01-02T10:49:22.491Z",
-      "realNeed": "Focused private source contract and test matrix"
-    },
-    "KG-P007-001-PC-R01-01": {
-      "boardId": "KG-P007-001",
-      "taskId": "PC-R01",
-      "runId": "KG-P007-001-PC-R01-01",
-      "lockKeys": [],
-      "mode": "INSTANT",
-      "version": "1",
-      "acquiredAt": "2027-01-02T09:49:22.491Z",
-      "expiresAt": "2027-01-02T10:49:22.522Z",
-      "realNeed": "Focused private source contract and test matrix"
+      "acquiredAt": "2027-01-02T09:51:30.644Z",
+      "expiresAt": "2027-01-02T10:51:32.097Z",
+      "realNeed": "Private corrective canonical executor and authorized synthetic evidence"
     }
   },
   "runs": {
@@ -5676,12 +5667,19 @@
     "KG-P007-001-PC-F01-01": {
       "boardId": "KG-P007-001",
       "taskId": "PC-F01",
-      "acquiredAt": "2027-01-02T09:49:22.491Z"
+      "acquiredAt": "2027-01-02T09:49:22.491Z",
+      "releasedAt": "2027-01-02T09:51:30.644Z"
     },
     "KG-P007-001-PC-R01-01": {
       "boardId": "KG-P007-001",
       "taskId": "PC-R01",
-      "acquiredAt": "2027-01-02T09:49:22.491Z"
+      "acquiredAt": "2027-01-02T09:49:22.491Z",
+      "releasedAt": "2027-01-02T09:51:30.644Z"
+    },
+    "KG-P007-001-PC-F02-01": {
+      "boardId": "KG-P007-001",
+      "taskId": "PC-F02",
+      "acquiredAt": "2027-01-02T09:51:30.644Z"
     }
   },
   "appliedEvents": [
@@ -11540,7 +11538,14 @@
     "KG-P007-001-PC-F01-01-RESERVE",
     "KG-P007-001-PC-R01-01-RESERVE",
     "KG-P007-001-PC-F01-01-ATTACH_CHAT",
-    "KG-P007-001-PC-R01-01-ATTACH_CHAT"
+    "KG-P007-001-PC-R01-01-ATTACH_CHAT",
+    "KG-P007-001-PC-F01-01-RESULT",
+    "KG-P007-001-PC-F01-01-VERIFY",
+    "KG-P007-001-PC-F01-01-RELEASE",
+    "KG-P007-001-PC-R01-01-RESULT",
+    "KG-P007-001-PC-R01-01-VERIFY",
+    "KG-P007-001-PC-R01-01-RELEASE",
+    "KG-P007-001-PC-F02-01-RESERVE"
   ],
   "eventReceipts": {
     "FICHA25-HANDOFF-AUTHORIZE-A00-20261228": {
@@ -40822,7 +40827,42 @@
       "fingerprint": "0d410812111f8621526a26c962a0bb0f67318fcf6b3a23b71f21badda43728b3",
       "revision": 5858,
       "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-F01-01-RESULT": {
+      "fingerprint": "f8aa331d973a920b2424d4786bd13b52022138981c2274924e378743dbdeb477",
+      "revision": 5859,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-F01-01-VERIFY": {
+      "fingerprint": "20455d4ae96fbfb6cda600b7384e7889ff9ce5c4526a66292a9a70a70d381be4",
+      "revision": 5860,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-F01-01-RELEASE": {
+      "fingerprint": "44a5667ed00a07885e4d2c0a24db5d1c59c6f7cbeb3c7cd659815ce03ce82ffe",
+      "revision": 5861,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-R01-01-RESULT": {
+      "fingerprint": "8785fe095f023b6ac93428144c2438f0d7dde858f9ab520832ab5f5d6c817091",
+      "revision": 5862,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-R01-01-VERIFY": {
+      "fingerprint": "85c4632324d68ebd207fdb239d858d997139079b1463205d00f15e0a099ac151",
+      "revision": 5863,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-R01-01-RELEASE": {
+      "fingerprint": "723d9916848590cb054cb77a23549ae98b7ba34fc07dec7411404a1a094735c0",
+      "revision": 5864,
+      "boardId": "KG-P007-001"
+    },
+    "KG-P007-001-PC-F02-01-RESERVE": {
+      "fingerprint": "f8b5cd4b5c0a90cb48c20ea1edace6d41e0d03c07cc44eaf4dcda2a256937795",
+      "revision": 5865,
+      "boardId": "KG-P007-001"
     }
   },
-  "updatedAt": "2027-01-02T09:50:27.731Z"
+  "updatedAt": "2027-01-02T09:51:30.644Z"
 }
