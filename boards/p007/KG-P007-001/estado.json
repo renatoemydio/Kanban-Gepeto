@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 767,
+  "revision": 769,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -773,7 +773,9 @@
     "KG-P007-001-PC-PC-R03-AUTHORIZE",
     "KG-P007-001-PC-PC-X01-AUTHORIZE",
     "KG-P007-001-PC-F01-01-RESERVE",
-    "KG-P007-001-PC-R01-01-RESERVE"
+    "KG-P007-001-PC-R01-01-RESERVE",
+    "KG-P007-001-PC-F01-01-ATTACH_CHAT",
+    "KG-P007-001-PC-R01-01-ATTACH_CHAT"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -3835,6 +3837,14 @@
     "KG-P007-001-PC-R01-01-RESERVE": {
       "fingerprint": "393478fb288fb05cd22df2151e79e49129babb44382fc81df61eb99cebfcc4a2",
       "revision": 767
+    },
+    "KG-P007-001-PC-F01-01-ATTACH_CHAT": {
+      "fingerprint": "84c5534a73fb411e98ab94211ca398c5fe79af2cf8851f92a0b4ab0a7f329516",
+      "revision": 768
+    },
+    "KG-P007-001-PC-R01-01-ATTACH_CHAT": {
+      "fingerprint": "0d410812111f8621526a26c962a0bb0f67318fcf6b3a23b71f21badda43728b3",
+      "revision": 769
     }
   },
   "tasks": {
@@ -18173,7 +18183,7 @@
       "attempts": 1,
       "contractPath": "tarefas/PC-F01.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -18196,7 +18206,8 @@
         "scope": "P007_SCOPE_PC_F01"
       },
       "runId": "KG-P007-001-PC-F01-01",
-      "reservedAt": "2027-01-02T09:49:22.491Z"
+      "reservedAt": "2027-01-02T09:49:22.491Z",
+      "chatRef": "CHAT-PC-F01-01"
     },
     "PC-R01": {
       "id": "PC-R01",
@@ -18221,7 +18232,7 @@
       "attempts": 1,
       "contractPath": "tarefas/PC-R01.json",
       "authorized": true,
-      "status": "RESERVADA",
+      "status": "EM_EXECUCAO",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -18244,7 +18255,8 @@
         "scope": "P007_SCOPE_PC_R01"
       },
       "runId": "KG-P007-001-PC-R01-01",
-      "reservedAt": "2027-01-02T09:49:22.491Z"
+      "reservedAt": "2027-01-02T09:49:22.491Z",
+      "chatRef": "CHAT-PC-R01-01"
     },
     "PC-F02": {
       "id": "PC-F02",
@@ -18483,7 +18495,7 @@
       }
     }
   },
-  "updatedAt": "2027-01-02T09:49:22.491Z",
+  "updatedAt": "2027-01-02T09:50:27.731Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
