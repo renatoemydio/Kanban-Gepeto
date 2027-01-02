@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 708,
+  "revision": 710,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -714,7 +714,9 @@
     "KG-P007-001-PI-A05-01-ATTACH_CHAT",
     "KG-P007-001-PI-A05-01-RESULT",
     "KG-P007-001-PI-A05-01-VERIFY",
-    "KG-P007-001-PI-A05-01-RELEASE"
+    "KG-P007-001-PI-A05-01-RELEASE",
+    "KG-P007-001-PI-C07-01-RECONCILE_ABORT",
+    "KG-P007-001-PI-C07-01-RELEASE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -3540,6 +3542,14 @@
     "KG-P007-001-PI-A05-01-RELEASE": {
       "fingerprint": "00edcd46b5c8efbd102bf17aba7c4e507d6387ef3e28a58fe81cd3b4b37df92d",
       "revision": 708
+    },
+    "KG-P007-001-PI-C07-01-RECONCILE_ABORT": {
+      "fingerprint": "3aa5ae2e300fd4fa30d1b9ecbaa8fdba5c858fb05e39642863dd3ee76a7070dc",
+      "revision": 709
+    },
+    "KG-P007-001-PI-C07-01-RELEASE": {
+      "fingerprint": "ee66ba8761f48020a808046fcb9f7c35d54ac51b5cf01868df1e64bdbd1a05a7",
+      "revision": 710
     }
   },
   "tasks": {
@@ -16787,7 +16797,7 @@
       "attempts": 1,
       "contractPath": "tarefas/PI-C07.json",
       "authorized": true,
-      "status": "EM_EXECUCAO",
+      "status": "BLOQUEADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -16811,7 +16821,24 @@
       },
       "runId": "KG-P007-001-PI-C07-01",
       "reservedAt": "2027-01-01T23:45:04.235Z",
-      "chatRef": "CHAT-PI-C07-01"
+      "chatRef": "CHAT-PI-C07-01",
+      "blockedFrom": "ABORTADA",
+      "blockReason": "EXECUCAO_RECONCILIADA_SEM_EFEITO",
+      "reconciliation": {
+        "commit": "43f44d134cebdcff5600e5f60ad054a470e95c5a",
+        "path": "boards/p007/KG-P007-001/evidencias/PI-C07-blocked.json",
+        "blob": "2e139338ffe46203dfc04c1f724c7100ce3ab5e9",
+        "runId": "KG-P007-001-PI-C07-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      },
+      "releasedRunId": "KG-P007-001-PI-C07-01",
+      "releaseProof": {
+        "commit": "43f44d134cebdcff5600e5f60ad054a470e95c5a",
+        "path": "boards/p007/KG-P007-001/evidencias/PI-C07-blocked.json",
+        "blob": "2e139338ffe46203dfc04c1f724c7100ce3ab5e9",
+        "runId": "KG-P007-001-PI-C07-01",
+        "outcome": "STOPPED_NO_EFFECT"
+      }
     },
     "PI-C08": {
       "id": "PI-C08",
@@ -17639,7 +17666,7 @@
       }
     }
   },
-  "updatedAt": "2027-01-02T00:31:15.451Z",
+  "updatedAt": "2027-01-02T00:32:09.233Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
