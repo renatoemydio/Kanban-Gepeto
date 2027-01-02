@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "boardId": "KG-P007-001",
-  "revision": 765,
+  "revision": 767,
   "status": "ATIVO",
   "activationBlocked": false,
   "globalLockRequired": true,
@@ -771,7 +771,9 @@
     "KG-P007-001-PC-PC-F03-AUTHORIZE",
     "KG-P007-001-PC-PC-R02-AUTHORIZE",
     "KG-P007-001-PC-PC-R03-AUTHORIZE",
-    "KG-P007-001-PC-PC-X01-AUTHORIZE"
+    "KG-P007-001-PC-PC-X01-AUTHORIZE",
+    "KG-P007-001-PC-F01-01-RESERVE",
+    "KG-P007-001-PC-R01-01-RESERVE"
   ],
   "eventReceipts": {
     "P007-A01-START-20261230-0": {
@@ -3825,6 +3827,14 @@
     "KG-P007-001-PC-PC-X01-AUTHORIZE": {
       "fingerprint": "9f3cd0dee2591d60798241ece87cdbd44c02db6b59923d4780627389ac036053",
       "revision": 765
+    },
+    "KG-P007-001-PC-F01-01-RESERVE": {
+      "fingerprint": "9864a8a727a4f1ace08187d29a072570f548685b8216ec591d457bad8c04f163",
+      "revision": 766
+    },
+    "KG-P007-001-PC-R01-01-RESERVE": {
+      "fingerprint": "393478fb288fb05cd22df2151e79e49129babb44382fc81df61eb99cebfcc4a2",
+      "revision": 767
     }
   },
   "tasks": {
@@ -18160,10 +18170,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 100,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/PC-F01.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -18184,7 +18194,9 @@
       "authorization": {
         "receiptId": "AUTH-P007-PC-20270102-0647",
         "scope": "P007_SCOPE_PC_F01"
-      }
+      },
+      "runId": "KG-P007-001-PC-F01-01",
+      "reservedAt": "2027-01-02T09:49:22.491Z"
     },
     "PC-R01": {
       "id": "PC-R01",
@@ -18206,10 +18218,10 @@
       "requiresIndependentReviewer": false,
       "version": "1",
       "priority": 100,
-      "attempts": 0,
+      "attempts": 1,
       "contractPath": "tarefas/PC-R01.json",
       "authorized": true,
-      "status": "PLANEJADA",
+      "status": "RESERVADA",
       "acceptance": null,
       "evidence": null,
       "lockKeys": [],
@@ -18230,7 +18242,9 @@
       "authorization": {
         "receiptId": "AUTH-P007-PC-20270102-0647",
         "scope": "P007_SCOPE_PC_R01"
-      }
+      },
+      "runId": "KG-P007-001-PC-R01-01",
+      "reservedAt": "2027-01-02T09:49:22.491Z"
     },
     "PC-F02": {
       "id": "PC-F02",
@@ -18469,7 +18483,7 @@
       }
     }
   },
-  "updatedAt": "2027-01-02T09:49:13.368Z",
+  "updatedAt": "2027-01-02T09:49:22.491Z",
   "planExpansions": [
     {
       "eventKey": "P007-A01-REVIEW-PLAN",
