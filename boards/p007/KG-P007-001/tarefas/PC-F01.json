@@ -1,0 +1,42 @@
+{
+  "id": "PC-F01",
+  "title": "Cartao PC-F01",
+  "description": "Executar contrato privado autorizado correspondente a PRIVATE_MAPPING:KG-P007-001:PC-F01:CONTRACT.",
+  "criteria": "Evidencia privada verificada conforme contrato e atestacao publica opaca.",
+  "dependsOn": [
+    "PI-B04",
+    "PI-B07"
+  ],
+  "references": [
+    "PRIVATE_MAPPING:KG-P007-001:PC-F01:CONTRACT"
+  ],
+  "owner": "Coordenação",
+  "mode": "read",
+  "executionMode": "INSTANT",
+  "authorizationScope": "P007_SCOPE_PC_F01",
+  "requiresAcceptance": false,
+  "requiresIndependentReviewer": false,
+  "version": "1",
+  "priority": 100,
+  "attempts": 0,
+  "contractPath": "tarefas/PC-F01.json",
+  "authorized": false,
+  "status": "PLANEJADA",
+  "acceptance": null,
+  "evidence": null,
+  "lockKeys": [],
+  "trigger": null,
+  "triggerSatisfied": true,
+  "scope": {
+    "read": [
+      "PRIVATE_MAPPING:KG-P007-001:PC-F01:CONTRACT"
+    ],
+    "write": [
+      "PRIVATE_MAPPING:KG-P007-001:PC-F01:PROOF"
+    ],
+    "restrictions": [
+      "Somente candidato privado e testes isolados; nenhuma publicacao, coleta externa, dados reais ou credencial.",
+      "Nenhum dado privado ou vinculo resolvivel ao publico."
+    ]
+  }
+}
